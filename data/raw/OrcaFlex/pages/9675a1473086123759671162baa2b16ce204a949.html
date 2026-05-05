@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|P-y models">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>P-y models: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>P-y models: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>P-y models are used to specify <a href="P-ymodels,Modellingdetails.htm">horizontal soil loads</a> for near-vertical lines that extend beneath the seabed.</p>
+        <p>You can define one or more named P-y models which can then be <a href="Linedata.htm#LinePyModel">associated with individual lines</a>. The P-y model data can be defined as varying with depth beneath the seabed.</p>
+        <h2><a name="PyModelInputData"></a>Input data for P-y models</h2>
+        <h3><a href="Themodel.htm">Name</a>
+        </h3>
+        <p>Used to refer to the P-y model.</p>
+        <h3>Depth below seabed</h3>
+        <p>The range of depths over which each set of P-y curve data applies. The P-y curve data are treated as constant over this range of depths. However, the two API RP 2A formulations provide load-deflection curves that vary with depth given constant input data.</p>
+        <h3><a name="PyModelType"></a>Model type</h3>
+        <p>One of the following:</p>
+        <ul>
+            <li value="1"><b>API RP 2A soft clay</b>, which uses the load-deflection curves for piles in soft clay under short-term static loading, as specified in <a href="Referencesandlinks.htm#APIRP2AWSD2000">API RP 2A (2000)</a>.</li>
+            <li value="2"><b>API RP 2A sand</b>, which (similarly) uses the <a href="Referencesandlinks.htm#APIRP2AWSD2000">API RP 2A (2000)</a> load-deflection curves for sand.</li>
+            <li value="3"><b>P-y table</b>, allowing you to define the load-deflection curves directly in tabular form.</li>
+        </ul>
+        <h3>Effective unit soil density (soft clay and sand)</h3>
+        <p>The effective density of the soil, equal to the saturated soil density minus the sea water density.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The value specified in OrcaFlex is a density (mass per unit volume), whereas in the API RP 2A code the value is expressed as a weight (force per unit volume).</td>
+            </tr>
+        </table>
+        <!-- Retain unicode ε here to match data form. MathJax \epsilon is the wrong kind and \varepsilon (the right kind) is a tad flaky -->
+        <h3>Undrained shear strength, J, ε<sub>c</sub> (soft clay)</h3>
+        <p>The input parameters to the API RP 2A soft clay model. Note that ε<sub>c</sub> is specified as a percentage strain.</p>
+        <h3>C1, C2, C3, k (sand)</h3>
+        <p>The input parameters to the API RP 2A sand model.</p>
+        <h3>Deflection, resistance (table)</h3>
+        <p>The load-deflection curve in tabulated form.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

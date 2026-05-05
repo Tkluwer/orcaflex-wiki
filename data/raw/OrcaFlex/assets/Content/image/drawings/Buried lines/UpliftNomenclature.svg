@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:ns2="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns4="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" version="1.1" id="svg8" ns1:version="1.2.2 (732a01da63, 2022-12-09)" ns2:docname="UpliftNomenclature.svg" width="793.701" height="565.714" viewbox="0 0 793.701 565.714">
+  <!--Original dimensions (w,h) 793.701 1122.520
+Desired dimensions 400.000 565.714-->
+  <ns0:defs id="defs2">
+    <ns0:marker ns1:stockid="Arrow2Mstart" orient="auto" refY="0" refX="0" id="marker12145" style="overflow:visible" ns1:isstock="true">
+      <ns0:path id="path12143" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:isstock="true" style="overflow:visible" id="marker12085" refX="0" refY="0" orient="auto" ns1:stockid="Arrow2Mend">
+      <ns0:path transform="scale(-0.6)" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" id="path12083" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mend" orient="auto" refY="0" refX="0" id="marker9612" style="overflow:visible" ns1:isstock="true">
+      <ns0:path id="path9610" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(-0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mend" orient="auto" refY="0" refX="0" id="Arrow2Mend" style="overflow:visible" ns1:isstock="true">
+      <ns0:path id="path4706" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(-0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow1Mend" orient="auto" refY="0" refX="0" id="Arrow1Mend" style="overflow:visible" ns1:isstock="true">
+      <ns0:path id="path4688" d="M 0,0 5,-5 -12.5,0 5,5 Z" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1" transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow1Mstart" orient="auto" refY="0" refX="0" id="Arrow1Mstart" style="overflow:visible" ns1:isstock="true">
+      <ns0:path id="path4685" d="M 0,0 5,-5 -12.5,0 5,5 Z" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1" transform="matrix(0.4,0,0,0.4,4,0)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mstart" orient="auto" refY="0" refX="0" id="Arrow2Mstart" style="overflow:visible" ns1:isstock="true">
+      <ns0:path id="path4703" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Lstart" orient="auto" refY="0" refX="0" id="Arrow2Lstart" style="overflow:visible" ns1:isstock="true">
+      <ns0:path id="path4697" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="matrix(1.1,0,0,1.1,1.1,0)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow1Lstart" orient="auto" refY="0" refX="0" id="Arrow1Lstart" style="overflow:visible" ns1:isstock="true">
+      <ns0:path id="path4679" d="M 0,0 5,-5 -12.5,0 5,5 Z" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1" transform="matrix(0.8,0,0,0.8,10,0)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mstart" orient="auto" refY="0" refX="0" id="marker5059-9" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path5057-2" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mend" orient="auto" refY="0" refX="0" id="Arrow2Mend-8" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path4706-3" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(-0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mstart" orient="auto" refY="0" refX="0" id="marker5059-2" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path5057-7" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mend" orient="auto" refY="0" refX="0" id="Arrow2Mend-1" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path4706-4" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(-0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mstart" orient="auto" refY="0" refX="0" id="marker5059" style="overflow:visible" ns1:isstock="true" ns1:collect="always">
+      <ns0:path ns1:connector-curvature="0" id="path5057" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mend" orient="auto" refY="0" refX="0" id="Arrow2Mend-4" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path4706-40" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(-0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mstart" orient="auto" refY="0" refX="0" id="marker5059-9-1" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path5057-2-8" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mend" orient="auto" refY="0" refX="0" id="Arrow2Mend-8-1" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path4706-3-1" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(-0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mstart" orient="auto" refY="0" refX="0" id="marker5059-2-2" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path5057-7-6" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mend" orient="auto" refY="0" refX="0" id="Arrow2Mend-1-8" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path4706-4-2" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(-0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:isstock="true" style="overflow:visible" id="marker8757" refX="0" refY="0" orient="auto" ns1:stockid="Arrow2Mstart" ns1:collect="always">
+      <ns0:path ns1:connector-curvature="0" transform="scale(0.6)" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" id="path8755" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mstart" orient="auto" refY="0" refX="0" id="marker12145-2" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path12143-1" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:isstock="true" style="overflow:visible" id="marker12085-6" refX="0" refY="0" orient="auto" ns1:stockid="Arrow2Mend">
+      <ns0:path ns1:connector-curvature="0" transform="scale(-0.6)" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" id="path12083-3" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mstart" orient="auto" refY="0" refX="0" id="marker5059-3" style="overflow:visible" ns1:isstock="true" ns1:collect="always">
+      <ns0:path ns1:connector-curvature="0" id="path5057-3" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(0.6)" />
+    </ns0:marker>
+    <ns0:marker ns1:stockid="Arrow2Mend" orient="auto" refY="0" refX="0" id="Arrow2Mend-4-1" style="overflow:visible" ns1:isstock="true">
+      <ns0:path ns1:connector-curvature="0" id="path4706-40-0" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1" d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z" transform="scale(-0.6)" />
+    </ns0:marker>
+  </ns0:defs>
+  <ns0:metadata id="metadata5">
+    <rdf:RDF>
+      <ns4:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </ns4:Work>
+    </rdf:RDF>
+  </ns0:metadata>
+  <ns0:g id="outer" transform="scale(1.89) ">
+    <ns0:g ns1:label="Layer 1" ns1:groupmode="layer" id="layer1">
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="91.673447" y="183.67772" id="text12373" />
+      <ns0:rect style="fill:#a05a2c;fill-opacity:0.490196;stroke:#a05a2c;stroke-width:0.917208;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0" id="rect12687" width="210.36029" height="34.397724" x="1.9802443" y="262.3316" transform="matrix(1,0,-0.00849441,0.99996392,0,0)" />
+      <ns0:rect style="fill:#ffcc00;fill-opacity:0.254902;stroke:#ffcc00;stroke-width:1.46206;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0" id="rect12691" width="209.97533" height="223.03441" x="-0.24810793" y="39.287724" />
+      <ns0:rect style="fill:#00ccff;fill-opacity:0.490196;stroke:#a05a2c;stroke-width:0.977558;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0" id="rect12687-7" width="209.88324" height="39.162003" x="0.22894269" y="0.12572628" />
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="149.86757" y="51.315475" id="text13852" />
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#800000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="159.50597" y="67.946426" id="text13856">
+        <ns0:tspan ns2:role="line" id="tspan13854" x="159.50597" y="67.946426" style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';fill:#000000;stroke-width:0.264583">Cover</ns0:tspan>
+      </ns0:text>
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#800000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="168.0621" y="24.352631" id="text13856-0">
+        <ns0:tspan ns2:role="line" id="tspan13854-3" x="168.0621" y="24.352631" style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';fill:#000000;stroke-width:0.264583">Sea</ns0:tspan>
+      </ns0:text>
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#800000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="151.62015" y="284.77823" id="text13856-6">
+        <ns0:tspan ns2:role="line" id="tspan13854-0" x="151.62015" y="284.77823" style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';fill:#000000;stroke-width:0.264583">Seabed</ns0:tspan>
+      </ns0:text>
+      <ns0:path style="fill:none;stroke:#999999;stroke-width:0.442016;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.442016, 0.442016;stroke-dashoffset:0;stroke-opacity:1" d="m 146.4404,213.08928 c -42.09359,0 -42.09359,0 -42.09359,0" id="path4633-7-5" ns1:connector-curvature="0" />
+    </ns0:g>
+    <ns0:g ns1:groupmode="layer" id="layer2" ns1:label="Layer 2">
+      <ns0:ellipse style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" id="path4542" cx="105.05324" cy="243.52138" rx="33.3564" ry="30.427082" />
+      <ns0:ellipse style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:3, 1;stroke-dashoffset:0;stroke-opacity:1" id="path4542-0" cx="105.14773" cy="165.46928" rx="33.3564" ry="30.427084" />
+      <ns0:ellipse style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:1, 1;stroke-dashoffset:0;stroke-opacity:1" id="path4542-0-7" cx="105.14773" cy="86.66124" rx="33.3564" ry="30.427084" />
+      <ns0:path style="fill:none;stroke:#999999;stroke-width:0.683983;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.683983, 0.683983;stroke-dashoffset:0;stroke-opacity:1" d="m 146.57411,274.61661 c -129.961905,0 -129.961905,0 -129.961905,0" id="path4633-8" ns1:connector-curvature="0" />
+      <ns0:path style="fill:none;stroke:#000000;stroke-width:0.795073;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#marker5059-3);marker-end:url(#Arrow2Mend-4-1)" d="m 146.20407,272.79014 c 0,-57.95898 0,-57.95898 0,-57.95898" id="path4677-9" ns1:connector-curvature="0" />
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.5833px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="149.01753" y="247.366" id="text9947">
+        <ns0:tspan ns2:role="line" id="tspan9945" x="149.01753" y="247.366" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';stroke-width:0.264583">D</ns0:tspan>
+      </ns0:text>
+      <ns0:path style="fill:none;stroke:#000000;stroke-width:0.79956;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#marker5059);marker-end:url(#Arrow2Mend-4)" d="m 146.1716,211.3029 c 0,-170.568918 0,-170.568918 0,-170.568918" id="path4677" ns1:connector-curvature="0" />
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.7469px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.268673" x="151.57895" y="126.91569" id="text9951" transform="scale(0.98271,1.0175942)">
+        <ns0:tspan ns2:role="line" id="tspan9949" x="151.57895" y="126.91569" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.59755px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';stroke-width:0.268673">H</ns0:tspan>
+      </ns0:text>
+      <ns0:path style="fill:none;stroke:#999999;stroke-width:0.567954;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.567954, 0.567954;stroke-dashoffset:0;stroke-opacity:1" d="m 105.82065,196.5536 c -69.496866,0 -69.496866,0 -69.496866,0" id="path4633-7" ns1:connector-curvature="0" />
+      <ns0:path style="fill:none;stroke:#999999;stroke-width:0.502918;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.502918, 0.502918;stroke-dashoffset:0;stroke-opacity:1" d="m 104.94253,117.72936 c -86.613871,0 -86.613871,0 -86.613871,0" id="path4633-3" ns1:connector-curvature="0" />
+      <ns0:path style="fill:none;stroke:#000000;stroke-width:0.816353;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow2Mend-8-1)" d="M 17.698788,274.30866 C 18.437657,119.33289 18.437657,119.33289 18.437657,119.33289" id="path4677-6" ns1:connector-curvature="0" />
+      <ns0:path style="fill:none;stroke:#000000;stroke-width:0.832501;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow2Mend-1-8)" d="m 36.517233,274.29713 c 0,-76.01141 0,-76.01141 0,-76.01141" id="path4677-1" ns1:connector-curvature="0" />
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="40.479671" y="205.8365" id="text9955-0">
+        <ns0:tspan ns2:role="line" id="tspan9953-3" x="40.479671" y="205.8365" style="stroke-width:0.264583">z</ns0:tspan>
+      </ns0:text>
+      <ns0:g id="g11333" transform="translate(-163.38767,-44.308024)">
+        <ns0:g id="g7866">
+          <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="185.39732" y="170.75595" id="text9955">
+            <ns0:tspan ns2:role="line" id="tspan9953" x="185.39732" y="170.75595" style="stroke-width:0.264583">z</ns0:tspan>
+          </ns0:text>
+          <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:3.52778px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="190.87798" y="172.45685" id="text9977">
+            <ns0:tspan ns2:role="line" id="tspan9975" x="190.87798" y="172.45685" style="font-size:3.52778px;stroke-width:0.264583">max</ns0:tspan>
+          </ns0:text>
+        </ns0:g>
+      </ns0:g>
+      <ns0:path ns1:connector-curvature="0" id="path8747" d="m 53.755208,273.62053 c 0,-11.19275 0,-11.28228 0,-11.28228" style="fill:none;stroke:#000000;stroke-width:0.4;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#marker8757)" />
+      <ns0:g id="g5894" transform="translate(9.9218748)">
+        <ns0:text id="text10173" y="269.52277" x="45.839245" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" xml:space="preserve">
+          <ns0:tspan style="stroke-width:0.264583" y="269.52277" x="45.839245" id="tspan10171" ns2:role="line">p</ns0:tspan>
+        </ns0:text>
+        <ns0:text id="text10177" y="272.92453" x="49.996983" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" xml:space="preserve">
+          <ns0:tspan style="font-size:3.52778px;stroke-width:0.264583" y="272.92453" x="49.996983" id="tspan10175" ns2:role="line">ab</ns0:tspan>
+        </ns0:text>
+      </ns0:g>
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:3.52778px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="171.50475" y="259.97867" id="text11341" />
+      <ns0:text xml:space="preserve" style="font-style:normal;font-weight:normal;font-size:10.5833px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="163.56895" y="255.84048" id="text4946" />
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="86.374336" y="168.68617" id="text12377">
+        <ns0:tspan ns2:role="line" id="tspan12375" x="86.374336" y="168.68617" style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.35px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Italic';fill:#ff0000;stroke-width:0.264583">Current uplift</ns0:tspan>
+      </ns0:text>
+      <ns0:text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.46667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="90.788322" y="247.16595" id="text12381">
+        <ns0:tspan ns2:role="line" id="tspan12379" x="90.788322" y="247.16595" style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.35px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Italic';fill:#ff0000;stroke-width:0.264583">As-buried</ns0:tspan>
+      </ns0:text>
+      <ns0:text xml:space="preserve" style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif Italic';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583" x="82.986168" y="89.669312" id="text12369">
+        <ns0:tspan ns2:role="line" id="tspan12367" x="82.986168" y="89.669312" style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.35px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Italic';fill:#ff0000;stroke-width:0.264583">Maximum uplift</ns0:tspan>
+      </ns0:text>
+    </ns0:g>
+  </ns0:g>
+</ns0:svg>

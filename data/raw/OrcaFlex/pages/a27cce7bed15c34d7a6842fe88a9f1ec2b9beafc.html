@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Turbines|Turbine data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine data: Tower</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine data: Tower</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Data to define the <a href="Turbines.htm#DefiningATower">tower</a> and parametrise the models used in the <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">tower disturbance calculation</a>.</p>
+        <h3><a name="TowerInfluence"></a>Tower influence</h3>
+        <p>Used to account for the effect of the tower on the turbine inflow.</p>
+        <ul>
+            <li value="1"><b>None</b>. No tower influence model is active.</li>
+            <li value="2"><b>Potential</b>. The classical potential theory model is applied.</li>
+            <li value="3"><b>Bak</b>. Bak's model, incorporating a correction to the potential, is applied. This model is parametrised by the tower <b>drag coefficient</b>.</li>
+        </ul>
+        <h3><a name="TowerShadow"></a>Tower shadow</h3>
+        <p>Used when modelling downwind rotors, to introduce an additional tower wake velocity deficit into the <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">tower disturbance calculation</a>.</p>
+        <ul>
+            <li value="1"><b>None</b>.  No tower shadow model is active.</li>
+            <li value="2"><b>Powles</b>. A $\cos^2$ shaped velocity deficit model is applied. This model is parametrised by the tower <b>drag coefficient</b>.</li>
+            <li value="3"><b>Eames</b>. A Gaussian shaped velocity deficit model is applied. This model is parametrised by both the tower <b>drag coefficient</b> and the tower <b>turbulence intensity</b>.</li>
+        </ul>
+        <p>If tower influence and tower shadow are both <b>none</b>, the remaining data on the tower page do not apply, and the undisturbed wind field is used to calculate the turbine's aerodynamic loading. Otherwise, the following data are presented:</p>
+        <h3>Tower connection</h3>
+        <p>Each end of the tower can be <b>fixed</b>, <b>anchored</b> or <a href="Objectconnections.htm">connected to another object</a>. The tower cannot be connected to the turbine.</p>
+        <h3>Position</h3>
+        <p>Defines the position of the tower ends in terms of the <a href="Objectconnections.htm#ConnectionCoordinates">connection coordinates</a> $x$, $y$ and $z$.</p>
+        <h2><a name="TowerProfile"></a>Tower profile data</h2>
+        <p>These profiles are defined at a number of discrete unstretched arc lengths along the tower length, starting at end A. The data are assumed to vary linearly between the arc lengths at which they are given.</p>
+        <h3>Outer diameter</h3>
+        <p>The outer diameter of the tower.</p>
+        <h3>Drag coefficient</h3>
+        <p>The drag coefficient of the tower. Only available if the <b>Bak</b> tower influence model, or either tower shadow model, is selected.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The tower drag coefficient is only used to parametrise the <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">tower disturbance calculation</a>. It is <b>not</b> used to calculate aerodynamic loading on the tower.</td>
+            </tr>
+        </table>
+        <h3>Turbulence intensity</h3>
+        <p>The average turbulence inflow intensity. Only available if the <b>Eames</b> tower shadow model is selected, in which case, a value greater that 0.05 must be specified for the turbulence intensity.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The turbulence intensity coefficient is only used to parametrise the <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">tower disturbance calculation</a>.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_EnumerateObjects</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_EnumerateObjects</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_EnumerateObjects</code> is called to obtain a list of all objects in the model. The callback function <code><a href="EnumerateObjectsProc.htm">EnumerateObjectsProc</a></code> is called once for each object in the model and is passed information about that object. If you just wish to find out how many objects there are in the model then pass <code>NULL</code> for the <code>EnumerateObjectsProc</code> parameter.</p>
+        <div class="codesection">
+            <p><b>void</b> C_EnumerateObjects(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>TEnumerateObjectsProc <a href="EnumerateObjectsProc.htm">EnumerateObjectsProc</a>,</p>
+                <p><b>int</b> *lpNumOfObjects,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>EnumerateObjectsProc (IN)</h3>
+        <p>A callback function to handle enumeration of the model. This callback function is called once for each object in the model. You can pass <code>NULL</code> for this parameter if you only want to find out how many objects there are in the model.</p>
+        <h3>lpNumOfObjects (OUT)</h3>
+        <p>Points to a variable in which the number of objects in the model is returned. The callback function <code><a href="EnumerateObjectsProc.htm">EnumerateObjectsProc</a></code> will be called this many times – once for each object in the model.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_EnumerateObjectsW</code> and the ANSI function name is <code>C_EnumerateObjectsA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="EnumerateObjectsProc.htm">EnumerateObjectsProc</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

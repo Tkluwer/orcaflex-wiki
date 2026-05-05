@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Externally calculated axial stiffness</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Externally calculated axial stiffness</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex line types allow the axial stiffness data to be externally calculated. The procedure involved is more complicated than for other external functions and is described in detail below.</p>
+        <p>OrcaFlex lines are made up of sections and each section has properties as specified by an OrcaFlex line type. In turn, each section is represented by a number of nodes and segments. Each segment therefore has an axial spring stiffness based on the line type axial stiffness value. It is the <b>wall tension</b> in these axial springs that the external function implements.</p>
+        <h3>External function instancing</h3>
+        <p>For other external functions in OrcaFlex there is a one-to-one relationship between data items specified to be externally calculated and instances of an external function record (<code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>). Externally calculated axial stiffness deviates from this pattern.</p>
+        <p>The axial stiffness data are specified on the line type form in OrcaFlex. There may be many nodes in potentially many different lines which use the properties of any single line type. Because of this each node in a section with externally calculated axial stiffness has a separate instance of an external function record.</p>
+        <h3>Nominal axial stiffness</h3>
+        <p>The OrcaFlex calculation needs to know a <i>nominal</i> value of axial stiffness for various auxiliary requirements. To cater for this a special call to the external function is made with <code>lpExtFnInfo-&gt;Action</code> set to <code>eaCalculateNominalValue</code>. With this value of Action the external function is requested to return the nominal value of axial stiffness in the <code>lpExtFnInfo-&gt;Value</code> field.</p>
+        <p>The value you return should typically be the axial stiffness corresponding to zero strain. If the stiffness is nonlinear then you need to choose a single representative value.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This nominal value call uses different instancing from the other calls to the external function. The nominal value is assumed to be unique to each line type and so the call is made once for each line type with externally calculated axial stiffness. Accordingly the <code>lpExtFnInfo-&gt;ObjectHandle</code> parameter identifies a line type.
+                    <p>When <code>lpExtFnInfo-&gt;ObjectHandle</code> identifies a line type then the Action parameter is never equal to <code>eaCalculate</code>. The call sequence for line type objects is <code>eaInitialise</code>, <code>eaCalculateNominalValue</code> and then <code>eaFinalise</code>.</p></td>
+            </tr>
+        </table>
+        <h2>Statics</h2>
+        <p>The other types of external function in OrcaFlex are typically not <a href="Nativeexternalfunctions.htm#UpdateDuringStatics">updated during statics</a>. Axial stiffness external functions differ in that they are required to update their values during statics.</p>
+        <p>Externally calculated axial stiffness allows you to implement sophisticated dynamic behaviour, such as hysteresis or rate dependence, etc. For such relationships you would typically disable hysteretic or other history-dependent effects during statics. To achieve this you can call <code><a href="C_GetModelState.htm">C_GetModelState</a></code> – the model is calculating statics if this returns <code>msCalculatingStatics</code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

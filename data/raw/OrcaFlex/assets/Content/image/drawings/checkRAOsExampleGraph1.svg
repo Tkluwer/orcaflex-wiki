@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns2="http://www.inkscape.org/namespaces/inkscape" xml:space="preserve" overflow="hidden" version="1.1" id="svg391" ns1:docname="checkRAOsExampleGraph1.svg" ns2:version="1.2.2 (732a01da63, 2022-12-09)" width="1311.000" height="145.843" viewbox="0 0 1311.000 145.843">
+  <!--Original dimensions (w,h) 1311.000 1195.000
+Desired dimensions 160.000 145.843-->
+  <ns0:defs id="defs395" />
+  <ns1:namedview id="namedview393" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" ns2:showpageshadow="2" ns2:pageopacity="0.0" ns2:pagecheckerboard="0" ns2:deskcolor="#d1d1d1" showgrid="false" ns2:zoom="0.36892528" ns2:cx="764.38243" ns2:cy="1076.0987" ns2:window-width="1080" ns2:window-height="1857" ns2:window-x="-8" ns2:window-y="32" ns2:window-maximized="1" ns2:current-layer="g389" />
+  <ns0:g transform="scale(0.122) translate(-243 -257)" id="g389">
+    <ns0:path d="M1516.5 1368.5 1516.5 1385.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path265" />
+    <ns0:path d="M1516.5 1368.5 1516.5 1368.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path267" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 1478.52 1421)" id="text269">1.5</ns0:text>
+    <ns0:path d="M1327.5 1368.5 1327.5 1385.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path271" />
+    <ns0:path d="M1327.5 1368.5 1327.5 1368.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path273" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 1306.64 1421)" id="text275">1</ns0:text>
+    <ns0:path d="M1135.5 1368.5 1135.5 1385.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path277" />
+    <ns0:path d="M1135.5 1368.5 1135.5 1368.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path279" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 1096.96 1421)" id="text281">0.5</ns0:text>
+    <ns0:path d="M946.5 1368.5 946.5 1385.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path283" />
+    <ns0:path d="M0 0 0.000360892 1076" stroke="#000000" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 946.5 1368.5)" id="path285" />
+    <ns0:path d="M946.5 1368.5 946.5 1368.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path287" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 925.082 1421)" id="text289">0</ns0:text>
+    <ns0:path d="M753.5 1368.5 753.5 1385.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path291" />
+    <ns0:path d="M753.5 1368.5 753.5 1368.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path293" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 708.519 1421)" id="text295">-</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 720.551 1421)" id="text297">0.5</ns0:text>
+    <ns0:path d="M561.5 1368.5 561.5 1385.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path299" />
+    <ns0:path d="M561.5 1368.5 561.5 1368.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path301" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 533.207 1421)" id="text303">-</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 545.238 1421)" id="text305">1</ns0:text>
+    <ns0:path d="M372.5 1368.5 372.5 1385.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path307" />
+    <ns0:path d="M372.5 1368.5 372.5 1368.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path309" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 326.957 1421)" id="text311">-</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 338.988 1421)" id="text313">1.5</ns0:text>
+    <ns0:path d="m 372.5,292.5 -18.0002,3.6e-4" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path315" />
+    <ns0:path d="M372.5 292.5 372.5 292.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path317" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 278.832 304)" id="text319">1.5</ns0:text>
+    <ns0:path d="M0 0 18.0002 0.000360892" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 372.5 471.5)" id="path321" />
+    <ns0:path d="M372.5 471.5 372.5 471.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path323" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 313.207 483)" id="text325">1</ns0:text>
+    <ns0:path d="M0 0 18.0002 0.000360892" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 372.5 650.5)" id="path327" />
+    <ns0:path d="M372.5 650.5 372.5 650.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path329" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 278.832 662)" id="text331">0.5</ns0:text>
+    <ns0:path d="M0 0 18.0002 0.000360892" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 372.5 828.5)" id="path333" />
+    <ns0:path d="M372.5 828.5 1516.5 828.5" stroke="#000000" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path335" />
+    <ns0:path d="M372.5 828.5 372.5 828.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path337" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 313.207 840)" id="text339">0</ns0:text>
+    <ns0:path d="M0 0 18.0002 0.000360892" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 372.5 1011.5)" id="path341" />
+    <ns0:path d="M372.5 1011.5 372.5 1011.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path343" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 265.082 1023)" id="text345">-</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 277.113 1023)" id="text347">0.5</ns0:text>
+    <ns0:path d="M0 0 18.0002 0.000360892" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 372.5 1189.5)" id="path349" />
+    <ns0:path d="m 1327.5,1367.5 0.9997,-1076" stroke="#eaeaea" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path351" />
+    <ns0:path d="m 1136.5,1367.5 0.9997,-1076" stroke="#eaeaea" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path353" />
+    <ns0:path d="m 753.5,1367.5 0.99967,-1076" stroke="#eaeaea" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path355" />
+    <ns0:path d="m 560.5,1367.5 1.00003,-1076" stroke="#eaeaea" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path357" />
+    <ns0:path d="m 373.5,470.5 1145,1" stroke="#eaeaea" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path359" />
+    <ns0:path d="m 373.5,650.5 1145,1" stroke="#eaeaea" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path361" />
+    <ns0:path d="m 373.5,1011.5 1145,1" stroke="#eaeaea" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path363" />
+    <ns0:path d="m 373.5,1188.5 1145,1" stroke="#eaeaea" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path365" />
+    <ns0:path d="M372.5 1189.5 372.5 1189.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path367" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 299.457 1201)" id="text369">-</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 311.488 1201)" id="text371">1</ns0:text>
+    <ns0:path d="M0 0 18.0002 0.000360892" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 372.5 1368.5)" id="path373" />
+    <ns0:path d="M372.5 1368.5 372.5 1368.5" stroke="#808080" stroke-width="0" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path375" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 265.082 1380)" id="text377">-</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="37" transform="matrix(1 0 0 1 277.113 1380)" id="text379">1.5</ns0:text>
+    <ns0:path d="M372.5 828.5 1516.5 829.5" stroke="#C0C0C0" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path381" />
+    <ns0:path d="M0 0 0.999672 1076" stroke="#C0C0C0" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 946.5 1368.5)" id="path383" />
+    <ns0:path d="M946.5 830.37 922.45 834.5 858.317 799.165 814.533 753.505 798.5 703.486 798.5 661.956 798.5 645.206 802.508 628.686 810.525 611.937 818.542 599.547 830.567 583.026 842.283 566.277 858.317 553.887 878.358 541.267 898.092 533.007 922.45 529.565 946.5 527.5" stroke="#000000" stroke-width="9.16667" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path385" />
+    <ns0:rect x="372.3696" y="292.20517" width="1144.6566" height="1076.3419" stroke="#000000" stroke-width="3.42668" stroke-miterlimit="8" fill="none" id="rect263" />
+    <ns0:path d="M910.5 521.5C910.5 506.036 923.036 493.5 938.5 493.5 953.964 493.5 966.5 506.036 966.5 521.5 966.5 536.964 953.964 549.5 938.5 549.5 923.036 549.5 910.5 536.964 910.5 521.5Z" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="#FF0000" fill-rule="evenodd" id="path387" />
+  </ns0:g>
+</ns0:svg>

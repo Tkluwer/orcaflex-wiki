@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a href="Themodel.htm">Name</a>
+        </h3>
+        <p>Used to refer to the line.</p>
+        <h3><a name="IncludeTorsion"></a>Include torsion</h3>
+        <p><a href="Linetypes,Structuredata.htm#LineTypeTorsionalStiffness">Torsional effects</a> can be included or ignored, for each line in the model. If torsion is included then the line type <a href="Linetypes,Structuredata.htm#LineTypeTorsionalStiffness">torsional properties</a> must be specified.</p>
+        <p>To see the line orientation on the <a href="3Dviews.htm">3D view</a>, you can tell OrcaFlex to <a href="Preferences.htm#Preferences3DViewAxes">draw the node axes</a> at each node. These axes show you how the line is behaving torsionally.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The node axes are drawn using the node pen, defined on the line data form.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>If torsion is included for a line, you must define the torsional orientation at each end of the line. This is done by setting the gamma angle of the end connections on the line data form. The gamma angle determines the <a href="Linetheory,Lineendorientation.htm">torsional position of the line end</a>. To check visually that you have the orientation you expect, you can <a href="Preferences.htm#Preferences3DViewAxes">draw the node axes</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>If torsion is included for a line, the <a href="Staticanalysis.htm">static analysis</a> should also include the effects of torsion – otherwise the simulation will start from a position that is not in torsional equilibrium and an unstable simulation may result. We recommend that the <a href="Linedata,Statics.htm#LineStaticsStep2Method">full statics</a> option is selected, as this is the only line statics option in OrcaFlex that includes the effects of torsion.</td>
+            </tr>
+        </table>
+        <h3><a name="LineTopEnd"></a>Top end</h3>
+        <p>This is used to define the <i>sense</i> of the line. Some calculations performed by the OrcaFlex need to know which end of the line (<b>end A</b> or <b>end B</b>) is at the top, and which end is at the bottom. You specify which is at the top, and OrcaFlex assumes that the other end is at the bottom.</p>
+        <p>Suppose you have a line with the top end connected to a vessel, and the bottom end anchored to the seabed. If you wish to measure arc length from the vessel then you should connect end A to the vessel, make end B anchored and set the top end to end A. On the other hand, if you wish to measure arc length from the seabed then you should connect end B to the vessel, make end A anchored and set the top end to end B.</p>
+        <p>The top and bottom end settings are used by OrcaFlex as follows:</p>
+        <ul>
+            <li value="1">The <a href="Linedata,Statics.htm#LineLayAzimuth">lay azimuth</a> defines a lay direction starting from the bottom end and moving towards the top end.</li>
+            <li value="2">The <a href="Lineresults.htm#ResultPoints">touchdown</a> results point is determined by starting at the top end and moving towards the bottom end until the first node in contact with the seabed is reached.</li>
+            <li value="3">The <a href="Linedata,Contents.htm#LineContentsPressureRefZ">contents pressure reference Z level</a> can be set to '~', which means the $Z$ level of the top end in the <a href="Modelstates.htm#ModelStatesReset">reset state</a>.</li>
+            <li value="4">The <a href="Linesetupwizard.htm">line setup wizard</a> uses the bottom end when <a href="Linesetupwizard.htm#LineSetupWizardCalculateAnchorPositions">calculating anchor positions</a> and also for the <a href="Linesetupwizard.htm#LineSetupWizardTargetValue">layback calculation</a>.</li>
+        </ul>
+        <p>If the line is not in contact with the seabed then top and bottom end designations are somewhat arbitrary. You are free to make whatever choice suits your model, but remember that the <a href="Linedata,Contents.htm#LineContentsPressure">contents pressure</a> will be referenced from the top end. If the entire line is in contact with the seabed, then again you are free to make whatever choice of top and bottom ends suits your model.</p>
+        <h3><a name="LineRepresentation"></a>Representation</h3>
+        <p>Specifies how the line should be modelled. You may choose between <a href="Linetheory,Overview.htm">finite element</a> and <a href="Lines,Analyticcatenary.htm">analytic catenary</a> representations.</p>
+        <h3><a name="LineLengthAndEndOrientations"></a>Length and end orientations</h3>
+        <p>There are two options:</p>
+        <ul>
+            <li value="1"><b>Explicit:</b> <![CDATA[ ]]><a href="Linedata,Structure.htm#LineSectionLength">section lengths</a> and <a href="Linedata,Endconnections.htm#LineDataEndOrientation">end orientations</a> must be specified explicitly by the user.</li>
+            <li value="2"><b>Calculated from end positions:</b> OrcaFlex will set the <a href="Linedata,Structure.htm#LineSectionLength">section lengths</a> and <a href="Linedata,Endconnections.htm#LineDataEndOrientation">end orientations</a> automatically from the <a href="Linedata,Endconnections.htm#LineDataEndPosition">end positions</a>, such that the total unstretched length of the line is equal to the distance between end A and end B in reset state, and the $z$-axis of the local axes at each end will point along the straight line running from end A to end B (with the $y$-axis chosen to be horizontal). This option, together with the <a href="Linedata,Structure.htm#LineSectionWeighting">section weighting</a> and <a href="Linedata,Endconnections.htm#LineDataEndOffset">end offset</a> data, can be used to simplify model building for <i>truss structures</i>.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><a href="Constraints.htm#FreeConstraints">Free constraints</a> can be used in such truss structure models to embody the degrees of freedom at the points where several structural members meet.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>The <b>calculated from end positions</b> option cannot be used in conjunction with <a href="Linedata,Mid-lineconnections.htm">mid-line connections</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="LinePyModel"></a>P-y model</h3>
+        <p>Defines (optionally – the default is <b>none</b>) the <a href="P-ymodels,Data.htm">P-y model</a> used to define horizontal soil loads for a vertical line that extends beneath the seabed.</p>
+        <h3><a name="LineWaveCalculationMethod"></a>Wave calculation method</h3>
+        <p>Specifies which <a href="Environment,Wavecalculation.htm#WaveCalculationMethod">wave calculation method</a> will be used when computing the line's wave kinematics during the simulation. The default value is <b>specified by environment</b>, which means that the global method specified on the environment form will be used; this may be over-ridden for individual lines.</p>
+        <h3>Characteristic scales</h3>
+        <p>For some models it may be desirable to explicitly set a <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic length and characteristic force</a> for the line. These characteristic scales directly affect the convergence criteria of the iterative solvers employed in the analysis. The data does not appear on the line data form but can be found on the <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">all objects data form</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

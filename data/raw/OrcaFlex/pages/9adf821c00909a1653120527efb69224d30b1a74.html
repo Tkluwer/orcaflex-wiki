@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Hoses and umbilicals">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Hoses and umbilicals: Axial and bending stiffness</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Hoses and umbilicals: Axial and bending stiffness</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> derives <a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">stiffness data</a> and sets <a href="Linetypes,Limitsdata.htm#LineTypeLimitCompression">compression is limited</a> for <a href="Hosesandumbilicals.htm">hoses and umbilicals</a> as follows.</p>
+        <h3>Hoses</h3>
+        <p>For each type of hose the axial and bending stiffnesses are calculated as a function of <i>inner</i> diameter
+        \begin{aligned}
+            \text{axial stiffness} &amp;= \begin{cases}
+                2.80{\times}10^6\, I\!D\ \text{ kN} &amp;\text{for high pressure } (40\%-160\%) \\
+                3.40{\times}10^4\, I\!D\ \text{ kN} &amp;\text{for low pressure } \\
+                6.56{\times}10^3\, I\!D\ \text{ kN} &amp;\text{for fold-flat }
+            \end{cases} \\
+            \\
+            \text{bending stiffness} &amp;= \begin{cases}
+                3{\times}10^4\, I\!D^4\ \text{ kN m$^2$} &amp;\text{for high pressure } (45\%-300\%) \\
+                6{\times}10^2\, I\!D^3\ \text{ kN m$^2$} &amp;\text{for low pressure } \\
+                1{\times}10^3\, I\!D^3\ \text{ kN m$^2$} &amp;\text{for fold-flat }
+            \end{cases}
+        \end{aligned}
+        </p>
+        <h3>Umbilicals</h3>
+        <p>For umbilicals, the axial stiffness has been estimated as a function of <i>outer</i> diameter
+        \begin{aligned}
+            \text{axial stiffness} &amp;= 1.44{\times}10^6 O\!D \text{ kN} (15\%-415\%)\\
+            \text{bending stiffness} &amp;= 3{\times}10^3 O\!D^3 \text{ kN} (55\%-240\%)
+        \end{aligned}
+        </p>
+        <h3>Compression is limited</h3>
+        <p>As the bending stiffness is significant for both hoses and umbilicals, compression is <i>not</i> limited.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

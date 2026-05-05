@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Importing hydrodynamic data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Importing hydrodynamic data: Generic text files</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Importing hydrodynamic data: Generic text files</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>You can use generic text files to import data from, for example, a ship response calculation program other than AQWA, OrcaWave or WAMIT, or from model test results, so long as the data in the file are in suitable tabular form and you add the appropriate markers to the file to indicate the data to OrcaFlex.</p>
+        <p>The file must contain data for one or more named draughts. If any of these draughts does not already exist for the selected vessel type, it will be created at the time of import with the default OrcaFlex vessel type data. If any named draught does already exist, then any data it contains <i>of the same type</i> as that given in the text file will be deleted. Data of other types for those draughts will not be affected. So, for example, if your text file contains only displacement RAO data, then importing these data will not have any effect on load RAOs, QTFs, or any other data for that draught. If the draught already exists, then the data other than displacement RAOs will remain unchanged; if it does not exist, then the data other than displacement RAOs will take the values of the default OrcaFlex vessel type.</p>
+        <p>This means that for each draught you import, all the displacement RAOs (for example) <i>for that draught</i> must be in a single file, but you can choose to put the displacement RAOs <i>for all draughts</i> in a single file or have separate files for separate draughts.</p>
+        <p>The types of data which can be imported in this way are</p>
+        <ul>
+            <li value="1"><a href="#GenericRAOImport">Displacement and load RAOs</a>
+            </li>
+            <li value="2"><a href="#GenericQTFImport">Newman QTFs</a>
+            </li>
+            <li value="3"><a href="#GenericAMDImport">Frequency dependent added mass and damping matrices</a>
+            </li>
+        </ul>
+        <h2><a name="ImportConventionsUnits"></a>Specifying conventions and units</h2>
+        <p>You can add markup to the file to define the conventions and units of the data contained in the file. If any of these conventions do not match those for the selected <a href="Vesseltypes,Conventions.htm">vessel type</a>, or the units do not match <a href="Generaldata.htm#GeneralDataUnits">those prevailing in the OrcaFlex model</a>, then OrcaFlex will convert the imported data from the declared source conventions/units to the model conventions/units as part of the import process. A typical markup block for conventions is</p>
+        <div class="codesection">***OrcaFlex Conventions Start***<br />RAOResponseUnits=degrees<br />RAOWaveUnit=amplitude<br />RAOPhaseConvention=lags<br />RAOPhaseUnitsConvention=degrees<br />RAOPhaseRelativeToConvention=crest<br />SurgePositive=forward<br />SwayPositive=port<br />HeavePositive=up<br />RollPositiveStarboard=down<br />PitchPositiveBow=down<br />YawPositiveBow=port<br />***OrcaFlex Conventions End***</div>
+        <p>The block begins with a line containing the string <code>OrcaFlex Conventions Start</code> and ends with a line containing <code>OrcaFlex Conventions End</code>. The lines in between specify the conventions using the standard OrcaFlex <a href="Batchscript,Obtainingdatanames.htm">data names</a> and values.</p>
+        <p>This list contains all possible conventions settings that can be included in the block. Note that the <i>waves are referred to by</i> convention is not allowed because the <a href="Importinghydrodynamicdata,RAOtableheaders.htm"><code>WP</code>, <code>WFH</code> or <code>WFR</code> header string</a> identifies the period/frequency convention. In addition the <i>symmetry</i> convention should not be specified in this block: instead you should simply set it to the appropriate value in the OrcaFlex model.</p>
+        <p>If some conventions are omitted then OrcaFlex uses the prevailing value from the selected vessel type conventions. If the block is omitted altogether then a warning is issued and no conventions conversion is performed at all. Not all of these conventions are relevant to all of the imported data: Newman QTFs and added mass and damping require only the direction conventions.</p>
+        <p><a name="ImportUnits"></a>The units of the data contained in the file are specified in a similar way:</p>
+        <div class="codesection">***OrcaFlex Units Start***<br />LengthUnits=m<br />ForceUnits=kN<br />***OrcaFlex Units End***</div>
+        <p>This list contains all possible units settings that can be included in the block. For displacement RAOs the length unit is the only one which is used and consequently the force units may be omitted if the file contains only displacement RAOs. For load RAOs and QTFs both length and force units are required.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>This units setting does <i>not</i> apply to <a href="#GenericAMDImport">added mass and damping matrices</a>. These are not converted automatically to OrcaFlex model units, since their scaling is rather more complicated. You must ensure that either their units are consistent with the OrcaFlex model, or scale the data yourself.</td>
+            </tr>
+        </table>
+        <p>If some units settings are omitted then OrcaFlex uses the prevailing value from the OrcaFlex model. If the block is omitted altogether then a warning is issued and no units scaling is performed.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The reference origins are not read in from the file. They should be set on the <a href="Importinghydrodynamicdata.htm#VesselTypeImportGenericTextData">import vessel data form</a>.</td>
+            </tr>
+        </table>
+        <h2><a name="GenericRAOImport"></a>Importing RAOs</h2>
+        <p>A text RAO file must contain the RAO data in the following form. It is usually easy to create a suitable file by adding a few lines to your original response data file – see the <a href="#GenericExamples">examples below</a> for specific program output.</p>
+        <ul>
+            <li value="1">The RAO data must appear in the file in one or more tables, each table being for one draught and one direction. For <b>displacement</b> RAOs, each table must be preceded by a line containing the string <code>OrcaFlex Displacement RAO Start</code> and immediately followed by a line containing the string <code>OrcaFlex Displacement RAO End</code>. There must not be any blank lines between these two marker lines. For <b>load</b> RAOs these strings should be <code>OrcaFlex Load RAO Start</code> and <code>OrcaFlex Load RAO End</code>.</li>
+            <li value="2">Immediately following the line containing the <code>RAO Start</code> string there must be two lines (in either order) specifying the draught and direction that apply to that table. The line specifying the draught must be of the form <code>Draught DraughtName</code>, where <i>DraughtName</i> is the name of the draught. If the name contains spaces, then <i>DraughtName</i> must be enclosed in quotes. The line specifying the direction must be of the form <code>Direction x</code>, where <i>x</i> is a number specifying the direction the wave is progressing, in degrees, measured positive from forward towards the port side. So <code>Direction 0</code> means waves coming from astern and <code>Direction 90</code> means waves coming from the starboard side.</li>
+            <li value="3">Following these two lines, the first line of the table must be a <a href="Importinghydrodynamicdata,RAOtableheaders.htm">list of headers</a> defining the subsequent columns. This headers line consists of a number of character strings, separated by spaces. The strings indicate the contents of the columns. Columns in the table with unrecognised corresponding headers are ignored.</li>
+            <li value="4">If you want OrcaFlex to ignore a column, for example because it contains irrelevant or superfluous data, then insert an unrecognised header string, (e.g. <code>N/A</code> or <code>~</code>). In particular, if the table contains both wave period and frequency you must indicate that one of these is to be ignored, since OrcaFlex will not accept two columns specifying what is effectively the same information.</li>
+            <li value="5">The remaining lines in the table must contain numbers, one for each header in the headers line, separated by tabs and/or spaces. Please note that it is the order of the columns that matters, not their actual position across the page. Hence, although it is natural to align the headers above the columns of numbers, this is not in fact necessary.</li>
+        </ul>
+        <h2><a name="GenericQTFImport"></a>Importing QTFs</h2>
+        <p>Full QTFs are at present only imported from AQWA, OrcaWave and WAMIT results files. Newman QTFs are imported from both of these, and may also be imported from generic text files in much the same way as <a href="#GenericRAOImport">RAOs</a>.</p>
+        <p>Since QTFs contain no phase information, the conventions relating to phase have no relevance and all QTFs are assumed to be given relative to waves of unit amplitude, so the RAOWaveUnit convention is implicitly amplitude. Hence, of the <a href="#ImportConventionsUnits">convention settings</a>, only the direction conventions (SurgePositive, etc.) apply to QTFs. Both the length and force <a href="#ImportUnits">unit settings</a> apply, if given.</p>
+        <p>The format of the markup for QTFs follows that of RAOs, with these exceptions:</p>
+        <ul>
+            <li value="1">The identifier lines are <code>OrcaFlex QTF Start/End</code> rather than <code>OrcaFlex Displacement RAO Start/End</code> or <code>OrcaFlex Load RAO Start/End</code>.</li>
+            <li value="2">The column headers are <code>surge</code>, <code>sway</code>, <code>heave</code>, <code>roll</code>, <code>pitch</code> and <code>yaw</code> instead of <code>X</code>, <code>Y</code>, <code>Z</code>, <code>RX</code>, <code>RY</code> and <code>RZ</code> respectively.</li>
+            <li value="3">Phase data are not given.</li>
+        </ul>
+        <h2><a name="GenericAMDImport"></a>Importing added mass and damping</h2>
+        <p>Similarly to RAOs and QTF data, frequency-dependent added mass and damping may be imported from generic text files with the addition of suitable markup, so long as they are presented in the usual $6{\times}6$ matrix form. This only applies to independent vessel data: <a href="Vesseltypes,Multibodydata.htm">multibody data</a> cannot be imported in this way.</p>
+        <p>Only the direction conventions (SurgePositive, etc.) of the <a href="#ImportConventionsUnits">convention settings</a> apply to these data. The <a href="#ImportUnits">unit settings</a>, which may be in use for RAO or QTF import, <i>do not</i> apply to the added mass and damping data import. Instead, in view of the wide variety of ways in which these data are presented by diffraction analysis packages, you are required to define a scaling factor or factors with which to reinstate the data to their full dimensional form. The scaling factor(s) may take one of a number of forms:</p>
+        <ul>
+            <li value="1">It may be completely absent, in which case the data must be unscaled and <i>in the same units</i> as the OrcaFlex model. The data will be converted to account for any differences in direction conventions, but will not be otherwise scaled or have any units conversion applied.</li>
+            <li value="2">It may be given as a single value which multiplies each imported value, as shown in <a href="Importinghydrodynamicdata,MOSES.htm#MOSESAMD">this MOSES example</a> in which all the added mass and damping data are scaled by the vessel structural mass.</li>
+            <li value="3">More generally, you may define different scaling factors for each $3{\times}3$ added mass sub-matrix and each $3{\times}3$ damping sub-matrix. This will be necessary for data which are fully non-dimensional since these submatrices have <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#VesselTypeDampingLoad">different dimensions</a>, as in <a href="Importinghydrodynamicdata,WADAM.htm#WADAMAMD">this WADAM example</a>. This form will also be necessary if your added mass and damping data are in different units to your OrcaFlex model: you will need to determine the appropriate scaling factors to convert between the two sets of units.</li>
+        </ul>
+        <p>Note that the scaling factors may be entered multiple times and will be updated each time they are encountered. This may be useful if, say, they depend on frequency.</p>
+        <p>Each $6{\times}6$ matrix is delineated by the identifiers <code>OrcaFlex Added Mass Matrix Start</code> and <code>OrcaFlex Added Mass Matrix End</code>, or <code>OrcaFlex Damping Matrix Start</code> and <code>OrcaFlex Damping Matrix End</code> as appropriate. Immediately following the <code>Start</code> line should be a line nominating the draught into which to import the data, <code>Draught DraughtName</code>, as for <a href="#GenericRAOImport">RAO import</a>, followed by a line defining the period (<code>WP x</code> for <i>x</i> seconds) or frequency (<code>WFR x</code> or <code>WFH x</code> for <i>x</i> rad/sec or Hz respectively). There is no corresponding <code>Direction</code>, since added mass and damping are not directional data. Some packages output the digits 1,2,..,6 as row and column headers to each matrix: if these are present, OrcaFlex will ignore them and will not treat them as actual data values.</p>
+        <h2><a name="GenericExamples">Examples</a>
+        </h2>
+        <p>Examples are given of the markup required for the output from three commonly-encountered analysis packages:</p>
+        <ul>
+            <li value="1"><a href="Importinghydrodynamicdata,MOSES.htm">MOSES</a>
+            </li>
+            <li value="2"><a href="Importinghydrodynamicdata,Hydrostar.htm">Hydrostar</a>
+            </li>
+            <li value="3"><a href="Importinghydrodynamicdata,WADAM.htm">WADAM</a>
+            </li>
+        </ul>
+        <p>OrcaFlex can import data produced by other programs (or any other means) so long as they are in the format described above. By following these examples, you should be able to import any such data.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

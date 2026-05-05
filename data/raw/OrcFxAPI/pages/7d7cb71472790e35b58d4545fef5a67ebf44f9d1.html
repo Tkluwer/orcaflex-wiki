@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TTurbineInstantaneousCalculationData</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TTurbineInstantaneousCalculationData</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TTurbineInstantaneousCalculationData</code> contains information about the <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">instantaneous state</a> of a turbine object. This information is available for <a href="Externalfunctions.htm">external functions</a> for turbine objects.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>double</b> GeneratorAngVel;</p>
+                <p><b>double</b> MainShaftAngVel;</p>
+                <p><b>int</b> BladeCount;</p>
+                <p><b>double</b> BladePitchAngle;</p>
+                <p><b>double</b> RotorAngle;</p>
+                <p><b>double</b> HorizontalHubWindSpeed;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> HubRelativeWindVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> TurbinePosition;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> TurbineOrientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> TurbineVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> TurbineAngularVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> TurbineAcceleration;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> TurbineAngularAcceleration;</p>
+            </div>
+            <p>} TTurbineInstantaneousCalculationData;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure.</p>
+        <h3>GeneratorAngVel</h3>
+        <p>The angular velocity of the generator shaft.</p>
+        <h3>MainShaftAngVel</h3>
+        <p>The angular velocity of the main shaft.</p>
+        <h3>BladeCount</h3>
+        <p>The number of blades on the turbine.</p>
+        <h3>BladePitchAngle</h3>
+        <p>The blade pitch angle, in radians.</p>
+        <h3>RotorAngle</h3>
+        <p>The angle between the hub frame and the turbine frame, in the range $0$ to $2\pi$. radians. Or equivalently, the angle between blade 1's z-axis direction, projected onto the turbine xy-plane, and the turbine local x-direction.</p>
+        <h3>HorizontalHubWindSpeed</h3>
+        <p>The magnitude of the X,Y components in the <b>global axes</b> directions, of the wind velocity, measured at the hub (i.e. the turbine frame origin), and relative to <b>global</b>.</p>
+        <h3>HubRelativeWindVelocity</h3>
+        <p>The X,Y,Z components in the <b>global axes</b> directions, of the wind velocity, measured at the hub (i.e. the turbine frame origin), and relative to the <b>hub</b>.</p>
+        <h3>TurbinePosition</h3>
+        <p>The <b>global axes</b> X,Y,Z coordinates of the position of the turbine origin relative to the global origin.</p>
+        <h3>TurbineOrientation</h3>
+        <p>A matrix containing the orientation of the turbine, relative to <b>global axes</b>. The matrix is in row-major order, so the first 3 elements are the first row, the next 3 the second row and the last 3 the third row. These rows contain the global axes components of the unit vectors in the turbine local x-, y- and z-axes directions: the first 3 elements of the matrix (first row) are the global axes components of the turbine local x-direction, the next 3 elements (second row) are the global axes components of the turbine local y-direction, and the last 3 (third row) are the global axes components of the turbine local z-direction.</p>
+        <h3>TurbineVelocity</h3>
+        <p>The X,Y,Z components in the <b>global axes</b> directions, of the velocity of the turbine origin relative to global.</p>
+        <h3>TurbineAngularVelocity</h3>
+        <p>The x,y,z components in the <b>turbine axes</b> directions, of the angular velocity of the turbine relative to global.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This vector is given in <b>turbine axes</b> components, <b>not global axes</b> components.</td>
+            </tr>
+        </table>
+        <h3>TurbineAcceleration</h3>
+        <p>The X,Y,Z components in the <b>global axes</b> directions, of the acceleration of the turbine origin relative to global.</p>
+        <h3>TurbineAngularAcceleration</h3>
+        <p>The x,y,z components in the <b>turbine axes</b> directions, of the angular acceleration of the turbine relative to global.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This vector is given in <b>turbine axes</b> components, <b>not global axes</b> components.</td>
+            </tr>
+        </table>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

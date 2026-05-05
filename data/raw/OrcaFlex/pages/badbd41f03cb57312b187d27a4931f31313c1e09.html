@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Data for random waves</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="SeaRandomWaves"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Data for random waves</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Random waves are specified by their energy spectrum. The <a href="Environment,Wavedata.htm#SeaWaveType">wave type</a> gives the particular type of spectrum, and the spectral parameters then define the actual spectrum for that type. The spectral data for the available spectra are described as follows:</p>
+        <ul>
+            <li value="1"><a href="Environment,DataforJONSWAPandISSCspectra.htm">JONSWAP and ISSC spectra</a>
+            </li>
+            <li value="2"><a href="Environment,DataforOchi-Hubblespectrum.htm">Ochi-Hubble spectrum</a>
+            </li>
+            <li value="3"><a href="Environment,DataforTorsethaugenspectrum.htm">Torsethaugen spectrum</a>
+            </li>
+            <li value="4"><a href="Environment,DataforGaussianswellspectrum.htm">Gaussian swell</a>
+            </li>
+            <li value="5"><a href="Environment,Dataforuserdefinedwavespectrum.htm">User-defined spectrum</a>.</li>
+        </ul>
+        <p>Data common to all random waves are described below.</p>
+        <p>For a given spectrum and sea state, different wave conditions can be obtained by shifting the <a href="Environment,Wavedata.htm#WaveTrainTimeOrigin">wave time origin</a>. For more information, see <a href="Environment,Settinguparandomsea.htm">setting up a random sea</a>.</p>
+        <h3><a name="WaveSpreadingData"></a>Number of wave directions, spreading exponent, direction spectrum discretisation method</h3>
+        <p>These data allow you to model a directional spread spectrum. You specify the number of discrete wave directions to be used, and the exponent for the <a href="Wavetheory.htm#WaveSpreadingTheory">spreading function</a>. If the number of wave directions is 1 (the default), then no spreading is applied.</p>
+        <p>OrcaFlex uses a $\cos^n$ spreading function, where $n$ is the  spreading exponent.</p>
+        <p>For directional spread spectra, technical reasons dictate that the spectral discretisation algorithm depends upon whether dynamics is to be solved in the <a href="Dynamicanalysis,Timedomainsolution.htm">time domain</a> or the <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain</a>. This choice has an effect on the static analysis too, even though no waves are active, because the wave components arising from the discretisation determine the <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm">mean wave drift load</a> on vessels, which is also applied during the static analysis. If dynamics is <a href="Generaldata,Analysis.htm#AnalysisDynamicsEnabled">disabled</a>, then this becomes a problem because it is unclear whether to apply the time domain or frequency domain discretisation methods for purposes of the static analysis. In this scenario, it is therefore necessary to choose between the <b>time domain</b> and <b>frequency domain</b> methodologies.</p>
+        <h3><a name="RandomWaveNumberOfComponentsAndSeed"></a><a name="WaveDataSeed"></a>Number of components, seed</h3>
+        <p>Random wave trains are represented by a user-defined <b>number</b> of component waves whose amplitudes and periods are <a href="Wavetheory.htm#SpectrumDiscretisationTheory">selected by OrcaFlex</a> to give a sea state having the required spectrum. Note that, if a value for the <b>maximum component frequency range</b> (see below) is given (i.e. it is not '~'), then the actual number of components used can be greater than the number of components specified here.</p>
+        <p>If you are using a directional spreading spectrum then the number of wave components you give is <i>per direction</i>. Otherwise, it is the total number of wave components for the wave train.</p>
+        <p>The phases associated with each wave component are pseudo-random. OrcaFlex uses a random number generator and the user-defined <b>seed</b> to assign phases. The sequence is repeatable, so the same seed will always give the same phases and consequently precisely the same wavetrain.</p>
+        <p>If <b>user specified seeds</b> is checked then you must give a seed for each wave train; if it is not checked, seeds are chosen automatically.</p>
+        <h3><a name="WaveSpectrumDiscretisation"></a>Frequency spectrum discretisation method</h3>
+        <p>This gives you control over the <a href="Wavetheory.htm#SpectrumDiscretisationTheory">spectral discretisation algorithm</a> used to choose the wave components. The following options are available:</p>
+        <ul>
+            <li value="1"><b>Arithmetic progression</b>, wave components equally-spaced in frequency</li>
+            <li value="2"><b>Geometric progression</b>, the ratio of successive wave component frequencies is constant</li>
+            <li value="3"><b>Equal energy</b>, each component represents an equal amount of spectral energy.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>There are three distinct equal-energy discretisation methods named <b>equal energy</b>, <b>equal energy, 9.3a, deprecated</b> and <b>equal energy, legacy, deprecated</b>. The deprecated variants are not available in normal usage, and are only retained to maintain backwards compatibility with simulation files produced by older versions of OrcaFlex. These methods are only shown in the list when a model is loaded which uses one of them. The deprecated methods should not be used for new analysis.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The arithmetic progression method leads to a realisation with a repeat period which is the reciprocal of the frequency spacing. This can be shorter than the simulation duration, in which case the results of the simulation are likely to be invalid and OrcaFlex will display a warning to this effect. The problem can be alleviated by increasing the number of components, thereby reducing the frequency spacing. This may, however, require so many wave components that the simulation run time becomes impractical.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Furthermore, the arithmetic progression often results in a poor discretisation of the spectral peak. Again, using more components improves the discretisation but at the cost of increased run time.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>For these reasons we recommend using equal energy (the default method) or geometric progression. The arithmetic progression method has been included largely for completeness. The equal energy and geometric progression methods have much longer repeat periods than arithmetic progression and, for practical purposes, the realisations do not repeat. You should, however, still take care to avoid unrealistic autocorrelation. The autocorrelation of the wave process can be inspected by viewing the <a href="Environment,Wavespreview.htm#WaveViewAutocorrelation">autocorrelation graph</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="RandomWaveMinMaxRelFrequency"></a>Relative frequency range</h3>
+        <p>The <b>minimum</b> $(r\!_\mathrm{min})$ and <b>maximum</b> $(r\!_\mathrm{max})$ <b>relative frequency</b> determine the range of frequencies considered by the <a href="Wavetheory.htm#SpectrumDiscretisationTheory">spectral discretisation algorithm</a>. The default values of $r\!_\mathrm{min}{=}0.5$ and $r\!_\mathrm{max}{=}10$ are usually sufficient to produce a good representation of the spectrum.</p>
+        <h3>Maximum component frequency range</h3>
+        <p>Available only when the equal energy frequency spectrum discretisation method is selected. The <b>maximum component frequency range</b> $\delta\!f_\mathrm{max}$ places an upper limit on the width of the frequency range represented by each wave component: each is constrained to cover a frequency range no greater than $\delta\!f_\mathrm{max}$. This data item is provided because the <a href="Wavetheory.htm#SpectrumDiscretisationTheory">equal energy discretisation algorithm</a> used by OrcaFlex can result in some wave components (e.g. those in the low and high frequency tails of the spectrum, where the spectral density is low) covering a large frequency range. Such wave components can result in poor modelling of system responses, since the spectral energy represented by the component is concentrated at a single frequency. This might result in over-exciting a system response, if the component's frequency happens to match a system response frequency; conversely, it might result in failure to excite an important system response, even though the response frequency falls within the (over-wide) frequency band represented by the component.</p>
+        <p>The maximum component frequency range can be used to avoid such problems, and we recommend that you do limit the frequency range. If any of the wave components generated by the equal energy discretisation algorithm covers a frequency range wider than the specified maximum component frequency range, then that component is subdivided into multiple components (which now each have lower energy) repeatedly until all the components satisfy the specified maximum frequency range. A value of ~ means that the component frequency ranges are not limited in this way.</p>
+        <h2>Spectrum graphs and tables</h2>
+        <p>The <b><a name="WaveViewSpectrum"></a>view frequency spectrum</b> button displays a graph of the energy spectrum.</p>
+        <p>The <b>view direction spectrum</b> button similarly displays a graph of the direction spectrum. This button will only be available if the selected wave train has more than one wave direction.</p>
+        <p><a name="ViewWaveComponents"></a>The <b>view wave components</b> button displays a spreadsheet giving details of the wave components that OrcaFlex has chosen to represent a random or time history wave train.</p>
+        <p>For a random wave train the spreadsheet also reports the following properties of the spectrum:</p>
+        <ul>
+            <li value="1">Spectral moments $m_0, m_1, \ldots, m_4$</li>
+            <li value="2">Spectral bandwidth parameter $\epsilon = \left[ 1 - m_2^2/\left( m_0 m_4 \right) \right]^{1/2}$</li>
+            <li value="3">Mean period $T_1 = m_0/m_1$. Note that $T_1$ is sometimes denoted by $T_m$.</li>
+            <li value="4">Peak period and frequency $\Tp$ and $\fm$. These are the period and frequency at which the spectrum has the greatest spectral density.</li>
+        </ul>
+        <h3><a name="SpectralMoments"></a>Spectral moments</h3>
+        <p>The i<sup>th</sup> spectral moment, $m_i$, of a process with spectrum $S(f)$ is defined to be
+        \begin{equation}
+            m_i = \int_0^\infty f^i\ S(f)\,\ud f
+        \end{equation}
+        where $f$ denotes temporal frequency.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

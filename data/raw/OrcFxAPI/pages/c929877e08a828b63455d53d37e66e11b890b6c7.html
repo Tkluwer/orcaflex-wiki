@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TFrequencyDomainProcessComponent</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TFrequencyDomainProcessComponent</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TFrequencyDomainProcessComponent</code> structure contains the properties of a frequency domain process component. This information is returned from <code><a href="C_GetFrequencyDomainProcessComponents.htm">C_GetFrequencyDomainProcessComponents</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> ProcessType;</p>
+                <p><b>int</b> ProcessIndex;</p>
+                <p><b>double</b> Frequency;</p>
+                <p><b>double</b> FrequencyLowerBound;</p>
+                <p><b>double</b> FrequencyUpperBound;</p>
+            </div>
+            <p>} TFrequencyDomainProcessComponent;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>ProcessType</h3>
+        <p>One of <code>iptWave</code>, <code>iptWind</code> or <code>iptWaveDrift</code>. Identifies the type of independent process in which this component is contained.</p>
+        <h3>ProcessIndex</h3>
+        <p>Identifies the independent process in which this component is contained. All components with the same index are from the same independent process. The lowest index value is always zero.</p>
+        <h3>Frequency</h3>
+        <p>The frequency of the component.</p>
+        <h3>FrequencyLowerBound, FrequencyUpperBound</h3>
+        <p>For a component in spectral process, the component represents a frequency interval. The <code>FrequencyLowerBound</code> and <code>FrequencyUpperBound</code> fields define this interval. For components that are not defined by a frequency spectrum (e.g. regular wave components, user-specified wave components) then these fields are set to <code><a href="OrcinaUndefinedReal.htm">OrcinaUndefinedReal()</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetFrequencyDomainProcessComponents.htm">C_GetFrequencyDomainProcessComponents</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

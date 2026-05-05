@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_OpenLinkedStatistics2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_OpenLinkedStatistics2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_OpenLinkedStatistics2</code> is used in tandem with <code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code>, <code><a href="C_CalculateLinkedStatisticsTimeSeriesStatistics.htm">C_CalculateLinkedStatisticsTimeSeriesStatistics</a></code> and <code><a href="C_CloseLinkedStatistics.htm">C_CloseLinkedStatistics</a></code> to get OrcaFlex Linked statistics results.</p>
+        <p>Linked Statistics in OrcaFlex consist of:</p>
+        <ul>
+            <li value="1">mean, standard deviation, maxima and minima of a set of variables,</li>
+            <li value="2">the times the extremes occurred and</li>
+            <li value="3">the values of the other variables in the set at these times.</li>
+        </ul>
+        <p>To extract Linked Statistics results you should first call <code>C_OpenLinkedStatistics2</code> to specify the set of variables and the period of simulation required. The results themselves can then be extracted by one or more calls to <code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code> or <code><a href="C_CalculateLinkedStatisticsTimeSeriesStatistics.htm">C_CalculateLinkedStatisticsTimeSeriesStatistics</a></code>. You must then call <code><a href="C_CloseLinkedStatistics.htm">C_CloseLinkedStatistics</a></code> to free memory allocated by <code>C_OpenLinkedStatistics2</code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_OpenLinkedStatistics2(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectExtra2.htm">TObjectExtra2</a> *lpObjectExtra,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TPeriod.htm">TPeriod</a> *lpPeriod,</p>
+                <p><b>int</b> NumOfVars,</p>
+                <p><b>int</b> *lpVars,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpStatisticsHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3><a name="C_OpenLinkedStatistics2_ObjectHandle"></a>ObjectHandle (IN)</h3>
+        <p>The handle of the object for which you want linked statistics results.</p>
+        <h3>lpObjectExtra (IN)</h3>
+        <p>Points to a <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> variable which specifies additional information, e.g. where on the object results are required. Can be <code>NULL</code> if no additional information is needed.</p>
+        <h3><a name="C_OpenLinkedStatistics2_lpPeriod"></a>lpPeriod (IN)</h3>
+        <p>Points to a <code><a href="TPeriod.htm">TPeriod</a></code> variable which specifies the period of the simulation over which results are to be extracted.</p>
+        <h3><a name="C_OpenLinkedStatistics2_NumOfVars"></a>NumOfVars (IN)</h3>
+        <p>The number of variables that you want linked statistics for.</p>
+        <h3><a name="C_OpenLinkedStatistics2_lpVars"></a>lpVars (IN)</h3>
+        <p>An array of constants specifying the OrcaFlex variables for which the linked statistics results are requested. Call <code><a href="C_GetVarID.htm">C_GetVarID</a></code> to find the value of the constants. The array must contain at least as many entries as specified by the <code>NumOfVars</code> parameter.</p>
+        <h3><a name="C_OpenLinkedStatistics2_lpStatisticsHandle"></a>lpStatisticsHandle (OUT)</h3>
+        <p>Points to a variable in which a handle to the linked statistics information will be returned. You must store this value since it is needed when calling <code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code>. When you have finished using the handle you must call <code><a href="C_CloseLinkedStatistics.htm">C_CloseLinkedStatistics</a></code>.</p>
+        <h3><a name="C_OpenLinkedStatistics2_lpStatus"></a>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_OpenLinkedStatistics2W</code> and the ANSI function name is <code>C_OpenLinkedStatistics2A</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>, <code><a href="TPeriod.htm">TPeriod</a></code>, <code><a href="C_CalculateLinkedStatisticsTimeSeriesStatistics.htm">C_CalculateLinkedStatisticsTimeSeriesStatistics</a></code>, <code><a href="C_CloseLinkedStatistics.htm">C_CloseLinkedStatistics</a></code>, <code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

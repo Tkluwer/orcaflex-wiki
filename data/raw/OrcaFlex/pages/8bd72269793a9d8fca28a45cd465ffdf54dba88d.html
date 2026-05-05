@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment|Wave scatter conversion">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Wave scatter conversion: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Wave scatter conversion: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The wave scatter conversion tool requires the following data, which can be <a href="Wavescatterconversion,Introduction.htm">saved to a <code>.sct</code> file</a>.</p>
+        <h2><a name="WaveScatterConversionRegularWaveScatterSpecification"></a>Regular wave scatter</h2>
+        <p>If <b>calculated from irregular sea state scatter</b> is selected then the regular wave scatter table is derived from a random sea state scatter table using the formula of <a href="Referencesandlinks.htm#LonguetHiggins1983">Longuet-Higgins, 1983</a>. Full details of the calculations involved are given in the <a href="Wavescatterconversion,Theory.htm">theory</a> section.</p>
+        <p>If <b>user specified</b> is selected then the regular wave scatter table is input directly. This option is useful where the regular wave scatter table is pre-determined but you still want to take advantage of the automatic export of <a href="Textdatafiles.htm">text data files</a>, <a href="Wavescatterconversion,Output.htm#WaveScatterConversionAutomation">batch script</a> and <a href="Wavescatterconversion,Output.htm#WaveScatterConversionFatigue">fatigue analysis</a> files.</p>
+        <h2><a name="WaveScatterConversionUnits"></a>Units</h2>
+        <p>You can select the units of length to be used for the wave scatter data.</p>
+        <h2><a name="WaveScatterConversionSeaStateTable"></a>Sea state table</h2>
+        <p>These data specify the random sea state scatter table. If the <b>regular wave scatter</b> option is <b>user specified</b> then these data are not required.</p>
+        <h3><a name="WaveScatterConversionSpectralForm"></a>Spectral form</h3>
+        <p>All the sea states are assumed to be of the same spectral form, which can be either JONSWAP or ISSC.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <a href="Referencesandlinks.htm#LonguetHiggins1983">Longuet-Higgins, 1983</a> method is valid only for narrow-banded spectra. Thus the Ochi-Hubble and Torsethaugen spectra are not available for this type of conversion.</td>
+            </tr>
+        </table>
+        <h3><a name="WaveScatterConversionSpectralParameters"></a>Spectral parameters</h3>
+        <p>If you select the JONSWAP spectral form you have three options for specifying the <a href="Environment,DataforJONSWAPandISSCspectra.htm">spectral parameters</a>: <b>Automatic</b>, <b>partially specified</b> or <b>fully specified</b>. This setting applies to all sea states.</p>
+        <h3><a name="WaveScatterConversionSeaStates"></a>Sea states</h3>
+        <p>You must define the spectrum for each sea state in your scatter table.</p>
+        <p>If you have selected the ISSC spectral form then you enter $\Hs$ and one of $\{\Tz,\Tp,\fm\}$.</p>
+        <p>If you have selected the JONSWAP spectrum the required parameters depend on the selected parameter option:</p>
+        <ul>
+            <li value="1">automatic parameters mean that you set $\Hs$ and $\Tz$, and OrcaFlex calculates and reports $\Tp\text{ and }\fm$.</li>
+            <li value="2">with partially-specified parameters, $\Tz,\Tp,\text{ and }\fm$ are interdependent, so setting any one of them sets the other two accordingly. You must also set the (independent) value of $\Hs$.</li>
+            <li value="3">fully-specified parameters require that you set one of the interdependent values $\Tp\text{ and }\fm$, from which OrcaFlex calculates and reports $\Hs\text{ and }\Tz$. You must also set $\gamma$, $\alpha$, $\sigma_1$ and $\sigma_2$.</li>
+        </ul>
+        <h3><a name="WaveScatterConversionSeaStateNumberOfOccurrences"></a>Number of occurrences</h3>
+        <p>For each sea state in your scatter table you must also define the number of occurrences of that sea state. This value is required to determine the relative likelihood of occurrence of each sea state.</p>
+        <p>Normally this value comes from a sea state scatter table, where it is usually presented in parts per thousand.</p>
+        <h2><a name="WaveScatterConversionRegularWaves"></a>Regular waves (wave scatter calculated from irregular sea state scatter)</h2>
+        <p>These data define the discretisation of the regular wave scatter table into bins.</p>
+        <h3>Wave heights, wave periods</h3>
+        <p>These are the regular wave heights and wave periods that you wish to analyse. OrcaFlex automatically constructs bins around these values. The <a href="Wavescatterconversion,Output.htm">output</a> from the wave scatter conversion tool includes a table listing these bins.</p>
+        <h3><a name="WaveScatterConversionTotalDuration"></a>Total duration</h3>
+        <p>The total duration to be covered by the regular wave scatter table.</p>
+        <h3><a name="WaveScatterConversionOccurrenceThreshold"></a>Occurrence threshold</h3>
+        <p>Some of the bins in the regular wave scatter table can have very small occurrence values. In order to reduce the amount of computation time required to analyse all the load cases it is customary to ignore such bins. Any bin which has an occurrence value lower than this threshold will be ignored. If you do not wish to ignore any bins then you should set the threshold to 0.</p>
+        <h2><a name="WaveScatterConversionUserSpecifiedRegularWaveScatter"></a>Regular waves (user-specified regular wave scatter)</h2>
+        <p>These data define a complete regular wave scatter table.</p>
+        <h3>Number of bins</h3>
+        <p>The number of bins in the regular wave scatter table.</p>
+        <h3>Wave height, wave period, number of occurrences</h3>
+        <p>These are specified for each bin in the regular wave scatter table.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

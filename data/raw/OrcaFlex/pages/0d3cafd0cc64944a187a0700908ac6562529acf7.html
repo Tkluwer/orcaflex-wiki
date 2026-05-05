@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Time domain models|Vortex tracking models">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vortex tracking (2) model</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vortex tracking (2) model</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The vortex tracking (2) model is a simplified variant of the <a href="Vortextracking(1)model.htm">vortex tracking (1) model</a>. It shares many <a href="Vortextrackingmodels.htm#VortexTrackingCommonFeatures">common features</a> with model 1, and differs in the following ways:</p>
+        <ul>
+            <li value="1">it uses a constant time step, equal to the simulation <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">outer time step</a></li>
+            <li value="2">it does not use <a href="Vortextracking(1)model.htm#VIVSheetDetachAndCoalesce">sheet detachment</a> to separate the vortices coming from one side of the disc into separate sheets</li>
+            <li value="3">it does not use <a href="Vortextracking(1)model.htm#hcVIVWakeLine">entrainment</a>, nor re-discretisation to keep the vortices at equally spaced arc lengths along the sheet</li>
+            <li value="4">it uses a <a href="#">coalescing algorithm</a> to control the number of vortices</li>
+        </ul>
+        <h2>Coalescing</h2>
+        <p>To keep down the number of vortices being tracked, model 2 tries, at each time step, to coalesce pairs of vortices that have come very close to each other.</p>
+        <p>At each time step the model finds, for each vortex, the nearest neighbouring vortex. If two vortices are each other's nearest neighbours then they are called <i>mutually nearest neighbours</i>, and such a pair are considered for possible coalescing into one.</p>
+        <p>A pair of mutually nearest neighbours are coalesced if their separation is less than $s\urm{c}$, where $s\urm{c}$ is a coalescing separation that depends on the distance $d$ from the two vortices to the disc surface. $s\urm{c}$ is given by
+        \begin{equation*}
+            s\urm{c} = \begin{cases}
+                \lambda r \quad&amp;\text{if }d\leq 2r \\
+                \lambda r \left(\dfrac{d}{2r}\right)^2 \quad&amp;\text{if }d\gt 2r
+            \end{cases}
+        \end{equation*}
+        </p>
+        <p>where $r$ is the disc radius and $\lambda$ one of the user-defined <a href="Vortextrackingmodels,Dataandresults.htm#VIVCoalescingThresholds">coalescing thresholds</a>. Which threshold is used depends on whether the two vortices are of the same sign or opposite signs.</p>
+        <p>These formulae for $s\urm{c}$ mean that the data define, in disc radius units, the coalescing separation for vortices that are within 2 disc radii of the disc surface; for vortices further away, the coalescing separation increases according to the square of the distance from the disc surface. The aim of this is to restrict coalescing near to the disc but encourage it once the vortices have convected significantly away from the disc.</p>
+        <p>If the two vortices are coalesced then they are replaced by one vortex whose strength is the sum of their signed strengths and which is placed at their centroid of absolute vorticity.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

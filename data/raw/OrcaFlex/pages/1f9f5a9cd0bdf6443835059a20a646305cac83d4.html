@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Wind data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Wind data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex includes the effects of wind on:</p>
+        <ul>
+            <li value="1">Vessels – see <a href="Vesseltheory,Currentandwindloads.htm">current and wind loads</a></li>
+            <li value="2">Lines – see <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryDrag">hydrodynamic and aerodynamic loads</a></li>
+            <li value="3">6D buoys – see <a href="6Dbuoytheory,Lumpedbuoyaddedmass,dampinganddrag.htm">lumped buoy added mass, damping and drag</a> and <a href="6Dbuoytheory,Sparbuoyandtowedfishdrag.htm">spar buoy and towed fish drag</a></li>
+            <li value="4">6D buoy wings – see <a href="6Dbuoys,Wings.htm#BuoyWingTypeLoads">wing type data</a></li>
+        </ul>
+        <h3><a name="WindLoadsIncluded"></a>Include wind loads</h3>
+        <p>You may choose whether or not wind loads are included for <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">vessels</a>, <a href="Lines.htm">lines</a>, <a href="6Dbuoys.htm">6D buoys</a> and <a href="6Dbuoys,Wings.htm">6D buoy wings</a>.</p>
+        <h3><a name="WindRamping"></a>Wind ramping</h3>
+        <p>Allows you to control how the wind is applied during the static analysis and the build-up period. Three options are available:</p>
+        <ul>
+            <li value="1"><b>Unramped</b>. The full, unramped wind velocity is applied during the static analysis and throughout the build-up period. If the wind type is time dependent (e.g. <a href="#WindSpectrum">spectral</a>, <a href="#WindTimeHistory">time-history</a>, or <a href="#WindFullField">full-field</a>), then the wind velocity at the simulation start time is used in the static analysis.</li>
+            <li value="2"><b>From zero</b>. No wind is applied during the static analysis and the wind velocity is <a href="Dynamicanalysis,Ramping.htm">ramped</a> to its full value during the build-up period.</li>
+            <li value="3"><b>From mean</b>. The mean wind velocity is applied during the static analysis and the wind velocity is <a href="Dynamicanalysis,Ramping.htm">ramped</a> to its full value during the build-up period.</li>
+        </ul>
+        <p>This data is unavailable when <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain dynamic analysis</a> is <a href="Generaldata,Analysis.htm#AnalysisDynamicsEnabled">enabled</a>, and the mean speed is always used in the static analysis.</p>
+        <h3><a name="AirDensity"></a>Air density</h3>
+        <p>The air density is assumed to be constant and the same everywhere.</p>
+        <h3><a name="AirKinematicViscosity"></a>Air kinematic viscosity</h3>
+        <p>Used to calculate <a href="Environment,Seadata.htm#ReynoldsNumberCalculation">Reynolds number</a>. The value here is fixed and cannot be edited.</p>
+        <h3><a name="AirSpeedOfSound"></a>Air speed of sound</h3>
+        <p>Used to calculate the wind turbine <a href="Turbinetheory,Aerodynamicload.htm#UA">unsteady aerodynamics</a>.</p>
+        <h3><a name="WindVerticalVariation"></a>Vertical wind variation</h3>
+        <p>Wind speed is assumed to be the same at all heights, unless a vertical wind speed profile is specified. To specify a vertical wind speed profile, you may define the wind speed variation with height above the mean water level (MWL) as a dimensionless multiplicative factor. To do so, you define a vertical variation factor <a href="Variabledata.htm#TabularVariableData">variable data source</a>. Negative factors may be used, allowing you to model reversing wind profiles.</p>
+        <p>A value of ~ means that there is no vertical variation.</p>
+        <p>If you are using the <a href="Vesseltheory,Currentandwindloads.htm">OCIMF model for wind load on vessels</a>, the speed is expected to be that at an elevation of 10m (32.8 ft) above the mean water level (MWL). If you have the wind speed $v(h)$ at some other height h (in metres), then the wind speed $V(10)$ at 10m can be estimated using the formula $v(10) = v(h)\,(10/h)^{1/7}$.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The vertical wind variation profile data is not available, and is not applied, when <a href="#WindFullField">full field</a> wind is modelled using the TurbSim format. For full field wind of this type, the vertical variation in the wind velocity is specified directly in the external full field wind data. When <a href="#WindFullField">full field</a> wind is modelled using the Mann format, it is only applied to mean wind speed.</td>
+            </tr>
+        </table>
+        <h2><a name="WindType"></a><a name="WindData"></a><a name="WindDirection"></a><a name="WindComponents"></a><a name="WindSeed"></a><a name="WindTimeOrigin"></a><a name="WindTimeHist"></a>Wind type</h2>
+        <p>Wind can be defined a number of different various ways, by setting the <b>wind type</b> to one of the following.</p>
+        <h3>Constant</h3>
+        <p>The wind is defined by specifying its <b>speed</b> and <b><a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a></b>. The direction remains constant over time. The <a href="#WindRamping">wind ramping</a> dictates the wind speed during the static analysis and the build-up period.</p>
+        <h3><a name="WindSpectrum"></a>NPD spectrum, API spectrum, ESDU spectrum</h3>
+        <p>The wind speed varies randomly over time, using a choice of either the <a href="Windspectra.htm#NPDSpectrum">NPD spectrum</a>, <a href="Windspectra.htm#APISpectrum">API spectrum</a> or the <a href="Windspectra.htm#ESDUSpectrum">ESDU spectrum</a>.</p>
+        <p>In these cases:</p>
+        <ul>
+            <li value="1">The wind <b><a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a></b> remains constant over time.</li>
+            <li value="2">The spectrum is defined by the <a name="RefMeanSpeed"></a><b>ref. mean speed</b> (the 1-hour mean speed at an elevation of 10m (32.8 ft) above MWL) and the <b>elevation</b> above MWL at which the wind speed is to be calculated. From these, OrcaFlex calculates the mean speed at the given elevation and parametrises the spectrum which determines the statistical variation about that mean. If a value of ~ is specified for the elevation, it is taken to be that of the reference mean speed, i.e. 10m (32.8 ft) above MWL. The <b>view spectrum</b> button plots a graph of the resulting spectrum.</li>
+            <li value="3">The <b>min</b> and <b>max</b> frequencies bound the range considered by the spectral discretisation algorithm: only spectral energy between these frequencies will contribute to the wind velocity. The default values correspond to the range of frequencies for which the NPD spectrum is defined, as documented in <a href="Referencesandlinks.htm#ISO1990112005">ISO 19901-1:2005</a>. To include <i>all</i> the energy in the spectrum, use values of 0.0 and infinity. If the max frequency is infinity, we use an approximation to integrate the tail of the spectrum out to infinity which requires that the min frequency must be set to 0.0.</li>
+            <li value="4">The wind speed is modelled by the superposition of sinusoidal functions of time, their number given by <b>number of components</b>, whose amplitudes and frequencies are chosen by OrcaFlex to match the spectral shape. OrcaFlex uses the same equal-energy approach to choosing the amplitudes and frequencies as for <a href="Wavetheory.htm#SpectrumDiscretisationTheory">wave spectra discretisation</a>. You should choose a number of components large enough to give a reasonable representation of the spectrum.</li>
+            <li value="5">The <a href="#WindRamping">wind ramping</a> dictates the wind speed during the static analysis and the build-up period.</li>
+            <li value="6">The phases of the components are chosen using a pseudo-random number generator that generates phases which are uniformly distributed. The phases generated are repeatable – i.e. if you re-run a case with the same data then the same phases will be used – but you can choose to use different random phases by altering the <b>seed</b> used by the random number generator.</li>
+            <li value="7"><a name="ViewWindComponents"></a>The <b>view wind components</b> button gives a report of the components that OrcaFlex has chosen. This will tell you the width of the frequency intervals, which can help you to judge whether the number of components is sufficient.</li>
+            <li value="8">If the ESDU spectrum is selected, the absolute value of the site <a name="Latitude"></a><b>latitude</b> must be specified.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>When <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain dynamic analysis</a> is <a href="Generaldata,Analysis.htm#AnalysisDynamicsEnabled">enabled</a>, the mean wind speed is used during the static analysis, and the wind spectrum specifies the dynamic wind behaviour.</td>
+            </tr>
+        </table>
+        <h3><a name="WindUserDefinedSpectrum"></a>User defined spectrum</h3>
+        <p>A user-defined spectrum is given by a table of pairs of values of <b>frequency</b> $f$ and <b>S</b>, the spectral energy $S(f)$.</p>
+        <p>The given values of $f$ do not need to be equally-spaced. For intermediate values of $f$, OrcaFlex will obtain $S(f)$ by linear interpolation. S(f) is taken as zero for values of $f$ outside the range of the table. Your table should therefore include enough points to adequately define the shape of $S(f)$ (particularly where $S(f)$ has a wide range or high curvature) and should cover the full frequency range over which the spectrum has significant energy.</p>
+        <p>The above description of wind speed calculation for NPD, API and ESDU spectra applies equally to user defined spectra, with the following exceptions:</p>
+        <ul>
+            <li value="1">The <b>mean speed</b> is entered directly, rather than being calculated from the ref. mean speed and elevation.</li>
+            <li value="2">The min and max frequencies are determined by the range of frequencies in the table.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>When <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain dynamic analysis</a> is <a href="Generaldata,Analysis.htm#AnalysisDynamicsEnabled">enabled</a>, the mean wind speed is used during the static analysis, and the wind spectrum specifies the dynamic wind behaviour.</td>
+            </tr>
+        </table>
+        <h3><a name="WindUserSpecifiedComponents"></a>User specified components</h3>
+        <p>The wind is defined as the sum of a number of given sinusoidal components. For each component you give:</p>
+        <ul>
+            <li value="1"><b>Frequency</b> or <b>period</b>: you may specify either one of these – the other is automatically updated using the relationship period = 1 / frequency.</li>
+            <li value="2"><b>Amplitude</b>: the single amplitude of the component – that is, half the peak to trough height.</li>
+            <li value="3"><b>Phase lag</b>: the phase lag relative to the wind time origin.</li>
+        </ul>
+        <p>The <b>randomise phases</b> button will generate a random phase value for each component, replacing all the existing data.</p>
+        <h3><a name="WindTimeHistory"></a>Time history (speed)</h3>
+        <p>The wind speed variation with time is specified explicitly by <a href="Timehistorydata.htm">time history</a>. Linear interpolation is used to obtain the wind speed at intermediate times.</p>
+        <p>You must also provide <b>mean speed</b> and <b>mean <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a></b>. The wind direction remains constant over time. The <a href="#WindRamping">wind ramping</a> dictates the wind speed during the static analysis and the build-up period.</p>
+        <h3><a name="WindSpeedDirectionTimeHistory"></a>Time history (speed &amp; direction)</h3>
+        <p>Both the wind speed <i>and</i> direction variation with time are specified explicitly by <a href="Timehistorydata.htm">time history</a>. Linear interpolation is used to obtain the wind speed and direction at intermediate times.</p>
+        <p>You must also provide <b>mean speed</b> and <b>mean <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a></b>. The <a href="#WindRamping">wind ramping</a> dictates the wind speed and direction during the static analysis and the build-up period.</p>
+        <h3><a name="WindSpeedDirectionShearGustTimeHistory"></a>Time history (speed, direction, shear &amp; gust)</h3>
+        <p>The wind speed (at the shear reference origin), direction, linear horizontal shear, linear vertical shear and gust speed variation with time are specified explicitly by <a href="Timehistorydata.htm">time history</a>. Linear interpolation is used to obtain the values at intermediate times.</p>
+        <p>A <b>shear reference origin</b> and a <b>shear reference length</b> must always be specified. The shear reference origin, $(X\urm{ref}, Y\urm{ref}, Z\urm{ref})$, is the global position at which the time varying reference wind speed, $U\urm{ref}(t)$, is unmodified by shear (although it is still affected by the <a href="#WindVerticalVariation">vertical variation factor</a>). The dimensionless (time varying) linear shear components specify the spatial variation of the wind speed, as a fraction of the reference speed, $U\urm{ref}(t)$, per unit shear reference length, $l\urm{ref}$, displaced about the shear reference origin. The vertical shear, $S\urm{V}(t)$, dictates the variation in the global $Z$ direction, and the horizontal shear, $S\urm{H}(t)$, in the direction perpendicular to both the wind <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a> and the vertical. For positive horizontal shear, if the wind direction is zero, i.e. the wind is propagating along the global X direction, the wind speed will increase in the global Y direction. The time varying gust, $U\urm{gust}(t)$, acts independently of any shear and <a href="#WindVerticalVariation">vertical variation factor</a>, and is added to the wind speed at all points in space. The wind speed, in the time varying direction, $\theta(t)$, at the global position $\vec{p} = (X, Y, Z)$, and time $t$, is calculated via
+        \begin{equation}
+            u(\vec{p}, t) = U\urm{ref}(t) \left(F\urm{V}(Z) + S\urm{V}(t)\frac{Z-Z\urm{ref}}{l\urm{ref}} + S\urm{H}(t)\frac{\left(Y-Y\urm{ref}\right)\cos{\theta(t)}-\left(X-X\urm{ref}\right)\sin{\theta(t)}}{l\urm{ref}} \right) + U\urm{gust}(t)
+        \end{equation}
+        where $F\urm{V}(Z)$ is the <a href="#WindVerticalVariation">vertical variation factor</a>.</p>
+        <p>You must also provide <b>mean speed</b> and <b>mean <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a></b>. The <a href="#WindRamping">wind ramping</a> dictates the wind speed and direction during the static analysis and the build-up period. The shear and gust are assumed to be zero in the statics calculation.</p>
+        <h3><a name="WindFullField"></a>Full field</h3>
+        <p>Full field wind allows for variation of wind velocity in both space and time, with data specified in external files. The coordinate system used in the files is right-handed, with $x$ horizontal in the direction of propagation, $y$ horizontal and normal to $x$, and $z$ vertically upwards.</p>
+        <p>To use full field wind, you must always define the following:</p>
+        <ul>
+            <li value="1">The wind <b><a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a></b> and <b>origin</b>, which determine how the file's coordinate system is mapped on to the OrcaFlex coordinate system. A value of ~ for the $Z$ wind origin can be used to specify that the vertical origin is at the mean water level.</li>
+            <li value="2">The wind time origin. This is the simulation time corresponding to a time of zero in the external file.</li>
+        </ul>
+        <p>Two binary <b>full field wind formats</b> are supported: <a href="https://nwtc.nrel.gov/TurbSim" target="_blank">TurbSim</a> <![CDATA[ ]]><code>.bts</code> files; and <a href="https://www.hawc2.dk/software-old/pre-processing-tools" target="_blank">Mann turbulence generator</a> <![CDATA[ ]]><code>.bin</code> files.</p>
+        <p>When using the <b>TurbSim</b> format, the <b>name</b> of a single <code>.bts</code> file must be specified. You can give either its full path or a <a href="Relativepaths.htm">relative path</a>. Clicking <b>file header</b> allows you to view the information contained in the <code>.bts</code> file header. The TurbSim <code>.bts</code> file contains time series of 3D wind velocity, $\vec{V}\urm{g}(y,z,t)$, at points on an evenly spaced grid in the vertical $yz$ plane. Optionally, the file may also contain time series of 3D wind velocity, $\vec{V}\urm{t}(z,t)$, at tower points in a single line below the grid.</p>
+        <p>When using the <b>Mann</b> format, you must define the following:</p>
+        <ul>
+            <li value="1">The <b>names</b> of three <code>.bin</code> files, corresponding to the u, v and w components of the wind field. Respectively, u, v and w correspond to the wind velocity component in each of the x, y and z directions defined by the file's coordinate system. You can give either their full paths or <a href="Relativepaths.htm">relative paths</a>.</li>
+            <li value="2">The <b>mean speed</b> in the direction of propagation, to which the <a href="#WindVerticalVariation">vertical variation factor</a> is applied, before being added to the file's grid velocity. This must be greater than zero.</li>
+            <li value="3">The grid size, defined by specifying the number of grid points in each direction, ($N_x, N_y, N_z$), and the spacing between them, ($\textrm{d}x, \textrm{d}y, \textrm{d}z$). The grid size must be consistent with the data contained in the named files.</li>
+        </ul>
+        <p>Each Mann <code>.bin</code> file contains a 3D spatial grid of a single wind velocity component, $V_{\textrm{g},i}(x,y,z)$, such that $\vec{V}_\textrm{g} \equiv (V_{\textrm{g},1}, V_{\textrm{g},2}, V_{\textrm{g},3})^\textrm{T}$. The grid's origin is at the centre of its $yz$ plane. Each Mann velocity component is multiplied by its user-defined <b>scale</b>, before it is used in OrcaFlex (e.g. a scale of 1 means the component is unmodified). Optionally, the scale can be given a value of ~, and the component's <b>target standard deviation</b> specified. In this case, the scale is calculated by OrcaFlex to achieve the target standard deviation. To do this, OrcaFlex first estimates the component's standard deviation, in the file, along the direction of propagation, at a data point as close to the centre of the grid's $yz$ plane as possible. OrcaFlex then determines the factor needed to scale the standard deviation estimate to the target value, and applies it to the whole grid before it is used.</p>
+        <p>For both formats, OrcaFlex uses Taylor's frozen turbulence hypothesis. This uses the mean wind speed (as recorded in the <code>.bts</code> file for TurbSim, or given as data for the Mann format), to map between the 3D grid contained in the files (i.e. $\vec{V}\urm{g}(y,z,t)$ for TurbSim, or $\vec{V}\urm{g}(x,y,z)$ for the Mann format) and $\vec{V}\urm{g}(x,y,z,t)$ as required by OrcaFlex; or, in the case of the TurbSim tower, between $\vec{V}_t(z,t)$ and $\vec{V}_t(x,z,t)$.</p>
+        <p>To interpolate in the grid, OrcaFlex uses barycentric interpolation. For points outside the grid, OrcaFlex clips to the edge of the grid, along each primary axis. For example, consider a <code>.bts</code> file with no tower points, and with a grid defined at $y_1, y_2, \ldots, y_{N_y}$ and $z_1, z_2, \ldots, z_{N_z}$. For values of $y &lt; y_1$ or $y &gt; y_{N_y}$, OrcaFlex clips $y$ to $y_1$ or $y_{N_y}$ respectively. Similarly, for values of $z &lt; z_1$ or $z &gt; z_{N_z}$, OrcaFlex clips $z$ to $z_1$ or $z_{N_z}$ respectively.</p>
+        <p>The TurbSim <code>.bts</code> file format supports periodic time histories. If the file is periodic, as recorded in the file header, OrcaFlex will interpret the data accordingly. For non-periodic files, if extrapolation in time is required it is performed by clipping to the defined range. The Mann file format is always assumed to be periodic in the direction of propagation.</p>
+        <p>To help visualise the full field wind, a wire frame 3D box and arrows representing the vector field can be <a href="Environment,Drawing.htm#FullFieldWindDrawing">drawn</a>.</p>
+        <p>The <a href="#WindRamping">wind ramping</a> dictates how the wind is applied in the static analysis and during the build-up period.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

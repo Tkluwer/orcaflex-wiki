@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetDataType</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetDataType</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>There are 6 functions for getting and setting data: <code><a href="C_GetDataDouble.htm">C_GetDataDouble</a></code>, <code><a href="C_GetDataInteger.htm">C_GetDataInteger</a></code>, <code><a href="C_GetDataString.htm">C_GetDataString</a></code>, <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code> and <code><a href="C_SetDataString.htm">C_SetDataString</a></code>. In order to know which to call you must first call <code>C_GetDataType</code>. The value returned in <code>DataType</code> determines which of these functions to call.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetDataType(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p>LPCTSTR lpDataName,</p>
+                <p><b>int</b> *lpDataType,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object which owns the data.</p>
+        <h3>lpDataName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the data item. This is the same name as used in OrcaFlex script files. To find what the name is for a particular data item you should select the data item on the OrcaFlex data form and press F7. For more information see the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Batchprocessing,Introduction.htm" target="_blank">batch processing section of the OrcaFlex documentation</a>.</p>
+        <h3>lpDataType (OUT)</h3>
+        <p>Points to a variable which receives the data type. Can be one of the following values:</p>
+        <ul>
+            <li value="1"><code>dtDouble</code> which means the data item is a floating point value and you should call <code><a href="C_GetDataDouble.htm">C_GetDataDouble</a></code> to get the data or <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code> to set the data.</li>
+            <li value="2"><code>dtInteger</code> which means the data item is an integer value and you should call <code><a href="C_GetDataInteger.htm">C_GetDataInteger</a></code> to get the data or <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code> to set the data.</li>
+            <li value="3"><code>dtIntegerIndex</code> which means that the data item is a 1-based integer index. You should call <code><a href="C_GetDataInteger.htm">C_GetDataInteger</a></code> to get the data or <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code> to set the data. This data item will, in general, represent an index into a list: the first item in the list will <b>always</b> have the index 1.</li>
+            <li value="4"><code>dtBoolean</code> which means the data item is a boolean value and you should call <code><a href="C_GetDataInteger.htm">C_GetDataInteger</a></code> to get the data or <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code> to set the data. <code>False</code> is represented by zero, and true by any non-zero value.</li>
+            <li value="5"><code>dtString</code> which means the data item is a string value and you should call <code><a href="C_GetDataString.htm">C_GetDataString</a></code> to get the data or <code><a href="C_SetDataString.htm">C_SetDataString</a></code> to set the data.</li>
+            <li value="6"><code>dtVariable</code> which means that the data item is variable. To get the data you call either <code><a href="C_GetDataDouble.htm">C_GetDataDouble</a></code> or <code><a href="C_GetDataString.htm">C_GetDataString</a></code> as determined by a call to <code><a href="C_GetVariableDataType.htm">C_GetVariableDataType</a></code>. To set the data you call <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code> if you want to set a constant value or <code><a href="C_SetDataString.htm">C_SetDataString</a></code> if you want to set a variable value.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For backwards compatibility reasons the <code>dtBoolean</code> data type is only returned if the <code><a href="C_SetLibraryPolicy.htm">EnableBooleanDataType</a></code> policy has been activated. If this policy is not activated then boolean data is treated as being of <code>dtString</code> type with possible values <code>Yes</code> and <code>No</code>.</td>
+            </tr>
+        </table>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetDataTypeW</code> and the ANSI function name is <code>C_GetDataTypeA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_DataRequiresIndex.htm">C_DataRequiresIndex</a></code>, <code><a href="C_DeleteDataRow.htm">C_DeleteDataRow</a></code>, <code><a href="C_GetDataRowCount.htm">C_GetDataRowCount</a></code>, <code><a href="C_GetDataDouble.htm">C_GetDataDouble</a></code>, <code><a href="C_GetDataInteger.htm">C_GetDataInteger</a></code>, <code><a href="C_GetDataString.htm">C_GetDataString</a></code>, <code><a href="C_GetVariableDataType.htm">C_GetVariableDataType</a></code>, <code><a href="C_InsertDataRow.htm">C_InsertDataRow</a></code>, <code><a href="C_SetDataRowCount.htm">C_SetDataRowCount</a></code>, <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code>, <code><a href="C_SetDataString.htm">C_SetDataString</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

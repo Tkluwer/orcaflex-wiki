@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Rope/wire">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Rope/wire: Minimum breaking loads</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Rope/wire: Minimum breaking loads</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> properties window displays approximate minimum breaking load (MBL) values for ropes and wires which may be useful in setting the <a href="Linetypes,Limitsdata.htm#LineTypeMaxTension">allowable tension</a> for the line type.</p>
+        <p>These MBL values are calculated as follows, where $d$ is rope/wire nominal diameter in metres and the MBL in kN:</p>
+        <table class="bottomAlign">
+            <col style="width:13em;" />
+            <tr>
+                <td>nylon ropes (dry)</td>
+                <td>$163950\,d^2$</td>
+            </tr>
+            <tr>
+                <td>nylon ropes (wet)</td>
+                <td>$139357\,d^2$</td>
+            </tr>
+            <tr>
+                <td>polyester ropes</td>
+                <td>$170466\,d^2$</td>
+            </tr>
+            <tr>
+                <td>polypropylene ropes</td>
+                <td>$105990\,d^2$</td>
+            </tr>
+            <tr>
+                <td>wire ropes with fibre core</td>
+                <td>$584175\,d^2$</td>
+            </tr>
+            <tr>
+                <td>wire ropes with wire core</td>
+                <td>$633358\,d^2$</td>
+            </tr>
+        </table>
+        <p>These formulae were derived from manufacturer's catalogue data consistng of minimum (dry) strength against nominal diameter for each of the five rope/wire constructions. The formulae were obtained by least squares fitting and were found to give good agreement with the manufacturer's data, other than underestimating MBL for small diameter fibre ropes.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Nylon ropes lose some strength when wet; the formula given for wet nylon ropes is based on the manufacturer's statement that they can lose up to 15% of their (dry) strength when wet.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

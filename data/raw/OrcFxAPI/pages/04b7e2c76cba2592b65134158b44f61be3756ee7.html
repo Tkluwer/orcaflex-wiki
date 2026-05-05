@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TVarInfo</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TVarInfo</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TVarInfo</code> data structure stores information about a results variable. It is used in the callback procedure <code><a href="EnumerateVarsProc.htm">EnumerateVarsProc</a></code> which is invoked by a call to <code><a href="C_EnumerateVars2.htm">C_EnumerateVars2</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> VarID;</p>
+                <p>LPCTSTR lpVarName;</p>
+                <p>LPCTSTR lpVarUnits;</p>
+                <p>LPCTSTR lpFullName;</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle;</p>
+            </div>
+            <p>} TVarInfo;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>The size in bytes of the structure being passed to <code><a href="EnumerateVarsProc.htm">EnumerateVarsProc</a></code>. You should not attempt to access any members of the structure whose offset is greater than or equal to Size.</p>
+        <h3>VarID</h3>
+        <p>The ID of the results variable. This is the value which is passed to <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>, <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>, <code><a href="C_OpenLinkedStatistics2.htm">C_OpenLinkedStatistics2</a></code> etc. The function <code><a href="C_GetVarID.htm">C_GetVarID</a></code> provides another way to obtain this value, if you already know the results variables name.</p>
+        <h3>lpVarName</h3>
+        <p>The name of the results variable.</p>
+        <h3>lpVarUnits</h3>
+        <p>The units of the results variable.</p>
+        <h3>lpFullName</h3>
+        <p>The full name of the results variable (including units) as it would appear on an OrcaFlex graph.</p>
+        <h3>ObjectHandle</h3>
+        <p>The handle to the object which was passed to <code><a href="C_EnumerateVars2.htm">C_EnumerateVars2</a></code>.</p>
+        <h2>Remarks</h2>
+        <p>The memory referred to by the string pointers (<code>lpVarName</code>, <code>lpVarUnits</code> and <code>lpFullName</code>) is only available for the duration of the call to <code><a href="EnumerateVarsProc.htm">EnumerateVarsProc</a></code>. If you wish to record these strings then you must take copies.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> structure name is <code>TVarInfoW</code> and the ANSI structure name is <code>TVarInfoA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_EnumerateVars2.htm">C_EnumerateVars2</a></code>, <code><a href="EnumerateVarsProc.htm">EnumerateVarsProc</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

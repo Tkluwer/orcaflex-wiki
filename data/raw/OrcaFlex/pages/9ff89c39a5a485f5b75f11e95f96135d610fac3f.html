@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Chain">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Chain: Outer, inner and contact diameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Chain: Outer, inner and contact diameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> sets up diameters for a chain as follows:</p>
+        <h3>Outer diameter</h3>
+        <p>The effective outer diameter of the line type representing the chain is obtained using a similar argument to that deployed in obtaining the overall length of bar per link, and with the same notation: see <a href="Chain,Mechanicalproperties.htm#DerivedData">derived data</a>. Firstly, note that the volume per metre $V$ can be expressed both as
+        \begin{equation} \label{V_mass}
+            V = \frac{m}{\rho_\mathrm{s}}
+        \end{equation}
+        and as
+        \begin{equation} \label{V_geom}
+            V = \pi\, O\!D^2 / 4
+        \end{equation}
+        where $O\!D$ is the equivalent diameter of a line with constant cross section along its length. Equating expressions (\ref{V_mass}) and (\ref{V_geom}) gives us
+        \begin{equation} \label{v_mass}
+            O\!D = \sqrt{\frac{4m}{\pi\rho_{\mathrm{s}}}} =
+                \begin{cases}
+                    1.80 d \text{ m} &amp; \text{(studless)} \\
+                    1.89 d \text{ m} &amp; \text{(studlink)}
+                \end{cases}
+        \end{equation}
+        </p>
+        <h3>Inner diameter</h3>
+        <p>The inner diameter is set to zero.</p>
+        <h3>Outer contact diameter</h3>
+        <p>The outer contact diameter is set to the <a href="Chain.htm">chain link envelope diameter</a>\begin{equation}
+            \text{contact diameter} =
+                \begin{cases}
+                    3.35 d \text{ m} &amp; \text{(studless)} \\
+                    3.60 d \text{ m} &amp; \text{(studlink)}
+                \end{cases}
+        \end{equation}
+        </p>
+        <h3>Inner contact diameter</h3>
+        <p>The inner contact diameter is set to '~'.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

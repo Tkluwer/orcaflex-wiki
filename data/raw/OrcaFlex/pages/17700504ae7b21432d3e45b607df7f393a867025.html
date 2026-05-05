@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: How damage is calculated</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: How damage is calculated</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Se}{S_\mathrm{e}}$
+            $\newcommand{\Sr}{S_\mathrm{r}}$
+            $\newcommand{\Sm}{S_\mathrm{m}}$
+            $\newcommand{\Sref}{S_\textrm{ref}}$
+            $\newcommand{\Sres}{S_\textrm{res}}$
+            $\newcommand{\Smin}{S_\textrm{min}}$
+            $\newcommand{\Smax}{S_\textrm{max}}$
+        </div>
+        <p>For each <a href="Fatigueanalysis,Introduction.htm#FatigueLoadCaseData">load case</a> and <a href="Fatigueanalysis,Fatiguepoints.htm">fatigue point</a>, OrcaFlex calculates damage values as follows:</p>
+        <ul>
+            <li value="1">The response, under that load case at that fatigue point, is calculated. For <i>homogeneous pipes</i> the <a href="Lineresults,Stressstrain.htm#LineStressComponentResults">ZZ stress</a> variable is used. For <i>stress factor fatigue</i> then the stress is calculated <a href="Fatigueanalysis,Componentsdata.htm#FatigueComponentStressFactors">based on the stress factors</a>. For <i>mooring fatigue</i> the response variable is <a href="Lineresults,Forces.htm#LineResultsEffectiveTension">effective tension</a>.</li>
+            <li value="2">The value of <b>load case damage</b> corresponding to this response is calculated – see below for details. This value represents the damage at that fatigue point due to <i>one occurrence</i> of that load case.</li>
+            <li value="3">The load case damage values are scaled according to the <a href="Fatigueanalysis,Introduction.htm#FatigueLoadCaseExposure">exposure</a> associated with that load case, to give a <b>total exposure damage</b> value for that load case and fatigue pont</li>
+            <li value="4">Finally, these total exposure damage values are summed over all load cases, to obtain the <b>overall total damage</b> value at that specific fatigue point.</li>
+        </ul>
+        <h2>Damage calculation using S-N curves</h2>
+        <p>The <a href="Fatigueanalysis,S-NandT-Ncurves.htm#FatigueSNCurves">S-N curve</a> defines the number of cycles to failure, $N(S)$, for stress range $S$, and also defines an <a href="Fatigueanalysis,S-NandT-Ncurves.htm#FatigueSNCurves">endurance limit</a>, $F_\mathrm{L}$, below which no damage occurs. OrcaFlex uses these to calculate a damage value given by
+        \begin{equation}
+            D(S) =
+                \begin{cases}
+                    1/N(S) &amp; \text{if $S \gt F_\mathrm{L}$} \\
+                    0 &amp; \text{if $S \leq F_\mathrm{L}$}
+                \end{cases} \label{Damage}
+        \end{equation}
+        The damage value $D$ can be thought of as the proportion of the fatigue life that is used up by one cycle of stress range $S$.</p>
+        <h3><a name="FatigueMeanStressEffects"></a>Mean stress effects</h3>
+        <p>S-N data are usually generated assuming that the mean stress, $\Sm$ is zero. The precise definition of mean stress, $\Sm$, depends on the analysis method being used:</p>
+        <ul>
+            <li value="1">For regular analysis, $\Sm$ is defined to be the mean of the min and max stress values associated with the stress range $\Sr$.</li>
+            <li value="2">For rainflow analysis when the <b>mean calculation method</b> is specified as <b>overall mean</b>, $\Sm$ is the mean value of the local turning points in the stress time history. The same value of $\Sm$ is used for each half-cycle produced by the rainflow analysis, at this <a href="Fatigueanalysis,Fatiguepoints.htm">fatigue point</a>.</li>
+            <li value="3">For rainflow analysis when the <b>mean calculation method</b> is specified as <b>per half-cycle means</b>, $\Sm$ is the mean of the two local turning points that were used to define the stress range $\Sr$, and so each individual half-cycle has its associated mean value.</li>
+            <li value="4">For spectral fatigue based on time domain simulation files, $\Sm$ is the mean of the time history used to determine the stress RAOs.</li>
+            <li value="5">For spectral fatigue based on frequency domain simulation files, $\Sm$ is the static state value.</li>
+        </ul>
+        <p>A non-zero value of mean stress will, generally speaking, require a modification of the
+        stress range $S$ used in the damage equation (\ref{Damage}). This modified value, the <b>effective stress</b> $\Se$, can be calculated by a number of different methods as follows.</p>
+        <p>The <b>Goodman</b> and <b>Soderberg</b> models are given by
+        \begin{equation}
+            \Se =
+                \begin{cases}
+                    \cfrac{\Sr}{1 - \Sm/\Sref} &amp; \text{if $0 \lt \Sm \lt \Sref$} \\
+                    \Sr &amp; \text{if $-\Sref \lt \Sm \leq 0$}
+                \end{cases}
+        \end{equation}
+        where $\Sr$ is the true stress range, $\Sm$ is the mean stress and $\Sref$ is the reference stress as specified in the S-N data. For the Goodman model $\Sref$ is the tensile strength SMTS and for the Soderberg model $\Sref$ is the yield strength SMYS.</p>
+        <p>The <b>Gerber</b> model is
+        \begin{equation}
+            \Se = \frac{\Sr}{1 - (\Sm/\Sref)^2} \textrm{ if $-\Sref \lt \Sm \lt \Sref$}
+        \end{equation}
+        where $\Sref$ is the tensile strength SMTS.</p>
+        <p>The <b>Smith-Watson-Topper</b> model is defined in terms of the R ratio
+        \begin{equation}
+            \Se = \Sr\sqrt{\frac{2}{1-R}}
+        \end{equation}
+        where
+        \begin{equation}
+            \begin{aligned}
+                R &amp;=
+                    \begin{cases}
+                        \cfrac{\Smin}{\Smax} &amp; \text{if $\Smax \neq 0$} \\
+                        0 &amp; \text{otherwise} \\
+                    \end{cases} \\
+                \Smin &amp;=
+                    \begin{cases}
+                        S_1 &amp; \text{if $|S_1| \lt |S_2|$} \\
+                        S_2 &amp; \text{otherwise} \\
+                    \end{cases} \\
+                \Smax &amp;=
+                    \begin{cases}
+                        S_2 &amp; \text{if $|S_1| \lt |S_2|$} \\
+                        S_1 &amp; \text{otherwise} \\
+                    \end{cases} \\
+                S_1 &amp;= \Sm + \Sres + \Sr/2 \\
+                S_2 &amp;= \Sm + \Sres - \Sr/2 \\
+                \Sres &amp;= \textrm{residual stress as defined by the S-N data} \\
+            \end{aligned}
+        \end{equation}
+        </p>
+        <h3>Regular analysis</h3>
+        <p>For a regular analysis, the stress range $S$ is defined by $S = \Smax-\Smin$, where $\Smax$ and $\Smin$ are the maximum and minimum values of stress over the last simulated wave cycle. The associated single-occurrence load case damage value (\ref{Damage}) is then given by $D(\kappa S)$, where $\kappa$ is the product of the <a href="Fatigueanalysis,Analysisdata.htm#FatigueSCF">stress concentration factor and the thickness correction factor</a>. If one of the mean stress effects methods is used, then the equivalent stress range $\Se$ is used for $S$.</p>
+        <h3>Rainflow analysis</h3>
+        <p>For rainflow analysis, the stress time history is analysed using the rainflow cycle counting method. This gives a number of stress ranges for half-cycles, say $S_i$ where $i$ runs from 1 to the number of stress ranges. The associated single-occurrence load case damage value (\ref{Damage}) is then given by
+        \begin{equation}
+            \frac{1}{2} \sum D(\kappa S_i)
+        \end{equation}
+        where the summation is over all the half-cycles and $\kappa$ is as for regular analysis. Note that the factor of $\small{1/2}$ arises because the rainflow algorithm counts half-cycles rather than full-cycles. If one of the mean stress effects methods is used, then the equivalent stress range is used for each $S_i$.</p>
+        <h3><a name="SpectralAnalsyisDamage"></a>Spectral analysis</h3>
+        <p>For either of the spectral analysis methods, damage is calculated in the frequency domain by statistical methods. In either case, the calculation requires a power spectral density function (PSD) for response, obtained as follows.</p>
+        <p>For a <b>frequency domain</b> analysis, the PSD is obtained from a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation. This PSD is then used to calculate damage using either <a href="Fatigueanalysis,Data.htm#FatigueCycleRangeDistribution">Dirlik's formula or the Rayleigh distribution</a>. The stress concentration factor, thickness correction factor and mean stress effects are all accounted for in the spectral damage calculation.</p>
+        <p>For a <b>response RAOs</b> analysis, the response PSD is obtained from either a time domain <a href="Environment,Wavedata.htm#SeaWaveType">response calculation</a> or a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation. OrcaFlex calculates response RAOs which are then combined with the <a href="Fatigueanalysis,Loadcasesdataforspectralanalysis.htm#FatigueSpectralForm">load case wave spectrum</a> to give the response PSD. Once the response PSD is calculated, damage is calculated in exactly the same manner as for frequency domain spectral analysis.</p>
+        <p>For detailed references on how spectral fatigue analysis calculates damage from stress PSDs, we recommend</p>
+        <ul>
+            <li value="1"><a href="Referencesandlinks.htm#Barltrop1991">Barltrop and Adams (1991)</a>, which has an excellent section on spectral fatigue analysis</li>
+            <li value="2"><a href="Referencesandlinks.htm#Dirlik1985">Dirlik (1985)</a>, the original reference for Dirlik's stress range distribution formula</li>
+        </ul>
+        <h2><a name="FatigueMooringDamageCalculation"></a>Damage calculation using T-N curves</h2>
+        <p><a href="Fatigueanalysis,S-NandT-Ncurves.htm#FatigueTNCurves">T-N curves</a> are handled in an analogous way to S-N curves. A T-N curve defines the number of cycles to failure, $N(T)$, for effective tension range $T$.</p>
+        <p>As for S-N curves, OrcaFlex defines damage as
+        \begin{equation}
+            D(T) = \frac{1}{N(T)}
+        \end{equation}
+        The summation of damage is then performed in an identical manner to that for S-N curves.</p>
+        <h2><a name="FatigueSHEAR7DamageCalculation"></a>Damage calculation for SHEAR7 fatigue</h2>
+        <p>SHEAR7 fatigue is rather different from the other fatigue methods, in that the damage itself is calculated not by OrcaFlex, but by SHEAR7. OrcaFlex merely provides a means to collate, sum and plot the damage from a number of different SHEAR7 load cases in a convenient manner. This is done based on the damage rate output in the SHEAR7 <code>.plt</code> file; this value is multiplied by the <a href="Fatigueanalysis,LoadcasesdataforSHEAR7.htm#FatigueSHEAR7ExposureTime">load case exposure time</a> to produce the damage associated with that load case.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

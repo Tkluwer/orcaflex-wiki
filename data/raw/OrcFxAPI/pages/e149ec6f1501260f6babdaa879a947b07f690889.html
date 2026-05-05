@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Callback">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>SolveEquationCalcYProc</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>SolveEquationCalcYProc</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>SolveEquationCalcYProc</code> function is an application-defined callback function that is used by <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code>. This function implements the function Y(X). <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code> solves equations of the form $Y(X) = \textrm{TargetY}$ where $Y(X)$ is this callback function and <code>TargetY</code> is a parameter of <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code>. This function is called repeatedly as <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code> searches for a solution.</p>
+        <div class="codesection">
+            <p><b>double __stdcall</b> SolveEquationCalcYProc(</p>
+            <div class="indent">
+                <p>INT_PTR Data,</p>
+                <p><b>double</b> X,</p>
+                <p><b>int</b> *lpCallBackStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>Data (IN)</h3>
+        <p>The application defined value that was passed to <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code>.</p>
+        <h3>X (IN)</h3>
+        <p>The latest estimate of $X$.</p>
+        <h3>lpCallBackStatus (IN/OUT)</h3>
+        <p>Points to a <code>int</code> variable which determines whether the function has been calculated successfully.</p>
+        <p>When <code>SolveEquationCalcYProc</code> is called the variable has value <code>stOK</code>. If $Y(X)$ is successfully calculated then leave this variable unaltered. If you wish to cancel the calculation then you should set this variable to <code>stOperationCancelled</code>. If $Y(X)$ cannot be calculated you should set this variable to a value other than <code>stOK</code> to indicate why the calculation failed. You can define your own status constants with values above <code>stUserDefinedError</code> and use these.</p>
+        <h3>Return value</h3>
+        <p>The value $Y(X)$. If <code>lpCallbackStatus</code> is set to a value other than <code>stOK</code> then this value is ignored by <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_SolveEquation.htm">C_SolveEquation</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

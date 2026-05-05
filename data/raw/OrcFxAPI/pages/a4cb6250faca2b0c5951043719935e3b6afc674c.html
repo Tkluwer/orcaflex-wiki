@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TWamitGdfHeader</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TWamitGdfHeader</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This type is used to represent the header for a WAMIT GDF file. This structure is passed to <code><a href="C_SavePanelMesh.htm">C_SavePanelMesh</a></code> or <code><a href="C_SavePanelMeshMem.htm">C_SavePanelMeshMem</a></code> when saving a WAMIT GDF file.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p>LPCTSTR Header;</p>
+                <p><b>double</b> Ulen;</p>
+                <p><b>double</b> Grav;</p>
+                <p><b>int</b> IsX;</p>
+                <p><b>int</b> IsY;</p>
+            </div>
+            <p>} TWamitGdfHeader;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TWamitGdfHeader)</code>.</p>
+        <h3>Header</h3>
+        <p>The header text that appears in the first line of the GDF file.</p>
+        <h3>Ulen, Grav</h3>
+        <p>The characteristic value and gravitational constant, respectively. These are output on the second line of the GDF file.</p>
+        <h3>IsX, IsY</h3>
+        <p>Determine any planes of symmetry in the mesh. The <a href="https://www.wamit.com/manual7.x/html/wamit_v75manualch6.html#x8-550006" target="_blank">WAMIT documentation</a> defines these values as follows:</p>
+        <ul>
+            <li value="1"><code>IsX = 1</code>: the x = 0 plane is a geometric plane of symmetry</li>
+            <li value="2"><code>IsX = 0</code>: the x = 0 plane is not a geometric plane of symmetry</li>
+            <li value="3"><code>IsY = 1</code>: the y = 0 plane is a geometric plane of symmetry</li>
+            <li value="4"><code>IsY = 0</code>: the y = 0 plane is not a geometric plane of symmetry</li>
+        </ul>
+        <p>These symmetry flags relate to the <a href="C_CreatePanelMesh2.htm">OrcaFlex symmetry constants</a> as follows:</p>
+        <ul>
+            <li value="1"><code>msNone</code>:&#160;<code>IsX == 0</code>, <code>IsY == 0</code></li>
+            <li value="2"><code>msXZ</code>:&#160;&#160;&#160;<code>IsX == 0</code>, <code>IsY == 1</code></li>
+            <li value="3"><code>msYZ</code>:&#160;&#160;&#160;<code>IsX == 1</code>, <code>IsY == 0</code></li>
+            <li value="4"><code>msXZYZ</code>:&#160;<code>IsX == 1</code>, <code>IsY == 1</code></li>
+        </ul>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> structure name is <code>TWamitGdfHeaderW</code> and the ANSI structure name is <code>TWamitGdfHeaderA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_SavePanelMesh.htm">C_SavePanelMesh</a></code>, <code><a href="C_SavePanelMeshMem.htm">C_SavePanelMeshMem</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

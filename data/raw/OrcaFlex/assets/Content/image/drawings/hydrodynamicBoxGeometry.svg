@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns2="http://www.inkscape.org/namespaces/inkscape" xml:space="preserve" overflow="hidden" version="1.1" id="svg366" ns1:docname="hydrodynamicBoxGeometry.svg" ns2:version="1.2.2 (732a01da63, 2022-12-09)" width="1679.000" height="414.575" viewbox="0 0 1679.000 414.575">
+  <!--Original dimensions (w,h) 1679.000 1164.000
+Desired dimensions 598.000 414.575-->
+  <ns0:defs id="defs370" />
+  <ns1:namedview id="namedview368" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" ns2:showpageshadow="2" ns2:pageopacity="0.0" ns2:pagecheckerboard="0" ns2:deskcolor="#d1d1d1" showgrid="false" ns2:zoom="0.57891602" ns2:cx="839.5" ns2:cy="582.12243" ns2:window-width="1080" ns2:window-height="1857" ns2:window-x="-8" ns2:window-y="32" ns2:window-maximized="1" ns2:current-layer="g364" />
+  <ns0:g transform="scale(0.356) translate(-2 -167)" id="g364">
+    <ns0:rect x="3.0001" y="168" width="1677" height="1162" stroke="#000000" stroke-width="1.60417" stroke-miterlimit="8" fill="#FFFFFF" id="rect256" />
+    <ns0:path d="M0 0 592 164" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 453.5 604.5)" id="path258" />
+    <ns0:path d="M0 0 625 164" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 782.5 735.5)" id="path260" />
+    <ns0:path d="M1045.5 440.5 1408.5 571.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path262" />
+    <ns0:path d="M453.5 604.5 454.5 1064.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path264" />
+    <ns0:path d="M782.5 735.5 782.5 1196.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path266" />
+    <ns0:path d="M1408.5 571.5 1408.5 1032.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path268" />
+    <ns0:path d="M1045 440 1045 899" stroke="#000000" stroke-width="1.60417" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="1.60417 1.60417" fill="none" fill-rule="evenodd" id="path270" />
+    <ns0:path d="M0 0 0.000360892 560" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 946.5 867.5)" id="path272" />
+    <ns0:path d="M0 0 16.9998 46.9997" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 946.5 307.5)" id="path274" />
+    <ns0:path d="M946.5 307.5 964.5 354.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path276" />
+    <ns0:path d="M0 0 625 164" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 946.5 867.5)" id="path278" />
+    <ns0:path d="M1571.5 703.5 1523.5 697.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path280" />
+    <ns0:path d="M0 0 39.0002 28.9999" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 1571.5 703.5)" id="path282" />
+    <ns0:path d="M946.5 867.5 618.5 735.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path284" />
+    <ns0:path d="M618.5 735.5 653.5 769.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path286" />
+    <ns0:path d="M618.5 735.5 666.5 735.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path288" />
+    <ns0:text font-family="'cambria math'" font-weight="400" font-size="64px" id="text292" x="903.39496" y="913.49744">B</ns0:text>
+    <ns0:path d="M453.5 1064.5 782.5 1196.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path294" />
+    <ns0:path d="M0 0 592 165" stroke="#000000" stroke-width="1.60417" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="1.60417 1.60417" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 453 1064)" id="path296" />
+    <ns0:path d="M0 0 625 164" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 782.5 1196.5)" id="path298" />
+    <ns0:path d="M1045 899 1408 1032" stroke="#000000" stroke-width="1.60417" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="1.60417 1.60417" fill="none" fill-rule="evenodd" id="path300" />
+    <ns0:text font-family="'cambria math'" font-weight="400" font-size="64px" id="text304" x="1575.52" y="720">x</ns0:text>
+    <ns0:text font-family="'cambria math'" font-weight="400" font-size="64px" id="text308" x="574.73004" y="739.72736">y</ns0:text>
+    <ns0:text font-family="'cambria math'" font-weight="400" font-size="64px" id="text312" x="931.23999" y="295">z</ns0:text>
+    <ns0:path d="M0 0 625 165" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 946.5 1262.5)" id="path314" />
+    <ns0:path d="M1571.5 1097.5 1523.5 1091.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path316" />
+    <ns0:path d="M0 0 39.0002 28.9999" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 1571.5 1097.5)" id="path318" />
+    <ns0:path d="M946.5 1262.5 995.5 1267.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path320" />
+    <ns0:path d="M0 0 39.0002 30.0003" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 946.5 1262.5)" id="path322" />
+    <ns0:path d="M320.5 1129.5 650.5 1262.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path324" />
+    <ns0:path d="M650.5 1262.5 614.5 1228.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path326" />
+    <ns0:path d="M0 0 48.9998 0.000360892" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 650.5 1262.5)" id="path328" />
+    <ns0:path d="M320.5 1129.5 356.5 1164.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path330" />
+    <ns0:path d="M320.5 1129.5 371.5 1129.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path332" />
+    <ns0:path d="M320.5 571.5 321.5 1032.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path334" />
+    <ns0:path d="M0 0 20.0003 47.0001" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 320.5 1032.5)" id="path336" />
+    <ns0:path d="M320.5 1032.5 303.5 985.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path338" />
+    <ns0:path d="M0 0 16.9998 44.9997" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 320.5 571.5)" id="path340" />
+    <ns0:path d="M320.5 571.5 340.5 616.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path342" />
+    <ns0:text font-family="cambria math" font-style="italic" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1294.22 1252)" id="text346">L</ns0:text>
+    <ns0:text font-family="'cambria math'" font-weight="400" font-size="34px" id="text348" x="1320.3627" y="1263.6816">x</ns0:text>
+    <ns0:text font-family="cambria math" font-style="italic" font-weight="400" font-size="50" transform="matrix(1 0 0 1 405.052 1252)" id="text352">L</ns0:text>
+    <ns0:text font-family="'cambria math'" font-weight="400" font-size="34px" id="text354" x="434.51099" y="1264">y</ns0:text>
+    <ns0:text font-family="cambria math" font-style="italic" font-weight="400" font-size="50" id="text358" transform="matrix(1 0 0 1 240.625 824)">L</ns0:text>
+    <ns0:text font-family="'cambria math'" font-weight="400" font-size="34px" id="text360" x="268.08301" y="834">z</ns0:text>
+    <ns0:path d="M453.5 604.5 782.5 735.5" stroke="#000000" stroke-width="4.8125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path362" />
+  </ns0:g>
+</ns0:svg>

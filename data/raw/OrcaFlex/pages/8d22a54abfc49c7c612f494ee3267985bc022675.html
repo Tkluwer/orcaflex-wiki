@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Vessel theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel theory: Time domain panel pressure</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel theory: Time domain panel pressure</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\fo}{{^{(1)}}} %first order $
+            $\DeclareMathOperator{\IRF}{IRF}$
+        </div>
+        <p>The <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessLoad">hydrostatic stiffness load</a>, <a href="Vesseltheory,RAOsandphases.htm#VesselTypeWaveLoadRAOs">wave load</a> and <a href="Vesseltheory,Impulseresponseandconvolution.htm">added mass and damping load</a> on a vessel in OrcaFlex are all usually derived from the results of a first-order <a href="Useofdiffractionanalysisdata.htm">diffraction analysis</a>. <i>Panel pressure</i> refers to a disaggregation of these loads onto a set of <a href="Importingwireframedrawingdata.htm">panels</a> that describe the vessel hull – typically the same panels that defined the mesh in the diffraction analysis. Panel pressure gives the distribution, over the hull, of the water pressure which generates the loads. This, in turn, can be used as an input to a structural analysis of the hull.</p>
+        <p>Panel pressure is available as a standard result from most diffraction analysis software, including <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,Panelresults.htm" target="_blank">OrcaWave</a>. However, those results are relevant only for the <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> motion considered by the diffraction software, specifically the vessel motion that corresponds to <a href="Vesseltheory,RAOsandphases.htm#VesselTypeDisplacementRAOs">displacement RAOs</a>. If the above loads are included in a <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> dynamic analysis, vessel motion is generally different from the displacement RAOs and it is necessary to perform a different calculation to determine the corresponding <i>time domain panel pressure</i>.</p>
+        <p>Time domain panel pressure results can be calculated by combining</p>
+        <ul>
+            <li value="1">A <a href="Vessels.htm">vessel</a> in a completed time domain simulation.</li>
+            <li value="2">An <a href="https://www.orcina.com/webhelp/OrcaWave/" target="_blank">OrcaWave</a> model that includes the same vessel.</li>
+        </ul>
+        <p>See <a href="Vesselresults.htm#TimeDomainPanelPressure">vessel results</a> for details of the process.</p>
+        <h2><a name="ComponentsDefinition"></a>Time domain panel pressure</h2>
+        <p>The theory for calculating time domain panel pressure begins with an expansion of the total water pressure as a series in wave amplitude. See, for example, equation (4.11) of <a href="Referencesandlinks.htm#Lee1995">Lee (1995)</a>. The pressure $p(t)$ combines three distinct contributions, each caused by a different physical mechanism and associated with a different vessel load in OrcaFlex
+        \begin{equation}
+            p(t) = p_H(t) + p_D(t) + p_R(t)
+        \end{equation}
+        where</p>
+        <p class="Indented">$p_H(t)$ is hydrostatic panel pressure, associated with <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessLoad">hydrostatic stiffness load</a>.</p>
+        <p class="Indented">$p_D(t)$ is diffraction panel pressure, associated with <a href="Vesseltheory,RAOsandphases.htm#VesselTypeWaveLoadRAOs">wave load</a>.</p>
+        <p class="Indented">$p_R(t)$ is radiation panel pressure, associated with <a href="Vesseltheory,Impulseresponseandconvolution.htm">added mass and damping load</a>.</p>
+        <p>Given that these three OrcaFlex loads are based on first-order diffraction analysis, in principle the time-domain vessel loads computed by OrcaFlex are only valid for <i>small</i> changes in the position and orientation of a vessel relative to its datum position (i.e. the heave, roll and pitch for which the diffraction analysis was performed). Therefore we restrict the theory presented here to pressure terms that are zeroth and first order in wave amplitude. We do not consider any terms at second or higher order.</p>
+        <h3>Hydrostatic panel pressure</h3>
+        <p>The hydrostatic contribution to panel pressure is associated with the <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessLoad">hydrostatic stiffness load</a> on the vessel. The load on the whole vessel is encapsulated in the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">hydrostatic stiffness matrix</a>, which specifies how the net weight + buoyancy load on the vessel changes due to small changes in the vessel's position and orientation.</p>
+        <p>The water pressure that generates the buoyancy contribution to the stiffness load is given by the hydrostatic terms in equation (4.11) of <a href="Referencesandlinks.htm#Lee1995">Lee (1995)</a>. Restricting to terms that are zeroth and first order in wave amplitude, we have
+        \begin{equation}
+            \label{eq:p_H}
+            p_H(t) = -\rho g \left(Z_{\textrm{dat}} + z + p_1 + p_2 y - p_3 x\right)
+        \end{equation}
+        where</p>
+        <p class="Indented">$\rho$ is the water density.</p>
+        <p class="Indented">$g$ is the acceleration due to gravity.</p>
+        <p class="Indented">$Z_{\textrm{dat}}$ is the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum Z</a> of the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">stiffness origin</a>.</p>
+        <p class="Indented">$(x, y, z)$ is the position of the panel centroid when the vessel is in its <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum position</a>, expressed relative to the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">stiffness origin</a> and with respect to the vessel's <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> axes. In other words, it is the position expressed in OrcaWave's <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Theory,Coordinatesystems.htm#BodyCoordinates" target="_blank">body coordinates</a>.</p>
+        <p class="Indented">$\vec{p} = (p_1, p_2, p_3)$ is a 3-vector containing the heave position and roll and pitch angles (in radians) at time $t$, as defined in the <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessLoad">stiffness theory</a> for vessels.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the panel is a <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Theory,Dipolepanels.htm" target="_blank">dipole panel</a> in the diffraction analysis, the hydrostatic contribution to the panel pressure jump is $\Delta p_H = 0$.</td>
+            </tr>
+        </table>
+        <h3>Diffraction panel pressure</h3>
+        <p>The diffraction contribution to panel pressure is associated with the <a href="Vesseltheory,RAOsandphases.htm#VesselTypeWaveLoadRAOs">wave load</a> on the vessel. The load on the whole vessel is encapsulated in the <a href="Vesseltypes,RAOs.htm">load RAOs</a>, which specify the first-order wave force and moment due to incident waves of given period and direction.</p>
+        <p>The water pressure that generates the wave load is given by the first-order terms in equation (4.11) of <a href="Referencesandlinks.htm#Lee1995">Lee (1995)</a> due to the diffraction potential $\Phi_D\fo$, i.e.
+        \begin{equation}
+            \label{eq:p_D}
+            p_D(t) = -\rho \PD{}{t} \Phi_D\fo
+        \end{equation}
+        where</p>
+        <p class="Indented">The complex potential $\phi_D\fo(\omega)$ in the frequency domain can be evaluated at the panel centroid during the diffraction analysis.</p>
+        <p class="Indented">The transformation to $\Phi_D\fo(t)$ in the time domain is performed using the same approach as for <a href="Vesseltypes,RAOs.htm">load RAO data</a>, i.e. by <a href="Vesseltypes,RAOs.htm#RAOInterpolation">interpolating</a> the diffraction results on wave period and direction, and summing <a href="Useofdiffractionanalysisdata.htm">linear combinations</a> for all the wave components in the sea state.</p>
+        <p class="Indented">For periods outside the range included in the diffraction analysis, interpolation is performed between the shortest/longest period and the theoretical limits for zero period ($p_D = 0$) and infinite period ($p_D = \rho g$).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Theory,Dipolepanels.htm" target="_blank">dipole panel</a>, the pressure jump is $\Delta p_D = 0$ in both theoretical limits (zero and infinite period).</td>
+            </tr>
+        </table>
+        <h3>Radiation panel pressure</h3>
+        <p>The radiation contribution to panel pressure is associated with the <a href="Vesseltheory,Impulseresponseandconvolution.htm">added mass and damping load</a> on the vessel. The load on the whole vessel is encapsulated in the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDamping">added mass and damping matrices</a>, which represent the fluid loads on the vessel due to wave radiation effects.</p>
+        <p>The water pressure that generates the wave radiation load is given by the first-order terms in equation (4.11) of <a href="Referencesandlinks.htm#Lee1995">Lee (1995)</a> due to the radiation potential $\Phi_R\fo$, i.e.
+        \begin{equation}
+            \label{eq:p_R:simple}
+            p_R(t) = -\rho \PD{}{t} \Phi_R\fo
+        \end{equation}
+        where</p>
+        <p class="Indented">The complex potential $\phi_R\fo(\omega)$ in the frequency domain can be evaluated at the panel centroid during the diffraction analysis.</p>
+        <p class="Indented">The transformation to $\Phi_R\fo(t)$ in the time domain is performed using the same approach as for frequency-dependent <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDamping">added mass and damping data</a>, i.e. via <a href="Vesseltheory,Impulseresponseandconvolution.htm">impulse response and convolution</a>.</p>
+        <p>The impulse response and convolution for panel pressure closely follows the <a href="Vesseltheory,Impulseresponseandconvolution.htm">analogous theory</a> for vessel load, giving
+        \begin{align}
+            p_R(t) = &amp; \label{eq:p_R}
+                -\vec{a}(\infty) \cdot \vec{x}''(t)
+                -\int_{\tau=0}^\infty \vec{\IRF}(\tau) \cdot \vec{x}'(t-\tau) \,\ud\tau \\
+            \vec{\IRF}(\tau) = &amp; \; \label{eq:IRF}
+                c(\tau) \int_{f=0}^\infty 4 \, \vec{b}(f) \cos(2\pi f \tau) \,\ud\! f \\
+            a_i(\infty) = &amp; \;
+                \rho \, \phi_i(\infty) \\[6pt]
+            b_i(f) = &amp;
+                -\Re[ p_i(f) ]
+        \end{align}
+        Here</p>
+        <p class="Indented">The index $i$ represents vessel degrees of freedom. So $i = 1 \ldots 6$ for a standard vessel, whereas $i = 1 \ldots 6N$ for a vessel in a <a href="Vesseltypes,Multibodydata.htm">multibody group</a>.</p>
+        <p class="Indented">The vector $\vec{a}(\infty)$, analogous to infinite-frequency added mass, is obtained from the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,Panelresults.htm#DecomposedPanelResults" target="_blank">infinite-frequency panel potential</a> $\phi_i(\infty)$, evaluated at the panel centroid during the diffraction analysis.</p>
+        <p class="Indented">The vector $\vec{b}(f)$, analogous to frequency-dependent damping at frequency $f$, is obtained from the radiation components of <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,Panelresults.htm#DecomposedPanelResults" target="_blank">decomposed panel pressure</a>, evaluated at the panel centroid during the diffraction analysis.</p>
+        <p class="Indented">All other quantities in equations (\ref{eq:p_R}) and (\ref{eq:IRF}) are the same as in the <a href="Vesseltheory,Impulseresponseandconvolution.htm">analogous theory</a> for vessel load.</p>
+        <p class="Indented">For frequencies outside the range included in the diffraction analysis, $\vec{b}(f)$ is assumed to decay to zero in the same manner as the <a href="Vesseltheory,Impulseresponseandconvolution.htm#VesselTheoryIRF">damping matrix</a> (i.e. $\vec{b}(f) \propto f$ as $f \rightarrow 0$ and $\vec{b}(f) \propto f^{-3}$ as $f \rightarrow \infty$).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>In principle, the convolution integral in equation (\ref{eq:p_R}) spans the entire history of vessel motion. In practice, OrcaFlex integrates vessel motion over at most $T_c$ seconds, where $T_c$ is the <a href="Vesseltheory,Impulseresponseandconvolution.htm#IRFCutoffTheory">cutoff time</a>.</td>
+            </tr>
+        </table>
+        <h2>Consistency with vessel loads</h2>
+        <p>Given a completed OrcaFlex time domain simulation, calculating panel pressure is effectively a disaggregation of vessel loads into contributions per panel. Equivalently, the vessel loads could be obtained by aggregating panel pressures. Thus consistency between the loads and the panel pressure is a natural way to validate the calculations.</p>
+        <p>The force exerted by the water on each panel is simply the pressure multiplied by the panel's normal vector and area. The load on a whole vessel is obtained by integrating (summing) panel loads over the wet portion of the vessel hull. This approach is, for example, the basis for the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,LoadRAOs.htm" target="_blank">diffraction load RAOs</a> formula in OrcaWave. In the following sections we outline some of the more detailed technicalities that must be considered to perform a consistency check.</p>
+        <h3>Hydrostatic stiffness load</h3>
+        <p>The buoyancy contribution to the vessel <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessLoad">hydrostatic stiffness load</a> can be reconstructed by summing the forces arising from the hydrostatic panel pressure $p_H(t)$. The following points are relevant to this summation:</p>
+        <ul>
+            <li value="1">The vessel load accounts for buoyancy load at zeroth and first orders in wave amplitude. Equation (\ref{eq:p_H}) shows that $p_H(t)$ contains terms at both zeroth and first order, so it must be multiplied by an expression for the normal vector that also includes terms at both zeroth and first order (equations 4.9-10 of <a href="Referencesandlinks.htm#Lee1995">Lee, 1995</a>), retaining terms up to first order.</li>
+            <li value="2">The vector $\vec{p}$ of heave, roll and pitch is determined by the <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#CalcHydrostaticStiffnessAnglesBy">primary</a> motion of the vessel.</li>
+            <li value="3">The form of the vessel load calculation by OrcaFlex depends on whether the volume and/or centre of buoyancy are explicitly specified. If the vessel type has been imported from the OrcaWave results file, these data items typically <i>are</i> explicit.</li>
+            <li value="4">Discretisation error (caused by finite panel size in a mesh and, if present, gaps between panels) affects certain aspects of the consistency. The simplest example is that the $3{\times}3$ stiffness matrix $\mat{K}$ is <i>symmetric</i> in theory, and this symmetry is enforced in the vessel type data. However, even a small amount of discretisation error means that integrating pressure gives a load that corresponds to a slightly asymmetric $\mat{K}$. Using a finer mesh will reduce discretisation error and reduce this effect.</li>
+        </ul>
+        <h3>Wave load</h3>
+        <p>The vessel <a href="Vesseltheory,RAOsandphases.htm#VesselTypeWaveLoadRAOs">wave load</a> can be reconstructed by summing the forces arising from the diffraction panel pressure $p_D(t)$. The following points are relevant to this summation:</p>
+        <ul>
+            <li value="1">Vessel wave load is first order in wave amplitude. Equation (\ref{eq:p_D}) shows that $p_D(t)$ is also first order, so it should be multiplied by an expression for the normal vector that includes terms at zeroth order only.</li>
+            <li value="2">Vessel wave load uses <a href="Vesselmodellingoverview.htm#IncludedEffectsMotionDependence">either</a> the low frequency primary motion or the whole of the primary motion, depending on the choice of vessel <a href="Vesseldata,Calculationdata.htm#VesselCalculationMode">calculation mode</a>.</li>
+            <li value="3">Integrated panel pressure agrees very closely (i.e. at double precision) with wave load calculated from <i>diffraction</i> load RAOs. In contrast, differences are expected (at the level of discretisation error) with wave load calculated from <i>Haskind</i> load RAOs because of their different <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,LoadRAOs.htm" target="_blank">underlying theory.</a></li>
+        </ul>
+        <h3>Added mass and damping load</h3>
+        <p>The vessel <a href="Vesseltheory,Impulseresponseandconvolution.htm">added mass and damping load</a> can be reconstructed by summing the forces arising from the radiation panel pressure $p_R(t)$. The following points are relevant to this summation:</p>
+        <ul>
+            <li value="1">Vessel added mass and damping load is first order in wave amplitude. Equation (\ref{eq:p_R:simple}) shows that $p_R(t)$ is also first order, so it should be multiplied by an expression for the normal vector that includes terms at zeroth order only.</li>
+            <li value="2">Vessel added mass and damping load <a href="Vesselmodellingoverview.htm#IncludedEffectsMotionDependence">uses</a> the whole of the primary motion.</li>
+            <li value="3">Discretisation error affects the consistency, in the same way as described for hydrostatic stiffness load. Added mass and damping matrices are <i>symmetric</i> in theory, and this symmetry is enforced in the vessel type data. However, even a small amount of discretisation error means that integrating pressure gives a load that corresponds to slightly asymmetric matrices. In fact, this asymmetry can be observed in OrcaWave in the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,Addedmassanddamping.htm#" target="_blank">added mass and damping results</a>. Using a finer mesh will reduce discretisation error and reduce this effect.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

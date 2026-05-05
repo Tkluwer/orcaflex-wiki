@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Dynamic analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Dynamic analysis: Quasi-dynamic analysis</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Dynamic analysis: Quasi-dynamic analysis</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For many applications, such as modelling mooring lines attached to a vessel, the accuracy of the full <a href="Linetheory,Overview.htm">finite element representation of the line</a>, whereby it is discretised into individual nodes that each carry degrees of freedom, is not required. Often, the interest lies only in the vessel and the finer details of the forces acting within the mooring lines are irrelevant: all that matters is to obtain a realistic approximation of the forces applied by the mooring lines to the vessel.</p>
+        <p>This form of analysis is known generally as <i>quasi-dynamic analysis</i>. It is a long-established method for mooring analysis, and is described, for instance, in <a href="Referencesandlinks.htm#BVNR493">Bureau Veritas NR 493</a>. The method is implemented by a number of codes, including <a href="https://marine-offshore.bureauveritas.com/ariane-software-advanced-mooring-software" target="_blank">ARIANE</a> and <a href="https://www.dnvgl.com/services/mooring-system-and-individual-mooring-line-analysis-mimosa-2313" target="_blank">MIMOSA</a>.</p>
+        <p>For a typical quasi-dynamic analysis the only calculated degrees of freedom in the system are those of the vessel. It is this reduction in the amount of calculation which leads to the significant reductions in analysis time which can be obtained from quasi-dynamic analysis compared to a full finite element solution. In addition to the obvious simplification, it is often possible to use the <a href="Dynamicanalysis,Timedomainsolution.htm#Explicit">explicit time domain solver</a> with a relatively large <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">time step</a>, while still retaining sufficient accuracy, for such models, leading to further performance gains.</p>
+        <p>To carry out quasi-dynamic analysis in OrcaFlex, you make use of the <a href="Lines,Analyticcatenary.htm">analytic catenary representation</a> for lines to avoid the full finite element calculation. The mooring line loads are calculated from classical <a href="Linetheory,Analyticcatenary.htm">analytic catenary equations</a>. Clearly, some simplification is required in order for us to be able to solve for the lines without invoking the full finite element method, and that simplification is that the analytic catenary does not account for inertia or bend stiffness. For mooring lines, this may be a reasonable approximation. Also, analytic catenary lines do not allow for any damping: if this is <i>not</i> a reasonable assumption, an additional source of damping can be introduced through <a href="Vesseltypes,Otherdamping.htm">vessel other damping</a> data.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

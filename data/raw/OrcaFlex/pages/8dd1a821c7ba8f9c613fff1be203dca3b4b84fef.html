@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Dynamic analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Dynamic analysis: Time history synthesis</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Dynamic analysis: Time history synthesis</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The results of a <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain analysis</a> are necessarily statistical in nature: the statistics are those of the result over all possible realisations, and any <i>quantitative</i> judgements of the model should be based on these statistics. An understanding of the underlying system, and the ability to make <i>qualitative</i> judgements, is, however, often more naturally gained by viewing the results in the time domain; time history synthesis is a way of doing so.</p>
+        <p>Time history synthesis is the process of generating a single, deterministic time domain realisation from the stochastic processes arising from the frequency domain solution. OrcaFlex does this internally, enabling you to see time domain <a href="Replays.htm">replays</a>, <a href="Results,TimehistoryandXYgraphs.htm">time histories</a> and <a href="Results,Rangegraphs.htm">envelope range graphs</a> from frequency domain results.</p>
+        <p>Replays and time history reporting of frequency domain results are much the same as for time domain results. In the absence of a time step and simulation start and finish times, however, the period over which they are defined needs to be specified. For a replay, the start time, finish time, and the sample interval are all defined by the <a href="Replayparameters.htm">replay parameters</a>. For time histories and envelope range graphs, the start time and finish time are given on the <a href="Results,Producingresults.htm">results form</a> and the sample interval is given on the <a href="Generaldata,Results.htm#SampleIntervalForTimeHistorySynthesis">results page of the general data form</a>.</p>
+        <p>When synthesising a replay, contact drawing is intentionally based on the static state model. Contact is drawn in this way because this is the model state in which the system is <a href="Dynamicanalysis,Frequencydomainsolution.htm#Linearisation">linearised</a> for frequency domain solution.</p>
+        <h2>Realisation data</h2>
+        <p>We classify certain input data as being realisation data, that is data which affects the synthesised realisation of time histories, but does not have any impact on the frequency domain solution. The following data are considered to be realisation data:</p>
+        <ul>
+            <li value="1"><a href="Environment,Dataforrandomwaves.htm#WaveDataSeed">User specified seeds</a>, <a href="Environment,Dataforrandomwaves.htm#WaveDataSeed">wave seed</a>, <a href="Environment,Wavedata.htm#WaveTrainOrigin">wave origin</a>, <a href="Environment,Wavedata.htm#WaveTrainTimeOrigin">wave time origin</a>, <a href="Environment,Dataforuserspecifiedwavecomponents.htm">user specified wave component phase</a>.</li>
+            <li value="2"><a href="Environment,Winddata.htm#WindSeed">Wind seed</a> and <a href="Environment,Winddata.htm#WindTimeOrigin">wind time origin</a>.</li>
+            <li value="3"><a href="Generaldata,Results.htm#WaveDriftLoadComponentSeed">Wave drift load component seed.</a>
+            </li>
+        </ul>
+        <p>In a frequency domain dynamic analysis, because realisation data only affects the synthesised realisation of time histories, these data can be modified after the dynamic analysis is complete.</p>
+        <h2>Synthesis method</h2>
+        <p>Broadly speaking, to synthesise a time history of a particular result, the harmonic components of the <a href="Dynamicanalysis,Frequencydomainsolution.htm#ResultsProcess">result process</a> (which define the dynamic part of the result) are each assigned a random phase and superimposed on the static part.</p>
+        <p>For a process associated with <i>first order</i> wave loading, i.e. following a solve at <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">wave frequency</a>, the user-defined <a href="Environment,Dataforrandomwaves.htm#WaveDataSeed">wave seed</a> is used to <a href="Wavetheory.htm#SpectrumDiscretisationTheory">assign random phases</a> consistently with time domain analysis. This means that for a system which is well approximated as linear, undergoing only wave frequency loading, a realisation synthesised from the frequency domain solution will show strong correlation with the corresponding time domain simulation. Similarly, realisations synthesised from processes associated with wind velocity, i.e. following a <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency</a> solve with <i>only</i> wind loading present, will also show strong correlation – in this case, the user-defined <a href="Environment,Winddata.htm#WindSeed">wind seed</a> is used to assign random phases in a manner consistent with time domain analysis.</p>
+        <p>The <a href="Vesseltheory,Frequencydomain.htm#FrequencyDomainWaveDriftLoad">wave drift load process</a> is <i>not</i>, however, correlated with the wave elevation process in the frequency domain treatment. To synthesise a realisation from processes mapped from the wave drift load process, i.e. following a low frequency solve with a vessel that <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">includes wave drift load</a>, the user-defined <a href="Generaldata,Results.htm#WaveDriftLoadComponentSeed">wave drift load component seed</a> is used to assign random phase. In time domain analysis there is no requirement for such a seed because the wave drift load is entirely deterministic and can be calculated directly at each time step, from the wave components, through a nonlinear relationship. This means that realisations synthesised from such processes will not be correlated with time domain simulation: it is not possible to tie them to a common time origin.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Always remember that time domain synthesis of a single, finite length realisation from a frequency domain process is aimed at enabling you to make <i>qualitative</i> judgments. <i>Quantitative</i> results should only ever be drawn directly from the frequency domain process which completely describes the statistics of the linear solution.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>In a replay synthesised from a frequency domain solution, it can appear as if a parent and child, connected at an offset, are not in a rigid body system. This is because the motion of each object's frame is defined by its linear response process but the motion of a point on an object, undergoing finite rotation, is nonlinear. The vertices used for an object's drawing are determined in a fully nonlinear fashion, from the linear motion of the object's frame, and so the drawing of the object will not deform as the object rotates.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

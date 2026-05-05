@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Automation: Batch processing</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Automation: Batch processing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Simulations, <a href="Batchscript,Introduction.htm">script files</a>, post-processing spreadsheets and <a href="Fatigueanalysis,Introduction.htm">fatigue analyses</a> can all be run in unattended mode, by using the <a href="Calculationmenu.htm#MenuCalculationBatchProcessing">Calculation | Batch processing</a> menu item. This command opens a form that allows you to set up a list of jobs that are to be run. The list can include any number and mixture of the following types of job:</p>
+        <ul>
+            <li value="1">Static analysis of pre-prepared OrcaFlex <a href="Datafiles.htm">data files</a> (<code>.dat</code> or <code>.yml</code>). OrcaFlex opens the data file, performs the static analysis and then saves the results in a <a href="Simulationfiles.htm">simulation file</a> with the same name as the data file, but with a <code>.sim</code> extension.</li>
+            <li value="2">Dynamic analysis of pre-prepared OrcaFlex <a href="Datafiles.htm">data files</a> (<code>.dat</code> or <code>.yml</code>). OrcaFlex opens the data file, performs the static analysis, runs the dynamic simulation and then saves the results in a <a href="Simulationfiles.htm">simulation file</a> with the same name as the data file, but with a <code>.sim</code> extension.</li>
+            <li value="3">Partially-run OrcaFlex <a href="Simulationfiles.htm">simulation files</a> (<code>.sim</code>). OrcaFlex opens the simulation file, finishes the dynamic simulation and then saves the completed simulation, overwriting the original file.</li>
+            <li value="4"><a href="Batchscript,Introduction.htm">Batch script files</a> (<code>.txt</code>). These are text files which contain OrcaFlex script commands. OrcaFlex opens the script file and obeys the commands in turn. The most common use of script files is to perform a series of systematic variations on a base data file.</li>
+            <li value="5"><a href="Fatigueanalysis,Introduction.htm">Fatigue analysis files</a> (<code>.ftg</code> or <code>.yml</code>). OrcaFlex performs the fatigue analysis and saves the results to a binary <code>.ftg</code> file. In addition the results tables are saved to an <code>.xlsx</code> spreadsheet.</li>
+            <li value="6"><a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheets</a> (<code>.xls</code> or <code>.xlsx</code>). OrcaFlex will process all <a href="Post-processing,OrcaFlexspreadsheet.htm#ResultsSpreadsheetInstructionsTable">post-processing sheets</a> in the Excel workbook. Note that if the spreadsheet option <b>contains dependencies</b> is checked then the workbook will be processes as a single job using a single thread. If it is not checked, then each instructions sheet will be broken down into multiple load cases which are individually added to the batch and may be processed simultaneously.</li>
+            <li value="7">Python scripts, with <code>.py</code> extension. These files are processed by an external Python process, so you may need to modify the <code>PATH</code> environment variable in order for the Python executable to be found.</li>
+            <li value="8">Batch command scripts, with <code>.bat</code> or <code>.cmd</code> extension. These files are processed in an external process by the system command interpreter, usually this is <code>cmd.exe</code>.</li>
+            <li value="9">Text files, with <code>.lst</code> extension, containing a list of files to be added. The text file must comprise one file name per line. If the file names use <a href="Relativepaths.htm">relative paths</a>, then they are taken to be relative to the directory containing the <code>.lst</code> file.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If you wish to use Excel while OrcaFlex is processing spreadsheets within a batch you must open Excel directly, and then open the file you wish to work on. <b>Do not</b> double-click on an Excel file to open it while OrcaFlex is processing spreadsheets from a batch. If you do, Windows will try to use the copy of Excel already in use by OrcaFlex, resulting in unpredictable failures.</td>
+            </tr>
+        </table>
+        <p>OrcaFlex can <a href="Preferences.htm#PreferencesMiscellaneous">auto-save</a> partially-completed dynamic simulations at regular intervals during the batch job. This is useful if your computer is prone to failure (for example because of overnight power failures) since the part-run simulation file can be loaded and continued, rather than having to re-run the whole simulation from scratch.</p>
+        <h2><a name="BatchMultiThreading"></a>Multithreading</h2>
+        <p>The batch processing functionality can make use of multiple processor cores. So, for example, if you have a quad-core machine then 4 simulation files can be run concurrently.</p>
+        <p>Since some batch tasks might depend on the output of other tasks, OrcaFlex processes tasks in a specific order:</p>
+        <ul>
+            <li value="1">The batch script files are all processed first. It is common to write scripts which output data files, so OrcaFlex completes all batch scripts before processing the data files.</li>
+            <li value="2">Any data and simulation files are processed next.</li>
+            <li value="3">Fatigue files are processed next. These use simulation files as input, so should not be started until all data and simulation files have been processed.</li>
+            <li value="4">OrcaFlex spreadsheet files or load cases are processed next. Again, these cannot be started until all data and simulation files have been processed.</li>
+            <li value="5">Finally, any Python or batch command scripts are processed. These jobs are processed last of all because they are typically to collate the output from other types of job.</li>
+        </ul>
+        <p>The commands in batch script files are processed sequentially, in the order in which they appear in the job list. Consequently any simulations that are initiated with a <a href="Batchscript,Scriptcommands.htm#BatchScriptRunCommand">RunDynamics</a> command cannot be performed in parallel. We recommend, therefore, that you use the <a href="Batchscript,Scriptcommands.htm#BatchScriptSaveDataCommand">SaveData</a> command rather than the <a href="Batchscript,Scriptcommands.htm#BatchScriptRunCommand">RunDynamics</a> command when creating batch scripts. Such a script would create a number of OrcaFlex data files which you could then process in the batch form using all available processor cores.</p>
+        <p>Python or batch command scripts are also executed sequentially, in the order in which they appear in the job list.</p>
+        <p>OrcaFlex creates a single dedicated thread for saving the simulation files processed in the batch form. With a high thread count and large simulation files this may not be sufficient to clear the save queue, resulting in the CPU utilisation reducing significantly during the batch run. You can specify additional save threads by adding the following setting to the registry:</p>
+        <div class="indent">Key: <code>HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Orcina\OrcaFlex</code><br />Name: <code>Batch Save Thread Count Preference</code><br />Type: <code>REG_DWORD</code><br />Data: A value between 1 and the core count of the computer.
+        </div>
+        <p>Limiting the number of dedicated save threads avoids flooding the disk or network with data being saved, and frees the remaining OrcaFlex threads to process the rest of the batch. Be cautious with the value of this setting: for most situations a single save thread is sufficient.</p>
+        <h2>Batch form user interface</h2>
+        <h3><a name="BatchProcessingAdd"></a>Add files</h3>
+        <p>Launches a file browser that allows you to add jobs to the list. The file browser includes an <i>include restart parents</i> option; if you add a <a href="Restartanalyses.htm">restart analysis</a>, then checking this option will result in all preceding <a href="Variationmodels.htm#VariationModelsParentModels">parent</a> analyses also being added to the list of jobs, all the way back to the <a href="Restartanalyses.htm">ultimate parent</a>.</p>
+        <p>Files can also be added by drag and drop. That is, if you are browsing your file system you can highlight files and drag them onto the jobs list. Files can be added whilst a batch is running.</p>
+        <h3><a name="BatchProcessingRemove"></a>Remove files</h3>
+        <p>Removes any files highlighted in the jobs list.</p>
+        <h3><a name="BatchProcessingCheck"></a>Check files</h3>
+        <p>OrcaFlex opens each file in the jobs list, checks that they contain valid OrcaFlex data or script commands and reports any errors. When checking <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a> or <a href="Fatigueanalysis,Introduction.htm">fatigue files</a> it simply confirms the file exists.</p>
+        <h3><a name="BatchProcessingRun"></a>Run batch</h3>
+        <p>Processes the list of jobs. If a job fails then it is abandoned, but other jobs are still attempted. Any errors are reported once all jobs have been processed.</p>
+        <h3><a name="BatchPause"></a>Pause batch</h3>
+        <p>Pauses the currently running batch jobs. This can be useful if you temporarily want another process on your machine to have the processor resource that OrcaFlex is using.</p>
+        <h3><a name="BatchProcessingStop"></a>Stop batch</h3>
+        <p>Terminate processing of batch jobs.</p>
+        <h3><a name="BatchProcessingShowWarnings"></a>Show warnings</h3>
+        <p>Displays a window allowing you to review all warnings generated by OrcaFlex during a calculation. These warnings are suppressed when you are operating in batch mode; this button allows you to review them once the simulation has completed.</p>
+        <h3><a name="BatchProcessingSkipDynamics"></a>Skip dynamics</h3>
+        <p>If checked, dynamics will not be performed for OrcaFlex <a href="Datafiles.htm">data files</a> (<code>.dat</code> or <code>.yml</code>), even if <a href="Generaldata,Analysis.htm#AnalysisDynamicsEnabled">dynamics is enabled</a> for the model.</p>
+        <h3><a name="BatchProcessingCloseProgramWhenBatchCompletes"></a>Close program when batch completes</h3>
+        <p>If checked then OrcaFlex will close once the processing of jobs completes. This feature is intended principally for users with networked licences. It allows you to release your claim on an OrcaFlex licence as soon as the batch of jobs is complete.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

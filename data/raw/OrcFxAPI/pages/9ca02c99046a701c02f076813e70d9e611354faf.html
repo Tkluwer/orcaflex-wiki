@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreateModel2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreateModel2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_CreateModel2</code> creates an OrcaFlex model.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreateModel2(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpModelHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TCreateModelParams.htm">TCreateModelParams</a> *lpCreateModelParams,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>lpModelHandle (OUT)</h3>
+        <p>Points to a variable in which to store the handle of the newly created model.</p>
+        <h3>lpCreateModelParams (IN)</h3>
+        <p>Points to a structure containing parameters which determine how the model is created. If you do not wish to specify these parameters then pass <code>NULL</code> and default values will be used. Passing <code>NULL</code> is equivalent to calling <code><a href="C_CreateModel.htm">C_CreateModel</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>When you have finished using a model you must destroy it by calling <code><a href="C_DestroyModel.htm">C_DestroyModel</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code>, <code><a href="C_CreateModel.htm">C_CreateModel</a></code>, <code><a href="C_DestroyModel.htm">C_DestroyModel</a></code>, <code><a href="C_DisableModule.htm">C_DisableModule</a></code>, <code><a href="C_EnumerateObjects.htm">C_EnumerateObjects</a></code>, <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>, <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>, <code><a href="C_LoadData.htm">C_LoadData</a></code>, <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code>, <code><a href="C_ObjectCalled.htm">C_ObjectCalled</a></code>, <code><a href="C_SetProgressHandler.htm">C_SetProgressHandler</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

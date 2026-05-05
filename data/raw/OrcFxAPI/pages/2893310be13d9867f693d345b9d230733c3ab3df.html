@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetTimeHistory2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetTimeHistory2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetTimeHistory2</code> to extract time history results. To find the corresponding simulation times, call <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetTimeHistory2(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectExtra2.htm">TObjectExtra2</a> *lpObjectExtra,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TPeriod.htm">TPeriod</a> *lpPeriod,</p>
+                <p><b>int</b> VarID,</p>
+                <p><b>double</b> *lpValues,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3><a name="C_GetTimeHistory2_ObjectHandle"></a>ObjectHandle (IN)</h3>
+        <p>The handle of the object for which you want time history results.</p>
+        <h3><a name="C_GetTimeHistory2_ObjectExtra"></a>lpObjectExtra (IN)</h3>
+        <p>Points to a <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> variable which specifies additional information, e.g. where on the object results are required. Can be <code>NULL</code> if no additional information is needed.</p>
+        <h3><a name="C_GetTimeHistory2_lpPeriod"></a>lpPeriod (IN)</h3>
+        <p>Points to a <code><a href="TPeriod.htm">TPeriod</a></code> variable which specifies the period of the simulation over which results are to be extracted. If the <code>PeriodNum</code> member of <code>lpPeriod</code> is set to <code>pnStaticState</code> then this function call is identical to <code><a href="C_GetStaticResult2.htm">C_GetStaticResult2</a></code>.</p>
+        <h3><a name="C_GetTimeHistory2_VarID"></a>VarID (IN)</h3>
+        <p>Specifies the OrcaFlex variable for which the time history results are requested. Call <code><a href="C_GetVarID.htm">C_GetVarID</a></code> to obtain a <code>VarID</code> from a variable name.</p>
+        <h3><a name="C_GetTimeHistory2_lpValues"></a>lpValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $N$, where $N$ is the number of samples for this period, obtained by calling <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>. The function populates the array with the N sample values.</p>
+        <h3><a name="C_GetTimeHistory2_lpStatus"></a>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetTimeHistory2W</code> and the ANSI function name is <code>C_GetTimeHistory2A</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>, <code><a href="TPeriod.htm">TPeriod</a></code>, <code><a href="C_GetMultipleTimeHistories.htm">C_GetMultipleTimeHistories</a></code>, <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>, <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>, <code><a href="C_GetStaticResult2.htm">C_GetStaticResult2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

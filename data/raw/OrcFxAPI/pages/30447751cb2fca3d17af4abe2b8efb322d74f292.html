@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TWaveScatterAutomationSpecification</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TWaveScatterAutomationSpecification</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TWaveScatterAutomationSpecification</code> structure is used to specify wave scatter automation file names when calling <code><a href="C_SaveWaveScatterAutomationFiles.htm">C_SaveWaveScatterAutomationFiles</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p>LPCTSTR BatchScriptFileName;</p>
+                <p>LPCTSTR TextDataFilePath;</p>
+                <p>LPCTSTR FatigueAnalysisFileName;</p>
+                <p>LPCTSTR FatigueLoadCaseSimulationPath;</p>
+            </div>
+            <p>} TWaveScatterAutomationSpecification;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TWaveScatterAutomationSpecification)</code> before calling a function with a <code>TWaveScatterAutomationSpecification</code> parameter.</p>
+        <h3>BatchScriptFileName</h3>
+        <p>The file name of the batch script automation file. If this value is <code>NULL</code> or <code>""</code> then no batch script file is written.</p>
+        <h3>TextDataFilePath</h3>
+        <p>The directory where text data files are written. If this value is <code>NULL</code> or <code>""</code> then no text data files are written.</p>
+        <h3>FatigueAnalysisFileName</h3>
+        <p>The file name of the fatigue analysis file. If this value is <code>NULL</code> or <code>""</code> then no fatigue analysis file is written.</p>
+        <h3>FatigueLoadCaseSimulationPath</h3>
+        <p>The path to the load case simulation files. This value is used to form relative paths when generating the fatigue analysis data.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> structure name is <code>TWaveScatterAutomationSpecificationW</code> and the ANSI structure name is <code>TWaveScatterAutomationSpecificationA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_SaveWaveScatterAutomationFiles.htm">C_SaveWaveScatterAutomationFiles</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

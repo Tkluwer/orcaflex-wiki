@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Time domain models|Wake oscillator models">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Wake oscillator models</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Wake oscillator models</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex includes two wake oscillator models: the <a href="Milanwakeoscillatormodel.htm">Milan model</a> and the <a href="IwanandBlevinswakeoscillatormodel.htm">Iwan and Blevins model</a>. These are two of many different wake oscillator models that have been proposed by many different authors. We selected these two models after reviewing the literature and testing a number of different models.</p>
+        <p>We found that there are errors in some of the published models and that many of the wake oscillator models contain disguised references to frequency domain concepts. This makes them difficult to implement in a true time domain analysis, unless additional assumptions are made.</p>
+        <h2>What is a wake oscillator model?</h2>
+        <p>A typical wake oscillator model is a heuristic model that uses a single degree of freedom, Q say, to represent the wake behind a rigid cylinder. It models the oscillation of the wake by Q being a function of time that obeys a differential equation that we will call the <a href="#VIVWakeEquationOfMotion">wake equation of motion</a>.</p>
+        <p>The oscillation of the wake generates a lift force, i.e. a force that is normal to the cylinder axis and normal to the flow direction. The model gives the lift force magnitude as a function of Q, and this force is applied to the cylinder and so affects the motion of the cylinder. In return, the wake equation of motion involves terms that depend on the motion of the cylinder. This couples the wake equation of motion to the cylinder equation of motion, so together the two form a coupled nonlinear system.</p>
+        <h3><a name="VIVWakeEquationOfMotion"></a>Wake equation of motion</h3>
+        <p>The wake equation of motion is typically a nearly linear, second order, ordinary differential equation. It is not usually derived from physical laws, but is chosen to be one whose qualitative characteristics are known to be similar to VIV. For example there are differential equations that are known to have solutions that are oscillatory, self-generating and self-limiting.</p>
+        <p>The wake equation of motion involves parameters whose values are calibrated to match empirical results. This sort of modelling ethos is commonly known as an inverse method, by which one attempts to reproduce empirical data without recourse to the fundamental physics of the system. Rather, one simply writes down a system of equations that have the right sort of characteristics and then adjusts parameters in the equations to tune them to best match the empirical data.</p>
+        <p>Almost universally, wake oscillator models only give the lift force and say nothing about the effect of VIV on the drag force. The main aim behind the wake oscillator paradigm is to model the oscillating lift force.</p>
+        <h3>Using a wake oscillator model</h3>
+        <p>Wake oscillator models are time domain models, so can only be used in an OrcaFlex <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain dynamic analysis</a>. To apply a wake oscillator model to a line, select the model for that line's <a href="VIVanalysis.htm#DynamicsVIVType">dynamics VIV</a>.</p>
+        <p>When the simulation is run OrcaFlex creates and attaches a wake oscillator, of the selected model, to each node in the line. Each such oscillator then obeys the equations of the selected model. There is no linkage between the wake oscillators except through the structure. It is therefore effectively being assumed that the interaction between VIV at different levels occurs predominantly through the structure, not through the fluid.</p>
+        <h3>Lift direction</h3>
+        <p>The wake oscillator models have only a single degree of freedom: they only consider the <a href="Timedomainmodels.htm#VIVDirections">transverse direction</a>. Note that the transverse direction can change during the simulation, either because the line orientation changes or through wave motion changing the fluid velocity direction. When this happens the wake oscillator model is effectively being rotated; we make the assumption that this rotation does not significantly affect the wake.</p>
+        <h3>Node steady motion included</h3>
+        <p>The wake oscillator models require the flow velocity as input. In OrcaFlex this is taken to be the fluid velocity minus the <a href="Timedomainmodels.htm#VIVFilterPeriod">filtered</a> node velocity. This allows non-VIV motion, e.g. in a towed case, to contribute to VIV, providing its period is significantly longer than the <a href="Timedomainmodels.htm#VIVFilterPeriod">filter period</a>. The filtering is necessary to prevent the VIV motion itself feeding back into the input to the wake oscillator.</p>
+        <h3>Current and wave motion are both included</h3>
+        <p>The input flow velocity includes the fluid velocity due to both current and any waves specified. The models can therefore in principle be used to model the effect of waves on VIV. However please note that the models were developed and calibrated for steady state conditions, so unsteady flow is outside their intended area of application.</p>
+        <h3>Inline drag amplification</h3>
+        <p>The effect of <a href="Timedomainmodels.htm#InlineDragAmplificationFactor">inline drag amplification</a> can be modelled by means of a table relating amplification factor to transverse A/D.</p>
+        <h2><a name="DataCommonToWakeOscillatorModels"></a>Data common to wake oscillator models</h2>
+        <h3><a name="IwanBlevinsModelParameters"></a><a name="MilanModelParameters"></a><a name="IwanBlevinsUserDefinedParameters"></a><a name="MilanUserDefinedParameters"></a><a name="WakeOscillatorInitialValue"></a><a name="WakeOscillatorStrouhalNumber"></a>Model parameters</h3>
+        <p>Both the <a href="Milanwakeoscillatormodel.htm">Milan</a> and the <a href="IwanandBlevinswakeoscillatormodel.htm">Iwan and Blevins</a> models have various parameters that determine their properties. You can choose to use either the <b>default</b> set of values for these parameters or your own <b>specified</b> values.</p>
+        <p>Except for the <a href="#WakeInitialValue">initial value</a> parameter, the default values are those given in the original <a href="Referencesandlinks.htm#Falco1999">Milan</a> and <a href="Referencesandlinks.htm#IwanBlevins1974">Iwan and Blevins</a> papers. If you choose to specify the parameters, then you have complete control over their values.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The specified parameters option has been provided principally to allow calibration of the model against other experimental results. If you are not doing this then we strongly recommend that you use the defaults.</td>
+            </tr>
+        </table>
+        <p>The following two model parameters are common to both wake oscillator models.</p>
+        <ul>
+            <li value="1"><b>Strouhal number</b> interacts with the other model parameters, and you should be aware that the other default published values are intended to be used with the default Strouhal number 0.2. Adjusting the Strouhal number is therefore not recommended unless you are calibrating the model parameters against known results.</li>
+            <li value="2"><a name="WakeInitialValue"></a><b>Initial value</b> is the initial magnitude of the wake degree of freedom used by the models. The wake oscillation can take a long time to build up if it is started from zero; giving it a small non-zero initial value helps to start up the wake oscillation at the start of the simulation. The sign of the initial value is chosen randomly for each node in the line, to avoid having all the nodes on a line starting in the same direction.</li>
+        </ul>
+        <h2>How well do wake oscillators model VIV?</h2>
+        <p>Any wake oscillator model is very heavily tied to the data set used to calibrate it. One must ensure that the relevant fluid dynamical and structural dimensionless parameters (for example, the <a href="Environment,Seadata.htm#ReynoldsNumberCalculation">Reynolds number</a>) of the experimental set-up used to generate the data are sufficiently similar to that of the situation that one wants to model. Otherwise, one is relying on luck to provide the right answer. For example, to model the VIV of telephone wires in air, the data set should be obtained from a wire vibrating in a wind tunnel. The experimental data are usually obtained from a system with a constant fluid in-flow speed, so one cannot expect the model to be applicable for currents that vary over the same time scale as that due to VIV. If the current variation is sufficiently slow then the model should be valid.</p>
+        <p>In general, the authors of wake oscillators make no attempt to model the start-up of VIV. This is due to the nature of the devised mathematical model. The modelling method used exploits the fact that the solution phase space of the system contains limit cycles that correspond to stationary VIV. The parameters are set so that the limit cycles have the right radius and that the system state tracks around them with the right frequency. To find the non-stationary dynamical behaviour of the system far away from such critical regions in the phase space is extremely difficult without simply integrating the equations of motion.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

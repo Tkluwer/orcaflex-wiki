@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetUnitsConversionFactor</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetUnitsConversionFactor</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_GetUnitsConversionFactor</code> calculates the scaling factor required to convert between a value in the model unit system and the SI unit system.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetUnitsConversionFactor(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p>LPCTSTR lpUnits,</p>
+                <p><b>double</b> *lpConversionFactor,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of an object. The conversion factor is calculated using the units of the model that owns this object.</p>
+        <h3>lpUnits (IN)</h3>
+        <p>A string which defines the units of the value to be converted. The string is made up of zero or more fundamental components, separated by <code>"."</code> or <code>"/"</code>. The fundamental components are of the form <code>"&lt;base_unit&gt;^N"</code>, where <code>&lt;base_unit&gt;</code> denotes the physical quantity, e.g. length, mass, etc., and $N$ is the exponent. If the exponent is omitted, then its value is taken to be 1.</p>
+        <p>The possible values for the base unit are:</p>
+        <ul>
+            <li value="1"><code>"LL"</code>: length</li>
+            <li value="2"><code>"MM"</code>: mass</li>
+            <li value="3"><code>"TT"</code>: time</li>
+            <li value="4"><code>"FF"</code>: force</li>
+            <li value="5"><code>"$S"</code>: stress or pressure</li>
+            <li value="6"><code>"$E"</code>: energy</li>
+            <li value="7"><code>"$P"</code>: power</li>
+        </ul>
+        <p>The following examples demonstrate how to specify some commonly used units:</p>
+        <ul>
+            <li value="1"><code>"LL^2"</code>: area</li>
+            <li value="2"><code>"FF.LL"</code>: moment</li>
+            <li value="3"><code>"LL.TT^-1"</code>: velocity</li>
+            <li value="4"><code>"MM/LL^3"</code>: density</li>
+            <li value="5"><code>"FF/LL^2"</code>: stress or pressure, equivalent to <code>"$S"</code></li>
+        </ul>
+        <h3>lpConversionFactor (OUT)</h3>
+        <p>Points to a variable in which the conversion factor is returned. Multiply by this conversion factor to convert a value from SI units into model units. Divide by this conversion factor to convert a value from model units into SI units.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetUnitsConversionFactorW</code> and the ANSI function name is <code>C_GetUnitsConversionFactorA</code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

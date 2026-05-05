@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Drawing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_DrawModel3DViewToBitmapCanvas</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_DrawModel3DViewToBitmapCanvas</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_DrawModel3DViewToBitmapCanvas</code> to add a snapshot image to an existing bitmap canvas.</p>
+        <div class="codesection">
+            <p><b>void</b> C_DrawModel3DViewToBitmapCanvas(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> CanvasHandle,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TViewParameters.htm">TViewParameters</a> *lpViewParameters,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>CanvasHandle (IN)</h3>
+        <p>The canvas handle obtained by calling <code><a href="C_CreateBitmapCanvas.htm">C_CreateBitmapCanvas</a></code> or <code><a href="C_CreateBitmapCanvasClone.htm">C_CreateBitmapCanvasClone</a></code>.</p>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model that defines the snapshot image.</p>
+        <h3>lpViewParameters (IN)</h3>
+        <p>Points to a structure containing the view parameters.</p>
+        <p>Before calling <code>C_DrawModel3DViewToBitmapCanvas</code>, set the <code>Size</code> member of the <code><a href="TViewParameters.htm">TViewParameters</a></code> data structure to <code>sizeof(TViewParameters)</code>.</p>
+        <p>If this parameter is passed as <code>NULL</code> then default view parameters are used. These default parameters are the same as those returned by <code><a href="C_GetDefaultViewParameters.htm">C_GetDefaultViewParameters</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>To draw a snapshot at a specific time in a simulation, call <code><a href="C_SetSimulationDrawTime.htm">C_SetSimulationDrawTime</a></code> before calling <code>C_DrawModel3DViewToBitmapCanvas</code>.</p>
+        <p>The <code>Width</code> and <code>Height</code> members of <code>lpViewParameters</code> are ignored because the bitmap size is specified in the call to <code><a href="C_CreateBitmapCanvas.htm">C_CreateBitmapCanvas</a></code>.</p>
+        <p>The <code>FileFormat</code> and <code>JpegCompressionQuality</code> members of <code>lpViewParameters</code> are ignored because they are specified in the <code><a href="TBitmapCanvasSaveFormat.htm">TBitmapCanvasSaveFormat</a></code> structure that is passed to <code><a href="C_SaveBitmapCanvas.htm">C_SaveBitmapCanvas</a></code> or <code><a href="C_SaveBitmapCanvasMem.htm">C_SaveBitmapCanvasMem</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateBitmapCanvas.htm">C_CreateBitmapCanvas</a></code>, <code><a href="C_CreateBitmapCanvasClone.htm">C_CreateBitmapCanvasClone</a></code>, <code><a href="C_SaveBitmapCanvas.htm">C_SaveBitmapCanvas</a></code>, <code><a href="C_SaveBitmapCanvasMem.htm">C_SaveBitmapCanvasMem</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Graphs">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Graphs</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Graphs</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>When you request <a href="Results,Producingresults.htm">results</a> in graphical form, they are presented in graph windows. You can open several simultaneous graph windows, showing different results, and tile them on the screen together with 3D views and text results windows. To adjust a graph's properties (range of axes, colours, etc.) see the help topic on <a href="Modifyinggraphs.htm">modifying graphs</a>.</p>
+        <p>Graphs have a popup menu that provides the following facilities:</p>
+        <ul>
+            <li value="1"><a href="Graphmenu.htm#GraphUseDefaultRanges"><b>use default ranges</b></a>
+            </li>
+            <li value="2"><b>copy</b> copies the graph to the clipboard, from where you can paste it into other applications</li>
+            <li value="3"><a href="Graphmenu.htm#GraphValues"><b>values</b></a>
+            </li>
+            <li value="4"><a href="Results,TimehistoryandXYgraphs.htm#GraphSpectralDensity"><b>spectral density</b></a> (for time history graphs)</li>
+            <li value="5"><a href="Results,TimehistoryandXYgraphs.htm#GraphEmpiricalDistribution"><b>empirical cumulative distribution</b></a> (for time history graphs)</li>
+            <li value="6"><a href="Results,TimehistoryandXYgraphs.htm#GraphRainflowHalfCycleEmpiricalCumulativeDistribution"><b>rainflow half-cycle empirical cumulative distribution</b></a> (for time history graphs)</li>
+            <li value="7"><a href="Results,TimehistoryandXYgraphs.htm#GraphRainflowAssociatedMean"><b>rainflow associated mean</b></a> (for time history graphs)</li>
+            <li value="8"><a href="Results,Extremevaluestatisticsresults.htm"><b>extreme value statistics</b></a> (for time history graphs)</li>
+            <li value="9"><b>export</b> enables you to export the graph to a metafile or bitmap file</li>
+            <li value="10"><b>print</b> facilities</li>
+            <li value="11"><a href="Graphmenu.htm#GraphProperties"><b>properties</b></a>.</li>
+        </ul>
+        <p>Graphs of simulation results are updated automatically as the simulation progresses. Also, they are kept even if you reset the simulation, so once you have set up a set of interesting graphs you can edit the model and re-run the simulation to see the effect of changing the model.</p>
+        <p>You can also set up results graphs when in <a href="Modelstates.htm#ModelStatesReset">reset state</a>, prior to running a simulation – the graph will be empty initially and will grow as the simulation progresses. Note that we do not recommend this for graphs of line clearance, however, since updating them can significantly slow down the simulation.</p>
+        <p>The <a href="Workspaces.htm">workspace</a> feature provides a very powerful way of managing collections of related graphs.</p>
+        <p><a name="GraphReplayTimeIndicator"></a>When a <a href="Replays.htm">replay</a> is in progress the replay time is indicated on both <a href="Results,TimehistoryandXYgraphs.htm">time history and XY graphs</a>.</p>
+        <p class="Figure">
+            <img src="../image/175/GRAPHREPLAYINDICATORS.png" width="974px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Replay time indicator on a time history graph (vertical line at time=16s) and on an XY graph (grey cross in bottom right of the graph).</td>
+            </tr>
+        </table>
+        <p>The replay time indicator on a time history graph can be directly manipulated using the mouse. With the <span class="KeyPress">CTRL</span> key pressed you simply click on a time history graph and the indicator moves to where you have clicked. Any open 3D views are updated to show the new replay time. Similarly, with the <span class="KeyPress">CTRL</span> key pressed you can click and then drag the indicator. This direct manipulation of the replay time indicator is designed to help understand and visualise how your model is behaving at key moments of the simulation.</p>
+        <h3>Printing graphs</h3>
+        <p>To print a graph, use the <a href="Filemenu.htm#MenuFilePrint">File | Print</a> menu item. When printing to a monochrome printer you will get the best results by setting the <a href="Preferences.htm#PreferencesOutput">monochrome output</a> preference.</p>
+        <h3>Copy and paste with graphs</h3>
+        <p>You can also copy a graph to the clipboard – simply select the graph window by clicking on it and then using the <a href="Editmenu.htm#MenuEditCopy">Edit | Copy</a> menu item. From the clipboard you can then paste it into another application, for instance into a word processor document. Graphs can also be exported using the popup menu.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>When copying a graph to the clipboard, the size of the graph window you copy from has an effect on how the text label fonts appear when the graph is pasted into another application. For example, if you are copying a graph to a word processor and want the graph to be full page size, then the graph window should be made large on screen (e.g. maximised). If you want a number of graphs on one page of a document then the graph should be smaller on screen – try tiling or cascading the windows (see the <a href="Windowmenu.htm">window menu</a>). By experimenting with various differently sized graphs it should be possible to arrange for the fonts to appear as you wish.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

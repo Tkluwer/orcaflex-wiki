@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Calculation stage 1 tension forces</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Calculation stage 1 tension forces</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Te}{T_\mathrm{e}}$
+            $\newcommand{\Tw}{T_\mathrm{w}}$
+            $\newcommand{\po}{p_\mathrm{o}}$
+            $\newcommand{\peei}{p_\mathrm{i}}$
+            $\newcommand{\ao}{a_\mathrm{o}}$
+            $\newcommand{\ai}{a_\mathrm{i}}$
+        </div>
+        <p><a name="LinesCalculatingTensionForces"></a>Firstly the tensions in the segments are calculated. To do this, OrcaFlex calculates the distance (and its rate of change) between the nodes at the ends of the segment, and the segment axial direction $\vec{s}_\mathrm{z}$, the unit vector in the direction joining the two nodes.</p>
+        <p>The tension in the axial spring-damper at the centre of each segment is the vector, in direction $\vec{s}_\mathrm{z}$, whose magnitude is given by the <a href="Linetheory,Linepressureeffects.htm"><i>effective tension</i></a> $\Te$
+        \begin{equation}
+            \Te = \Tw + (\po\ao - \peei\ai)
+        \end{equation}
+        where</p>
+        <p class="Indented">$\Tw=$ wall tension, as defined below</p>
+        <p class="Indented">$\peei, \po=$ <a href="Linetheory,Linepressureeffects.htm">internal pressure and external pressure</a>, respectively</p>
+        <p class="Indented">$\ai, \ao=$ <a href="Linetheory,Linepressureeffects.htm">internal and external cross sectional stress areas</a>, respectively.</p>
+        <h3>Linear axial stiffness</h3>
+        <p>In the case of linear <a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">axial stiffness</a>, the wall tension $\Tw$ is made up of the following contributions
+        \begin{align}
+            \Tw &amp;= \EA\ \epsilon &amp; &amp;\text{(axial stiffness)} \\
+                &amp;- 2\ \nu\ (\po\ao - \peei\ai) &amp; &amp;\text{(external and internal pressure via the Poisson ratio effect)} \\
+                &amp;+ k_\mathrm{tt}\ \frac{\tau}{l_0} &amp; &amp;\text{(torque coupling)} \\
+                &amp;+ \EA\ c\ \ODt{l}\ \frac{1}{l_0} &amp; &amp;\text{(axial damping)} \label{C_linear}
+        \end{align}
+        Here,</p>
+        <p class="Indented">$\EA=$ <a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">axial stiffness</a> of the line, as given on the line types form (= effective Young's modulus $\times$ cross section area)</p>
+        <p class="Indented">$\epsilon = \text{total mean axial strain} = (l-\lambda l_0)/(\lambda l_0)$</p>
+        <p class="Indented">$l=$ instantaneous length of segment</p>
+        <p class="Indented">$\lambda=$ <a href="Linedata,Structure.htm#LineExpansionFactor">expansion factor</a> of segment</p>
+        <p class="Indented">$l_0=$ unstretched length of segment</p>
+        <p class="Indented">$\nu=$ <a href="Linetypes,Structuredata.htm#PoissonRatio">Poisson ratio</a></p>
+        <p class="Indented">$k_\mathrm{tt}=$ <a href="Linetypes,Structuredata.htm#LineTypeTensionTorqueCoupling">tension / torque coupling</a></p>
+        <p class="Indented">$\tau=$ <a href="Linetheory,Calculationstage4torsionmoments.htm#LinesCalculatingTorsionMoments">segment twist angle</a> (in radians)</p>
+        <p class="Indented">$c=$ damping coefficient, in seconds, as <a href="#C">defined below</a></p>
+        <p class="Indented">$\ODt{l}=$ rate of increase of length.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The effective tension, $\Te$, can be negative, indicating <a href="Linetheory,Treatmentofcompression.htm">effective compression</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The tension / torque coupling term is only included when the <a href="Linedata.htm#IncludeTorsion">line includes torsion</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="NonLinearAxialStiffnessTheory"></a>Nonlinear axial stiffness</h3>
+        <p>When the <a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">axial stiffness</a> is nonlinear then those components of the wall tension involving axial stiffness differ accordingly
+        \begin{align}
+            \Tw &amp;= \Tw^\textrm{air}(\epsilon) &amp; &amp;\text{(axial stiffness)} \label{C_nonlinear_start} \\
+                &amp;- 2\ \nu\ (\po\ao - \peei\ai) &amp; &amp;\text{(external and internal pressure via the Poisson ratio effect)} \\
+                &amp;+ k_\mathrm{tt}\ \frac{\tau}{l_0} &amp; &amp;\text{(torque coupling)} \\
+                &amp;+ \EA_\textrm{nom}\ c\ \ODt{l}\ \frac{1}{l_0} &amp; &amp;\text{(axial damping)} \label{C_nonlinear_end}
+        \end{align}
+        where we introduce the terms</p>
+        <p class="Indented">$\Tw^\textrm{air}(\epsilon)$, the function relating the total mean axial strain to wall tension in air, without twist, i.e. the contribution from axial stiffness alone, as specified by the variable data source defining <a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">axial stiffness</a></p>
+        <p class="Indented">$\EA_\textrm{nom}$ is the <i>nominal</i> <![CDATA[ ]]><a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">axial stiffness</a></p>
+        <p>The variable data source providing $\Tw^\textrm{air}(\epsilon)$ can optionally be interpreted hysteretically. In the non-hysteretic case, the data are applied using a simple elastic model and $\Tw^\textrm{air}(\epsilon)$ relates the tension to <i>instantaneous</i> strain, without any allowance made for the strain history. In the hysteretic case, the model includes hysteresis effects, i.e. it depends on the history of the strain which has been applied. The model used is directly analogous to the one used for <a href="Linetheory,Calculationstage2bendmoments.htm#HystereticBending">hysteretic bending</a>. The independent variable in the hysteretic bending model is curvature, whereas for axial stiffness the independent variable is strain; similarly, the dependent variable in the bending model is bend moment, whereas for axial stiffness it is tension.</p>
+        <p>For nonlinear elastic or nonlinear hysteretic axial stiffness, $\EA_\textrm{nom}$ is defined to be the axial stiffness at zero strain.</p>
+        <p>Alternatively, $\Tw^\textrm{air}(\epsilon)$ can be defined using an <a href="Externalfunctions.htm">external function</a>. In this case, the external function is given the explicit opportunity to provide a nominal stiffness.</p>
+        <h3><a name="AxialStaticDynamicStiffnessTheory"></a>Axial static-dynamic stiffness</h3>
+        <p>For <a href="Linetypes,Structuredata.htm#AxialStaticDynamicStiffness">axial static-dynamic stiffness</a>, the terms of the wall tension calculation are consistent with those in the nonlinear axial stiffness calculation (\ref{C_nonlinear_start}) to (\ref{C_nonlinear_end}). However, now $\Tw^\textrm{air}(\epsilon)$, the function relating the total mean axial strain to wall tension in air (\ref{C_nonlinear_start}), is allowed to differ between the <a href="Staticanalysis.htm">static analysis</a> and the <a href="Dynamicanalysis.htm">dynamic analysis</a>. During the static analysis, the wall tension in air is calculated using the user-specified <a href="Linetypes,Structuredata.htm#AxialStaticDynamicStiffness">static stiffness</a>. If a linear static stiffness is specified, it is calculated
+        \begin{equation}
+            {T_\mathrm{w}}^\textrm{air}(\epsilon) = \EA_{\textrm{static}} \epsilon
+        \end{equation}
+        where</p>
+        <p class="Indented">$\EA_{\textrm{static}}$ is the linear static stiffness</p>
+        <p>Alternatively, if a nonlinear static stiffness is provided, the variable data source defines $\Tw^\textrm{air}(\epsilon)$. During the dynamic analysis, the wall tension is calculated
+        \begin{equation}
+            {T_\mathrm{w}}^\textrm{air}(\epsilon) = {T_\mathrm{w}}^\textrm{air}_\textrm{static} + k_\mathrm{dyn}(\max\{{T_\mathrm{w}}^\textrm{air}_\textrm{static}, 0 \}) (\epsilon - \epsilon_\textrm{static})
+        \end{equation}
+        where</p>
+        <p class="Indented">${T_\mathrm{w}}^\textrm{air}_\textrm{static}$ is the wall tension in air after the static analysis</p>
+        <p class="Indented">$k_\mathrm{dyn}$ is the <a href="Linetypes,Structuredata.htm#AxialStaticDynamicStiffness">dynamic stiffness</a></p>
+        <p class="Indented">$\epsilon_\textrm{static}$ is the strain after the static analysis</p>
+        <h3>Tension force</h3>
+        <p>For any case, the calculated effective tension force vector is then applied (with opposite signs) to the nodes at each end of the segment. Each mid-node therefore receives two tension forces, one from each of the segments on either side of it.</p>
+        <h3><a name="C"></a>Damping coefficient $c$</h3>
+        <p>The damping coefficient $c$ in the contributions (\ref{C_linear}) and (\ref{C_nonlinear_end}) above represents the numerical damping in the line. It is calculated from the formula
+        \begin{equation}
+            c = \frac{\lambda_\mathrm{a}}{100}\ c_\textrm{crit}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\lambda_\mathrm{a}=$ <a href="Generaldata,Numericaldamping.htm#GeneralDataTargetDamping">target tension damping</a>, as specified on the general data form</p>
+        <p class="Indented">$c_\textrm{crit} = \sqrt{\frac{2ml_0}{\EA}}$ is the critical damping value for a segment</p>
+        <p class="Indented">$m=$ segment mass, including contents but not the mass of any attachments.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>This numerical damping term is only included when using the <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">explicit integration scheme</a>. The implicit integration scheme includes in-built <a href="Dynamicanalysis,Timedomainsolution.htm#HighFrequencyDissipation">numerical damping</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>If the <a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">axial stiffness</a> is nonlinear then we use the nominal axial stiffness $\EA_\textrm{nom}$ in the formula for $c_\textrm{crit}$.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

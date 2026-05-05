@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line types: Plasticity wizard</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line types: Plasticity wizard</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Line type <a href="Linetypes,Structuredata.htm#LineTypeBendStiffness">bend stiffness</a> may be nonlinear, in the form of a table of bend moment against curvature. These tables are sometimes derived from a provided <a href="Modellingnonlinearhomogeneouspipes.htm#Data">nonlinear stress-strain relationship.</a></p>
+        <p>The OrcaFlex <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe</a> line type category can accept a stress-strain relationship directly. However, if you are modelling a uniform, homogeneous pipe using a <a href="Linetypes,Data.htm#LineTypeCategory">general</a> category line type, then instead of setting up the bend stiffness table from scratch, you can use the <b>plasticity wizard</b> to create the table for you.</p>
+        <p>The plasticity wizard is opened by the plasticity wizard button on the <a href="Variabledata.htm">variable data</a> form.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Before you can open the plasticity wizard you must have created and selected a bend stiffness <a href="Variabledata.htm#EditingVariableData">variable data source</a>.</td>
+            </tr>
+        </table>
+        <p>The wizard requires the following data:</p>
+        <h3><a name="BendStiffnessVariableDataStressDiameters"></a>Stress diameters</h3>
+        <p>The inside and outside diameters of the load-bearing cylinder.</p>
+        <h3><a name="BendStiffnessVariableDataDirectTensileStrain"></a>Direct tensile strain</h3>
+        <p>The plasticity wizard calculates bend moment curvature relationship by integrating the stress profile across the pipe cross section. This calculation requires a direct tensile strain to be specified – this data item serves that purpose.</p>
+        <h3>Stress-strain relationship</h3>
+        <p>The relationship between stress and strain can be specified by either <b>Ramberg-Osgood curve</b> or <b>Stress-strain table</b>.</p>
+        <h3>Material E, Reference Stress, K, n (Ramberg-Osgood curve only)</h3>
+        <p>These data define the relationship between stress $(\sigma)$ and strain $(\epsilon)$ in terms of a Ramberg-Osgood curve, as</p>
+        <p>\begin{equation}
+            \epsilon(\sigma) = 
+                \begin{cases}
+                    \cfrac{\sigma}{E} + K\left(\frac{\sigma}{\sigma_\mathrm{y}}\right)^n  &amp; \text{for $\sigma{\geq}0$} \\
+                    -\epsilon(-\sigma) &amp; \text{for $\sigma{\lt}0$}
+                \end{cases}
+        \end{equation}
+        </p>
+        <p>We denote the reference stress parameter by $\sigma_\mathrm{y}$ (since it is usually taken to be the yield stress).</p>
+        <p>Note that an alternative parameterisation of the Ramberg-Osgood equation exists. It is straightforward to convert between the two forms of the equation, but please take care that the data you use correspond to the parameterisation given here.</p>
+        <h3>Stress, Strain (stress-strain table only)</h3>
+        <p>This table directly defines the relationship between stress and strain. Values for positive strain must be entered; those for negative strain are determined by reflection so that $\epsilon(\sigma) = -\epsilon(-\sigma)$. The table is interpolated linearly; for values of strain outside the table linear extrapolation will be used.</p>
+        <p>Once you have entered appropriate values for these data, click the <b>calculate</b> button: the curvature / bend moment relationship is generated, and you are returned to the variable data form where the corresponding table is filled out. This bend stiffness <a href="Variabledata.htm#EditingVariableData">variable data source</a> is initialised to be <a href="Linetypes,Structuredata.htm#LineTypeBendStiffness">hysteretic</a>.</p>
+        <h3><a name="MaximumCurvature"></a>Maximum curvature for derived data source</h3>
+        <p>The bend stiffness variable data source is defined for curvature values between 0 and $c_\textrm{max} = \epsilon_\textrm{max} / r_\mathrm{o}$ where $r_\mathrm{o}$ is the radius to the outer fibre. The outer fibre strain corresponding to $c_\textrm{max}$ is denoted $\epsilon_\textrm{max}$ and is defined as follows:</p>
+        <ul>
+            <li value="1">For a Ramberg-Osgood curve $\epsilon_\textrm{max} = \max\{0.05,\ 5\epsilon(\sigma_\mathrm{y})\}$. So the value used for $\epsilon_\textrm{max}$ will be 5 times the strain corresponding to the reference stress or 5%, whichever is larger.</li>
+            <li value="2">For a stress-strain table $\epsilon_\textrm{max}$ is simply the largest value of strain specified in the table.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

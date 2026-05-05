@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SetLineUserSpecifiedStartingShape</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SetLineUserSpecifiedStartingShape</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SetLineUserSpecifiedStartingShape</code> to set an OrcaFlex line's user specified starting shape data. This call is identical to making a series of calls to <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code> to set each data item in the table individually. However, using this function is much faster than than calling <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>. You should also consider using <code><a href="C_UseCalculatedPositionsForStatics.htm">C_UseCalculatedPositionsForStatics</a></code> for this purpose if appropriate.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SetLineUserSpecifiedStartingShape(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> *lpStartingShape,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the line.</p>
+        <h3>lpStartingShape (IN)</h3>
+        <p>Points to an array of vectors holding the starting shape. This array must contain $N-2$ vectors where $N$ is the total number of nodes in the line. The starting shape positions for the first and last nodes of the line are not editable and so the first element of the array contains the starting shape position for node 2, the next element is the starting shape position for node 3 and so on.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See Also</h2>
+        <p><code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="C_UseCalculatedPositionsForStatics.htm">C_UseCalculatedPositionsForStatics</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Menus">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Workspace menu</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Workspace menu</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="MenuOpenWorkspace"></a>Open workspace</h3>
+        <p>Open a previously saved <a href="Workspaces.htm">workspace file</a> and restore the window layout described in that workspace file.</p>
+        <h3><a name="MenuSaveWorkspace"></a>Save workspace</h3>
+        <p>Save the current window layout to a <a href="Workspaces.htm">workspace file</a>.</p>
+        <h3><a name="PreserveAxesRanges"></a>Preserve axes ranges</h3>
+        <p>If this option is checked then graph axes ranges will be written to the workspace file. When the workspace is subsequently opened, those axes ranges will be restored.</p>
+        <p>If this option is <i>not</i> checked then graph axes ranges are not written to the workspace file and, when the workspace is subsequently opened, axes ranges are instead chosen based on the extent of the curves shown in the graph.</p>
+        <h3>Make default for this file, Make default for this folder</h3>
+        <p>Make the current window layout the <a href="Workspaces.htm#DefaultWorkspace">default workspace</a> for the current simulation file or for the current folder, respectively. The default workspace for a simulation file will be restored whenever you open that file. The default workspace for a folder will be restored whenever you open any simulation file in that folder.</p>
+        <p>If a default workspace exists for both a file and the folder containing the file, then the default for the file is used.</p>
+        <h3>Use file default, Use folder default</h3>
+        <p>Apply the default workspace to the current model, useful if you have changed the window layout and wish to restore the default workspace layout without reloading the model.</p>
+        <h3>Remove file default, Remove folder default</h3>
+        <p>Delete the default workspace.</p>
+        <h3><a name="MenuMostRecentWorkspaces"></a>Most recent files</h3>
+        <p>A list of the most recently saved workspaces in the directory which contains the current model. Selecting an item on the list causes the workspace to be loaded.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

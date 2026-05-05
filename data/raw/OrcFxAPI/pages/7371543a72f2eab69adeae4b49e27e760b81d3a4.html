@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TNodePreBendGeometry</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TNodePreBendGeometry</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TNodePreBendGeometry</code> structure is used to store information about a line's unstressed position as determined by the pre-bend data. This information is returned from <code><a href="C_GetNodePreBendGeometry.htm">C_GetNodePreBendGeometry</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>double</b> Arclength;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Pos;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> Orientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Attitude;</p>
+            </div>
+            <p>} TWaveComponent2;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Arclength</h3>
+        <p>The reference arclength of the node.</p>
+        <h3>Pos</h3>
+        <p>The <b>global axes</b> X,Y,Z coordinates of the position of the node origin relative to the global origin.</p>
+        <h3>Orientation</h3>
+        <p>A matrix containing the orientation of the node, relative to <b>global axes</b>. The matrix is in row-major order, so the first 3 elements are the first row, the next 3 the second row and the last 3 the third row. These rows contain the global axes components of the unit vectors in the node local x-, y- and z-axes directions: the first 3 elements of the matrix (first row) are the global axes components of the node local x-direction, the next 3 elements (second row) are the global axes components of the node local y-direction, and the last 3 (third row) are the global axes components of the node local z-direction.</p>
+        <h3>Attitude</h3>
+        <p>The Euler angles, in degrees, using the azimuth, declination and gamme convention, which represent the orientation matrix.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetNodePreBendGeometry.htm">C_GetNodePreBendGeometry</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

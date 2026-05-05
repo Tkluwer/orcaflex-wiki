@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: AVIFile</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: AVIFile</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>AVIFile</code> is the Python interface to the OrcaFlex video file creation capability.</p>
+        <p>An AVI video file is created by first constructing an instance of <code>AVIFile</code>. The <code>AddFrame</code> method is then called repeatedly to add the frames to the video file. When all frames are added the <code>Close</code> method must be called to finalise the video file.</p>
+        <h2>Construction</h2>
+        <div class="codesection">
+            <p>AVIFile(filename, codec, interval, width, height)</p>
+        </div>
+        <p>The constructor initialises an AVI file named <code>filename</code>.</p>
+        <p>The <b>codec</b> parameter is a four character string which identifies video encoding algorithm. For wire frame videos this should be <code>"MRLE"</code>. For shaded graphics videos this would normally be set to <code>"XVID"</code> to specify the XVID codec.</p>
+        <p>The <b>interval</b> parameter defines the time in seconds between replay frames.</p>
+        <p>The <code>width</code> and <code>height</code> parameters, measured in pixels, specify the dimensions of each replay frame.</p>
+        <h2>Methods</h2>
+        <h3>AddFrame</h3>
+        <div class="codesection">
+            <p>AddFrame(model, drawTime, viewParameters=None)</p>
+        </div>
+        <p>The <code>AddFrame</code> method is called repeatedly to add frames to the video. The frames are added in the same order as the calls to <code>AddFrame</code>.</p>
+        <p>Each frame is created from the OrcaFlex model specified by the <code>model</code> parameter.</p>
+        <p>The <code>drawTime</code> parameter specifies the simulation time of the frame.</p>
+        <p>If <code>drawTime</code> is before the start of the simulation then the model will be drawn at the simulation start. Likewise if <code>drawTime</code> is after the end of the simulation then the model will be drawn at the simulation end.</p>
+        <p>If you wish to draw the model in its latest state then you should pass <code><a href="Pythonreference,OrcFxAPImodule.htm#SpecialValues">OrcinaDefaultReal()</a></code> as <code>drawTime</code>. By latest state we mean the configuration of the model after the latest calculation. In more detail this is:</p>
+        <ol>
+            <li value="1">If the model is in reset state then the reset model configuration is used.</li>
+            <li value="2">If the model is calculating statics then the configuration of the model after the latest iteration of the static calculation is used.</li>
+            <li value="3">if the model has successfully completed statics and the simulation has not been started then the static configuration is used.</li>
+            <li value="4">If a simulation is active then the configuration of the model after the latest time step of the simulation is used.</li>
+        </ol>
+        <p>The <code>viewParameters</code> parameter specifies the 3D view parameters for the frame. If the parameter is omitted then default view parameters for the model are used. Note that the <code>Height</code> and <code>Width</code> fields of the view parameters are ignored since they are specified for the entire video in the <code>AVIFile</code> constructor.</p>
+        <h3>Close</h3>
+        <div class="codesection">
+            <p>Close()</p>
+        </div>
+        <p>Call this method after all frames have been added, to finalise the video file.</p>
+        <h2>Context manager</h2>
+        <p>The class can also be used with a Python context manager created by the function <code>OpenAVIFile</code>. The context manager ensures that <code>Close</code> is called when the code leaves the context defined by the <code>with</code> block.</p>
+        <div class="codesection">
+            <p>OpenAVIFile(filename, codec, interval, width, height)</p>
+        </div>
+        <p>The function accepts the same arguements as the <code>AVIFile</code> constructor and returns an instance of <code>AVIFile</code>.</p>
+        <p>A typical pattern of usage is:</p>
+        <div class="codesection">
+            <p>with OpenAVIFile(filename, codec, interval, width, height) as aviFile:</p>
+            <div class="indent">
+                <p>aviFile.AddFrame(model, 1)</p>
+                <p>aviFile.AddFrame(model, 2)</p>
+                <p>aviFile.AddFrame(model, 3)</p>
+                <p># etc.</p>
+            </div>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

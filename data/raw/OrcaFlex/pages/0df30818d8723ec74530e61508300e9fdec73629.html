@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Winches">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Winches</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Winches</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><b>Winches</b> provide a way of modelling tension-controlled or speed-controlled winches. They connect two or more points in the model by a winch <i>wire</i>, fed from a winch <i>inertia</i> (typically representing a winch drum) which is driven by a winch <i>drive</i> (typically representing the hydraulics that drive the drum).</p>
+        <p>As well as connecting its two end points, the winch wire may, optionally, pass via intermediate points, in which case it does so as if passing over a small frictionless pulley at each point. The wire tension on either side of each intermediate point is then applied to that point; if the point is offset on the object involved then this gives rise to an applied moment.</p>
+        <p class="Figure">
+            <img src="../image/drawings/winchModel.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Winch model</td>
+            </tr>
+        </table>
+        <p><a name="Types"></a>Two types of winch are available.</p>
+        <h3>Simple winches</h3>
+        <p>Simple winches are perfect, in that we assume that the winch inertia is negligible and the winch drive is perfect, so that it always exactly achieves the requested constant tension or constant speed. No data are therefore required for winch inertia or winch drive.</p>
+        <h3>Detailed winches</h3>
+        <p>Detailed winches include modelling of the performance of the winch drive system – its deadband, stiffness, inertia, damping and drag. Consequently they require more data and are harder to set up.</p>
+        <p>We recommend using simple winches unless you know the characteristics of the winch drive system and believe that its performance significantly differs from the constant tension or speed ideal. In particular, simple winches are appropriate</p>
+        <ul>
+            <li value="1">at the early design stage, when the type of winch to be used has not yet been decided</li>
+            <li value="2">if the duty is such that the winch drive will give near to perfect constant tension or constant speed performance</li>
+            <li value="3">if the winch drive data are not available.</li>
+        </ul>
+        <h2>Winch control</h2>
+        <p>OrcaFlex winches allow quite complex offshore operations to be modelled. The winch drive can be operated in a number of different <a href="Winches,Control.htm#ControlMode">control modes</a> which fall into two broad classes:</p>
+        <h3>Length-controlled</h3>
+        <p>For modelling constant speed winches. The winch wire is paid out or hauled in at a specified (and not necessarily constant) velocity.</p>
+        <h3>Tension-controlled</h3>
+        <p>Tension-controlled winches are usually hydraulic devices whose performance deviates quite seriously from the target tension ideal. OrcaFlex therefore provides facilities for modelling winch deadband, damping and drag forces (proportional to velocity and velocity squared respectively), and winch stiffness effects such as those caused by hydraulic accumulators.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

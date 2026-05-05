@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Shapes">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shapes</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shapes</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Shapes are simple three-dimensional geometric objects that may be <a href="Shapes,Data.htm#SolidConnection">fixed in place or connected to other objects</a>. Each has a specific <b>type</b>:</p>
+        <ul>
+            <li value="1"><b>Elastic solids</b> are used to model physical obstacles</li>
+            <li value="2"><b>Trapped water</b> shapes are used to model moonpools or other areas where fluid motion is suppressed</li>
+            <li value="3"><b>Drawing</b> and <b>wire frame</b> shapes have no physical effect on the model and are intended for drawing purposes only</li>
+            <li value="4"><b>Labels</b> have no physical effect, but define arbitrary text to be drawn on the <a href="3Dviews.htm">3D view</a></li>
+        </ul>
+        <p>Elastic solids, trapped water and drawing shapes have a specific geometric <b>shape</b>, one of <a href="Shapes,Blocks.htm">block</a>, <a href="Shapes,Cylinders.htm">cylinder</a>, <a href="Shapes,Curvedplates.htm">curved plate</a>, and <a href="Shapes,Planes.htm">plane</a>.</p>
+        <p class="Figure">
+            <img src="../image/300/Shapes.png" width="390px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Examples of block, cylinder and curved plate shapes</td>
+            </tr>
+        </table>
+        <p>These two fundamental properties, <b>type</b> and <b>shape</b>, may be combined (with the exception of labels and wire frame, which are shapeless) to represent a variety of objects. For example, an elastic solid with a curved plate shape can be used to model a bellmouth, or a cylindrical trapped water shape can represent a moonpool.</p>
+        <h2>Shape types</h2>
+        <h3><a name="ShapesElasticSolids"></a>Elastic solids</h3>
+        <p>An elastic solid represents a physical barrier to <a href="Lines.htm">lines</a>, <a href="3Dbuoys.htm">3D buoys</a>, and <a href="6Dbuoys.htm">6D buoys</a>; it has no effect at all on other objects. It is made of a material of a <a href="Shapes,Data.htm#SolidStiffness">specified stiffness</a> which, when contact occurs, resists penetration and, through <a href="Frictioncoefficientsdata.htm">friction coefficients</a>, generates friction. Full details of these calculations are given under the <a href="Shapetheory.htm#ElasticSolids">shape theory</a> topic.</p>
+        <p>Note, however, that elastic solids are intended only for modelling the overall limitation on movement that a physical barrier presents; they are not designed to model an object's interaction with the barrier in detail. The calculations of, for example, the contact area and penetration depth are simplistic, and do not allow for the detailed geometric shape of the object.</p>
+        <p>Lines only interact with elastic solids through their nodes, so it is possible for an elastic solid smaller than the <a href="Linedata,Structure.htm#LineStructureSegmentation">line segment length</a> to fall between adjacent nodes without making contact – the line appears to simply pass through the solid unhindered. The line segment length should be therefore be small compared to the dimensions of any elastic solid with which the line may make contact.</p>
+        <h3><a name="ShapesTrappedWater"></a>Trapped water</h3>
+        <p>Trapped water can be used to model hydrodynamic shielding, such as inside a spar, where wave and current effects are suppressed.</p>
+        <p>Inside a trapped water shape, the fluid motion is calculated as if the fluid were moving with the shape. So if the trapped water shape is <b>fixed</b>, then no fluid motion occurs in the shape – representing a breakwater, for instance. But if the shape is connected to a moving vessel, say, then the trapped water moves with the vessel – this effect could be used to model a moonpool.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Objects are not affected by any trapped water shapes which are connected to themselves. If they were, this would set up an undesirable feedback loop (consider a buoy, part of which is in trapped water: the buoy motion determines the position of the shape, but the shape affects the buoy motion…). If a trapped water shape is attached to a line, the single line node where the attachment is made cannot be shielded by the trapped water, but the rest of the nodes in that line will be shielded when they are within the shape.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>If a <a href="Shapetheory.htm#TrappedWater">trapped water shape is surface-piercing</a>, the wave surface appears within the shape unaltered.</td>
+            </tr>
+        </table>
+        <h3><a name="ShapesDrawing"></a>Drawing and <a name="ShapesWireFrame"></a>wire frame shapes</h3>
+        <p><a href="Shapes,Drawing.htm">Drawing</a> and <a href="Shapes,Wireframe.htm">wire frame</a> shapes have no physical effect on the model. They can be used to draw objects of interest and do not interact with other objects.</p>
+        <h3><a name="ShapesLabels"></a>Label shapes</h3>
+        <p><a href="Shapes,Labels.htm">Label shapes</a> have no physical effect on the model, and the geometric shape is suppressed. They are used to draw arbitrary text labels on the <a href="3Dviews.htm">3D view</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><i>Label shapes</i> is something of a misnomer since they have no shape. Whilst this is potentially confusing, we took the decision to include this functionality in the shape object because it is the object most commonly used purely for visualisation.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

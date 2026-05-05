@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Load cases data for spectral analysis</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Load cases data for spectral analysis</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="FatigueSpectralLoadCaseFileName"></a>Simulation file name</h3>
+        <p>The name of the simulation file which represents the load case, either the full path or a <a href="Relativepaths.htm">relative path</a>.</p>
+        <h3><a name="FatigueSpectralLineName"></a>Line name</h3>
+        <p>The name of the line, in the load case simulation file, to be analysed.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The line name will usually be the same in all load cases (though this is not necessary). The named lines in the various load cases must, of course, all represent the same physical line and use the same discretisation in the areas being analysed.</td>
+            </tr>
+        </table>
+        <h3><a name="FatigueSpectralExposureTime"></a>Exposure time</h3>
+        <p>The total time the system is exposed to this load case.</p>
+        <h3><a name="FatigueSpectralForm"></a><a name="FatigueSpectralParameters"></a>Spectral form, spectral parameters (response RAOs only)</h3>
+        <p>For response RAO spectral analysis, the <b>simulation file name</b> specifies a time domain <a href="Environment,Wavedata.htm#SeaWaveType">response calculation</a> or a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation file, from which response RAOs are derived. The spectral fatigue calculation then proceeds by combining these response RAOs with a wave spectrum to produce power spectral density (PSD) functions. This wave spectrum is of the chosen <b>spectral form</b>, which can be one of <a href="Environment,DataforJONSWAPandISSCspectra.htm">JONSWAP</a>, <a href="Environment,DataforJONSWAPandISSCspectra.htm">ISSC</a>, <a href="Environment,DataforOchi-Hubblespectrum.htm">Ochi-Hubble</a> or <a href="Environment,DataforTorsethaugenspectrum.htm">Torsethaugen</a>.</p>
+        <p>The <b>spectral parameters</b> for the chosen spectral form are specified as follows:</p>
+        <ul>
+            <li value="1"><a href="Environment,DataforJONSWAPandISSCspectra.htm">JONSWAP</a> spectral parameters can be <b>automatic</b>, <b>partially specified</b> <![CDATA[ ]]> or <b>fully specified</b>, determining exactly how the spectral parameters for each load case are to be defined. For example, if automatic is selected then you define $\Hs$ and $\Tz$; the other JONSWAP parameters are calculated automatically and their values reported.</li>
+            <li value="2">For <a href="Environment,DataforJONSWAPandISSCspectra.htm">ISSC</a> you must define $\Hs$ and $\Tz$ for each load case. You can also specify $\fm$ or $\Tp$ but, since $\Tz$, $\Tp$ and $\fm$ are tied together, setting any one of them changes the other two to match. There is no choice of how to set spectral parameters in this case.</li>
+            <li value="3"><a href="Environment,DataforOchi-Hubblespectrum.htm">Ochi-Hubble</a> spectral parameters are either <b>automatic</b> or <b>specified</b>. If you select automatic, OrcaFlex calculates the parameters of the most probable spectrum, based on the overall significant wave height $\Hs$ that you have given. If you select specified you must specify all six parameters, from which OrcaFlex derives and displays the corresponding overall $\Hs$ and $\Tz$ values.</li>
+            <li value="4">For <a href="Environment,DataforTorsethaugenspectrum.htm">Torsethaugen</a> you must define $\Hs$ and $\Tp$ for each load case. You can also specify $\fm$ but since $\Tp$ and $\fm$ are tied together then setting either one changes the other to match. There is no choice of how to set spectral parameters in this case.</li>
+        </ul>
+        <h2>Setting up load cases for response RAO spectral analysis</h2>
+        <p>When performing a fatigue analysis you will typically have a wave scatter table describing the relative probability of storm occurrence. This determines a number of wave classes, e.g. storms defined by $\Hs, \Tz$ pairs.</p>
+        <p>The load cases data should be set up to match load cases to wave classes. For example, suppose that you were working with the following (truncated) wave scatter table:</p>
+        <table class="rightAlign" style="border-collapse: collapse">
+            <col style="width:3em" />
+            <col style="width:3em" />
+            <col style="width:3em" />
+            <col style="width:3em" />
+            <col style="width:3em" />
+            <col style="width:3em" />
+            <tr>
+                <td />
+                <th style="border-right: 1px solid">4-5&#160;&#160;</th>
+                <td />
+                <td />
+                <td class="rightAlign">9</td>
+                <td class="rightAlign">3</td>
+                <td />
+            </tr>
+            <tr>
+                <td />
+                <th style="border-right: 1px solid">3-4&#160;&#160;</th>
+                <td />
+                <td class="rightAlign">6</td>
+                <td class="rightAlign">18</td>
+                <td class="rightAlign">6</td>
+                <td />
+            </tr>
+            <tr>
+                <th>$\Hs$</th>
+                <th style="border-right: 1px solid">2-3&#160;&#160;</th>
+                <td />
+                <td class="rightAlign">22</td>
+                <td class="rightAlign">132</td>
+                <td class="rightAlign">117</td>
+                <td />
+            </tr>
+            <tr>
+                <td />
+                <th style="border-right: 1px solid">1-2&#160;&#160;</th>
+                <td class="rightAlign">3</td>
+                <td class="rightAlign">57</td>
+                <td class="rightAlign">201</td>
+                <td class="rightAlign">249</td>
+                <td />
+            </tr>
+            <tr>
+                <td style="border-bottom: 1px solid" />
+                <th style="border-bottom: 1px solid; border-right: 1px solid">0-1&#160;&#160;</th>
+                <td class="rightAlign" style="border-bottom: 1px solid">15</td>
+                <td class="rightAlign" style="border-bottom: 1px solid">48</td>
+                <td class="rightAlign" style="border-bottom: 1px solid">69</td>
+                <td class="rightAlign" style="border-bottom: 1px solid">45</td>
+                <td />
+            </tr>
+            <tr>
+                <td />
+                <th style="border-right: 1px solid" />
+                <th>4-5</th>
+                <th>5-6</th>
+                <th>6-7</th>
+                <th>7-8</th>
+                <td />
+            </tr>
+            <tr>
+                <td />
+                <th style="border-right: 1px solid" />
+                <td />
+                <th>$\Tz$</th>
+                <td />
+                <td />
+                <td />
+            </tr>
+        </table>
+        <p>The values in the table represent joint probabilities in parts per thousand, so a value of 201 represents a probability of 0.201.</p>
+        <p>This wave scatter table gives 16 wave classes and so the fatigue analysis data in OrcaFlex would be set up with 16 corresponding load cases with appropriate pairs of $\Hs$ and $\Tz$ values.</p>
+        <h3>Simulation files for response RAO spectral analysis load cases</h3>
+        <p>The load case simulation file must support the calculation of response RAOs. The spectral fatigue analysis combines these calculated RAOs with the load case wave spectra (i.e. the $\Hs, \Tz$ pairs) to determine <a href="Fatigueanalysis,Howdamageiscalculated.htm#SpectralAnalsyisDamage">fatigue damage</a> estimates for the load case. To support the calculation of response RAOs the load case simulation file must be one of the following:</p>
+        <ul>
+            <li value="1">a time domain simulation using a single <a href="Environment,Wavedata.htm#NumberOfWaveTrains">wave train</a> of type <a href="Environment,Wavedata.htm#SeaWaveType">response calculation</a></li>
+            <li value="2">a frequency domain simulation, solved at wave frequency <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">solution frequencies</a>, using a single <a href="Wavetheory.htm#RandomWaveTheory">random wave</a></li>
+        </ul>
+        <p>With the exception of the wave type data (discussed below), the simulation file should model all aspects of the system and environment that define the load case. For example, you should specify vessel offset, current profile and direction, wave direction etc.</p>
+        <h3>Choice of wave type data for response RAO spectral analysis simulation files</h3>
+        <p>For <b>time domain</b> simulation files, the <a href="Spectralresponseanalysis.htm">spectral response analysis</a> method used to calculate the response RAOs naturally captures system nonlinearities such as hydrodynamic drag. For these nonlinear effects to be well-modelled, the choice of <a href="Environment,Dataforresponsecalculation.htm#ResponseCalculationHs">$\Hs$</a> for the response calculation wave is important.</p>
+        <p>Essentially, the RAOs can be considered as being dependent on wave height. How significant this dependence is will vary from case to case. Certain systems are dominated by linear physical effects, in which case the RAOs may well be independent of wave height. We recommend sensitivity studies to determine the significance of this effect.</p>
+        <p>In the example above, we might find that the system has significant nonlinearities and so choose to run a response calculation simulation for each row of the wave scatter table. This would give 5 simulation files for $\Hs$ ranges 0-1, 1-2, 2-3, 3-4 and 4-5. There are 4 wave classes corresponding to the 0-1 $\Hs$ range. The load case corresponding to each of these wave classes would then be represented by the same simulation file. The other $\Hs$ ranges are dealt with similarly and so the load cases table would look as below:</p>
+        <p class="Figure">
+            <img src="../image/175/FatigueSpectralLoadCases.png" width="1019px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Example load cases table</td>
+            </tr>
+        </table>
+        <p>If the nonlinearities in the system are not so significant, then you may be able to obtain sufficiently accurate results with fewer simulation files, reducing the overall simulation time required. For example, the Hs1, Hs2 and Hs3 simulations could be combined into a single Hs2 simulation etc. Again, the accuracy of such a simplification should be tested with sensitivity studies.</p>
+        <p>For <b>frequency domain</b> simulation files, the system nonlinearities have been <a href="Dynamicanalysis,Frequencydomainsolution.htm#Linearisation">linearised</a>. The process of linearisation again results in the response RAO being dependent on the wave height and, in this case, the other wave type data. Analogous to the time domain case, multiple load cases can be associated with a single simulation file and the number of simulation files needed to accurately represent all the load cases will depend on how significant the nonlinearities are. Sensitivity studies are recommended to confirm that the wave type data in the simulation file well represents all the associated load cases. In the most accurate (but least efficient) scenario, there is a unique frequency domain simulation file for each load case, and for each one the wave type data are consistent with the case's <a href="#FatigueSpectralForm">spectral parameters</a>. Here, the linearisation is bespoke for each load case, and the frequency domain spectral analysis is equivalent to conducting a response RAO spectral analysis.</p>
+        <h3>Response calculation simulation duration</h3>
+        <p>The other decision to make is over the length of the <a href="Environment,Wavedata.htm#SeaWaveType">response calculation</a> simulations. You need to simulate for long enough to get accurate results. As for the issue of $\Hs$ discussed above we would recommend using sensitivity studies to determine how long is required.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Replays">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Custom replay wizard</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Custom replay wizard</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The custom replay wizard allows you to define a series of <a href="#CustomReplaySections">replay sections</a>. Each replay section can show</p>
+        <ul>
+            <li value="1">a series of regularly spaced snapshots from a <a href="Simulationfiles.htm">simulation file</a>, or</li>
+            <li value="2">the static configuration of a model from either a <a href="Datafiles.htm">data file</a> or a <a href="Simulationfiles.htm">simulation file</a>.</li>
+        </ul>
+        <p>Different files can be used for different replay sections.</p>
+        <h2>Custom replay files</h2>
+        <p>When you have built your custom replay you must save it using the file menu or save button on the toolbar. Custom replay files can be opened in a similar way.</p>
+        <p>We recommend that you save your custom replay file before you start setting up the replay sections, since this will allow you to use <a href="Relativepaths.htm">relative paths</a> for the OrcaFlex file names.</p>
+        <h2>Custom replay data</h2>
+        <h3><a name="CustomReplaySpecifyViewParameters"></a>Custom replay specifies view parameters (size, position, angles and graphics mode)</h3>
+        <p>If this is <b>not checked</b> then the replay will use the <a href="Viewparameters.htm">view parameters</a> of the <a href="3Dviews.htm">3D view</a> window in which it appears. In this mode of operation you will be able manually to pan, rotate and zoom the 3D view using the normal <a href="Viewcontrol.htm">buttons</a> and <a href="Mouseandkeyboardactions.htm#ViewControlKeys">shortcuts</a>.</p>
+        <p>If this is <b>checked</b> then you will be required to specify the view parameters (view size, view centre, view azimuth, view elevation and graphics mode) for each replay section. This allows you to include panning, rotating and zooming effects in your replay.</p>
+        <p>We recommend that you leave this unchecked while learning how custom replays work.</p>
+        <h3><a name="CustomReplaySmoothed"></a>Use smoothed panning, rotating and zooming effects</h3>
+        <p>Only available if Custom replay specifies view parameters is checked. If you are panning, rotating and zooming during replay sections then the transition from one section to another can  appear to be disjointed. Check this item to smooth the transitions between sections.</p>
+        <h3><a name="CustomReplayFrameInterval"></a>Frame interval in real time</h3>
+        <p>OrcaFlex needs to know how fast to play the replay. This value specifies the interval, in real time, between each replay frame, assuming a <a href="Replayparameters.htm#ReplaySpeed">target replay speed</a> of 100%. If the target replay speed is, say 200%, then the interval between frames will be half this value, and so on.</p>
+        <h2><a name="CustomReplaySections"></a>Replay sections</h2>
+        <p>You can specify any number of replay sections. For each replay section you must also specify the following:</p>
+        <h3><a name="CustomReplaySectionName"></a>Replay section name</h3>
+        <p>This is a descriptive name for the replay section. When the replay is running OrcaFlex displays a description of the current frame in the <a href="Statusbar.htm#StatusBarMessageBox">message box</a> on the status bar – this includes the replay section name. This description can also be included in <a href="Replays.htm#ReplaysExportVideo">exported videos</a>.</p>
+        <h3><a name="CustomReplayFileName"></a>OrcaFlex file name</h3>
+        <p>The model to be used for this section – either a <a href="Datafiles.htm">data file</a> (<code>.dat</code> or <code>.yml</code>) or a <a href="Simulationfiles.htm">simulation file</a> (<code>.sim</code>).</p>
+        <h3><a name="CustomReplayDynamics"></a>Dynamics</h3>
+        <p>This setting determines whether the replay section defines snapshots from a dynamic simulation or a static configuration. If the file is a data file then the replay section can show only the static configuration, in which case this value cannot be edited.</p>
+        <p>The custom replay displays static configurations for a data file by loading the file and then performing the statics calculation. This can be time consuming – <a href="Simulationfiles.htm">static state simulation files</a> can be used instead to avoid the overhead of performing statics each time the replay is shown.</p>
+        <h3><a name="CustomReplaySimulationTime"></a>Simulation time from, simulation time to</h3>
+        <p>The period of the dynamic simulation covered by the replay section. These are OrcaFlex simulation times for the specified simulation file of this replay section. If the replay section is a static snapshot, these values are not editable.</p>
+        <h3><a name="CustomReplayNumberOfFrames"></a>Number of frames</h3>
+        <p>The total number of frames in the replay section. If your custom replay is a series of static snapshots then you would usually set this value to 1.</p>
+        <h3><a name="CustomReplayIncludedInReplay"></a>Included in replay</h3>
+        <p>Allows you to exclude certain sections from the replay. This may be useful while developing the custom replay because it allows you to concentrate on particular replay sections.</p>
+        <h2><a name="CustomReplayViewParameterData"></a>View parameter data</h2>
+        <p>The following are only available when <a href="#CustomReplaySpecifyViewParameters">specifies view parameters</a> is checked.</p>
+        <h3>From view parameters, to view parameters</h3>
+        <p>The <a href="Viewparameters.htm#ViewSize">view size</a>, <a href="Viewparameters.htm#ViewCentre">view centre</a>, <a href="Viewparameters.htm#ViewAngles">view azimuth</a> and <a href="Viewparameters.htm#ViewAngles">view elevation</a> for the first (from) and last (to) frames of the replay section. The value of each moves smoothly from the first to the last during the replay section. You might find it convenient to copy/paste these values from the <a href="Viewparameters.htm">view parameters form</a>.</p>
+        <h3>Graphics mode</h3>
+        <p>Specifies either the <a href="Viewparameters.htm#ViewGraphicsMode">wire frame or shaded graphics mode</a> for the replay section.</p>
+        <h3>Shaded graphics fill mode</h3>
+        <p>Available only for shaded graphics mode. Specifies either the <a href="Viewparameters.htm#ViewShadedFillMode">solid or mesh fill mode</a> for the replay section.</p>
+        <h3>Shaded graphics projection mode</h3>
+        <p>Available only for shaded graphics mode. Specifies either the <a href="Viewparameters.htm#ViewShadedProjectionMode">perspective or parallel projection mode</a> for the replay section.</p>
+        <h3>Disturbance vessel and disturbance position</h3>
+        <p>Specifies whether or not the sea surface will be drawn as if <a href="Viewparameters.htm#ViewParametersDisturbanceVessel">disturbed</a> by the presence of a particular vessel, using the given <a href="Viewparameters.htm#ViewParametersDisturbancePosition">disturbance position</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Importing hydrodynamic data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Importing hydrodynamic data: WAMIT</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Importing hydrodynamic data: WAMIT</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>WAMIT outputs its results to a text file with an <code>.out</code> extension and OrcaFlex can import data from such a file. The data are almost all non-dimensional, the main exceptions to this being acceleration due to gravity $g$, and WAMIT's length scale $L$, used to non-dimensionalise the data.</p>
+        <h3>Choice of calculation methods</h3>
+        <p>For some types of data (load RAOs, Newman QTFs, full QTFs) WAMIT may offer results from various different calculation methods. The <b>requested data</b> page of the import vessel data form allows you to choose between the methods that are available in the <code>.out</code> file you have selected, as illustrated in the following figure:</p>
+        <p class="Figure">
+            <img src="../image/175/ImportWAMITRequested.png" width="822px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>WAMIT calculation methods</td>
+            </tr>
+        </table>
+        <p>In this example, a choice may be made between the different calculation methods employed by WAMIT for the Newman QTFs and the full QTFs. But in this particular file the load RAOs results are present for the diffraction method only, so the Haskind option is disabled and may not be selected in this case. Similarly, the control surface option is not available for the Newman QTFs.</p>
+        <h3>Units</h3>
+        <p>The length unit in use in the file will be determined, if possible, from the value of $g$ and the knowledge that the unit of time is the second. If this is successful, then OrcaFlex will convert the data from non-dimensional to the <a href="Generaldata.htm#GeneralDataUnits">units prevailing in the OrcaFlex model</a>, using WAMIT's length scale $L$ (converted to the length unit of the OrcaFlex model) and the current OrcaFlex values of $g$ (<a href="Generaldata.htm#GeneralDataUnits">acceleration due to gravity</a>) and $\rho$ (<a href="Environment,Seadensitydata.htm">nominal water density</a>), using the scaling factors defined in the WAMIT user manual. If the length unit cannot be determined then the raw data will be imported from the file unscaled and a warning will be issued.</p>
+        <h3><a name="WAMITReferenceOrigins"></a>Vessel axes and reference origins</h3>
+        <p class="Figure">
+            <img src="../image/drawings/importWAMITVectors.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Position vectors used for reference during import of hydrodynamic data from WAMIT</td>
+            </tr>
+        </table>
+        <p>You must ensure that the vessel type centre of mass coordinates are set appropriately in OrcaFlex <i>before</i> importing WAMIT data.</p>
+        <p>Almost all of the WAMIT data (with momentum-conservation QTFs being <a href="#WAMITQTFsMomentumConservationOrigin">the sole exception</a>) have their reference origin at WAMIT's vessel origin. OrcaFlex deduces the position of this WAMIT vessel origin, relative to OrcaFlex's vessel origin, from the difference between the centre of mass coordinates in the <code>.out</code> file (which are relative to the WAMIT vessel origin) and the centre of mass coordinates of the OrcaFlex vessel type (which are relative to the OrcaFlex vessel type origin). This is why the OrcaFlex vessel centre of mass must be set <i>before</i> import.</p>
+        <p>In a WAMIT analysis where the hull model represents a vessel at non-zero heel and trim, those angles should be entered as the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum rotations</a> for the OrcaFlex vessel type. Again, and for similar reasons, these values must be set <i>before</i> importing WAMIT data.</p>
+        <p>WAMIT uses a horizontal reference frame for reporting its output, but some quantities that are imported into OrcaFlex need to be expressed using the OrcaFlex vessel axes. These are reference origins, phase origins, the rotational inertia matrix and the centre of buoyancy. Providing datum rotations when necessary will allow the import process to transform WAMIT output so that it is correctly expressed using the OrcaFlex vessel axes.</p>
+        <p>OrcaFlex sets the vessel type's <a href="Vesseltypes,RAOs.htm#VesselTypeRAOOrigin">RAO origins</a>, <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#QTFOrigin">QTF origin</a>, and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">added mass and damping origin</a> to be the coordinates of the WAMIT reference origin relative to the OrcaFlex vessel origin, with respect to OrcaFlex vessel axes. So in the simple case where the OrcaFlex vessel origin coincides with the WAMIT vessel origin, then the coordinates of the centres of mass in WAMIT and OrcaFlex will also coincide and the reference origins will all be zero.</p>
+        <p>In WAMIT, the phase origin is at the global origin, so the OrcaFlex <a href="Vesseltypes,RAOs.htm#RAOPhaseOrigin">RAO phase origins</a> are represented by the coordinates of the WAMIT global origin relative to the OrcaFlex vessel origin. OrcaFlex determines this by (i) expressing the WAMIT global origin relative to the WAMIT vessel origin (in <i>body-fixed axes</i>), using the values of XBODY, YBODY, ZBODY and PHIBODY in the WAMIT output file, (ii) adding the offset from WAMIT vessel origin to OrcaFlex vessel origin, which is found using the difference between the centres of mass coordinates specified in WAMIT and in OrcaFlex, and (iii) using the vessel type datum rotations to express the position of the WAMIT global origin relative to the OrcaFlex vessel origin using OrcaFlex vessel axes.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>In some cases, WAMIT does not output the horizontal position of the centre of mass. If so, then OrcaFlex will warn you of this, and you will need to set these reference origins yourself.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>WAMIT includes the capability to analyze generalised modes of body motion, which extend beyond the normal six degrees of rigid-body translation and rotation to allow e.g. structural deformations and motions of hinged bodies. OrcaFlex is not able to import such data: your WAMIT model must contain only rigid bodies.</td>
+            </tr>
+        </table>
+        <h3>RAOs</h3>
+        <p><a href="Vesseltypes,RAOs.htm">Displacement RAOs</a> are imported in a straightforward way. They are re-dimensionalised by multiplying by the factor $L^k$, where $k=0$ for $i{=}1,2,3$ and $k=-1$ for $i{=}4,5,6$.</p>
+        <p><a name="WAMITRAORotationConvention"></a>It is our understanding that the <a href="Vesseltheory,Vesselrotations.htm">displacement RAO rotations</a> reported by WAMIT should be interpreted as yaw-first, roll-last rotations about <b>original</b> axes.</p>
+        <p>WAMIT may calculate <a href="Vesseltypes,RAOs.htm">load RAOs</a> in one of two ways, and data from either or both methods (labelled "Haskind" and "diffraction") may be present in the file. If both are given, you may choose either method and OrcaFlex will import the data for that method only. The re-dimensionalising factor for load RAOs is $\rho\,g\,L^k$, where $k = 2$ for $i{=}1,2,3$ and $k = 3$ for $i{=}4,5,6$.</p>
+        <p>The <a href="Vesseltypes,RAOs.htm#RAODirection">RAO directions</a> in OrcaFlex are relative to the vessel $x$-axis direction, and are determined by subtracting the value of PHIBODY in the WAMIT input file (the vessel heading at rest) from each of the values of wave heading, which are given in WAMIT with respect to global axes.</p>
+        <h3>QTFs</h3>
+        <p><a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">Wave drift QTFs</a> are re-dimensionalised with the factor $\rho\,g\,L^k$, where $k = 1$ for $i{=}1,2,3$ and $k = 2$ for $i{=}4,5,6$. Directions are adjusted in the same way as for RAOs.</p>
+        <p>WAMIT may calculate <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFNewmansApproximationTheory">Newman QTFs</a> in a number of different ways: Pressure integration, control surface and momentum conservation. As with load RAOs, if data from more than one of the methods are present, then you will be given the choice of which to import.</p>
+        <p>Similarly <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#FullQTFTheory">full QTFs</a> (if included) can be calculated by WAMIT in two different ways: a direct and an indirect method. If data from both of these methods are present in the <code>.out</code> file, then you will be prompted to choose one of them; if both difference frequency and sum frequency QTFs are present, you will have to make this choice for each.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>WAMIT outputs Newman QTFs for pairs of wave headings. OrcaFlex allows only uni-directional Newman QTFs, so imports only the data for which the two headings coincide. This restriction does not apply to full QTFs.</td>
+            </tr>
+            <tr>
+                <td /><a name="WAMITQTFsMomentumConservationOrigin"></a>
+                <td>WAMIT results for Newman QTFs obtained using the <b>momentum conservation</b> calculation method are referred to WAMIT's global origin. OrcaFlex takes account of this during the import and sets the QTF origin accordingly.</td>
+            </tr>
+            <tr>
+                <td /><a name="WAMITPreVersion6FullQTFsIncomplete"></a>
+                <td>WAMIT results for full QTFs are written in an incomplete form by versions of WAMIT earlier than version 6: the equal-period values are not written to the file. OrcaFlex cannot therefore import a complete set of full QTF data from these files.</td>
+            </tr>
+            <tr>
+                <td /><a name="WAMITFullQTFsSubset"></a>
+                <td>WAMIT results for full QTFs are sometimes limited to a subset of periods and/or headings. This is usually because physically-irrelevant QTFs have been excluded in order to reduce the WAMIT run time. Any QTFs that are required by OrcaFlex (for a <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#FullQTFs">complete</a> interpolation grid) and were excluded from the WAMIT calculation will be populated with zero values.</td>
+            </tr>
+        </table>
+        <h3><a name="WAMITStiffnessAddedMassAndDamping"></a>Stiffness, added mass and damping</h3>
+        <p>WAMIT outputs <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDamping">added mass and damping</a> as a list of $(i,j)$ components. WAMIT outputs components for the whole matrix, but, on theoretical grounds (at least for zero forward speed), this matrix should be symmetric. OrcaFlex <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#SymmetricAMD">enforces this symmetry</a>, so imports only the upper right triangle of each matrix and sets the lower left triangle values to match. You will receive a warning if any of these matrices, in the imported file, are significantly non-symmetric. Components for which an $(i,j)$ value is not given are assumed to be zero.</p>
+        <p>The non-dimensional WAMIT values for added mass $(a)$ and damping $(b)$ are scaled to dimensional values ($A$ and $B$ respectively) according to the formulae
+        \begin{aligned}
+            A_{ij} &amp;= \rho L^k a_{ij} \\
+            B_{ij} &amp;= \rho L^k \omega\, b_{ij}
+        \end{aligned}
+        where</p>
+        <p class="Indented">$k = 3$ for $i,j{=}1,2,3$</p>
+        <p class="Indented">$k = 4$ for $i{=}1,2,3,\ j{=}4,5,6$ or $i{=}4,5,6,\ j{=}1,2,3$</p>
+        <p class="Indented">$k = 5$ for $i,j{=}4,5,6$</p>
+        <p class="Indented">$\omega$ is the frequency in rad/s.</p>
+        <p>The heave, roll and pitch components of the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">hydrostatic stiffness matrix</a> are imported.</p>
+        <p>The <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">reference origin datum position</a> is not reported by WAMIT, so you should enter this value yourself.</p>
+        <p>The <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeDisplacedVolume">displaced volume</a> is taken as the median of the three estimates given by WAMIT. <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeCentreOfBuoyancy">Centre of buoyancy</a> is imported if it is given in the WAMIT file.</p>
+        <h3>Mass and inertia</h3>
+        <p><a href="Vesseltypes,Structure.htm#VesselTypeMass">Mass</a> and <a href="Vesseltypes,Structure.htm#VesselTypeMomentsOfInertia">moments of inertia</a> may be imported if available. Depending on the options chosen at the time of the WAMIT analysis, these may take one of two forms in the WAMIT output file:</p>
+        <ul>
+            <li value="1">An explicit $6{\times}6$ inertia matrix, in which case these data will be imported directly.</li>
+            <li value="2">Radii of gyration, in the case of a free-floating vessel. In this case, OrcaFlex will calculate the inertia matrix from the radii of gyration and displaced mass (= structural mass, since the vessel is free-floating) given in the WAMIT file, using the formula given in the WAMIT user manual.</li>
+        </ul>
+        <p>Having determined the full $6{\times}6$ inertia matrix by one of these two means, OrcaFlex will then transform this matrix according to the difference (if any) between the WAMIT and OrcaFlex vessel origins, rotate it from the <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> to <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a> if the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum rotations</a> are non-zero, and extract the mass and moments of inertia from the transformed matrix.</p>
+        <h3><a name="WAMITSeaStateRAOs"></a>Sea state RAOs</h3>
+        <p>WAMIT <a href="Vesseltypes,SeastatedisturbanceRAOs.htm">sea state RAO</a> data take the form of absolute values of sea surface elevation, pressure and fluid velocity. OrcaFlex requires velocity potential disturbance RAOs that are measured relative to the undisturbed wave, so converts the WAMIT data into disturbance RAOs of the required form as part of the import process.</p>
+        <p>If you import sea state RAOs for a multibody group of vessels, then OrcaFlex will import <a href="Vesseltypes,Multibodydata.htm#MultibodySeaStateData">sea state RAOs for each of the vessel types in the group</a>.</p>
+        <h3><a name="WAMITMultibodyData"></a>Multibody data</h3>
+        <p>WAMIT writes interacting <a href="Vesseltypes,Multibodydata.htm#MultibodyAddedMassAndDamping">multibody added mass and damping data</a> to a separate file, with the same name as the <code>.out</code> file but the suffix '.1'. If this file is present in the same folder as the <code>.out</code> file, OrcaFlex will <a href="Importinghydrodynamicdata.htm#ImportMultibody">import the data it contains</a> and re-dimensionalise them in the same way as the independent added mass and damping (described <a href="#WAMITStiffnessAddedMassAndDamping">above</a>), using the scaling factors and units as determined from the <code>.out</code> file.</p>
+        <p>WAMIT also outputs interacting hydrostatic stiffness matrices, but OrcaFlex <a href="Vesseltypes,Multibodydata.htm#MultibodyStiffness">does not</a> allow for this interaction. The hydrostatic stiffness data imported are those in the <code>.out</code> file which do not include interaction effects.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Waves may be referred to by their <b>period</b> or by <b>angular frequency</b> in the .1 file. This contrasts with the <code>.out</code> file, which always refers to waves by period regardless of the WAMIT run options. OrcaFlex will try to determine this wave referral convention used in the .1 file by reading the summary of the POTEN run presented in the <code>.out</code> file.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>WAMIT results for Newman QTFs obtained using the <b>momentum conservation</b> calculation method are for the <i>ensemble</i> slow drift motion of a multibody group as a whole. If the group has only a single body (i.e. the analysis is for a single vessel), OrcaFlex can import these data, but for a multibody WAMIT analysis OrcaFlex is unable to import these collective momentum conservation QTF data.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

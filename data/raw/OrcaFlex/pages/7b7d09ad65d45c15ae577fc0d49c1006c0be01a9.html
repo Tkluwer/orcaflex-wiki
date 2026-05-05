@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Vessel theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel theory: Manoeuvring load</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel theory: Manoeuvring load</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Manoeuvring loads are forces and moments dependent on the low frequency added mass of the vessel and the low frequency part of its translational and angular velocity. They can play an important role in the damping of slow drift motion.</p>
+        <p>You can choose whether manoeuvring loads are included, on the <b>calculation</b> page of the vessel data form. To include them select <b>manoeuvring load</b> in the <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a> applied to the vessel. No further data are needed, since the manoeuvring load is based on the added mass data that are already provided for added mass purposes on the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm">stiffness, added mass, damping</a> page of the vessel types form.</p>
+        <p>The manoeuvring force $(\fx,\fy,\fz)$ and moment $(\mx,\my,\mz)$ arise from the classical theory of rigid body motion in an inviscid fluid (see, for example, <a href="Referencesandlinks.htm#Lamb1932">Lamb</a> §124), and are given by
+        \begin{align}
+            \fx &amp;= \sum_{j=1}^3 A_{1j} \, \epsilon_{jkl} \, v_l \, \omega_k
+                + \sum_{j=1}^6 (A_{2j}u_6u_j - A_{3j}u_5u_j) \label{Fx}\\
+            \fy &amp;= \sum_{j=1}^3 A_{2j} \, \epsilon_{jkl} \, v_l \, \omega_k
+                + \sum_{j=1}^6 (A_{3j}u_4u_j - A_{1j}u_6u_j) \label{Fy}\\
+            \fz &amp;= \sum_{j=1}^3 A_{3j} \, \epsilon_{jkl} \, v_l \, \omega_k
+                + \sum_{j=1}^6 (A_{1j}u_5u_j - A_{2j}u_4u_j) \\
+            \mx &amp;= \sum_{j=1}^3 A_{4j} \, \epsilon_{jkl} \, v_l \, \omega_k
+                + \sum_{j=1}^6 (A_{2j}u_3u_j - A_{3j}u_2u_j + A_{5j}u_6u_j - A_{6j}u_5u_j) \\
+            \my &amp;= \sum_{j=1}^3 A_{5j} \, \epsilon_{jkl} \, v_l \, \omega_k
+                + \sum_{j=1}^6 (A_{3j}u_1u_j - A_{1j}u_3u_j + A_{6j}u_4u_j - A_{4j}u_6u_j) \\
+            \mz &amp;= \sum_{j=1}^3 A_{6j} \, \epsilon_{jkl} \, v_l \, \omega_k
+                + \sum_{j=1}^6 (A_{1j}u_2u_j - A_{2j}u_1u_j + A_{4j}u_5u_j - A_{5j}u_4u_j)\quad \text{(but see Dangers of double-counting below)} \label{Mz}
+        \end{align}
+        where</p>
+        <p class="Indented">$A_{ij}$ are the vessel type data <a href="Vesseltypes,Stiffness,addedmassanddamping.htm">added mass matrix coefficients</a>. If frequency-dependent added mass and damping is used then these coefficients will be taken from the added mass matrix associated with the longest period (lowest frequency) given. If the vessel is in a <a href="Vesseltypes,Multibodydata.htm">multibody group</a> then the matrix used will be that vessel's diagonal block in the multibody group's longest-period added mass matrix. If the <a href="Vesseltypes,Structure.htm#VesselTypeLength">vessel type length</a> differs from the <a href="Vesseldata.htm#VesselDataLength">vessel length</a>, then these data will be automatically Froude-scaled to the vessel length.</p>
+        <p class="Indented">$u_j$ are the low frequency velocity (j=1…3) and low frequency angular velocity (j=4…6) of the vessel, relative to current, at the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">added mass and damping reference origin</a>.</p>
+        <p class="Indented">We use $v$ and $\omega$ to express a cross product using index notation in the first term of all these load component equations. Vectors $v = u_j$ for j=1...3 and $\omega = u_j$ for j=4...6 are the low frequency velocity and angular velocity parts of $u$ as above. The symbol $\epsilon_{jkl}$ is the Levi-Civita symbol, but for our purposes it is only important to note that $\epsilon_{jkl} \, v_l \, \omega_k = (\omega \times v)_j$.</p>
+        <p>The axes used when the manoeuvring load is applied are dependent on <a href="Vesseldata,Calculationdata.htm#VesselCalculationMode">calculation mode</a>. The <a href="Vesseltheory,Framesofreference.htm#PLFH">primary low frequency heading</a> frame or <a href="Vesseltheory,Framesofreference.htm#D">diffraction</a> frame will be used.</p>
+        <p>Manoeuvring loads are a low-speed effect (viscous effects dominate at higher speeds), and at wave frequency some of these terms are already included in the second order wave load specified by the <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">wave drift QTFs</a>. OrcaFlex therefore calculates the manoeuvring load using the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">low frequency components</a> only of the velocity (and angular velocity) of the vessel relative to the current, and correspondingly using the added mass coefficients $(A_{ij})$ for the longest period given in the data (or the single added mass matrix if <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingMethod">constant added mass and damping</a> is in use).</p>
+        <p>The reference theory for manoeuvring load makes use of vessel velocity relative to current, and OrcaFlex follows suit, as above. The time derivative of vessel velocity relative to current is used in the original calculations. OrcaFlex can apply a time-varying current, and so there could be a contribution to this time derivative from the acceleration of the current. However, our understanding of <a href="Referencesandlinks.htm#Lamb1932">Lamb</a> is that the source mathematics does not apply if the fluid is accelerating. OrcaFlex therefore does not make a contribution to manoeuvring load from any acceleration of current that might be available from our environment data.</p>
+        <h3>Dangers of double-counting</h3>
+        <p>Expression (\ref{Mz}) above for $\mz$ contains the following Munk moment terms that are quadratic in the surge and sway velocity components, $u_1$ and $u_2$
+        \begin{equation}
+            A_{11}u_2u_1 + A_{12}u_2^2 - A_{21}u_1^2 - A_{22}u_1u_2 \label{MM}
+        \end{equation}
+        If the <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">current load effect is included</a> then these Munk moment contributions (\ref{MM}) are assumed to be already included in the load specified by the <a href="Vesseltypes,Currentandwindloads.htm">OCIMF current load data</a> and, to avoid double-counting these terms, if manoeuvring load and current load are both included then these Munk moment terms are omitted from the manoeuvring load.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>There is also a danger of double-counting if the $u_6^2$ terms in expressions (\ref{Fx}) for $\fx$ and (\ref{Fy}) for $\fy$ are non-zero and were also included in the surge and sway <a href="Vesseltypes,Currentandwindloads.htm#VesselTypeYawDragFactor">yaw rate drag factors</a> on the current load page. However these factors are assumed to only include viscous loads, and to <b>not include</b> any potential theory loads.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

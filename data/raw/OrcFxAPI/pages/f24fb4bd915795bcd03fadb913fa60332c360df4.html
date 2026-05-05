@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CalculateStatics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CalculateStatics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_CalculateStatics</code> performs the OrcaFlex Single Statics calculation. This function is the equivalent of selecting <b>Calculation | Single statics</b> from the OrcaFlex menu.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CalculateStatics(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>TStaticsProgressHandlerProc <a href="StaticsProgressHandlerProc.htm">StaticsProgressHandlerProc</a>,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>StaticsProgressHandlerProc (IN)</h3>
+        <p>A callback function to handle progress notifications. If you do not want to receive progress notification pass <code>NULL</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>If the procedure is successful then results can be extracted by calling <code><a href="C_GetStaticResult2.htm">C_GetStaticResult2</a></code> or <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_CalculateStaticsW</code> and the ANSI function name is <code>C_CalculateStaticsA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>, <code><a href="C_GetStaticResult2.htm">C_GetStaticResult2</a></code>, <code><a href="C_RunSimulation.htm">C_RunSimulation</a></code>, <code><a href="C_RunSimulation2.htm">C_RunSimulation2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

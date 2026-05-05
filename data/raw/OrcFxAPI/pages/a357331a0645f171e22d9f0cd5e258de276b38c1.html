@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreatePanelMesh</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreatePanelMesh</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><code>C_CreatePanelMesh</code> has been superseded by <code><a href="C_CreatePanelMesh2.htm">C_CreatePanelMesh2</a></code>. We recommend that any new code you write uses <code><a href="C_CreatePanelMesh2.htm">C_CreatePanelMesh2</a></code>.</td>
+            </tr>
+        </table>
+        <p>Call <code>C_CreatePanelMesh</code> to import a panel mesh file.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreatePanelMesh(</p>
+            <div class="indent">
+                <p>LPCTSTR lpFileName,</p>
+                <p><b>int</b> Format,</p>
+                <p><b>double</b> Scale,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpPanelMeshHandle,</p>
+                <p><b>int</b> *lpPanelCount,</p>
+                <p><b>int</b> *lpSymmetry,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>lpFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the panel mesh file to load.</p>
+        <h3>Format (IN)</h3>
+        <p>The panel mesh file format. Can be one of the following values:</p>
+        <ul>
+            <li value="1"><code>mfWamitGdf</code>
+            </li>
+            <li value="2"><code>mfWamitFdf</code>
+            </li>
+            <li value="3"><code>mfWamitCsf</code>
+            </li>
+            <li value="4"><code>mfNemohDat</code>
+            </li>
+            <li value="5"><code>mfHydrostarHst</code>
+            </li>
+            <li value="6"><code>mfAqwaDat</code>
+            </li>
+            <li value="7"><code>mfSesamFem</code>
+            </li>
+            <li value="8"><code>mfGmshMsh</code>
+            </li>
+            <li value="9"><code>mfWavefrontObj</code>
+            </li>
+        </ul>
+        <h3>Scale (IN)</h3>
+        <p>The imported vertices are scaled by this value on import. This is useful when you wish to convert between different length units. Pass 1 to import the mesh without scaling.</p>
+        <h3>lpPanelMeshHandle (OUT)</h3>
+        <p>Points to a variable in which the panel mesh handle will be returned.</p>
+        <h3>lpPanelCount (OUT)</h3>
+        <p>Points to a variable in which the number of panels will be returned.</p>
+        <h3>lpSymmetry (OUT)</h3>
+        <p>Points to a variable in which the symmetry of the imported mesh will be returned. The symmetry is one of the following values:</p>
+        <ul>
+            <li value="1"><code>msNone</code>
+            </li>
+            <li value="2"><code>msXZ</code>
+            </li>
+            <li value="3"><code>msYZ</code>
+            </li>
+            <li value="4"><code>msXZYZ</code>
+            </li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Symmetry is not defined for <code>mfWamitFdf</code>, <code>mfNemohDat</code>, <code>mfSesamFem</code>, <code>mfGmshMsh</code> and <code>mfWavefrontObj</code> format meshes and a value of <code>msNone</code> is returned in these cases.</td>
+            </tr>
+        </table>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreatePanelMesh2.htm">C_CreatePanelMesh2</a></code>, <code><a href="C_DestroyPanelMesh.htm">C_DestroyPanelMesh</a></code>, <code><a href="C_GetPanels.htm">C_GetPanels</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

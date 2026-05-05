@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxTurbineObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxTurbineObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ofxTurbineObject</code> is the MATLAB interface representation of an OrcaFlex turbine. This class subclasses <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> so offers the same attributes and methods, with the addition of turbine specific methods described here.</p>
+        <h2>Construction</h2>
+        <p>A new <code>ofxTurbineObject</code> is created from a <code><a href="MATLABreference,ofxModel.htm">Model</a></code> object like this:</p>
+        <div class="codesection">
+            <p>model = ofxModel</p>
+            <p>buoy = model.CreateObject(ofx.otTurbine, 'turbine2') % Create a new turbine object called 'turbine2'</p>
+        </div>
+        <p>Or, where the OrcaFlex turbine already exists, like this:</p>
+        <div class="codesection">
+            <p>buoy = model('turbine2')</p>
+        </div>
+        <h2>Properties and functions</h2>
+        <h3>NearestBladeNodeArclength</h3>
+        <div class="codesection">
+            <p>NearestBladeNodeArclength(targetArclength)</p>
+        </div>
+        <p>Returns the arc length of the nearest node to <code>targetArclength</code>.</p>
+        <h3>BladeNodeArclengths</h3>
+        <div class="codesection">
+            <p>BladeNodeArclengths</p>
+        </div>
+        <p>Returns an array containing the arc length of each node in a turbine blade.</p>
+        <h3>RangeGraphXaxis</h3>
+        <div class="codesection">
+            <p>RangeGraphXaxis(varName[, arclengthRange][, [period])</p>
+        </div>
+        <p>Returns an array of the <code>RangeGraph</code> X values only, see the <code>RangeGraph</code> function below. The <code>arclengthRange</code> parameter can be omitted if values for the entire line are required. The <code>period</code> parameter is not used.</p>
+        <h3><a name="RangeGraph"></a>RangeGraph</h3>
+        <div class="codesection">
+            <p>RangeGraph(varName[, period][, objectExtra][, arclengthRange][, stormDurationHours])</p>
+        </div>
+        <p>The <code>varName</code> parameter is the name of the result variable required.</p>
+        <p>The optional <code>period</code> parameter is a <a href="MATLABreference,ofx.htm#Period">Period</a> structure, if this is omitted the default is used (see <a href="MATLABinterface,Results.htm">MATLAB interface: Results)</a>.</p>
+        <p><code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure used to specify the blade index, and optionally the clearance line for line clearance results.</p>
+        <p><code>arclengthRange</code> is an <code><a href="MATLABreference,ofx.htm#ArclengthRange">ArclengthRange</a></code> structure that is used to specfiy a sub-section of the blade, if this is omitted the default is the entire blade.</p>
+        <p><code>stormDurationHours</code> is not used.</p>
+        <p>For static state, time domain dynamics or frequency domain dynamics for specified period, this method returns a structure with the following fields: <code>X</code>, <code>Min</code>, <code>Max</code>, <code>Mean</code>, <code>StdDev</code>, <code>Upper</code>, <code>Lower</code>. These are accessed like this:</p>
+        <div class="codesection">
+            <p>rangegraph = turbine.RangeGraph('Bend moment', ofx.pnWholeSimulation, ofx.oeTurbine(1))</p>
+            <p>rangegraph_MaxValues = rangegraph.Max</p>
+        </div>
+        <p>For frequency domain dynamics of a specified period, the output is based on <a href="MATLABreference,ofxObject.htm#TimeHistory">synthesised time histories</a>.</p>
+        <h3>RangeGraphCollated</h3>
+        <div class="codesection">
+            <p>RangeGraphCollated(varName[, period][, objectExtra][, arclengthRange][, restartModels])</p>
+        </div>
+        <p>Returns a range graph for the specified period, collated for the specified restart models.</p>
+        <p>The <code>varName</code> parameter is the name of the result variable required.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="MATLABreference,ofx.htm#Period">specified period</a>, a value of <code><a href="MATLABreference,ofx.htm#SpecialValues">ofx.OrcinaDefaultReal</a></code> for <code>from</code> or <code>to</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p><code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure used to specify the blade index, and optionally the clearance line for line clearance results.</p>
+        <p><code>arclengthRange</code> is an <code><a href="MATLABreference,ofx.htm#ArclengthRange">ArclengthRange</a></code> structure that is used to specfiy a sub-section of the blade, if this is omitted the default is the entire blade.</p>
+        <p>The <code>restartModels</code> argument is an array of integer indices specifying which models are to be included. You can use <code><a href="MATLABreference,ofxModel.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <p>The return value is the same as for <code><a href="#RangeGraph">RangeGraph</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

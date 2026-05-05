@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TModeDetails</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TModeDetails</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TModeDetails</code> structure describes the full details of a single mode and is returned from a call to <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> ModeNumber;</p>
+                <p><b>double</b> Period;</p>
+                <p><b>double</b> *lpShapeWrtGlobal;</p>
+                <p><b>double</b> *lpShapeWrtLocal;</p>
+                <p><b>int</b> ModeType;</p>
+                <p><b>double</b> PercentageInInlineDirection;</p>
+                <p><b>double</b> PercentageInAxialDirection;</p>
+                <p><b>double</b> PercentageInTransverseDirection;</p>
+                <p><b>double</b> PercentageInRotationalDirection;</p>
+                <p><b>double</b> Mass;</p>
+                <p><b>double</b> Stiffness;</p>
+            </div>
+            <p>} TModeDetails;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TModeDetails)</code> before calling <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code>.</p>
+        <h3>ModeNumber</h3>
+        <p>The mode number for this mode.</p>
+        <p>The fundamental mode is numbered 1 and the highest frequency mode has mode number <code>DOFcount </code>, where <code>DOFcount </code> is the number of degrees of freedom as returned by the call to <code><a href="C_CreateModes.htm">C_CreateModes</a></code>.</p>
+        <h3>Period</h3>
+        <p>The period of this mode.</p>
+        <h3>lpShapeWrtGlobal</h3>
+        <p>Points to an array of <code>double</code> of length <code>DOFcount </code>. The function populates the array with the mode offset of each degree of freedom. The mode shape returned is reported with respect to global axes.</p>
+        <p>It is the caller's responsibility to allocate this memory block. If this mode shape is not required then <code>NULL</code> should be passed.</p>
+        <h3>lpShapeWrtLocal</h3>
+        <p>Points to an array of <code>double</code> of length <code>DOFcount </code>. The function populates the array with the mode offset of each degree of freedom. The mode shape returned is reported with respect to local object axes.</p>
+        <p>It is the caller's responsibility to allocate this memory block. If this mode shape is not required then <code>NULL</code> should be passed.</p>
+        <h3>ModeType</h3>
+        <p>Characterises the mode. Can be one of the following values: <code>mtNotAvailable</code>, <code>mtTransverse</code>, <code>mtMostlyTransverse</code>, <code>mtInline</code>, <code>mtMostlyInline</code>, <code>mtAxial</code>, <code>mtMostlyAxial</code>, <code>mtMixed</code>, <code>mtRotational</code>, <code>mtMostlyRotational</code>. The value <code>mtNotAvailable</code> most commonly indicates that there is no relative flow normal to the line, and so the transverse direction is not uniquely defined. In addition, the mode type will always be <code>mtNotAvailable</code> for whole system analyses.</p>
+        <h3>PercentageInInlineDirection, PercentageInAxialDirection, PercentageInTransverseDirection, PercentageInRotationalDirection</h3>
+        <p>The <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Modalanalysis,Theory.htm" target="_blank">mode offset distribution</a>.</p>
+        <p>If <code>ModeType</code> is <code>mtNotAvailable</code> then these values will be <code><a href="OrcinaNullReal.htm">OrcinaNullReal()</a></code>. In addition, the rotational value is always <code><a href="OrcinaNullReal.htm">OrcinaNullReal()</a></code> for non-torsion lines.</p>
+        <h3>Mass, stiffness</h3>
+        <p>The <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Modalanalysis,Theory.htm" target="_blank">modal mass and stiffness</a> of this mode.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Modal mass and modal stiffness are only reported if <a href="TModalAnalysisSpecification.htm#AnglesReportedInRadians">angles are reported in radians</a>. This is required to ensure consistency between the modal mass and stiffness, and the mode shapes. If angles are not reported in radians, then modal mass and modal stiffness will be <code><a href="OrcinaNullReal.htm">OrcinaNullReal()</a></code>.</td>
+            </tr>
+        </table>
+        <h2>Remarks</h2>
+        <p>In order to discover which elements of the mode shape arrays are associated with particular degrees of freedom you should call <code><a href="C_GetModeDegreeOfFreedomDetails.htm">C_GetModeDegreeOfFreedomDetails</a></code> and, for whole system modal analysis, <code><a href="C_GetModeDegreeOfFreedomOwners.htm">C_GetModeDegreeOfFreedomOwners</a></code>.</p>
+        <p>If mode shapes have not been calculated (as specified by the <code>CalculateShapes</code> field of <code><a href="TModalAnalysisSpecification.htm">TModalAnalysisSpecification</a></code>) then mode shapes cannot be returned and so the <code>lpShapeWrtGlobal</code> and <code>lpShapeWrtLocal</code> fields are ignored.</p>
+        <p>In such circumstances it is not necessary to call <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code> because <code><a href="C_GetModeSummary.htm">C_GetModeSummary</a></code> provides a much simpler way to obtain the mode numbers and periods.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

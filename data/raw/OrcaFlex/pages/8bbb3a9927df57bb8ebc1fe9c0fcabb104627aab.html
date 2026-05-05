@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Wave drift frequencies</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Wave drift frequencies</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>These data define the wave drift frequencies at which OrcaFlex will solve, when conducting frequency domain analysis at low frequency <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">solution frequencies</a>.</p>
+        <p>The <b>frequency discretisation method</b> determines the way in which the wave drift frequencies are chosen. The options are:</p>
+        <ul>
+            <li value="1"><b>Arithmetic progression</b>: the wave drift frequencies are <i>equally-spaced</i> in frequency, with a constant interval.</li>
+            <li value="2"><b>Geometric progression</b>: the <i>ratio</i> of successive wave drift frequencies is constant.</li>
+        </ul>
+        <p>The wave drift frequencies are then fully-determined by the <b>number</b> required, the <b>min</b> and <b>max</b> frequencies which limit them, and the frequency <b>interval</b> or <b>ratio</b> as appropriate.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Increasing the number of wave drift frequencies can have a significant impact on the calculation time. However it is important to have a sufficient number and range of wave drift frequencies to capture and resolve system resonance peaks; we recommend that you perform sensitivity studies to confirm the accuracy of your results.</td>
+            </tr>
+        </table>
+        <p>The <b>view frequencies</b> button gives details of the chosen wave drift frequencies.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

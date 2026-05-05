@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1656.000" height="316.190" viewbox="0 0 1656.000 316.190">
+  <!--Original dimensions (w,h) 1656.000 1107.000
+Desired dimensions 473.000 316.190-->
+  <ns0:defs>
+    <ns0:clipPath id="clip0">
+      <ns0:rect x="1728" y="136" width="1656" height="1107" />
+    </ns0:clipPath>
+  </ns0:defs>
+  <ns0:g clip-path="url(#clip0)" transform="scale(0.286) translate(-1728 -136)">
+    <ns0:rect x="1729" y="137" width="1653" height="1104" fill="#FFFFFF" />
+    <ns0:g>
+      <ns0:path d="M1944.5 866.529 3321.5 866.529M1944.5 751.525 3321.5 751.525M1944.5 637.521 3321.5 637.521M1944.5 522.517 3321.5 522.517M1944.5 407.514 3321.5 407.514M1944.5 292.5 3321.5 292.5" stroke="#D9D9D9" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M2220.57 292.5 2220.57 981.5M2495.58 292.5 2495.58 981.5M2770.59 292.5 2770.59 981.5M3046.6 292.5 3046.6 981.5M3321.5 292.5 3321.5 981.5" stroke="#D9D9D9" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M0 0 0.000360892 689" stroke="#BFBFBF" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 1944.5 981.5)" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M1944.5 981.5 3321.5 981.5" stroke="#BFBFBF" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M2013.5 407.5 2027.57 503.517 2041.57 571.519 2054.57 622.521 2068.57 662.522 2082.57 694.523 2096.57 720.524 2109.57 742.525 2123.57 760.525 2137.57 776.526 2151.57 790.526 2164.57 802.526 2178.57 812.527 2192.57 822.527 2206.57 830.527 2220.57 837.528 2233.57 844.528 2247.57 851.528 2261.57 856.528 2275.57 861.528 2288.58 866.529 2302.58 871.529 2316.58 875.529 2330.58 878.529 2343.58 882.529 2357.58 885.529 2371.58 888.529 2385.58 891.529 2399.58 894.53 2412.58 897.53 2426.58 899.53 2440.58 901.53 2454.58 903.53 2467.58 905.53 2481.58 907.53 2495.58 909.53 2509.58 911.53 2522.58 913.53 2536.58 914.53 2550.58 916.53 2564.58 917.53 2578.58 919.53 2591.59 920.53 2605.59 921.53 2619.59 922.53 2633.59 924.531 2646.59 925.531 2660.59 926.531 2674.59 927.531 2688.59 928.531 2701.59 929.531 2715.59 930.531 2729.59 931.531 2743.59 931.531 2757.59 932.531 2770.59 933.531 2784.59 934.531 2798.59 935.531 2812.59 935.531 2825.59 936.531 2839.59 937.531 2853.59 937.531 2867.59 938.531 2880.59 939.531 2894.6 939.531 2908.6 940.531 2922.6 941.531 2935.6 941.531 2949.6 942.531 2963.6 942.531 2977.6 943.531 2991.6 943.531 3004.6 944.531 3018.6 944.531 3032.6 945.531 3046.6 945.531 3059.6 946.531 3073.6 946.531 3087.6 946.531 3101.6 947.531 3114.6 947.531 3128.6 948.531 3142.6 948.531 3156.6 948.531 3170.6 949.531 3183.6 949.531 3197.6 949.531 3211.61 950.531 3225.61 950.531 3238.61 950.531 3252.5 951.5" stroke="#4472C4" stroke-width="6.875" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M2013.5 948.5 2027.57 941.531 2041.57 935.531 2054.57 928.531 2068.57 922.53 2082.57 915.53 2096.57 908.53 2109.57 902.53 2123.57 895.53 2137.57 889.529 2151.57 882.529 2164.57 875.529 2178.57 869.529 2192.57 862.528 2206.57 856.528 2220.57 849.528 2233.57 842.528 2247.57 836.528 2261.57 829.527 2275.57 823.527 2288.58 816.527 2302.58 809.527 2316.58 803.527 2330.58 796.526 2343.58 790.526 2357.58 783.526 2371.58 776.526 2385.58 770.525 2399.58 763.525 2412.58 757.525 2426.58 750.525 2440.58 743.525 2454.58 737.524 2467.58 730.524 2481.58 724.524 2495.58 717.524 2509.58 710.523 2522.58 704.523 2536.58 697.523 2550.58 691.523 2564.58 684.523 2578.58 677.522 2591.59 671.522 2605.59 664.522 2619.59 658.522 2633.59 651.522 2646.59 644.521 2660.59 638.521 2674.59 631.521 2688.59 625.521 2701.59 618.521 2715.59 611.52 2729.59 605.52 2743.59 598.52 2757.59 592.52 2770.59 585.519 2784.59 578.519 2798.59 572.519 2812.59 565.519 2825.59 559.519 2839.59 552.518 2853.59 545.518 2867.59 539.518 2880.59 532.518 2894.6 526.517 2908.6 519.517 2922.6 512.517 2935.6 506.517 2949.6 499.517 2963.6 493.516 2977.6 486.516 2991.6 479.516 3004.6 473.516 3018.6 466.516 3032.6 460.515 3046.6 453.515 3059.6 446.515 3073.6 440.515 3087.6 433.514 3101.6 427.514 3114.6 420.514 3128.6 413.514 3142.6 407.514 3156.6 400.513 3170.6 394.513 3183.6 387.513 3197.6 380.513 3211.61 374.512 3225.61 367.512 3238.61 361.512 3252.5 354.5" stroke="#ED7D31" stroke-width="6.875" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M2013.5 374.512 2027.57 463.515 2041.57 525.517 2054.57 569.519 2068.57 603.52 2082.57 628.521 2096.57 647.521 2109.57 663.522 2123.57 674.522 2137.57 684.523 2151.57 691.523 2164.57 696.523 2178.57 700.523 2192.57 703.523 2206.57 705.523 2220.57 705.523 2233.57 706.5 2247.57 705.523 2261.57 704.523 2275.57 703.523 2288.58 701.523 2302.58 699.523 2316.58 696.523 2330.58 694.523 2343.58 691.523 2357.58 687.523 2371.58 684.523 2385.58 680.522 2399.58 676.522 2412.58 672.522 2426.58 668.522 2440.58 664.522 2454.58 659.522 2467.58 655.522 2481.58 650.521 2495.58 645.521 2509.58 640.521 2522.58 635.521 2536.58 630.521 2550.58 625.521 2564.58 620.521 2578.58 615.52 2591.59 610.52 2605.59 604.52 2619.59 599.52 2633.59 594.52 2646.59 588.52 2660.59 583.519 2674.59 577.519 2688.59 571.519 2701.59 566.519 2715.59 560.519 2729.59 554.518 2743.59 549.518 2757.59 543.518 2770.59 537.518 2784.59 531.518 2798.59 525.517 2812.59 520.517 2825.59 514.517 2839.59 508.517 2853.59 502.517 2867.59 496.516 2880.59 490.516 2894.6 484.516 2908.6 478.516 2922.6 472.516 2935.6 466.516 2949.6 460.515 2963.6 454.515 2977.6 448.515 2991.6 442.515 3004.6 435.514 3018.6 429.514 3032.6 423.514 3046.6 417.514 3059.6 411.514 3073.6 405.513 3087.6 399.513 3101.6 392.513 3114.6 386.513 3128.6 380.513 3142.6 374.512 3156.6 368.512 3170.6 361.512 3183.6 355.512 3197.6 349.512 3211.61 343.511 3225.61 336.511 3238.61 330.511 3252.5 324.5" stroke="#A5A5A5" stroke-width="6.875" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1856.04 993)">0%</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1856.04 878)">1%</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1856.04 763)">2%</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1856.04 649)">3%</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1856.04 534)">4%</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1856.04 419)">5%</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1856.04 304)">6%</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1934.25 1047)">0</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 2209.64 1047)">1</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 2485.03 1047)">2</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 2760.41 1047)">3</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 3035.8 1047)">4</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 3311.18 1047)">5</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(6.12323e-17 -1 1 6.12323e-17 1830.35 770)">Damping ratio</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 2301.55 1116)">Response angular frequency (rad/s)</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 2457.82 1172)">(</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 2471.71 1172)">μ=0.025, λ=0.023)</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M1991.5 203.5 2079.5 203.5" stroke="#4472C4" stroke-width="6.875" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 2088.82 215)">Mass term</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M2332.5 203.5 2420.5 203.5" stroke="#ED7D31" stroke-width="6.875" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 2429.74 215)">Stiffness term</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M2727.5 203.5 2815.5 203.5" stroke="#A5A5A5" stroke-width="6.875" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 2825.25 215)">Mass and Stiffness</ns0:text>
+    </ns0:g>
+    <ns0:rect x="1729.5" y="137.5" width="1653" height="1104" stroke="#D9D9D9" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+  </ns0:g>
+</ns0:svg>

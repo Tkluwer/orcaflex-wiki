@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Batch script">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Batch script: Script syntax</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Batch script: Script syntax</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Support for batch script is maintained solely for historical reasons. The preferred way to specify variations on a base data file is to use <a href="Textdatafiles.htm">text data files</a>, specifically <a href="Variationmodels.htm">variation models</a>. The <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a> offers a <a href="Textdatafiles,Automatinggeneration.htm">facility to generate these text data files</a>.</td>
+            </tr>
+        </table>
+        <p>An OrcaFlex <a href="Batchscript,Introduction.htm">batch script</a> is made up of <a href="Batchscript,Scriptcommands.htm">commands</a>, which are obeyed sequentially, and comments, which are ignored. A comment is a line that is either blank or on which the first non-blank characters are "//". A command can be:</p>
+        <ul>
+            <li value="1">A directive followed by one or more arguments, optionally separated by white space (one or more spaces or tabs). For example, <code>load&#160;c:\temp\test.dat</code>, where <code>load</code> is the directive and <code>c:\temp\test.dat</code> is the argument.</li>
+            <li value="2">An assignment of the form <code>DataName=value</code>, again with optional white space separators. For example: <code>Length&#160;=&#160;55.0.</code></li>
+        </ul>
+        <p><a name="ScriptSyntaxNotes"></a>Note that:</p>
+        <ul>
+            <li value="1">Directives, data names, and object names are all case independent.</li>
+            <li value="2">If your script includes a <a href="Relativepaths.htm">relative file name</a> then it is taken to be relative to the directory from which the script was loaded.</li>
+            <li value="3">File names, arguments, variables or values containing spaces or non-alphanumeric characters must be enclosed in single or double quotes and they must not contain the same quote character as is used to enclose them. For example <code>'6"&#160;pipe'</code> and <code>"200'&#160;riser"</code> are valid, but the following are <b>not</b> valid:</li>
+        </ul>
+        <p class="Indented"><code>6&#160;inch&#160;pipe</code> – contains spaces, so needs to be enclosed in quotes;</p>
+        <p class="Indented"><code>6"pipe</code> – contains a double quote, so needs to be enclosed in single quotes;</p>
+        <p class="Indented"><code>'6' pipe'</code> – contains a single quote, so needs to be enclosed in double quotes instead of single.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

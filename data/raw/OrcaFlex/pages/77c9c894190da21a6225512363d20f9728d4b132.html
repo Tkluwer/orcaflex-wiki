@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Supports">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Supports: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Supports: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Supports are sets of cylinders which are rigidly fixed to either a <a href="Vessels.htm">vessel</a> or a <a href="6Dbuoys.htm">6D buoy</a>, and which contact with and support specified lines. We refer to the vessel or 6D buoy as the <i>owner</i> of the support. The functionality of supports is identical for both types of owner.</p>
+        <p>The supports data are defined on the supports page of the owner's data form. If the <b>geometry specification</b> is set to explicit, then additional data are required, specified on the support coordinates page. The supports data are primarily used to identify which <a href="Supports,Supporttypedata.htm">support types</a> are to be used and to define the <a href="Supports,Modelling.htm">geometry of the support arrangement</a>, e.g. where the rollers boxes are on a stinger.</p>
+        <h3><a name="SupportedLines"></a>Supported lines</h3>
+        <p>The set of lines that the supports will interact with.</p>
+        <h3><a name="SupportReleaseAtStage"></a>Release at start of stage</h3>
+        <p>The supports can be released at the start of a given stage of the simulation, by setting this number to the stage number required. Once released, the supports are no longer active in the model and apply no forces or moments to supported lines. If no release is required, then set this item to '~'.</p>
+        <h3><a name="GeometrySpecification"></a>Geometry specification</h3>
+        <p>There are two different ways in which the supports geometry may be defined:</p>
+        <ul>
+            <li value="1"><a href="Supports,Modelling.htm#UsingTheSimpleGeometrySpecification">Simple</a>, in which the supports are positioned along a user-specified support path. The support path is defined by its origin and trajectory from that origin, in terms of the length and bend radius of individual path sections. Supports are placed along the path by specifying their arc length and offset. This method allows efficient generation of simple stinger models.</li>
+            <li value="2"><a href="Supports,Modelling.htm#UsingTheExplicitGeometrySpecification">Explicit</a>, where individual support positions and orientations are given explicitly in user-defined coordinate systems. This method allows for the generation of detailed support models in an arbitrary arrangement.</li>
+        </ul>
+        <p><a name="SupportGeometryTable"></a>The <b>support geometry table</b> button reports the positions and orientations of the owner's supports. For the simple geometry specification, the data are reported relative to both the owner axes and to the support path origin axes; for the explicit geometry specification, the data are reported relative to the owner axes only.</p>
+        <h2><a name="SimpleData"></a>Data for simple geometry</h2>
+        <h3><a name="SupportPathOrigin"></a>Support path origin</h3>
+        <p>The support path origin <b>position</b> defines the position of the support path origin relative to the owner's origin and with respect to the owner axes. The support path origin <b>orientation</b> defines the support path origin orientation with respect to the owner axes. The orientation is defined by the <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth and declination</a> of the support path origin $z$-axis with respect to the owner axes, and the gamma angle, which defines a rotation of the support path origin axes about its $z$-axis. At the support path origin the support path is directed along the support path origin $x$-axis.</p>
+        <h3><a name="SupportPathSections"></a>Support path sections table</h3>
+        <p>This table defines the geometry of the support path. Each row of the table defines an individual support path section in terms of its <b>length</b> and <b>bend radius</b>. A bend radius value of infinity represents a straight path section. A positive value of bend radius can be used to curve the support path clockwise about the support path origin y-axis. A negative bend radius will instead curve the support path anticlockwise about this same y-axis.</p>
+        <h3><a name="SupportsTable"></a>Supports</h3>
+        <p>The supports table is a numbered list of the supports, giving for each one the <a href="Supports,Supporttypedata.htm">support type</a> and position relative to the support path.</p>
+        <p>The <b>arc length</b> is the support position along the support path measured from the support path origin. For a negative arc length, the support path is linearly extrapolated in the direction of the negative support path origin $x$-axis, i.e. the support path is considered to be straight before the support path origin. Similarly, for an arc length greater than the total length of the support path, the support path is considered to be straight beyond the end of the path and is linearly extrapolated in the direction the path takes <i>at</i> the total length. The <b>z offset</b> is the offset of the support position from the support path in the <a href="Supports,Modelling.htm#UsingTheSimpleGeometrySpecification">support path z-axis</a> direction (i.e. normal to the support path) at the support's given arc length.</p>
+        <h3><a name="SupportPathDrawing"></a>Support path drawing</h3>
+        <p>If <b>draw support path</b> is selected, the support path will be drawn in the wire frame drawing using the given pen data. If not selected, the support path will not be drawn and the pen will not be available. The support path is never drawn in <a href="Shadedgraphics.htm">shaded graphics</a>.</p>
+        <h2><a name="ExplicitData"></a>Data for explicit geometry</h2>
+        <h3><a name="CoordinateSystemTable"></a>Coordinate systems</h3>
+        <p>This table defines the positions and orientations of coordinate systems which are used when specifying the positions and orientations of supports. <b>Name</b> is used to refer to the coordinate system. <b>Position</b> defines the position of the coordinate system relative to the owner's origin and with respect to the owner axes. <b>Orientation</b> defines the orientation of the coordinate system with respect to the owner axes, in terms of the <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth and declination</a> of the coordinate system $z$-axis with respect to the owner axes, and the gamma angle, which defines a rotation of the coordinate system axes about its $z$-axis.</p>
+        <h3><a name="SupportCoordinatesTable"></a>Support coordinates</h3>
+        <p>The <a href="Supports,Supporttypedata.htm">support types</a> and positions and orientations of the individual, numbered supports. Each row of the table defines an individual support. A <b>coordinate system</b>, relative to which the support coordinate position and orientation are defined, must be specified. <b>Position</b> defines the position of the support relative to the coordinate system position and with respect to the coordinate system axes. <b>Orientation</b> defines the orientation of the support axes with respect to the coordinate system axes, in terms of the <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth and declination</a> of the support $z$-axis with respect to the coordinate system, and the gamma angle, which defines a rotation of the support axes about its $z$-axis.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel modelling overview</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel modelling overview</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a href="Vessels.htm">Vessels</a> can undergo various different types of motion, that fall broadly into two categories – low frequency (LF) motions such as slow drift motion due to waves, wind, or driven motion due to vessel thrusters, and wave frequency (WF) motions such as response to wave loads. These two categories are implemented in different ways in the time domain and the frequency domain.</p>
+        <h2>Time domain vessel modelling</h2>
+        <p>In many situations, both wave frequency and low frequency motion are present, and it may be useful to model them separately, with the wave frequency motion superimposed upon the low frequency motion. OrcaFlex enables this by providing two vessel motions, <b>primary motion</b> and <b>superimposed motion</b>, each of which is optional: when both are present they are applied concurrently, with the latter being (as the name suggests) superimposed on the former.</p>
+        <p>The primary and superimposed motions each take one of a <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">number of different forms</a>, and each (or even both) can be set to <b>none</b>, so for simple cases only one of the two motions need be used.</p>
+        <p>As an example, consider a ship being driven under power along a predetermined course. In the absence of waves it moves steadily along its course and this would be modelled using primary motion (probably set to <b>prescribed</b> or <b>time history</b>). But when waves are present the primary motion is augmented by wave-generated motion that would often be modelled in OrcaFlex as superimposed motion specified by <b>displacement RAOs</b>. OrcaFlex superimposes this latter motion on the primary motion to give the total combined motion of the vessel.</p>
+        <h2><a name="IncludedEffectsMotionDependence"></a>Primary motion and included effects</h2>
+        <p>You can choose which of many different types of vessel load <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">are included</a> in the analysis. The calculation of most of these loads is dependent on the motion of the vessel; in particular they depend only on the <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a>, not any <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a>. Furthermore, some of the load effects depend on only the low frequency part of the primary motion, some depend on only the wave frequency part of the primary motion, and some depend on the whole of the primary motion.</p>
+        <h3>Effects using the whole of the primary motion</h3>
+        <ul>
+            <li value="1"><a href="Vesseltheory,Stiffness,addedmassanddamping.htm">Added mass and radiation damping</a> effects</li>
+            <li value="2">Interpolation and phase of <a href="Vesseltheory,RAOsandphases.htm#VesselTypeDisplacementRAOs">displacement RAOs</a>.</li>
+        </ul>
+        <p>These effects are calculated using the whole of the primary motion. They are therefore independent of the choice made for <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">treatment of primary motion</a>, and are not affected by the value of the dividing period if filtering of primary motion is in use.</p>
+        <h3>Effects where a choice can be made</h3>
+        <p>Some effects – <a href="Vesseltheory,RAOsandphases.htm#VesselTypeWaveLoadRAOs">wave load RAOs</a>, <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm">wave drift QTFs</a> and <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm">sum frequency QTFs</a>, and the wave phases for applying all of these – depend on the choice of vessel <a href="Vesseldata,Calculationdata.htm#VesselCalculationMode">calculation mode</a>. They use</p>
+        <ul>
+            <li value="1">low frequency primary motion, if calculation mode is set to <b>filtering</b></li>
+            <li value="2">the whole of the primary motion, if calculation mode is set to <b>QTF modification</b>.</li>
+        </ul>
+        <h3>Effects using part of the primary motion</h3>
+        <ul>
+            <li value="1"><a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#WaveDriftDampingTheory">Wave drift damping</a> is calculated using the low frequency primary motion, since it is a low frequency effect.</li>
+            <li value="2"><a href="Vesseltheory,Manoeuvringload.htm">Manoeuvring load</a> is calculated using the low frequency primary motion, since it is a low frequency effect.</li>
+            <li value="3"><a href="Vesseltheory,Otherdamping.htm">Other damping</a> is calculated using the wave frequency, low frequency or total primary motion, as <a href="Vesseltypes,Otherdamping.htm#CalculatedFromPrimary">specified by the data</a>.</li>
+            <li value="4"><a href="Vesseltheory,Currentandwindloads.htm">Current and wind loads</a> are calculated using the low frequency primary motion, since the current and wind load data are generally obtained from steady-state measurements or analysis.</li>
+        </ul>
+        <p>Because the different loads depend on different parts of the primary motion, OrcaFlex has to be able to divide the primary motion into low frequency and wave frequency parts. So, when primary motion is used, you must also specify whether the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">primary motion is treated as</a> all <b>low frequency</b>, all <b>wave frequency</b> or <b>both</b>. If you choose both, you must also define the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">dividing period</a> that is used to filter the primary motion into its low frequency and wave frequency parts.</p>
+        <p>The range of excitation frequencies that are being modelled should be used to determine the appropriate dividing period.</p>
+        <ul>
+            <li value="1">If the vessel is subject only to wave frequency excitation, then primary motion should be treated as <b>wave frequency</b>.</li>
+            <li value="2">If the vessel is subject only to low frequency excitation, then primary motion should be treated as <b>low frequency</b>.</li>
+            <li value="3">If the vessel is subject to a range of excitation frequencies, covering both wave frequency and low frequency, then primary motion should be treated as <b>both</b> and an appropriate <b>dividing period</b> given.</li>
+        </ul>
+        <h2><a name="VesselDataCalculationExamples"></a>Typical examples of time domain vessel modelling</h2>
+        <p>Here are some typical examples of how primary and superimposed motion can be combined to model various situations.</p>
+        <ul>
+            <li value="1"><a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">Primary motion</a> set to <b>none</b> and <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a> set to <b>RAOs + harmonics</b> model a simple, steady (e.g. moored) vessel whose motion is due to the first-order wave effects only.</li>
+            <li value="2"><b>Prescribed</b> or <b>time history</b> <![CDATA[ ]]><a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> can be used to model a vessel being driven over a predetermined course, and the <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a> set to <b>RAOs + harmonics</b> to model the first-order wave-induced motion.</li>
+            <li value="3"><b>Time history</b> <![CDATA[ ]]><a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> or <b>time history</b> <![CDATA[ ]]><a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a> (but not usually both) can be used to completely specify the motion of a vessel.</li>
+            <li value="4"><b>Calculated (6 DOF)</b> <![CDATA[ ]]><a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> models the whole motion of a vessel, <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">optionally including</a> first-order wave loads and added mass and damping (these would normally be included), second-order wave loads, current and wind drag loads, applied loads. Loads from any connected lines or other objects are automatically included. In this case, the <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a> would normally be <b>none</b>, since all motion has already been accounted for in the primary motion.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The combination of calculated (3 DOF or 6 DOF) <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> <![CDATA[ ]]> with any <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a> is only permitted with the <a href="Generaldata,Explicitintegration.htm">explicit time domain</a> dynamics <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">solution method</a>.</td>
+            </tr>
+        </table>
+        <h2><a name="FrequencyDomainVesselModelling"></a>Frequency domain vessel modelling</h2>
+        <p>In the frequency domain the separation of wave frequency and low frequency motion is more obvious, and is done in OrcaFlex by specifying the <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">solution frequencies</a> to be considered.</p>
+        <ul>
+            <li value="1">If <b>low frequency</b> solution frequencies are to be analysed, the vessel response is determined according to the specified <a href="Vesseldata,Calculationdata.htm#VesselLowFrequencyMotion">low frequency motion</a>.</li>
+            <li value="2">If <b>wave frequency</b> solution frequencies are to be analysed, the vessel response is determined according to the specified <a href="Vesseldata,Calculationdata.htm#VesselWaveFrequencyMotion">wave frequency motion</a>.</li>
+        </ul>
+        <p>The various vessel <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">load effects</a> are associated with low frequencies, wave frequencies, or in some cases both low and wave frequencies:</p>
+        <table class="leftAlign"><a name="VesselLoadEffectFrequencies"></a>
+            <col style="width:16em;" />
+            <tr>
+                <th>Load effect</th>
+                <th>Frequencies</th>
+            </tr>
+            <tr>
+                <td>Applied loads</td>
+                <td>Low and wave</td>
+            </tr>
+            <tr>
+                <td>Wave load (1<sup>st</sup> order)</td>
+                <td>Wave</td>
+            </tr>
+            <tr>
+                <td>Wave drift load (2<sup>nd</sup> order)</td>
+                <td>Low</td>
+            </tr>
+            <tr>
+                <td>Wave drift damping</td>
+                <td>Low</td>
+            </tr>
+            <tr>
+                <td>Sum frequency load (2<sup>nd</sup> order)</td>
+                <td>Not available in frequency domain</td>
+            </tr>
+            <tr>
+                <td>Added mass and damping</td>
+                <td>Low and wave</td>
+            </tr>
+            <tr>
+                <td>Manoeuvring load</td>
+                <td>Not available in frequency domain</td>
+            </tr>
+            <tr>
+                <td>Other damping</td>
+                <td>Low, wave or both, as <a href="Vesseltypes,Otherdamping.htm#CalculatedFromPrimary">specified by the data</a>.</td>
+            </tr>
+            <tr>
+                <td>Current load</td>
+                <td>Low</td>
+            </tr>
+            <tr>
+                <td>Wind load</td>
+                <td>Low</td>
+            </tr>
+        </table>
+        <p>When a load effect is associated with wave frequencies only, it is not applied in a <i>low</i> frequency solve; likewise, a load effect associated only with low frequencies is not applied in a <i>wave</i> frequency solve. As well as the associations listed here, for a load effect to be applied it must also be selected in the list of <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a> on the calculation page of the vessel data form.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Even if an effect is selected for inclusion, that load will not be included if it is not associated with the solution frequency. For example, first-order wave loads are never included in a low frequency solve, irrespective of whether or not they are selected in the included effects list. Similarly, second-order wave drift load is never included in a wave frequency solve, irrespective of the included effects specification.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

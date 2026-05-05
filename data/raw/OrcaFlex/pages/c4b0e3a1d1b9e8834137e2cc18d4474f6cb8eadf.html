@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Code checks">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Code checks: API STD 2RD</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Code checks: API STD 2RD</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\us}{_\textrm{stress}}$
+            $\newcommand{\IDs}{I\!D\us}$
+            $\newcommand{\ODs}{O\!D\us}$
+        </div>
+        <h2>Data</h2>
+        <h3>$\boldsymbol{p_\mathrm{c}}$ calculated by</h3>
+        <p><a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a> describes two different ways in which the <a href="#p_c">elastic collapse pressure</a>, $p_\mathrm{c}$, may be calculated (see section 5.3.3.1 of the code), and OrcaFlex offers you the same choice. We label these two calculations <i>API RP 1111</i> and <i>DNV OS F101</i>, following the codes on which they are based.</p>
+        <h3>$\boldsymbol{F_\mathrm{d}}$ for method 1</h3>
+        <p>The design factor for use with method 1, see <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a>, section 5.4.3.2.</p>
+        <h3>$\boldsymbol{F_\mathrm{d}}$ for method 2</h3>
+        <p>The design factor for use with method 2, see <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a>, section 5.4.3.3.</p>
+        <h3>Fabrication factor, $\boldsymbol{\alpha_\mathrm{fab}}$</h3>
+        <p>The fabrication factor, used in determining the elastic collapse pressure, $p_\mathrm{c}$. It is only used if <b>$\boldsymbol{p_\mathrm{c}}$ calculated by</b> is <i>DNV OS F101</i>. See <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a>, section 5.3.3.1.</p>
+        <h3>Wall variability parameter, $\boldsymbol{k}$</h3>
+        <p>A parameter to account for variability in mechanical properties and wall thickness, used in determining the burst pressure, $p_\mathrm{b}$. See <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a>, section 5.3.2.</p>
+        <h3><a name="CorrosionAllowance"></a>Corrosion allowance, $\boldsymbol{t_\textrm{corr}}$</h3>
+        <p>Used to reduce the wall thickness when calculating the burst pressure, $p_\mathrm{b}$, and the elastic collapse pressure, $p_\mathrm{c}$.</p>
+        <h3>Young's modulus, $\boldsymbol{E}$</h3>
+        <p>The modulus of elasticity, used in calculating the elastic collapse pressure, $p_\mathrm{c}$, see <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a>, section 5.3.3.1. Even if you have specified, separately, the <a href="Linetypes,Structuredata.htm#LineTypeYoungsModulus">line type Young's modulus</a>, you must also supply a (non-zero) value here.</p>
+        <h3>SMYS, $\boldsymbol{S}$</h3>
+        <p>The material minimum yield strength, used to determine the pipe capacities: the burst pressure $p_\mathrm{b}$, the elastic collapse pressure $p_\mathrm{c}$, the yield tension $T_\mathrm{y}$, the yield moment $M_\mathrm{y}$, and the plastic moment $M_\mathrm{p}$. See <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a>, section 5.3.</p>
+        <h3>SMTS, $\boldsymbol{U}$</h3>
+        <p>The specified minimum ultimate tensile strength, used in calculating the burst pressure, $p_\mathrm{b}$, see <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a>, section 5.3.2.</p>
+        <h3>Ovality, $\boldsymbol{\delta}$</h3>
+        <p>Used in determining the elastic collapse pressure, $p_\mathrm{c}$ if <b>$\boldsymbol{p_\mathrm{c}}$ calculated by</b> is <i>DNV OS F101</i>. See <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a>, section 5.3.3.1</p>
+        <h2><a name="Results"></a>Results</h2>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The effective tension, $T_\mathrm{e}$, and bend moment magnitude, $M$, are influenced by the <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factors</a> or by homogeneous pipe <a href="Linetypes,Structuredata.htm#HomogeneousPipeAdditionalBendStiffness">additional bending stiffness</a> before being used in the calculations below.</td>
+            </tr>
+        </table>
+        <p>In order to calculate the results, a number of derived values are required:</p>
+        <p>Nominal thickness
+        \begin{equation}
+            t_\textrm{nom} = \frac{\ODs - \IDs}{2}
+        \end{equation}
+        Minimum thickness
+        \begin{equation}
+            t_\textrm{min} = t_\textrm{nom} - t_\textrm{corr}
+        \end{equation}
+        Tension capacity
+        \begin{align}
+            T_\mathrm{y} &amp;= SA \\
+            A &amp;= \frac{\pi}{4}\left(\ODs^2 - \IDs^2\right)
+        \end{align}
+        Plastic moment
+        \begin{equation}
+            M_\mathrm{p} = S\left(\ODs - t_\textrm{nom}\right)^2 t_\textrm{nom}
+        \end{equation}
+        Yield moment
+        \begin{equation}
+            M_\mathrm{y} = \frac{\pi}{4}M_\mathrm{p}
+        \end{equation}
+        Burst pressure
+        \begin{equation}
+            p_\mathrm{b} = k(S + U) \log_e\left(\frac{\ODs}{\ODs-2t_\textrm{min}}\right)
+        \end{equation}
+        <a name="p_c"></a>The calculation of elastic collapse pressure, $p_\mathrm{c}$, depends on the <b>$\boldsymbol{p_\mathrm{c}}$ calculated by</b> option.</p>
+        <p>If <b>$\boldsymbol{p_\mathrm{c}}$ calculated by</b> is <i>API RP 1111</i>\begin{equation}
+            p_\mathrm{c} = \frac{P_\mathrm{y}p_\mathrm{el}}{\sqrt{P_\mathrm{y}^2 + p_\mathrm{el}^2}}
+        \end{equation}
+        where
+        \begin{align}
+            P_\mathrm{y} &amp;= 2S\left(t_\textrm{min}/\ODs\right) \\
+            p_\mathrm{el} &amp;= \frac{2E\left(t_\textrm{min}/\ODs\right)^3}{1-\nu^2} \\
+            \nu &amp;= \href{LineTypes,StructureData.htm#PoissonRatio}{\text{Poisson ratio}}
+        \end{align}
+        If <b>$\boldsymbol{p_\mathrm{c}}$ calculated by</b> is <i>DNV OS F101</i>, then calculating $p_\mathrm{c}$ requires the solution of a third degree polynomial (see <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a> section 5.3.3.1). This solution is given in <a href="Referencesandlinks.htm#DNV-OS-F101">DNV OS F101</a>, and is reproduced here in <a href="Codechecks,DNVSTF101.htm#PolySolution">code checks: DNV ST F101</a>. To translate between the notation of DNV OS F101 and that of API STD 2RD, replace $t_2$ with $t_\textrm{min}$ and $f_0$ with $\delta$.</p>
+        <p>The results themselves are as follows.</p>
+        <h3><a name="APISTD2RDMethod1"></a>API STD 2RD method 1</h3>
+        <p>This result presents the inequalities 18 and 19 in section 5.4.3.2, <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a> in the form of a unity check. The inequalities 18 and 19 in API STD 2RD are satisfied if the value reported is no greater than one. It is given by
+        \begin{equation}
+            \begin{cases}
+                \cfrac{\sqrt{(|T_\mathrm{e}/T_\mathrm{y}| + |M/M_\mathrm{y}|)^2 + \{(p_\mathrm{i}-p_\mathrm{o})/p_\mathrm{b}\}^2}}{F_\mathrm{d}} &amp; \text{if $p_\mathrm{i} \gt p_\mathrm{o}$} \\
+                \cfrac{\sqrt{(|T_\mathrm{e}/T_\mathrm{y}| + |M/M_\mathrm{y}|)^2 + \{(p_\mathrm{o}-p_\mathrm{i})/p_\mathrm{c}\}^2}}{F_\mathrm{d}} &amp; \text{otherwise}
+            \end{cases}
+        \end{equation}
+        where the design factor $F_\mathrm{d}$ is given by <b>$\boldsymbol{F_\mathrm{d}}$ for method 1</b>.</p>
+        <h3><a name="APISTD2RDMethod2"></a>API STD 2RD method 2</h3>
+        <p>The method 2 result corresponds to the inequalities 21 and 22 in section 5.4.3.3, <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a>, recast as a unity check. The inequalities are satisfied if the value reported is no greater than one. It is given by
+        \begin{equation}
+            \begin{cases}
+                \cfrac{\sqrt{\{M/(M_\mathrm{p}\cos \phi)\}^2 + \{(p_\mathrm{i}-p_\mathrm{o})/p_\mathrm{b}\}^2}}{F_\mathrm{d}} &amp; \text{if $p_\mathrm{i} \gt p_\mathrm{o}$ and $|\phi| \lt \pi/2$} \\
+                \cfrac{\sqrt{\{M/(M_\mathrm{p}\cos \phi)\}^2 + \{(p_\mathrm{o}-p_\mathrm{i})/p_\mathrm{c}\}^2}}{F_\mathrm{d}} &amp; \text{if $p_\mathrm{i} \leq p_\mathrm{o}$ and $|\phi| \lt \pi/2$} \\
+                \infty &amp; \text{otherwise}
+            \end{cases}
+        \end{equation}
+        where
+        \begin{equation}
+            \phi =
+            \begin{cases}
+                \cfrac{\pi}{2}\cfrac{T_\mathrm{e}/T_\mathrm{y}}{\sqrt{F_\mathrm{d}^2 - \{(p_\mathrm{i}-p_\mathrm{o})/p_\mathrm{b}\}^2}} &amp; \text{if $p_\mathrm{i} \gt p_\mathrm{o}$} \\
+                \cfrac{\pi}{2}\cfrac{T_\mathrm{e}/T_\mathrm{y}}{\sqrt{F_\mathrm{d}^2 - \{(p_\mathrm{o}-p_\mathrm{i})/p_\mathrm{c}\}^2}} &amp; \text{otherwise}
+            \end{cases}
+        \end{equation}
+        and the design factor $F_\mathrm{d}$ is given by <b>$\boldsymbol{F_\mathrm{d}}$ for method 2</b>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Dedicated results for the <a href="Referencesandlinks.htm#APISTD2RD">API STD 2RD</a> method 3 and method 4 checks have not been made available, since these checks precisely reproduce the <a href="Codechecks,DNVOSF201.htm">DNV OS F201</a> and <a href="Codechecks,APIRP1111.htm">API RP 1111</a> code checks respectively.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

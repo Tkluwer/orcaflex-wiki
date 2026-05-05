@@ -1,0 +1,268 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Introduction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>What's new in this version</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>What's new in this version</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none"><a href="#116c">dummy link for benefit of anchor linked from external source</a><a href="#116b">dummy link for benefit of anchor linked from external source</a><a href="#116a">dummy link for benefit of anchor linked from external source</a><a href="#115f">dummy link for benefit of anchor linked from external source</a><a href="#115e">dummy link for benefit of anchor linked from external source</a><a href="#115d">dummy link for benefit of anchor linked from external source</a><a href="#115c">dummy link for benefit of anchor linked from external source</a><a href="#115b">dummy link for benefit of anchor linked from external source</a>
+        </div>
+        <ul>
+            <li value="1"><a href="Whatwasnewinpreviousversions.htm">What was new in previous versions</a>
+            </li>
+            <li value="2"><a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?What'snewinthisversion.htm" target="_blank">What's new in OrcaWave</a>
+            </li>
+        </ul>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warnings:</td>
+                <td>When opening existing model files that were prepared by older versions of OrcaFlex, beware of <a href="Datafiles.htm">compatibility issues</a> for data files. Binary data files have strong version compatibility features, but text data files do not. Because of this we recommend that you use the binary data file to transfer models between different program versions. The <a href="Datafiles.htm#ConvertTextDataFiles">convert text data files</a> tool can be used to ease this process.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>When performing restart analyses, beware of <a href="Restartanalyses.htm#ProgramVersionCompatibilityForRestartAnalyses">compatibility issues</a> if the parent model was run in a different version of OrcaFlex. The best practice is to run both parent and child models in the latest available version of OrcaFlex.</td>
+            </tr>
+        </table>
+        <p>A more in depth discussion of the major new features introduced in 11.6 is <a href="https://www.orcina.com/news/orcaflex-116-released/" target="_blank">available on our blog</a>.</p>
+        <h2><a name="116c"></a>New in version 11.6c</h2>
+        <h3>Line setup wizard</h3>
+        <p>The <a href="Linesetupwizard.htm">line setup wizard</a> has exposed a <a href="Linesetupwizard.htm#LineSetupWizardConvergence">new convergence parameter named <b>delta</b></a>. This determines the size of perturbation when calculating the Jacobian by perturbation. This value should be chosen to be larger than the <a href="Generaldata,Statics.htm#WholeSystemStaticsConvergenceParameters">statics convergence tolerance</a>. In previous versions this value existed, but was hard-coded to be 1e-8 which for some models is too small. When loading models initially created in older versions, this value of 1e-8 is preserved, and you may need to increase it to, for example, the new default value of 1e-4.</p>
+        <h3>Shaded graphics</h3>
+        <p>The <a href="Shadedgraphics.htm#SeaSurface">shaded sea surface</a> now only resamples the sea surface $Z$ when necessary. This should increase performance navigating the shaded model when the simulation is not running or replaying.</p>
+        <h3>Bug fixes</h3>
+        <ul>
+            <li value="1">The <a href="Linesetupwizard.htm">line setup wizard calculation</a> could fail, reporting an <i>unexpected program error</i>, for line ends adjacent to a profiled section.</li>
+            <li value="2"><a href="Modellinglinefeeding.htm">Line feeding</a> <![CDATA[ ]]><a href="Restartanalyses.htm">restart analyses</a> would report an <i>unexpected program error</i> if they contained <a href="Linedata,Mid-lineconnections.htm#MidLineConnectionsRelease">released mid-line connections</a> at nodes which had been hauled in to become <a href="Modellinglinefeeding.htm#FullLinevsActiveLine">inactive</a> in the parent simulation.</li>
+            <li value="3"><a href="Workspaces.htm#DefaultWorkspace">Default workspaces</a> were not applied correctly when opening a simulation file using <a href="RunningOrcaFlex.htm#CommandLineParameters">command line start up options</a>, e.g. by double clicking on a simulation file in the file explorer. An additional 3D view window would be created.</li>
+            <li value="4">The <a href="Environment,Drawing.htm#ShadedSeabedDrawType">shaded seabed grid and textures</a> were not correctly aligned with the model coordinates. This meant that they could sometimes appear to jump when moving around the model.</li>
+            <li value="5">In <a href="Shadedgraphics.htm">shaded graphics views</a>, bright pixels from the sky were sometimes visible underwater.</li>
+            <li value="6">Polygons that are co-planar with the <a href="Shadedgraphics.htm#SeaSurface">shaded sea surface</a> could <a href="https://en.wikipedia.org/wiki/Z-fighting" target="_blank">Z-fight</a>, causing flickering at the boundary.</li>
+            <li value="7"><a href="Dynamicanalysis,Timehistorysynthesis.htm">Frequency domain replays</a> which included a <a href="Shapes.htm">shape</a> failed with an <i>unexpected program error</i>.</li>
+            <li value="8">Calculations were incorrectly blocked for models with <a href="Generaldata,Userdefinedresults.htm">user defined results</a> whose units included non-placeholder components.</li>
+            <li value="9">OrcaFlex would become unresponsive when variable data form profile graphs were simultaneously opened from both the main model and a library model.</li>
+            <li value="10">Opening and closing library files with modeless data forms open could cause an <i>unexpected program error</i>.</li>
+            <li value="11">In <a href="Shadedgraphics.htm">shaded graphics views</a>, <a href="Turbinedata,Drawing.htm">turbine blades</a> would differ in colour along the length from some view positions.</li>
+            <li value="12">The reported <a href="Vesselmooringstiffnesscalculation.htm">mooring stiffness matrix</a> for vessels connected together via <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect constraints</a> or constraints with free <a href="Constraints,CalculatedDOFs.htm#ConstraintDOFs">internal degrees of freedom</a> may have been incorrect. It is no longer possible to compute the mooring stiffness matrix for these problem cases.</li>
+        </ul>
+        <p>These bugs are fixed in version 11.6c.</p>
+        <h2><a name="116b"></a>New in version 11.6b</h2>
+        <h3>User interface</h3>
+        <ul>
+            <li value="1"><a href="Howobjectsaredrawn.htm#NameLabels">Name labels</a> and <a href="Shapes,Labels.htm">label shapes</a> are now drawn in <a href="Shadedgraphics.htm">shaded graphics views</a>.</li>
+            <li value="2">You can now specify the <a href="Howobjectsaredrawn.htm#NameLabels">name label colour</a> of each object. Previously, when name labels were only available for wire frame views, they were always drawn in the object colour. However, in shaded views this can sometimes make them difficult to read, so you may want to specify a different contrasting colour instead.</li>
+            <li value="3">For <a href="Shadedgraphics.htm">shaded graphics views</a>, you can now specify the <a href="Preferences.htm#PreferencesAntiAliasingMaxSampleCount">maximum number of samples used per pixel in multi sample anti-aliasing</a>. A higher sample count will improve the image quality, at a performance cost.</li>
+        </ul>
+        <h3>Bug fixes</h3>
+        <ul>
+            <li value="1"><a href="Importing3Dmodels.htm">Importing a 3D model</a> which includes lines or points would fail with a <i>shaded graphics error</i> being reported. Lines or points in a 3D model should be ignored when imported into OrcaFlex.</li>
+            <li value="2">The <a href="Generaldata,Drawing.htm">drawing page of the general data form</a> could sometimes display some empty view parameter controls that should have remained hidden.</li>
+            <li value="3">Attempts to evaluate <a href="Generaldata,Userdefinedresults.htm">user defined results</a> for constraints in frequency domain analyses failed with an <i>unexpected program error</i>.</li>
+            <li value="4"><a href="Environment,Drawing.htm#SunShadows">Shadows</a> on the <a href="Shadedgraphics.htm#SeaSurface">shaded sea surface</a> would render lighter instead of darker when the viewer was underwater.</li>
+            <li value="5">The OrcaFlex code to register <a href="Generaldata,Userdefinedresults.htm">user defined results (UDR) variables</a> did not check the validity of the <a href="Generaldata,Userdefinedresults.htm#UDRunits">units string provided by the UDR</a>. For some result types this would lead to an <i>unexpected program error</i> being reported.</li>
+            <li value="6">On some computers, clicking a boolean cell in a grid control would lead to an <i>unexpected program error</i> being reported.</li>
+            <li value="7">The <a href="Viewparameters.htm#ViewShadedProjectionMode">shaded projection mode</a>, introduced in 11.6a, could not be specified in the API. This can now be specified as a member of the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?TViewParameters.htm" target="_blank">TViewParameters</a> structure, and the analagous structures for Python and MATLAB.</li>
+        </ul>
+        <p>These bugs are fixed in version 11.6b.</p>
+        <h2><a name="116a"></a>New in version 11.6a</h2>
+        <h3>Shaded graphics</h3>
+        <ul>
+            <li value="1">The <a href="Shadedgraphics.htm">shaded graphics</a> functionality has been re-implemented using DirectX 12 and now takes a physically based rendering (PBR) approach.</li>
+            <li value="2">The sea surface, seabed, and sky are drawn with advanced lighting models and allow greater customisation from the <a href="Environment,Drawing.htm">environment drawing page</a>.</li>
+            <li value="3"><a href="Environment,Drawing.htm#SunShadows">Shadows</a> are cast by objects in the scene according to the <a href="Environment,Drawing.htm#SunPosition">sun position</a> and can add depth and realism to the rendering.</li>
+            <li value="4">The <a href="Environment,Drawing.htm#SeaSurfaceUnderwaterPOV">underwater POV</a> simulates the natural absorption and scattering of light that occurs when the viewer is underwater.</li>
+            <li value="5">A new view parameter <a href="Viewparameters.htm#ViewShadedProjectionMode">projection mode</a>, has been added, which can be set to either perspective or parallel. The new parallel option may be of use when switching between wire frame and shaded mode to preserve your viewpoint.</li>
+            <li value="6">The <a href="Importing3Dmodels.htm">import of 3D models</a> has been re-implemented using the <a href="https://github.com/assimp/assimp" target="_blank">Open Asset Importer Library</a> (Assimp). In particular this means that Wavefront <code>.obj</code> files are imported more faithfully. Additionally, this opens up future possibilities for OrcaFlex to import 3D models from other file formats supported by Assimp.</li>
+        </ul>
+        <h3>Frequency domain</h3>
+        <ul>
+            <li value="1">After performing a frequency domain analysis at <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency, combined linearisation</a> solution frequencies, you can now choose whether the results are reported for the <a href="Results,Producingresults.htm#ResultsFrequencyDomainSolveType">wave frequency solve or the low frequency solve</a>.</li>
+            <li value="2">You can now connect vessels as <a href="Vesseldata,Calculationdata.htm#ChildVessels">child objects</a>.</li>
+            <li value="3"><a href="Vesseltypes,SeastatedisturbanceRAOs.htm">Sea state disturbance RAOs</a> are now supported, with corresponding environmental <a href="Vesselresults.htm#SeaStateResults">results</a> available.</li>
+            <li value="4">Vessel <a href="Vesselresults.htm#OtherDamping">other damping force and moment</a> results are now available.</li>
+            <li value="5">Line <a href="Lineresults,Fluidloads.htm#LineResultsDragLiftForces">drag force</a> results are now available.</li>
+            <li value="6">Morison element drag force and Morison element segment drag force results are now available for <a href="6Dbuoys,Results.htm#MorisonElementResults">buoys</a> and <a href="Vesselresults.htm#MorisonElementResults">vessels</a>.</li>
+        </ul>
+        <h3>Lines</h3>
+        <ul>
+            <li value="1">For line results which depend on <a href="Lineresults.htm#CrossSectionRTheta">radial position</a> (e.g. <a href="Lineresults,Stressstrain.htm#LineStressComponentResults">stress components</a>), you can now directly specify the radius for which results are reported. Previously such results were available at inner, outer and mid-wall locations. This functionality is available for results extracted in the GUI, from the API, for fatigue analysis, and for results extracted using the Excel post-processing sheet.</li>
+            <li value="2">The <a href="Linedata,Drawing.htm#LineSegmentPen">line segment pen</a> can now, optionally, be specified by line section. This new option is in addition to the previously available options for defining the segment pen: by line type or by a single pen for the whole line.</li>
+            <li value="3">A new result variable, <a href="Lineresults,Endloads.htm">horizontal end force</a>, has been added. This is the magnitude of the 2-vector whose components are end GX force and end GY force.</li>
+            <li value="4">The <a href="Linedata,Propertiesreport.htm">line properties report</a> now allows you to specify a <a href="Linedata,Propertiesreport.htm#LinePropertiesReferenceContentsDensity">reference contents density</a>. If the reference contents density is specified, then the properties report will be calculated assuming the contents have that density. If a value of '~' is used for reference contents density, then the properties will be calculated assuming the contents have the nominal density.</li>
+            <li value="5">The <a href="Results,Summary.htm">seabed span page of the summary results</a> now reports maximum curvature and minimum bend radius for each span.</li>
+            <li value="6"><a href="Linetypes,Limitsdata.htm#LineTypeMinBendRadius">Minimum bend radius variable data sources</a> can now be modified after a calculation has been performed. Previously it was only possible to modify the minimum bend radius data specified on the line type data form, but now that flexibility has been extended to cover the variable data sources.</li>
+        </ul>
+        <h3>Constraints</h3>
+        <ul>
+            <li value="1">Constraint <a href="Constraints,Stiffnessanddamping.htm">stiffness and damping</a> loads can now be specified in terms of full <a href="Constraints,Stiffnessanddamping.htm#Matrices">6×6 matrices</a>.</li>
+            <li value="2">Constraint <a href="Constraints,Stiffnessanddamping.htm">stiffness and damping</a> loads can now be specified via <a href="Constraints,Stiffnessanddamping.htm#Python">Python variable data</a>, allowing forces and moments to be defined directly in terms of bespoke mathematical formulae.</li>
+        </ul>
+        <h3>Applied loads</h3>
+        <p>Applied loads can now be specified via <a href="Pythonappliedloads.htm">Python variable data</a>, allowing forces and moments to be defined directly as mathematical functions of <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> and (where appropriate) line arc length.</p>
+        <h3>Variable data</h3>
+        <p>Time history <a href="Variabledata.htm">variable data sources</a> (e.g. applied loads, winch payout rate, etc.) can now be specified in an external file, in addition to the existing option of being embedded directly in the data.</p>
+        <h3>Wire frame data</h3>
+        <p>Wire frame drawing data for <a href="Vesseltypes,Drawing.htm">vessels, vessel types</a>, <a href="6Dbuoys,Lumpedbuoydrawing.htm">lumped 6D buoys</a> and <a href="Shapes,Wireframe.htm">wire frame shapes</a> can now be specified by an external panel mesh file. This option is in addition to the existing option of the wire frame data being embedded directly in the model data. If the same wire frame data is used for many different model files, e.g. different load cases, then keeping the wire frame data as an external file can reduce file storage requirements. Another benefit is that there are no limits placed on the number of vertices and panels that define the wire frame. There are such limits when the data are stored internally, for reasons of file format compatibility.</p>
+        <h3>Environment</h3>
+        <ul>
+            <li value="1"><a href="Environment,Seabeddata.htm#Seabed3DDataSource">3D seabed data</a> can now be specified in an external file, in addition to the existing option of being embedded directly in the data.</li>
+            <li value="2">Users can now directly specify the <a href="Environment,Seabeddata.htm#NominalDepth">nominal depth</a> used when evaluating wave theory calculations and <a href="Currenttheory.htm#VerticalStretching">current vertical stretching</a>. Previously, these calculations were always based on the water depth at the seabed origin.</li>
+        </ul>
+        <h3>Line setup wizard</h3>
+        <p>The <a href="Linesetupwizard.htm">line setup wizard</a> has been generalised to allow arbitrary line results variables (including <a href="Generaldata,Userdefinedresults.htm">user defined results</a>) to be used as targets. Previously only a limited number of pre-determined variables could be used. As a consequence of this, existing automation scripts may need to be updated.</p>
+        <h3>Move selected objects wizard</h3>
+        <p>The <a href="Moveselectedobjectswizard.htm">move selected objects wizard</a> can now rotate objects around an arbitrary axis. Previously the only rotation that was possible was rotation in the horizontal plane.</p>
+        <h3>Compound object properties</h3>
+        <p>The <a href="Compoundobjectpropertiesreport.htm">compound object properties report</a> now includes wetted volume and centre of wetted volume. These properties are reported using the instantaneous object positions (in the current model state), and can account for partial submergence. However, other properties that are related to volume and buoyancy are reported assuming complete submergence, as in previous versions of OrcaFlex.</p>
+        <h3>Turbines</h3>
+        <ul>
+            <li value="1">The <a href="Turbines.htm#DefiningATurbine">turbine frame's axes</a> are now drawn in the wireframe view using the new <a href="Turbinedata,Drawing.htm">turbine frame pen</a> when <a href="Preferences.htm#Preferences3DViewAxes">drawing local axes</a>. Previously, it was the hub frame's axes that were drawn, i.e., those rotating with the hub relative to the turbine frame. The hub's axes are still drawn when <a href="Preferences.htm#Preferences3DViewAxes">drawing local axes</a> if the <a href="Turbinedata,Drawing.htm">draw hub</a> option is checked.</li>
+            <li value="2">The <a href="https://github.com/Orcina-Ltd/turbine-controllers" target="_blank">Bladed-style turbine controller DLL wrapper examples</a> have been updated to reflect a small change in the way <a href="Generaldata,Drawing.htm#GeneralNorthDirection">north direction</a> data is presented in OrcaFlex. If you are using the controller for yaw control, you must use the latest version of the controller wrapper.</li>
+        </ul>
+        <h3>Fatigue analysis</h3>
+        <p>For rainflow fatigue, the way damage rate (= load case damage / sample duration) is calculated has been changed very slightly. The change is in how the sample duration is calculated. Previously the sample duration was taken as the time between first and last extrema in the response variable time history. Now the sample duration is taken to be the total sample duration, i.e. $T_\textrm{to} - T_\textrm{from}$ where $T_\textrm{from}$ and $T_\textrm{to}$ define the simulation period as specified in the load case table.</p>
+        <p>This change will not have a material impact on results, because the difference in sample duration calculated by either approach is typically orders of magnitude smaller than the sample duration required to get representative statistics from rainflow counting.</p>
+        <p>We have made this change to make it easier to check and verify OrcaFlex fatigue damage calculations against offline calculations.</p>
+        <h3>User interface</h3>
+        <ul>
+            <li value="1">Model drawing can now be customised on a per-view basis. This is achieved by defining <a href="Viewfilters.htm">view filters</a> to control the drawing properties of individual objects or object types. This includes global drawing elements such as global axes, view axes, scale bar, etc., in addition to axes and labels for individual objects. Filters use <a href="https://en.wikipedia.org/wiki/Regular_expression" target="_blank">regular expression</a> pattern matching to provide fine-grained control over the objects or object types that are matched by the filter. OrcaFlex provides tools to allow you to test your patterns. Filters are linked to each 3D view so you can control each view individually. They are saved within a workspace file but any filter can also be exported to a file for reuse. We also provide a series of <a href="Viewfilterexamples.htm">view filter examples</a>.</li>
+            <li value="2">
+                <p>OrcaFlex files can contain references to external files. Sometimes, when files or folders are renamed, these references can be broken. Broken references to external files can prevent OrcaFlex from opening files. In order to help users deal with this, OrcaFlex will now prompt the user to repair any broken references to external files.</p>
+                <p class="Figure">
+                    <img src="../image/175/CorrectExternalFileRef.png" width="354px" />
+                </p>
+                <table class="figureTitle">
+                    <tr>
+                        <td class="caption">Figure:</td>
+                        <td>Correct external file reference dialog</td>
+                    </tr>
+                </table>
+                <p>This functionality was previously implemented for time history files, but is now offered for all types of external file reference.</p>
+                <p>If you have a lot of files that need to be repaired in this way, this can be automated using the API. For instance, in Python this is done using <code><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,Model.htm#correctExternalFileReferencesHandler" target="_blank">correctExternalFileReferencesHandler</a></code>.</p>
+            </li>
+            <li value="3">When editing data, it is now possible to move rows up or down within a table using <span class="KeyPress">ALT + </span>↑ and <span class="KeyPress">ALT + </span> ↓.</li>
+            <li value="4">Auto suggest features in the user interface are now more widespread, and have improved functionality. Auto suggest was previously only available for certain stand-alone text controls that were used to specify file names. Now, auto suggest is available for text fields in grid controls. Additionally, auto suggest for file names is now aware of <a href="Relativepaths.htm">relative paths</a>. If you start typing a relative path, you will be offered suggestions relative to the relevant <a href="Relativepaths.htm">parent file</a>.</li>
+            <li value="5">A references report has been added which lists all instances where one object refers to another object. This can be displayed by clicking the <a href="Modelmenu.htm#MenuModelShowReferencesReport">Model | Show references report</a> menu item. It displays, in a <a href="Spreadsheets.htm">spreadsheet</a>, a list of all references between objects in the model.</li>
+            <li value="6"><a href="Workspaces.htm">Workspaces</a> are now saved in a <a href="https://en.wikipedia.org/wiki/YAML" target="_blank">YAML format</a>. Previously these were saved as <a href="https://en.wikipedia.org/wiki/INI_file" target="_blank">INI files</a>. The files are still saved using the <code>.wrk</code> extension. Existing INI format workspace files are still understood by OrcaFlex so there should be no discernible change in behaviour from the user perspective. However, if you are processing these files outside of OrcaFlex, then this change may impact you. The new YAML format is much easier to work with, both manually in a text editor, and programmatically.</li>
+            <li value="7">Likewise, <a href="Customreplays.htm">custom replays</a> are now saved in a <a href="https://en.wikipedia.org/wiki/YAML" target="_blank">YAML format</a>. Previously these were saved as <a href="https://en.wikipedia.org/wiki/INI_file" target="_blank">INI files</a>. The files are still saved using the <code>.txt</code> extension. Existing INI format custom replay files are still understood by OrcaFlex so there should be no discernible change in behaviour from the user perspective. However, if you are processing these files outside of OrcaFlex, then this change may impact you. The new YAML format is much easier to work with, both manually in a text editor, and programmatically.</li>
+            <li value="8">The <a href="Allobjectsdataform.htm">all objects data form</a> now presents data for <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm">stacked 6D buoys</a>.</li>
+            <li value="9">The <a href="Modelbrowser.htm#ModelBrowserSortSelectedObjectsByName">model browser has a new action that allows you to sort selected objects</a> by name, into either ascending or descending order.</li>
+            <li value="10">A new preference named <a href="Preferences.htm#PreferencesDisplayFullFileNameInWindowCaption">display full file name in window caption</a> has been added that determines how OrcaFlex displays the current file name in the main window caption. If the full file name is displayed (i.e. when the preference is checked), it may be truncated awkwardly, especially with very deep directory structures. If the preference is not checked, then only the final file name part of the full path is displayed. The full path to the file is always available using <a href="Filemenu.htm#MenuFileProperties">File | Properties</a>.</li>
+            <li value="11">A new menu item, <a href="Filemenu.htm#MenuFileCopyToClipboard">File | Copy to clipboard</a>, has been added. This allows you to copy the following items to the clipboard as text: the name of the current file, the full path of the current file, and the directory which contains the current file.</li>
+        </ul>
+        <h3>External function examples</h3>
+        <p>Previously our external function examples were installed alongside the program files, and also made available on our website. The documentation of these examples was provided in a separate PDF document. We have now integrated the external function examples into our OrcFxAPI documentation. The examples, including source code, can be downloaded directly from the OrcFxAPI documentation. The example content has been reviewed and in particular the native external function examples have been overhauled significantly. Previously these were written in C, but they are now written in C++ which makes the code significantly simpler. The examples can be found here:</p>
+        <ul>
+            <li value="1"><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonexternalfunctionexamples,Introduction.htm" target="_blank">Python external function examples</a>
+            </li>
+            <li value="2"><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Nativeexternalfunctionexamples,Introduction.htm" target="_blank">Native external function examples</a>
+            </li>
+        </ul>
+        <h3>OrcFxAPI (OrcaFlex programming interface)</h3>
+        <ul>
+            <li value="1">OrcaFlex now supports Python 3.9 and later. Older Python versions are now past their end of life, and so are no longer supported.</li>
+            <li value="2">In previous versions it was not permitted to explicitly import the <code>OrcFxAPI</code> Python module in your embedded Python code, i.e. <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonexternalfunctions.htm" target="_blank">Python external functions</a>, <a href="Generaldata,Postcalculationactions.htm">post calculation actions</a>, <a href="Generaldata,Userdefinedresults.htm">user defined results</a> etc. Starting with this version, there are now a number of scenarios where this is now permitted. Full details are provided in the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Installation.htm#ImportingOrcFxAPIForEmbeddedPythonCode" target="_blank">Python API documentation</a>.</li>
+            <li value="3">The function <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?C_UseCalculatedPositionsForStatics.htm" target="_blank">C_UseCalculatedPositionsForStatics</a> has been extended to allow a simulation time to be specified. Previously, if the function was called after a time domain dynamic simulation, the calculated positions used were those from the latest calculated time. The extension of this function allows calculated positions from arbitrary points in a time domain dynamic simulation. This extension means that the API now matches the functionality that was already available in the user interface. The Python and MATLAB analogues, <code>UseCalculatedPositions</code>, have also been extended.</li>
+            <li value="4">Functions <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?C_SavePanelMesh.htm" target="_blank">C_SavePanelMesh</a> and <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?C_SavePanelMeshMem.htm" target="_blank">C_SavePanelMeshMem</a> have been added to create panel mesh files from an array of panels. At the moment these functions can only be used to create WAMIT GDF files. This functionality can also be accessed from the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,OrcFxAPImodule.htm#SaveWamitGdfPanelMesh" target="_blank">Python</a> and <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?MATLABreference,ofxDiffraction.htm#SaveWamitGdfPanelMesh" target="_blank">MATLAB</a> interfaces. Together with the existing functionality for reading panel mesh files, this new functionality makes it possible to perform simple modifications to meshes such as converting between units systems, scaling, etc.</li>
+            <li value="5">The connections report can now be exported using the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?C_SaveSpreadsheet.htm" target="_blank">C_SaveSpreadsheet</a> function. From Python and MATLAB this can be achieved using the <code>SaveConnectionsReport</code> method.</li>
+            <li value="6">The functions which output model views can now be used to replicate the <a href="Replayparameters.htm#ReplayShowTrails">show trails feature of OrcaFlex replays</a>. This is enabled using the <code>DrawTrails</code> member of the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?TViewParameters.htm" target="_blank">TViewParameters</a> structure, or the analogous structures in the Python and MATLAB interfaces.</li>
+            <li value="7">A new function, <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?C_CreateBitmapCanvasClone.htm" target="_blank">C_CreateBitmapCanvasClone</a>, has been added to provide an alternative way to create a bitmap canvas. The new function accepts another bitmap canvas as an argument, and the newly created canvas is initialised with the existing image in the canvas passed to the function. This is intended to make it quicker to produce multiple images that share common frames, for example when creating an image using replay trails. The Python and MATLAB analogues, <code>BitmapCanvas</code> and <code>ofxBitmapCanvas</code>, respectively, have been extended to offer this functionality.</li>
+            <li value="8">The expanded state of <a href="Modelbrowserviews.htm#ModelBrowserGroupsView">browser groups</a> can set using a new boolean property named <code>Expanded</code>.</li>
+        </ul>
+        <h3>Bug fix</h3>
+        <ul>
+            <li value="1">The <a href="Generaldata,Statics.htm#LineStaticsStep2Policy">solve coupled systems</a> line statics step 2 option may have resulted in a <i>stack overflow</i> error for very large models with complex interconnectivity between objects.</li>
+        </ul>
+        <p>This bug is fixed in version 11.6a.</p>
+        <h2><a name="115f"></a>New in version 11.5f</h2>
+        <h3>Python</h3>
+        <p>Python external functions, post calculation actions and user defined results now support the latest version of Python, version 3.14.</p>
+        <h3>Bug fixes</h3>
+        <ul>
+            <li value="1">When solving in the frequency domain using <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency, combined linearisation</a> solution frequencies, OrcaFlex initially performs a wave frequency solve that contributes to the quadratic drag linearisation. If a vessel type included <a href="Vesseltypes,Otherdamping.htm">other damping</a>, that was solely <i>calculated from primary wave frequency motion</i>, then the vessel type's <i>linear</i> damping coefficients erroneously did not contribute to this initial wave frequency solve. This bug did not affect the vessel type's <i>quadratic</i> damping coefficients, nor other damping applied to low-frequency or total motion. Additionally, stand-alone wave or low-frequency solution modes were not impacted by this bug.</li>
+            <li value="2">When reading amplified drag coefficients from a <a href="SHEAR7.htm#SHEAR7PltFileName">SHEAR7 <code>.plt</code> file</a> which contains duplicate values for x/L, no error was being raised. OrcaFlex would continue to process the file, with undefined behaviour. OrcaFlex models using fine segmentation can generate x/L values that have spacing smaller than the precision available in the SHEAR7 output file, which in turn can result in duplicate x/L values.</li>
+            <li value="3">Text data files which specify both the <i>pitch controller</i> and the <i>imposed motion consistent with solver</i> data could fail to load, reporting a <i>change not allowed</i> error.</li>
+            <li value="4">For modeless data forms, undo actions were not correctly recorded when a data form was closed by the next or previous action, or when using the <i>edit other object</i> context menu item.</li>
+            <li value="5">The <a href="Linedata,Seabed.htm#DecoupleLateralAndAxialFriction">decouple lateral and axial friction</a> line-seabed contact option was not being inherited by a line's <a href="Attachments,Stiffeners.htm">stiffener attachments</a>. Lateral and axial friction were always treated as coupled for stiffeners.</li>
+            <li value="6">The <a href="Linedata,Seabed.htm#ApplyContactForcesAtCentreline">apply contact forces at centreline</a> line-seabed contact option was not being inherited by a line's <a href="Attachments,Stiffeners.htm">stiffener attachments</a>. Contact forces were always being applied at the contact point for stiffeners.</li>
+            <li value="7">The bespoke seabed contact properties defined by a line's <a href="Linedata,Seabed.htm#SeabedSections">seabed sections</a> were not being inherited by its <a href="Attachments,Stiffeners.htm">stiffener attachments</a>.</li>
+            <li value="8"><a href="Variationmodels.htm#VariationModelsChangeTracking">Changes</a> made to the contents pressure <a href="Linedata,Contents.htm#LineContentsPressureRefZ">reference Z level</a> of a line had no effect in a <a href="Restartanalyses.htm">restart analysis</a>. The reference Z value was always inherited from the parent model.</li>
+            <li value="9">Results at some nodes may have been erroneously omitted from <a href="Modellinglinefeeding.htm">line feeding</a> <![CDATA[ ]]><a href="Results,Rangegraphs.htm#RangeGraphLineFeeding">range graphs</a> because OrcaFlex incorrectly viewed the nodes as belonging to growing or shrinking segments.</li>
+            <li value="10">Running a <a href="Restartanalyses.htm">restart analysis</a> in which an object's <a href="Objectconnections.htm">connection</a> is <a href="Variationmodels.htm#VariationModelsChangeTracking">changed</a> from one line to another may have resulted in an <i>access violation</i> error. This would happen if the object was originally connected to a node whose node number exceeded the number of nodes on the new line.</li>
+            <li value="11">Turning on <a href="Linetheory,Calculationstage2bendmoments.htm#HystereticBending">hysteretic</a> stiffness for nodes that were previously <a href="Modellinglinefeeding.htm#Inactive">inactive</a> in a chain of <a href="Restartanalyses.htm">restart analyses</a> may have resulted in an <i>access violation</i> error.</li>
+            <li value="12">The <a href="Turbineresults.htm">turbine rotor aero Ct and Cp results</a> would fail with an invalid floating point operation error if the air density was zero.</li>
+        </ul>
+        <p>These bugs are fixed in version 11.5f.</p>
+        <h2><a name="115e"></a>New in version 11.5e</h2>
+        <h3>Bug fix</h3>
+        <ul>
+            <li value="1">In version 11.5d only, it was not possible to assign variable data sources to variable data items in the GUI.</li>
+        </ul>
+        <p>This bug is fixed in version 11.5e.</p>
+        <h2><a name="115d"></a>New in version 11.5d</h2>
+        <h3>Bug fixes</h3>
+        <ul>
+            <li value="1">Running models with <a href="Modellinglinefeeding.htm">line feeding</a> would sometimes result in an <i>access violation</i> error when the range of the <a href="Dynamicanalysis,Ramping.htm">ramping zone</a> was far from the zero of simulation time.</li>
+            <li value="2">Running a frequency domain simulation that contained an <a href="Constraints,Solutionmethod.htm">indirectly solved constraint</a> with no out-frame connection resulted in an <i>unexpected program error</i>.</li>
+            <li value="3">Following a frequency domain simulation, the y-component of the line node acceleration was omitted from the list of available line result variables.</li>
+            <li value="4"><a href="Currenttheory.htm#VerticalStretching">Current vertical stretching</a> was applied to the <a href="Environment,Tabularcurrentdata.htm">tabular current</a> velocity field, but not the acceleration field. Current vertical stretching should be applied to both.</li>
+            <li value="5">The <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a> did not handle <a href="Post-processing,Instructionformat.htm#Results_Spreadsheet_Additional_Data">additional data</a> for turbine results which specify a clearance line name.</li>
+            <li value="6">Calculations (statics or dynamics) for exceptionally large models would sometimes result in an <i>access violation</i> error.</li>
+            <li value="7"><a href="Variationmodels.htm">Variation models</a> or <a href="Restartanalyses.htm">restart analyses</a> loaded from text data files could sometimes load incorrectly for models containing lines that use the <b>calculated from end positions</b> option to determine their <a href="Linedata.htm#LineLengthAndEndOrientations">length and end orientations</a>.</li>
+            <li value="8">In the frequency domain, the load associated with a change in the proportion wet of a surface piercing <a href="3Dbuoys.htm">3D buoy</a>, due to wave elevation, was phased incorrectly.</li>
+            <li value="9">OrcaWave results for <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessMethod">sectional</a> bodies in a non-inertial <a href="Generaldata.htm#GeneralDataUnits">units system</a>, for example US units, were imported incorrectly into OrcaFlex. Specifically, the vessel type <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeDatumBuoyancyLoad">datum buoyancy load</a> was imported incorrectly.</li>
+            <li value="10">The disturbed sea surface elevation associated with <a href="Vesseltypes,SeastatedisturbanceRAOs.htm">sea state RAOs</a> may have been calculated incorrectly when the global Z coordinate of <a href="Environment,Seadata.htm">mean water level</a> was non-zero. This issue would have affected linear wave components when sea state RAOs were interpolated on <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaState5DInterpolation">position, direction and period</a>. This bug may have affected <a href="6Dbuoys,Modellingasurface-piercingbuoy.htm">surface piercing</a> calculations performed as part of the simulation.</li>
+            <li value="11">Requesting line solid contact force results would lead to an <i>unexpected program error</i> for protected line nodes whose contact diameters are greater than that of the corresponding stiffener line node.</li>
+        </ul>
+        <p>These bugs are fixed in version 11.5d.</p>
+        <h2><a name="115c"></a>New in version 11.5c</h2>
+        <h3>Lines</h3>
+        <ul>
+            <li value="1">For lines which specify <a href="Linetypes,Structuredata.htm#AxialStaticDynamicStiffness">axial static-dynamic stiffness</a>, the <a href="Linedata,Propertiesreport.htm#LinePropertiesDetailsPage">details page of the line properties report</a> now includes a table reporting the axial stiffnesses used in statics and in dynamics.</li>
+        </ul>
+        <h3>Bug fixes</h3>
+        <ul>
+            <li value="1">Deleting a body from a <a href="Vesseltypes,Multibodydata.htm">multibody group</a> in a <a href="Variationmodels.htm">variation model</a> or <a href="Restartanalyses.htm">restart analysis</a> could have resulted in an <i>unexpected program error</i>.</li>
+            <li value="2">The <a href="Modelmenu.htm#MenuModelEditDataAsText">edit data as text</a> feature would fail to apply modifications to the model in some situations. This would happen for <a href="Variationmodels.htm">variation models</a> or <a href="Restartanalyses.htm">restart analyses</a> with parent models in different folders from the child.</li>
+            <li value="3">When solving in the frequency domain, hydrodynamic effects below the seabed were not being suppressed for lines with a <a href="P-ymodels,Modellingdetails.htm">P-y model</a>.</li>
+            <li value="4">The compound page of the <a href="Linedata,Propertiesreport.htm">line properties report</a> was not being updated when the <i>report relative to</i> object was changed. Similarly, the <a href="Linetypes,Propertiesreport.htm">line type properties report</a> was not being updated when the contents density was changed.</li>
+            <li value="5"><a href="Vesseldata,Prescribedmotion.htm">Prescribed motion vessels</a> may have restarted from the wrong position when performing a <a href="Generaldata.htm#GeneralDataRestartFrom">mid-simulation</a> <![CDATA[ ]]><a href="Restartanalyses.htm">restart analysis</a>.</li>
+            <li value="6">Editing a <a href="Environment,Currentdata.htm">current data set</a> in the user interface may have triggered an <i>access violation</i> error after loading a <a href="Variationmodels.htm">variation model</a> or <a href="Restartanalyses.htm">restart analysis</a> that had been saved in binary format.</li>
+            <li value="7"><a href="Generaldata.htm#GeneralDataRestartFrom">Mid-simulation restarts</a> require a parent simulation file which includes time domain dynamic analysis. OrcaFlex was previously not enforcing this. So, if the parent simulation file was a static state simulation, then OrcaFlex would proceed with the restart, but the resulting analysis would have been invalid.</li>
+            <li value="8">The angular velocity and angular acceleration of a <a href="Constraints,Curvilinearcoordinates.htm">curvilinear constraint</a>'s out-frame would have been computed incorrectly when there were fewer than two free rotational degrees of freedom and the rotational motion of the out-frame (relative to the in-frame) was not confined to a straight line through the origin of the rotational coordinate space parametrised by $Rx$, $Ry$ and $Rz$. A necessary, but not sufficient, condition to trigger the bug was that there was more than one non-zero component of rotation.</li>
+            <li value="9">Calculating <a href="Vesselresults.htm#TimeDomainPanelPressure">time domain panel pressure</a> results may have triggered an <i>invalid multidimensional array arguments</i> error if the corresponding OrcaWave model included only one <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Environment.htm#WaveHeadings" target="_blank">wave heading</a>.</li>
+            <li value="10"><a href="Restartanalyses.htm">Restart analyses</a> restarting from a paused parent simulation may have failed to run if they contained either <a href="Winches.htm">winches</a> or <a href="Vesseldata,Prescribedmotion.htm">prescribed motion vessels</a>.</li>
+            <li value="11"><a href="Restartanalyses.htm">Restart analyses</a> with line feeding could occasionally report a spurious <i>insufficient inactive line has been defined</i> warning.</li>
+            <li value="12">External functions which extract seabed normal resistance results could fail with an <i>access violation</i> error.</li>
+            <li value="13">Importing full QTFs from OrcaWave could fail with an error message that <i>the full QTFs contain an unexpected wave frequency</i>.</li>
+            <li value="14">Earlier 11.5 versions could sometimes report <i>stiffener lines should have an inner contact diameter that is greater than the outer contact diameter of the protected line</i> warnings for stiffeners whose inner contact diameter was not greater than the protected line outer contact diameter.</li>
+            <li value="15">Line segments could be drawn with excess length in shaded graphics. This incorrect segment extension only appeared for line segments that were both <a href="Linedata,Drawing.htm#LineDrawSlugs">drawing slug flow</a> and <a href="Linedata,Drawing.htm#LineDrawingContact">drawing contact</a>. Only drawing is affected by this issue.</li>
+        </ul>
+        <p>These bugs are fixed in version 11.5c.</p>
+        <h2><a name="115b"></a>New in version 11.5b</h2>
+        <h3>Bug fix</h3>
+        <ul>
+            <li value="1">If OrcaFlex could not find a license at startup, it would report an <i>access violation</i> error instead of an informative error message.</li>
+        </ul>
+        <p>This bug is fixed in version 11.5b.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

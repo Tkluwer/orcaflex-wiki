@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Contents flow effects</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Contents flow effects</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\ui}{\vec{u}_\mathrm{i}}$
+            $\newcommand{\uo}{\vec{u}_\mathrm{o}}$
+        </div>
+        <h2><a name="LineTheoryContentsFlowEffects"></a>Introduction</h2>
+        <p>OrcaFlex allows you to specify <a href="Linedata,Contents.htm">contents flow</a> for pipes. In many cases the contents flow effects are not significant, and may be neglected simply by setting the flow rate to zero. For pipes carrying high-density  contents at rapid flow rates, however, the flow effects can be significant and should not be ignored.</p>
+        <p>The <a href="#PublishedLiterature">published literature</a> shows that there are three forces due specifically to contents flow – centrifugal, Coriolis, and flow friction forces. If contents flow is non-zero then OrcaFlex calculates the resulting centrifugal and Coriolis effects.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>OrcaFlex does not model flow friction effects, or contents pressure effects due to changes in inner diameter along the length of a line.</td>
+            </tr>
+        </table>
+        <h2>Theory</h2>
+        <p>We here describe in detail the theory behind the modelling in OrcaFlex of the <a href="#centrifugal">centrifugal</a> and <a href="#Coriolis">Coriolis</a> forces due to contents flow effects. First, we will introduce some notation
+        \begin{align*}
+            \rho&amp;=\text{contents density}\\
+            a&amp;=\text{internal cross sectional area}\\
+            s&amp;=\text{contents flow speed}\\
+            r&amp;=\text{mass flow rate = }\rho a s\\
+            l&amp;=\text{segment length}\\
+            \vec{p}&amp;=\text{position of node relative to global axes}\\
+            \vec{v}&amp;=\text{velocity of node relative to global axes}\\
+            \vec{u}&amp;=\text{unit vector in the contents flow direction}\\
+            \vec{\omega}&amp;=\text{angular velocity of local (moving) frame relative to $\href{CoordinateSystems.htm}{\text{ global frame }}$}\GXYZ\\
+            \ODt{x}&amp;=\text{rate of change of any quantity $x$ relative to global axes}\\
+            x'&amp;=\text{rate of change of any quantity $x$ relative to local axes}
+        \end{align*}
+        </p>
+        <h3><a name="centrifugal"></a>Centrifugal force on a node due to flow through a node</h3>
+        <p>Consider a node with flow arriving from one direction, $\ui$ say, and leaving in another direction, $\uo$. For a mid-node $\ui$ and $\uo$ are simply the unit vectors in the directions of the segments before (into) and after (out of) the node. For the first node $\ui$ is the end direction – if the end is free this is taken to be the same as $\uo$, otherwise it is in the <a href="Linedata,Endconnections.htm#NoMomentDirection">no-moment direction</a>. At the last node, we define $\uo$ analogously.</p>
+        <p>Similarly let $a_\mathrm{i}$ and $a_\mathrm{o}$ denote the into and out-of internal cross sectional areas respectively. We define $a_\mathrm{i}$ for the first node, and $a_\mathrm{o}$ for the last node, to be the same as the internal cross section area of the corresponding end segment – i.e. we assume no change in internal cross sectional area at the line ends.</p>
+        <p>The contents flow into the node with velocity $s_\mathrm{i} \ui$, so the rate of input of momentum is $\rho a_\mathrm{i} s_\mathrm{i}^2 \ui$. The corresponding rate of output of momentum is $\rho a_\mathrm{o} s_\mathrm{o}^2 \uo$. The force on the contents that is required to achieve the change in flow direction, from $\ui$ to $\uo$, must therefore be the net change in rate of momentum
+        \begin{equation}
+            \rho a_\mathrm{o} s_\mathrm{o}^2 \uo - \rho a_\mathrm{i} s_\mathrm{i}^2 \ui
+        \end{equation}
+        The resulting centrifugal force $\vec{f}_\mathrm{ce}$ on the node must be equal and opposite to this, so
+        \begin{equation} \label{fce}
+            \vec{f}_\mathrm{ce} = \rho
+                (a_\mathrm{i} s_\mathrm{i}^2 \ui - a_\mathrm{o} s_\mathrm{o}^2 \uo)
+        \end{equation}
+        This theory caters for the fully general situation where the internal cross section may vary along the line. For the common case of a uniform internal cross section equation (\ref{fce}) simplifies to
+        \begin{equation}
+            \vec{f}_\mathrm{ce} = \rho\ a\ s^2 (\ui - \uo)
+        \end{equation}
+        This result agrees with the centrifugal term included in equation 10 of <a href="Referencesandlinks.htm#GregoryPaidoussis1996">Gregory &amp; Paidoussis, 1996</a>.</p>
+        <h3><a name="Coriolis"></a>Coriolis force due to movement of a segment</h3>
+        <p>Now consider a segment between two nodes $n_i$ and $n_{i+1}$ and introduce, in addition to the fixed <a href="Coordinatesystems.htm">global frame</a> of reference $\GXYZ$, a moving local frame $\Lxyz$. This moving frame has an origin which moves with node $n_i$ and its $z$-axis always points in direction $\vec{u}=$ unit vector from $n_i$ towards $n_{i+1}$.</p>
+        <p>Consider the contents of a segment. Its velocity relative to the local moving axes is
+        \begin{equation}
+            \vec{p}' = \frac{r}{a\rho}\vec{u}
+        \end{equation}
+        so its velocity relative to the global axes is
+        \begin{equation}
+            \vec{v}_i + \ODt{\vec{p}} = \vec{v}_i + \vec{p}' + \vec{\omega}{\times}\vec{p}
+        \end{equation}
+        Therefore its <i>acceleration</i> relative to global axes is
+        \begin{align}
+            \ODt{}(\vec{v}_i + \vec{p}' + \vec{\omega}{\times}\vec{p})
+                &amp;= (\vec{v}_i + \vec{p}' + \vec{\omega}{\times}\vec{p})'
+                + \vec{\omega} {\times} (\vec{v}_i + \vec{p}' + \vec{\omega}{\times}\vec{p}) \\
+                &amp;= 0 + 0 + \vec{\omega}'{\times}\vec{p} + \vec{\omega}{\times}\vec{p}'
+                + \vec{\omega}{\times}\vec{v}_i + \vec{\omega}{\times}\vec{p}'
+                + \vec{\omega}{\times}(\vec{\omega}{\times}\vec{p}) \\
+                &amp;= \vec{\omega}'{\times}\vec{p} + 2\vec{\omega}{\times}\vec{p}'
+                + \vec{\omega}{\times}\vec{v}_i
+                + \vec{\omega}{\times}(\vec{\omega}{\times}\vec{p})
+        \end{align}
+        and of these terms the only new one, i.e. that is dependent on the rate of flow $\vec{p}'$ rather than $\vec{p}$, is the term $2\vec{\omega}{\times}\vec{p}' = 2\vec{\omega}{\times}\frac{r}{a\rho}\vec{u}$. When multiplied by the mass of contents in the segment, $l a \rho$, this gives the Coriolis force $\vec{f}_\mathrm{co}$ on the segment
+        \begin{equation}
+            \vec{f}_\mathrm{co} = 2lr(\vec{\omega}{\times}\vec{u})
+        \end{equation}
+        But $\vec{\omega}$ is given by
+        \begin{equation}
+            \vec{\omega} = \frac1l\ \vec{u}\times(\vec{v}_{i+1}-\vec{v}_i)
+        \end{equation}
+        so the Coriolis force is
+        \begin{align}
+            \vec{f}_\mathrm{co}
+                &amp;= 2r\ [\vec{u}\times(\vec{v}_{i+1}-\vec{v}_i)]\times\vec{u} \\
+                &amp;= 2r\ [(\vec{u}{.}\vec{u})\ (\vec{v}_{i+1}-\vec{v}_i)
+                   - (\vec{u}{.}(\vec{v}_{i+1}-\vec{v}_i))\ \vec{u}] \\
+                &amp;= 2r\ [(\vec{v}_{i+1}-\vec{v}_i)
+                    - (\vec{u}\text{-direction component of }(\vec{v}_{i+1}{-}\vec{v}_i))] \\
+                &amp;= 2r\ (\text{component of }(\vec{v}_{i+1}{-}\vec{v}_i)
+                    \text{ normal to }\vec{u})
+        \end{align}
+        The resulting Coriolis force $\vec{f}_\mathrm{co}$ on the node must be equal and opposite to this, so
+        \begin{equation}
+        \vec{f}_\mathrm{co} = 2r\ (\text{component of }(\vec{v}_i{-}\vec{v}_{i+1})
+                    \text{ normal to }\vec{u})
+        \end{equation}
+        We then apportion this total Coriolis force on the segment into two equal parts, a force of
+        \begin{equation}
+            r\ (\text{component of }(\vec{v}_i{-}\vec{v}_{i+1})\text{ normal to }\vec{u})
+        \end{equation}
+        on each of the two nodes at the ends of the segment.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>A mid node therefore receives two Coriolis force contributions – one each from the segments either side – but an end node only receives one such contribution.</td>
+            </tr>
+        </table>
+        <p>This result agrees with the Coriolis term included in equation 10 of <a href="Referencesandlinks.htm#GregoryPaidoussis1996">Gregory &amp; Paidoussis, 1996</a>.</p>
+        <p><a name="PublishedLiterature"></a>Other relevant references are <a href="Referencesandlinks.htm#Paidoussis1970">Paidoussis M P, 1970</a>, <a href="Referencesandlinks.htm#PaidoussisDeksnis1970">Paidoussis M P &amp; Deksnis E B, 1970</a>, and <a href="Referencesandlinks.htm#PaidoussisLathier1976">Paidoussis M P &amp; Lathier B E, 1976</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

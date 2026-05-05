@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Line local orientation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Line local orientation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>At any point $P$, the line orientation is defined by its <a href="Coordinatesystems.htm">local axes</a> $\mat{P}\urm{xyz}$. $P\urm{z}$ is in the axial direction, towards end B, and is determined by the <a href="Lineresults,Angles.htm">azimuth and declination</a> angles; $P\urm{x}$ and $P\urm{y}$ are normal to the line axis.</p>
+        <p>At the ends of the line, these local axes are referred to as the <a href="Linetheory,Lineendorientation.htm">end axes</a> $\Exyz$, and their directions are specified by the <a href="Linedata,Endconnections.htm#LineDataEndOrientation">end orientation angles</a> on the line data form.</p>
+        <p>At points on the line other than the ends, the calculation of the local orientation depends on whether <a href="Linedata.htm#IncludeTorsion">torsion is included</a>:</p>
+        <ul>
+            <li value="1">If torsion <i>is</i> included then the local $\mat{P}\urm{xyz}$ directions are calculated using the specified torsional properties of the line.</li>
+            <li value="2">If torsion <i>is not</i> included then the local directions at $P$ are calculated by assuming that no twisting occurs anywhere along the line between end A and $P$. OrcaFlex starts with the orientation at end A (as specified by its <a href="Linedata,Endconnections.htm#LineDataEndOrientation">end orientation angles</a>), and steps along the line from node to node, using the no-twist assumption at each step to calculate the next node's local orientation, up to point $P$.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If end A is free or if it is <a href="Linedata,Endconnections.htm#LineRelease">released</a> then the local orientations are calculated as if end A was connected to an object aligned with the global axes. You should therefore exercise caution when interpreting results which depend on the local orientations of the line in these cases.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

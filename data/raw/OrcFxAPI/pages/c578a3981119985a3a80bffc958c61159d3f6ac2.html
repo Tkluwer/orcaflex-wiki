@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GroupMoveBefore</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GroupMoveBefore</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_GroupMoveBefore</code> moves an object in the model's group structure to be at the same level, and immediately before, the specified target object.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GroupMoveBefore(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> TargetObjectHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object. This must be an object from the user-defined part of the group structure. That is an object that is not part of the <i>Shared Data</i> branch.</p>
+        <h3>TargetObjectHandle (IN)</h3>
+        <p>The handle of the target object.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GroupGetFirstChild.htm">C_GroupGetFirstChild</a></code>, <code><a href="C_GroupGetNextSibling.htm">C_GroupGetNextSibling</a></code>, <code><a href="C_GroupGetParent.htm">C_GroupGetParent</a></code>, <code><a href="C_GroupGetPrevSibling.htm">C_GroupGetPrevSibling</a></code>, <code><a href="C_GroupMoveAfter.htm">C_GroupMoveAfter</a></code>, <code><a href="C_GroupSetParent.htm">C_GroupSetParent</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

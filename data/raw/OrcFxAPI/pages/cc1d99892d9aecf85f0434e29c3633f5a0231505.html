@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TConstraintInstantaneousCalculationData</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TConstraintInstantaneousCalculationData</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TConstraintInstantaneousCalculationData</code> contains information about the <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">instantaneous state</a> of a constraint object. This information is available for applied load <a href="Externalfunctions.htm">external functions</a> for constraint objects.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> InFramePosition;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> InFrameOrientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> InFrameVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> InFrameAngularVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> OutFramePosition;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> OutFrameOrientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> OutFrameVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> OutFrameAngularVelocity;</p>
+            </div>
+            <p>} TConstraintInstantaneousCalculationData;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure.</p>
+        <h3>InFramePosition</h3>
+        <p>The <b>global axes</b> X,Y,Z coordinates of the position of the constraint in-frame origin relative to the global origin.</p>
+        <h3>InFrameOrientation</h3>
+        <p>A matrix containing the orientation of the constraint in-frame, relative to <b>global axes</b>. The matrix is in row-major order, so the first 3 elements are the first row, the next 3 the second row and the last 3 the third row. These rows contain the global axes components of the unit vectors in the constraint in-frame local x-, y- and z-axes directions: the first 3 elements of the matrix (first row) are the global axes components of the constraint in-frame local x-direction, the next 3 elements (second row) are the global axes components of the constraint in-frame local y-direction, and the last 3 (third row) are the global axes components of the constraint in-frame local z-direction.</p>
+        <h3>InFrameVelocity</h3>
+        <p>The X,Y,Z components in the <b>global axes</b> directions, of the velocity of the constraint in-frame origin relative to global.</p>
+        <h3>InFrameAngularVelocity</h3>
+        <p>The x,y,z components in the <b>constraint in-frame axes</b> directions, of the angular velocity of the constraint in-frame relative to global.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This vector is given in <b>constraint in-frame axes</b> components, <b>not global axes</b> components.</td>
+            </tr>
+        </table>
+        <h3>OutFramePosition</h3>
+        <p>The <b>global axes</b> X,Y,Z coordinates of the position of the constraint out-frame origin relative to the global origin.</p>
+        <h3>OutFrameOrientation</h3>
+        <p>A matrix containing the orientation of the constraint out-frame, relative to <b>global axes</b>. The matrix is in row-major order, so the first 3 elements are the first row, the next 3 the second row and the last 3 the third row. These rows contain the global axes components of the unit vectors in the constraint out-frame local x-, y- and z-axes directions: the first 3 elements of the matrix (first row) are the global axes components of the constraint out-frame local x-direction, the next 3 elements (second row) are the global axes components of the constraint out-frame local y-direction, and the last 3 (third row) are the global axes components of the constraint out-frame local z-direction.</p>
+        <h3>OutFrameVelocity</h3>
+        <p>The X,Y,Z components in the <b>global axes</b> directions, of the velocity of the constraint out-frame origin relative to global.</p>
+        <h3>OutFrameAngularVelocity</h3>
+        <p>The x,y,z components in the <b>constraint out-frame axes</b> directions, of the angular velocity of the constraint out-frame relative to global.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This vector is given in <b>constraint out-frame axes</b> components, <b>not global axes</b> components.</td>
+            </tr>
+        </table>
+        <p>See also</p>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

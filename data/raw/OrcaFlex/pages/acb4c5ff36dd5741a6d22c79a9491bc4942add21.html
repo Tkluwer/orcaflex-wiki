@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line types: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line types: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a name="NumberOfLineTypes"></a>The line types form defines the properties of a number of named line types, which may be referenced by <a href="Linedata,Structure.htm">line sections</a> to define their structure and physical properties.</p>
+        <p>This form must include all the line types referred to by the lines in the model; it can also include other line types that are not currently by any lines. This allows you to collect their data in a <a href="Libraries.htm">library</a> of standard line types, for their easy use when building lines in OrcaFlex.</p>
+        <p><a name="LineTypesViewMode"></a>There is not enough room on the screen to show all the data for more than one line type, so OrcaFlex offers different view modes:</p>
+        <ul>
+            <li value="1"><b>Individual</b> mode displays one selected line type at a time, but shows you all its data.</li>
+            <li value="2"><b>All</b> mode lists the data for all the line types but the data are grouped onto different pages, only one of which is visible at a time.</li>
+            <li value="3"><b>External function parameters</b> mode displays the data used by any <a href="Externalfunctions.htm">external functions</a> referenced by the selected line type.</li>
+        </ul>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> is available to help set up line type data to represent commonly used structures such as chains, ropes etc.</p>
+        <h2><a name="LineTypeName"></a>Line type name</h2>
+        <p>Each line type has a unique <a href="Themodel.htm">name</a>.</p>
+        <h2><a name="LineTypeCategory"></a>Category</h2>
+        <p>All line types fall into one of the following categories.</p>
+        <h3>Homogeneous pipe</h3>
+        <p>Appropriate for a pipe constructed from a single homogeneous material, for example a metal riser, or when modelling stress joints and bend stiffeners. The pipe's structural properties are defined by Young's modulus, material density and inner and outer diameters. Both <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">inner and outer diameters</a> may be defined as varying with arc length, allowing the modelling of <a href="Modellingstressjoints.htm">stress joints</a> and <a href="Modellingbendrestrictors.htm#ModellingBendStiffeners">bend stiffeners</a>, for instance.</p>
+        <h3>Equivalent line</h3>
+        <p>Intended for simple modelling of pipe-in-pipe and pipe-on-pipe lines. OrcaFlex calculates the overall line type properties (geometry, mass, stiffness etc.) resulting from the combination of a number of different line types. Note that the <a href="Linetypes,Equivalentlinedata.htm">data for equivalent line types</a> can only be modified when using the <b>individual</b> view mode.</p>
+        <h3>General</h3>
+        <p>The general category is used in all other situations. The axial, bending and torsional stiffnesses are entered directly, instead of being calculated from $E$. Similarly, mass is given per unit length, rather than calculated from a material density. This direct approach gives complete control over the data, allowing the analysis of flexible risers, umbilicals, hoses, mooring chains, ropes, wires, bundles, seismic arrays, power cables, nets etc.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

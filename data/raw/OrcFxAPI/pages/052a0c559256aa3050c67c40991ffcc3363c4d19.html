@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TScalarStructValue</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TScalarStructValue</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>TScalarStructValue</code> is the data structure used to represent a single degree of freedom motion external function. The value is passed in the <code><a href="TExtFnInfo.htm#TExtFnInfo.lpStructValue">lpStructValue</a></code> field of <code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>.</p>
+        <p>The fields in this structure define the value, velocity and acceleration of a child-coordinate relative to a parent-coordinate.</p>
+        <ul>
+            <li value="1">For turbine generator motion, it defines the rotation of the generator, about the turbine's z-axis, relative to the turbine.</li>
+            <li value="2">For turbine blade pitch motion, it defines the rotation of the blade root, about the blade's z-axis, relative to the blade fitting frame.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The blade pitch angle, for which a positive value defines an <i>anticlockwise</i> rotation about the blade z-axis, as you look along it, is contrary to the usual OrcaFlex convention.</td>
+            </tr>
+        </table>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>double</b> Value;</p>
+                <p><b>double</b> Velocity;</p>
+                <p><b>double</b> Acceleration;</p>
+            </div>
+            <p>} TScalarStructValue;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. This member is set by OrcaFlex before it calls the external function.</p>
+        <p>This member must not be altered.</p>
+        <h3>Value</h3>
+        <p>The value of the degree of freedom, e.g. the blade pitch angle.</p>
+        <h3>Velocity</h3>
+        <p>The first time derivative of value.</p>
+        <h3>Acceleration</h3>
+        <p>The second time derivative of value.</p>
+        <h2>See also</h2>
+        <p><a href="Externalfunctions.htm">External Functions</a>, <code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

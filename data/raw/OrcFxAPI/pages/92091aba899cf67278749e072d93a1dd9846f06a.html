@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Fatigue">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreateFatigue</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreateFatigue</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_CreateFatigue</code> is used to create a new OrcaFlex fatigue analysis object prior to performing a fatigue analysis using the functions <code><a href="C_CalculateFatigue.htm">C_CalculateFatigue</a></code>, <code><a href="C_LoadFatigue.htm">C_LoadFatigue</a></code>, <code><a href="C_SaveFatigue.htm">C_SaveFatigue</a></code>, and <code><a href="C_DestroyFatigue.htm">C_DestroyFatigue</a></code>.</p>
+        <p>A typical sequence of calls used to run a fatigue analysis is as follows:</p>
+        <ul>
+            <li value="1">Call <code>C_CreateFatigue</code> to obtain a handle to a new fatigue analysis object.</li>
+            <li value="2">Optionally call <code><a href="C_LoadFatigue.htm">C_LoadFatigue</a></code> if you wish to open an existing OrcaFlex fatigue file.</li>
+            <li value="3">Set or modify the fatigue analysis data and load cases, as described below.</li>
+            <li value="4">Optionally call <code><a href="C_SaveFatigue.htm">C_SaveFatigue</a></code> if you wish to save the fatigue data to an OrcaFlex fatigue file.</li>
+            <li value="5">Call <code><a href="C_CalculateFatigue.htm">C_CalculateFatigue</a></code> to perform the fatigue calculation and save the results.</li>
+            <li value="6">Optionally call <code><a href="C_SaveFatigue.htm">C_SaveFatigue</a></code> if you wish to save the fatigue results to an OrcaFlex fatigue file.</li>
+            <li value="7">Optionally call <code><a href="C_GetFatigueOutput.htm">C_GetFatigueOutput</a></code> to obtain fatigue results.</li>
+            <li value="8">Finally, call <code><a href="C_DestroyFatigue.htm">C_DestroyFatigue</a></code> to dispose of the resources associated with the handle.</li>
+        </ul>
+        <h2>Setting the fatigue data</h2>
+        <p>The data items required for a fatigue calculation are set in the same way as data items are set for model objects. Use the functions <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code>, <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, or <code><a href="C_SetDataString.htm">C_SetDataString</a></code> to set the data item values. The data item names are obtained from the Fatigue Analysis data form by selecting the data item of interest and pressing F7 or opening the popup menu and selecting the 'data names' option.</p>
+        <p>Data items in tables (for example <code>LoadCaseFileName</code>) require an index value for each row, the first row has an index of 1. To set indexed data you must first set the table size by calling <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code> with the data name of the count variable for that table.</p>
+        <p>Some indexed data items have their own associated table data. To access these data you need to first select the relevant row in the parent table and then subsequent calls to the associated data items will apply to this selected object. For example, for S-N Curves, call <code><a href="C_SetDataString.htm">C_SetDataString</a></code> to set the data item <code>SelectedSNcurve</code> with the name of the S-N curve you want to edit the data for. Equivalently, you may call <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code> to set the data item <code>SelectedSNcurveIndex</code> with the <i>index</i> of the required S-N curve in the list of such curves owned by the fatigue analysis object.</p>
+        <p>The data-setting functions have corresponding data-getting functions: <code><a href="C_GetDataInteger.htm">C_GetDataInteger</a></code>, <code><a href="C_GetDataDouble.htm">C_GetDataDouble</a></code>, and <code><a href="C_GetDataString.htm">C_GetDataString</a></code>.</p>
+        <p>See <a href="Modelbuilding,Settingthedata.htm">Model building: Setting the data</a> and <a href="Modelbuilding,Morecomplexdata.htm">Model building: More complex data</a> for more explanation and examples for similar data items.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreateFatigue(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpFatigueHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>lpFatigueHandle (OUT)</h3>
+        <p>Pointer to a <code><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a></code> variable in which the handle to the new fatigue analysis object is returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CalculateFatigue.htm">C_CalculateFatigue</a></code>, <code><a href="C_LoadFatigue.htm">C_LoadFatigue</a></code>, <code><a href="C_SaveFatigue.htm">C_SaveFatigue</a></code>, and <code><a href="C_DestroyFatigue.htm">C_DestroyFatigue</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

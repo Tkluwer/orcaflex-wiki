@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TDiffractionBodyHydrostaticInfo</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TDiffractionBodyHydrostaticInfo</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TDiffractionBodyHydrostaticInfo</code> data structure contains hydrostatic results for a diffraction analysis body.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>double</b> Volume;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> CentreOfBuoyancy;</p>
+                <p><b>double</b> Mass;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> CentreOfMass;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix6</a> RestoringMatrix;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix6</a> InertiaMatrix;</p>
+                <p><b>double</b> Awp;</p>
+                <p><b>double</b> Lxx;</p>
+                <p><b>double</b> Lyy;</p>
+                <p><b>double</b> Lxy;</p>
+                <p><a href="TVector,TMatrix.htm">TVector2</a> CentreOfFloatation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> MeanHydrostaticForce;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> MeanHydrostaticMoment;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Position;</p>
+            </div>
+            <p>} TDiffractionBodyHydrostaticInfo;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Volume</h3>
+        <p>The volume of water displaced by the body.</p>
+        <h3>CentreOfBuoyancy</h3>
+        <p>The centre of buoyancy in <b>body coordinates</b>.</p>
+        <h3>Mass</h3>
+        <p>The mass of the body.</p>
+        <h3>CentreOfMass</h3>
+        <p>The centre of mass in <b>body coordinates</b>.</p>
+        <h3>RestoringMatrix</h3>
+        <p>The hydrostatic stiffness matrix of the body in <b>body coordinates</b>.</p>
+        <h3>InertiaMatrix</h3>
+        <p>The full inertia matrix for rigid-body motion relative to the <b>body origin</b>. The bottom right submatrix is the 3 by 3 inertia tensor.</p>
+        <h3>Awp</h3>
+        <p>Water plane area: the total area of the free surface that is enclosed by all the body waterlines.</p>
+        <h3>Lxx, Lyy, Lxy</h3>
+        <p>The second moments of area with respect to the <b>body axes</b> of the free surface that is enclosed by all the body waterlines.</p>
+        <h3>CentreOfFloatation</h3>
+        <p>The centre of floatation in <b>body coordinates</b>, i.e. the centroid of the free surface that is enclosed by all the body waterlines.</p>
+        <h3>MeanHydrostaticForce, MeanHydrostaticMoment</h3>
+        <p>The mean hydrostatic load in <b>body coordinates</b>, i.e. the sum of the weight and the load due to hydrostatic water pressure in the absence of waves.</p>
+        <h3>Position</h3>
+        <p>The position of the body origin in <b>global coordinates</b>.</p>
+        <h2>See Also</h2>
+        <p><code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

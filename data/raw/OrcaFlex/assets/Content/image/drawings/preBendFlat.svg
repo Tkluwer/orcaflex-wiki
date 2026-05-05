@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1592.000" height="540.279" viewbox="0 0 1592.000 540.279">
+  <!--Original dimensions (w,h) 1592.000 939.000
+Desired dimensions 916.000 540.279-->
+  <ns0:g transform="scale(0.575) translate(1 1)">
+    <ns0:rect x="0.499836" y="0.499836" width="1589" height="936" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    <ns0:path d="M220.449 515.5 116.5 515.501" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1274.5 112C1274.5 81.9004 1299.12 57.4999 1329.5 57.4999 1359.88 57.4999 1384.5 81.9004 1384.5 112 1384.5 142.099 1359.88 166.5 1329.5 166.5 1299.12 166.5 1274.5 142.099 1274.5 112Z" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1311.5 111.5C1311.5 101.559 1319.56 93.5 1329.5 93.5 1339.44 93.5 1347.5 101.559 1347.5 111.5 1347.5 121.441 1339.44 129.5 1329.5 129.5 1319.56 129.5 1311.5 121.441 1311.5 111.5Z" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1330.5 41.5001 1330.5 190.251" stroke="#4A7EBB" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="13.75 10.3125" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1259.5 111.5 1554.02 111.5" stroke="#4A7EBB" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="13.75 10.3125" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1420.5 93.5 1420.5 129.929" stroke="#4A7EBB" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1530.5 57.4999 1530.5 166.786" stroke="#4A7EBB" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1420.5 129.5 1529.81 165.929" stroke="#4A7EBB" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M0 0 109.308 36.4288" stroke="#4A7EBB" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 1420.5 93.9287)" />
+    <ns0:path d="M116.5 341.5C116.5 226.625 209.401 133.5 324 133.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M843.5 133.5 843.5 237.429" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M335.5 237.5 844.198 237.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M324.5 133.5 844.248 133.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M220.5 352.508C220.5 288.999 271.987 237.515 335.5 237.515" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M116.5 341.5 116.5 515.914" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M0 0 0.000360892 163.367" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 220.5 515.867)" />
+    <ns0:path d="M0 0 0.000360892 103.929" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 843.5 849.429)" />
+    <ns0:path d="M167.5 745.5 844.039 745.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M169.5 849.5 844.306 849.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1344.5 795.5C1344.5 766.781 1367.78 743.5 1396.5 743.5 1425.22 743.5 1448.5 766.781 1448.5 795.5 1448.5 824.219 1425.22 847.5 1396.5 847.5 1367.78 847.5 1344.5 824.219 1344.5 795.5Z" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M324.5 185.5 324.5 341.394" stroke="#4A7EBB" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="13.75 10.3125" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M168.5 341.5 324.424 341.5" stroke="#4A7EBB" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="13.75 10.3125" fill="none" fill-rule="evenodd" />
+    <ns0:rect x="303.5" y="320.5" width="21" height="21" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    <ns0:path d="M817.5 80.4999 817.5 184.429" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M715.5 185.5 819.449 185.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 681.016 194)">𝑧</ns0:text>
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 796.5 72)">𝑦</ns0:text>
+    <ns0:path d="M713.5 795.5 817.45 795.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 679.706 804)">𝑧</ns0:text>
+    <ns0:path d="M63.4999 798.5 167.45 798.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 34.0228 805)">𝑦</ns0:text>
+    <ns0:path d="M243.479 326.531 245.319 316.987C245.336 316.896 245.361 316.808 245.392 316.721L248.015 309.555 251.365 302.582 255.352 296.005 259.935 289.864 265.073 284.198 270.729 279.049 276.86 274.454 283.428 270.455 290.393 267.091 297.714 264.403 305.352 262.43 313.265 261.214 321.413 260.794 321.586 264.227 313.784 264.612 306.208 265.76 298.896 267.631 291.884 270.188 285.213 273.393 278.918 277.207 273.04 281.593 267.617 286.511 262.688 291.923 258.29 297.79 254.462 304.074 251.243 310.737 248.62 317.903 248.694 317.637 246.854 327.182ZM254.821 323.418 243.5 340.505 236.623 321.196Z" fill="#4A7EBB" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 272.461 316)">𝛼</ns0:text>
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 153.039 625)">𝑧</ns0:text>
+    <ns0:path d="M168.5 596.429 168.5 492.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M116.5 797.5C116.5 768.781 139.781 745.5 168.5 745.5 197.219 745.5 220.5 768.781 220.5 797.5 220.5 826.219 197.219 849.5 168.5 849.5 139.781 849.5 116.5 826.219 116.5 797.5Z" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1065.5 846.5 1397.27 846.501" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1063.5 743.5 1397.43 743.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1065.5 744.5 1065.5 848.429" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M987.5 794.5 1091.45 794.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 953.262 803)">𝑧</ns0:text>
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1385.52 682)">𝑥</ns0:text>
+    <ns0:path d="M1396.5 796.429 1396.5 692.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1499.45 795.5 1395.5 795.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1502.96 804)">𝑦</ns0:text>
+    <ns0:path d="M165.603 324.608 166.604 314.272 167.212 310.823 170.597 311.426 170.025 314.604 169.024 324.94ZM169.469 300.636 171.916 291.089 173.301 287.268 176.53 288.447 175.246 291.942 172.799 301.49ZM176.835 277.581 177.262 276.41 182.74 264.983 185.839 266.471 180.492 277.588 180.065 278.759ZM187.922 255.886 191.928 249.27 195.616 244.31 198.372 246.365 194.869 251.051 190.862 257.667ZM201.968 235.986 211.2 225.796 213.748 228.104 204.516 238.294ZM218.921 218.716 222.657 215.309 229.738 209.988 231.801 212.737 224.973 217.85 221.237 221.256ZM238.332 204.013 248.032 198.102 250.332 196.982 251.827 200.077 249.821 201.037 240.121 206.949ZM259.617 192.495 261.946 191.369 272.58 187.456 273.765 190.682 263.442 194.464 261.112 195.59ZM282.603 184.425 291.829 182.046 296.111 181.274 296.718 184.657 292.688 185.374 283.462 187.754ZM306.472 179.965 310.108 179.611 310.441 183.033 306.805 183.386ZM176.736 320.741 166.5 338.5 158.434 319.656ZM305.152 172.446 324 180.5 306.248 190.746Z" fill="#4F81BD" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 145.461 285)">𝑙</ns0:text>
+    <ns0:path d="M337.5 179.5C351.859 179.5 363.5 181.44 363.5 183.833L363.5 256.667C363.5 259.06 375.141 261 389.5 261 375.141 261 363.5 262.94 363.5 265.333L363.5 338.167C363.5 340.56 351.859 342.5 337.5 342.5" stroke="#4A7EBB" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 395.504 274)">𝑟</ns0:text>
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1079.46 681)">𝑥</ns0:text>
+    <ns0:path d="M1089.5 795.141 1089.5 691.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 806.774 682)">𝑥</ns0:text>
+    <ns0:path d="M817.5 796.141 817.5 692.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 157.089 686)">𝑥</ns0:text>
+    <ns0:path d="M167.5 800.14 167.5 696.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M65.5 493.5 169.161 493.5" stroke="#4F81BD" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 36.0993 499)">𝑦</ns0:text>
+  </ns0:g>
+</ns0:svg>

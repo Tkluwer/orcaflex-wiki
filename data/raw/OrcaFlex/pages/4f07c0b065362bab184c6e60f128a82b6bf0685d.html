@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types: Structure</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types: Structure</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="VesselTypeLength"></a>Vessel type length</h3>
+        <p>The length between perpendiculars of the vessel type. If the <a href="Vesseldata.htm#VesselDataLength">vessel length</a> differs from this, then the vessel length  and vessel type length are used to scale all the vessel type data to the length of the vessel, using <a href="Vesseldata.htm#VesselDataLength">Froude scaling</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Some old OrcaFlex data files may contain vessels with the default value ~ for the vessel type length. This value is no longer permitted and will now cause an error if you attempt to run a simulation. In this case, you should replace the ~ with an appropriate value for the length of the vessel type. This value is only used if <a href="Vesseldata.htm#VesselDataLength">Froude scaling</a> is required for any vessels of this type.</td>
+            </tr>
+        </table>
+        <p>The remaining data on the structure page on the vessel type form are described below and are draught-specific, i.e. there are separate values for each draught. These data only affect the vessel motion if the vessel <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> is set to <b>calculated (3 DOF)</b>, <b>calculated (6 DOF)</b> or <b>externally calculated</b>.</p>
+        <h3><a name="VesselTypeMass"></a><a name="VesselTypeMomentsOfInertia"></a>Mass and moment of inertia tensor</h3>
+        <p>The vessel type's mass and moment of inertia tensor with respect to axes through the centre of mass in the vessel x, y and z directions. These should include the structural and contents mass and inertia, but not the added mass, which is specified on the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm">stiffness, added mass and damping page</a>.</p>
+        <h3><a name="VesselTypeCofM"></a>Centre of mass</h3>
+        <p>The coordinates of the vessel type's centre of mass, relative to <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

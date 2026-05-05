@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a name="6DBuoyResults"></a>For general information on selecting and producing results, see the <a href="Results,Producingresults.htm">producing results</a> topic.</p>
+        <h2><a name="6DBuoyPositionOrientationResults"></a>Position and orientation results</h2>
+        <h3>X, Y and Z</h3>
+        <p>The position, relative to <a href="Coordinatesystems.htm">global axes</a>, of a user-specified point $\vec{p}$ on the buoy. The point $\vec{p}$ is given in buoy <a href="Coordinatesystems.htm">local coordinates</a>; if $\vec{p}=(0,0,0)$ then the position and orientation reported are those of the buoy origin.</p>
+        <h3>Dynamic x, dynamic y and dynamic z</h3>
+        <p>The position of the user-specified point $\vec{p}$ on the buoy, relative to the static position of $\vec{p}$, and with respect to the static orientation of the buoy. By static position and static orientation we mean the position and orientation in the model's static state. So, if $\vec{p}_\textrm{inst}$ is the instantaneous position, and $\vec{p}_\textrm{static}$ is the static position, then these results report $\vec{p}_\textrm{inst} - \vec{p}_\textrm{static}$ with respect to the buoy's static axis directions.</p>
+        <h3>Rotation 1, rotation 2 and rotation 3</h3>
+        <p>Define the <a href="6Dbuoys,Commondata.htm#Buoy6DInitialPosAtt">orientation of the buoy relative to global axes</a>.</p>
+        <p>Rotation 2 is in the range -90° to +90°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to rotation 1 and rotation 3, so values outside the range -360° to +360° might be reported.</p>
+        <h3>Dynamic Rx, dynamic Ry and dynamic Rz</h3>
+        <p>The orientation of the buoy relative to its static orientation. Considered as a vector, $\vec{R} = (Rx, Ry, Rz)$ defines the rotation from the static orientation to the instantaneous orientation. The rotation is about the direction of the vector $\vec{R}$, and has magnitude $\lvert\vec{R}\rvert$.</p>
+        <h3><a name="AzimuthDeclination"></a>Azimuth, declination</h3>
+        <p>The <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth and declination</a> of the local $z$-axis.</p>
+        <h2>Velocity and acceleration results</h2>
+        <h3>Velocity, GX velocity, GY velocity, GZ velocity,<br />Acceleration, GX acceleration, GY acceleration, GZ acceleration</h3>
+        <p>The magnitude and components of the velocity and acceleration of the buoy, relative to earth and with respect to global axes, at the user-specified point $\vec{p}$ on the buoy.</p>
+        <h3>x velocity, y velocity, z velocity,<br />x acceleration, y acceleration, z acceleration</h3>
+        <p>The components of the velocity and acceleration of the buoy, relative to earth and with respect to buoy axes, at the user-specified point $\vec{p}$ on the buoy.</p>
+        <h3>Angular velocity, x angular velocity, y angular velocity, z angular velocity,<br />Angular acceleration, x angular acceleration, y angular acceleration, z angular acceleration</h3>
+        <p>The magnitude and components of the angular velocity and acceleration of the buoy, relative to earth and with respect to buoy axes.</p>
+        <h3><a name="AccelerationRelG"></a>Acceleration rel. g, x acceleration rel. g, y acceleration rel. g, z acceleration rel. g</h3>
+        <p>The magnitude and components, in <a href="Coordinatesystems.htm">buoy axes directions</a>, of the acceleration of the user-specified point $\vec{p}$ on the buoy, relative to the vertically downwards acceleration due to gravity.</p>
+        <p>This relative acceleration can be thought of as the acceleration of the point $\vec{p}$ relative to the free-falling state, and corresponds to the acceleration which would be reported by an accelerometer attached to the buoy at $\vec{p}$ (since an accelerometer reading of zero corresponds to free-falling), with its measurement directions aligned with the <a href="Coordinatesystems.htm">buoy local axes directions</a>.</p>
+        <h2>Sea state results</h2>
+        <p>If the buoy experiences <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbedObjects">sea state disturbance</a>, this will be accounted for in the sea state results.</p>
+        <h3>Dry length</h3>
+        <p>The length of buoy above the instantaneous water surface, calculated as follows:</p>
+        <ul>
+            <li value="1">For a <a href="6Dbuoys.htm#Lumped6DBuoys">lumped buoy</a>, this is $(1 - \PW)h$ where $\PW$ is the <a href="6Dbuoytheory,Overview.htm#LumpedBuoyBuoyancy">proportion wet</a> and $h$ the <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyGeometry">buoy height</a>.</li>
+            <li value="2">For a <a href="6Dbuoys.htm#Spar6DBuoys">spar buoy</a> it is the sum of the dry lengths of each of its cylinders, where the dry length of an individual cylinder is calculated as (cylinder length) $\times$ (cylinder volume above surface) / (cylinder total volume).</li>
+        </ul>
+        <h3><a name="6DBuoyWettedVolumeResult"></a>Wetted volume</h3>
+        <p>The volume of buoy submerged below the instantaneous water surface, calculated as follows:</p>
+        <ul>
+            <li value="1">For a <a href="6Dbuoys.htm#Lumped6DBuoys">lumped buoy</a>, this is $\PW V$ where $\PW$ is the <a href="6Dbuoytheory,Overview.htm#LumpedBuoyBuoyancy">proportion wet</a> and $V$ the <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyGeometry">buoy volume</a>.</li>
+            <li value="2">For a <a href="6Dbuoys.htm#Spar6DBuoys">spar buoy</a> it is the sum of the <a href="6Dbuoytheory,Overview.htm#StackedBuoyBuoyancy">wetted volumes of each of its cylinders</a>.</li>
+        </ul>
+        <p>The remaining sea state results are reported at the user-specified point $\vec{p}$ on the buoy.</p>
+        <h3>Sea surface Z</h3>
+        <p>The global $Z$ coordinate of the instantaneous sea surface directly above or below $\vec{p}$.</p>
+        <h3><a name="6DBuoySeaSurfaceClearanceResult"></a>Sea surface clearance</h3>
+        <p>The vertical clearance from $\vec{p}$ to the instantaneous sea surface. Negative values indicate submergence.</p>
+        <h3><a name="6DBuoySeaVelAccelResults"></a>Sea velocity, sea X velocity, sea Y velocity, sea Z velocity,<br />Sea acceleration, sea X acceleration, sea Y acceleration, sea Z acceleration</h3>
+        <p>The magnitude and global $X$, $Y$ and $Z$ components of the water particle velocity (due to current and waves) and acceleration (due to waves) at $\vec{p}$. If $\vec{p}$ is above the water surface then the value at the water surface is reported.</p>
+        <h2>Force and moment results</h2>
+        <h3><a name="6DBuoyConnectionLoadResults"></a>Connection force, connection moment,<br />Connection x force, connection y force, connection z force,<br />Connection x moment, connection y moment, connection z moment</h3>
+        <p>These connection load results are only available for buoys that are <a href="6Dbuoys,Commondata.htm#Buoy6DConnection">connected</a> to other objects. They report the total force and moment applied to the buoy by the object to which it is connected, <i>including</i> structural inertia loads and added inertia loads.</p>
+        <p><b>Connection force</b> and <b>connection moment</b> report the magnitudes of the connection loads. The $x$, $y$ and $z$ results report the components of the connection force and moment in the local buoy axes directions. The moments given are moments about the buoy origin.</p>
+        <p>Note that these connection force and moment results include the structural and added inertial load on the buoy due to any acceleration of the parent object to which it is connected. This means that these results can be used for sea fastening calculations, by using a 6D buoy to represent the object to be fastened and connecting it to a vessel. The connection force and moment include the weight of the buoy and the inertial loads due to the vessel acceleration. Note that if the vessel motion is given by a time history then the <a href="Vesseldata,Timehistory.htm">time history interpolation method</a> used is important since it affects the calculation of vessel acceleration and hence the inertial load.</p>
+        <h3><a name="6DBuoyAppliedLoadResults"></a>Applied force, applied moment,<br />Applied Lx force, applied Ly force, applied Lz force,<br />Applied Lx moment, applied Ly moment, applied Lz moment</h3>
+        <p>The sum of all the local and global <a href="6Dbuoys,Appliedloads.htm">applied loads</a>, reported in the local buoy axes directions.</p>
+        <h3><a name="6DBuoySolidContactResults"></a>Solid contact force,<br />Solid contact Lx force, solid contact Ly force, solid contact Lz force</h3>
+        <p>The magnitude and components, in local buoy axes directions, of the force due to <a href="6Dbuoytheory,Contactforces.htm">contact with elastic solids</a>.</p>
+        <h2><a name="MorisonElementResults"></a>Morison element results</h2>
+        <p>Morison element results are available for the buoy if it has one or more <a href="Morisonelements.htm">Morison elements</a>. The results (other than the summed results) are specific to an individual element, chosen by its number. Segment results are reported at a user-specified arc length.</p>
+        <h3>Morison elements force and moment</h3>
+        <p>The magnitude and components (in buoy axes directions and at the buoy origin) of the sum of the loads on the buoy due to all of its <a href="Morisonelements.htm">Morison elements</a>.</p>
+        <h3>Morison element drag force</h3>
+        <p>The magnitude and components (in buoy axes directions) of the total drag force on an individual <a href="Morisonelements.htm">Morison element</a>.</p>
+        <h3>Morison element fluid inertia force</h3>
+        <p>The magnitude and components (in buoy axes directions) of the total fluid inertia force on an individual <a href="Morisonelements.htm">Morison element</a>.</p>
+        <h3>Morison element segment proportion wet</h3>
+        <p>The proportion of a <a href="Morisonelements.htm">Morison element</a> segment that is <a href="Morisonelements.htm#Modelling">submerged in the sea</a>. The value is in the range 0 to 1, a value of 0 meaning no submersion and 1 meaning completely submerged.</p>
+        <h3>Morison element segment relative velocity</h3>
+        <p>The magnitude and components (in element axes directions) of the relative fluid velocity for a <a href="Morisonelements.htm">Morison element</a> segment.</p>
+        <h3>Morison element segment drag coefficient</h3>
+        <p>The components (in element axes directions) of the drag coefficient for a <a href="Morisonelements.htm">Morison element</a> segment.</p>
+        <h3>Morison element segment drag force</h3>
+        <p>The magnitude and components (in element axes directions) of the drag force, per unit length, applied to a <a href="Morisonelements.htm">Morison element</a> segment.</p>
+        <h3>Morison element segment fluid inertia force</h3>
+        <p>The magnitude and components (in element axes directions) of the fluid inertia force, per unit length, applied to a <a href="Morisonelements.htm">Morison element</a> segment.</p>
+        <h2><a name="SupportResults"></a>Support results</h2>
+        <p>Support results are available for the buoy if it has one or more <a href="Supports,Modelling.htm">supports</a>. The results (other than the summed results) are specific to an individual support, chosen by its number. The <b>support contact clearance</b>, <b>support contact arc length</b>, <b>support lift out</b> and <b>support off end contact distance</b> results also allow a <a href="Supports,Data.htm#SupportedLines">supported line</a> to be selected, in which case the result is specific to that supported line; alternatively for those results, <i>(all supported lines)</i> may be selected to report the result across all lines supported by the buoy.</p>
+        <h3>Support reaction force</h3>
+        <p>The magnitude and components (in support axes directions) of the reaction load on the support due to <a href="Supports,Modelling.htm#SupportsContactModel">contact</a> between the support and the supported line(s).</p>
+        <h3>Support contact clearance</h3>
+        <p>The minimum distance between the <a href="Supports,Modelling.htm#SupportsContactModel">contact surfaces of the support cylinders</a> and the <a href="Supports,Modelling.htm#DesiredSide">supported line spline</a>. If <i>(all supported lines)</i> is chosen, then the minimum contact clearance across all supported lines is reported. If the result is negative it means one or more of the supported lines has penetrated one or more of the support cylinders and the result represents the greatest penetration. If the <a href="Supports,Modelling.htm#ClosestApproach">point of closest approach</a> on the supported line spline(s) falls <a href="Supports,Modelling.htm#OffEndContact">more than one support cylinder radius beyond either end</a> of the supported line(s), this result is not available: see the <b>support off end contact distance</b> result.</p>
+        <h3>Support contact arc length</h3>
+        <p>The <a href="Lineresults,Positions.htm#Arclength">arc length</a> along the selected supported line at which contact with the support occurs. For a support that has more than one <a href="Supports,Modelling.htm#SupportsAndSupportCylinders">support cylinder</a>, it is the arc length of the point of contact with the smallest <b>support contact clearance</b>. A negative value indicates that the support cylinder is beyond the end of the supported line, but by less than the support cylinder radius. If the <a href="Supports,Modelling.htm#ClosestApproach">point(s) of closest approach</a> on the supported line spline are <a href="Supports,Modelling.htm#OffEndContact">beyond the end of the supported line</a> by more than one support cylinder radius, then there is no contact and this result is not available.</p>
+        <p>A supported line must be specified to obtain values for this result – contact arc length for <i>(all supported lines)</i> is not available.</p>
+        <h3>Support lift out</h3>
+        <p>The maximum distance, in the <a href="Supports,Modelling.htm#VSupport">support z direction</a>, from the <a href="Supports,Data.htm#GeometrySpecification">support position</a> to the <a href="Supports,Modelling.htm#ClosestApproach">point of closest approach</a> on the <a href="Supports,Modelling.htm#DesiredSide">supported line(s) spline axis</a>. If <i>(all supported lines)</i> is selected, the maximum lift out over all supported lines is reported. If the point of closest approach on the supported line spline falls <a href="Supports,Modelling.htm#OffEndContact">beyond the end of the supported line</a> by more than one support cylinder radius, this result is not available.</p>
+        <p>Essentially this result gives the distance, in the support $z$ axis direction, by which the supported line axis has lifted away from the support position.</p>
+        <h3>Max support lift out</h3>
+        <p>The maximum <b>support lift out</b> across all of the buoy's supports.</p>
+        <h3>Support off end contact distance</h3>
+        <p>If the supported line is in contact with a <a href="Supports,Modelling.htm#SupportsAndSupportCylinders">support cylinder</a> at a point beyond the support cylinder's ends this result reports the distance from the end of the support cylinder to the <a href="Supports,Modelling.htm#ClosestApproach">point of closest approach</a> on the axis of the support cylinder. If the support has <a href="Supports,Supporttypedata.htm#SupportTypeGeometry">multiple support cylinders</a>, and more than one of them is in contact with the supported line, then the maximum off-end contact distance across all these cylinders is reported. If <i>(all supported lines)</i> is specified, then the maximum off-end contact distance over all supported lines is reported. If none of the support cylinders and specified supported line(s) are in contact, or all the points of contact on the support cylinders are within the length of the support cylinders, this result is zero.</p>
+        <p>This enables you to check for the potential escape of support lines from their supports; the support cylinders are drawn with finite length but for the purpose of contact they are <a href="Supports,Modelling.htm#OffEnd">assumed to have infinite axial extent</a>, so it is possible that the supported line is being contained by a non-physical part of the support.</p>
+        <h3>Max support off end contact distance</h3>
+        <p>The maximum <b>support off end contact distance</b> across all of the buoy's supports.</p>
+        <h3>Supports force, supports moment</h3>
+        <p>The magnitude and components (in buoy axes directions and at the buoy origin) of the sum of <i>all</i> the reaction loads and resulting moments on the buoy's supports. These results are the only support results which are <i>not</i> specific to an individual support, but are summed over all supports.</p>
+        <h2><a name="6DBuoySlamForceResults"></a>Slam load results</h2>
+        <p>These results are only available for <a href="6Dbuoys.htm#Lumped6DBuoys">6D lumped buoys</a> that have non-zero <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoySlamData">slam area and slam coefficient</a> and for <a href="6Dbuoys.htm#Spar6DBuoys">spar buoys</a> and <a href="6Dbuoys.htm#6DTowedFish">towed fish</a> that have a non-zero <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm#StackedBuoyCylinderSlamForceCoefficients">slam coefficient</a>.</p>
+        <h3>Slam force, slam GX force, slam GY force, slam GZ force</h3>
+        <p>Slam force reports the total instantaneous slamming load experienced as the body enters or exits the water. Slam force acts in the direction normal to the water surface. The $GX$, $GY$ and $GZ$ results give components of the total slam load in the global axes directions.</p>
+        <h3>Slam GX moment, slam GY moment, slam GZ moment</h3>
+        <p>The components in global axes directions of the moment of the slam force about the body reference origin.</p>
+        <h2><a name="WingResults"></a>Wing results</h2>
+        <p>If the 6D buoy has <a href="6Dbuoys,Wings.htm">wings</a> attached then for each wing the following results are available.</p>
+        <h3>Wing X, wing Y, wing Z</h3>
+        <p>The position of the <a href="6Dbuoys,Wings.htm">wing origin</a>, relative to <a href="Coordinatesystems.htm">global axes</a>.</p>
+        <h3>Wing azimuth, declination and gamma</h3>
+        <p>The <a href="6Dbuoys,Wingdata.htm#WingDataOrientation">orientation angles</a> of the wing, relative to the buoy.</p>
+        <h3>Lift, drag, moment</h3>
+        <p>The lift force, drag force and drag moment applied to the wing.</p>
+        <p>The lift force is applied at 90° to the relative flow direction. Positive values mean a force trying to push the wing towards its positive side, negative values towards its negative side.</p>
+        <p>The drag force is applied in the relative flow direction and is always positive.</p>
+        <p>The drag moment is applied about the line that is in the wing plane and at 90° to the relative flow direction. Positive values are moments trying to turn the wing to bring the <a href="6Dbuoys,Wings.htm">wing y-axis</a> $W\urm{y}$ to point along the relative flow direction; negative values are moments trying to turn the wing the opposite way.</p>
+        <p><a name="WingPrincipalFluid"></a>For the purposes of reporting these results we use the concept of the <i>principal fluid</i> affecting the wing and report only the load on the wing due to the principal fluid, defined as follows:</p>
+        <ol>
+            <li value="1">If the <a href="6Dbuoys,Wings.htm#ProportionWet">proportion dry</a> $1{-}\PW\gt 0.5$ and <a href="Environment,Winddata.htm#WindLoadsIncluded">wind loads on wings are included</a>, then the principal fluid is the air.</li>
+            <li value="2">Otherwise the principal fluid is the sea</li>
+        </ol>
+        <h3>Incidence angle</h3>
+        <p>The angle, $\alpha$, that the relative flow vector makes with the plane of the wing, in the range -90° to +90°. Positive values mean that the flow is towards the positive side of the wing (i.e. hitting the negative side) and negative values mean that the flow is towards the negative side of the wing (i.e. hitting the positive side).</p>
+        <p>The value reported is with respect to the <i>principal fluid</i> affecting the wing.</p>
+        <h3><a name="WingResultsBeta"></a>Beta angle</h3>
+        <p>The angle $\beta$ of the relative flow direction, measured in the wing plane. More specifically, it is the angle between <a href="6Dbuoys,Wings.htm">wing x-axis</a> $W\urm{x}$ and the projection of the relative flow vector onto the wing plane, measured positive towards $W\urm{z}$. Angle $\beta{=}0$ means that this projection is in the $W\urm{x}$ direction, 90° means it is along $W\urm{z}$ and -90° means it is in the negative $W\urm{z}$ direction.</p>
+        <p>The value reported is with respect to the <i>principal fluid</i> affecting the wing.</p>
+        <p><a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to the beta angle, so values outside the range -360° to +360° might be reported.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

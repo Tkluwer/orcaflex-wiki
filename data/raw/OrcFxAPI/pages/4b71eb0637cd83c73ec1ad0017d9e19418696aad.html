@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Drawing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SaveBitmapCanvas</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SaveBitmapCanvas</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SaveBitmapCanvas</code> to save a bitmap canvas to an image file.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SaveBitmapCanvas(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> CanvasHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TBitmapCanvasSaveFormat.htm">TBitmapCanvasSaveFormat</a> *lpSaveFormat,</p>
+                <p>LPCTSTR lpFileName,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>CanvasHandle (IN)</h3>
+        <p>The canvas handle obtained by calling <code><a href="C_CreateBitmapCanvas.htm">C_CreateBitmapCanvas</a></code> or <code><a href="C_CreateBitmapCanvasClone.htm">C_CreateBitmapCanvasClone</a></code>.</p>
+        <h3>lpSaveFormat (IN)</h3>
+        <p>Points to a structure that specifies the format of the file being saved.</p>
+        <h3>lpFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the file to be saved.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_SaveBitmapCanvasW</code> and the ANSI function name is <code>C_SaveBitmapCanvasA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateBitmapCanvas.htm">C_CreateBitmapCanvas</a></code>, <code><a href="C_CreateBitmapCanvasClone.htm">C_CreateBitmapCanvasClone</a></code>, <code><a href="C_DrawModel3DViewToBitmapCanvas.htm">C_DrawModel3DViewToBitmapCanvas</a></code>, <code><a href="C_SaveBitmapCanvasMem.htm">C_SaveBitmapCanvasMem</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

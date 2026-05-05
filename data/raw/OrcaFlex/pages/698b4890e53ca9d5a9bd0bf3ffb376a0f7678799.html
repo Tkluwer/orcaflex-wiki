@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Static analysis|Line statics">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line statics: Catenary</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line statics: Catenary</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The catenary method calculates the equilibrium position of the line, but it ignores the effects of bending and torsional stiffness of the line or its end terminations.</p>
+        <p>The catenary method also ignores contact forces between the line and other objects in the model, but it does include all other effects, including weight, buoyancy, axial elasticity, current drag and seabed touchdown (see below) and <a href="Frictiontheory.htm">friction</a>.</p>
+        <p>Because bend stiffness and other effects are not included in the catenary method, the position found is not, in general, an equilibrium position. <a href="Linestatics,Fullstatics.htm">Full statics</a> should therefore be performed in <a href="Linestatics.htm#LineStaticsCalculationMethods">step 2</a>, unless you know that the omitted effects are unimportant. Nevertheless, the catenary position is often quite close to the true equilibrium position, especially when bend stiffness is not a major influence.</p>
+        <p>The catenary algorithm is robust and efficient for most realistic cases, but it cannot handle cases where the line is in compression. This is because, when bending stiffness is ignored, compression means the line is slack and there is no unique solution. The algorithm is an iterative process: if it fails to converge, OrcaFlex automatically switches to the <a href="Linestatics,Quick.htm">quick</a> method as a fallback.</p>
+        <p>The catenary method can allow for seabed touchdown, with the following limitations:</p>
+        <ul>
+            <li value="1">Seabed touchdown can only be included at the <a href="Linedata.htm#LineTopEnd">bottom end</a> of the line.</li>
+            <li value="2">Touchdown is only included if the bottom end is on or below the seabed. If the bottom end is above the seabed, even if only by a small amount, then no touchdown will be modelled and the line may hang below the seabed. This will be corrected if <a href="Linestatics,Fullstatics.htm">full statics</a> is selected for <a href="Linestatics.htm#LineStaticsCalculationMethods">step 2</a>, as the nodes below the seabed will be pushed back up by the seabed reaction forces.</li>
+            <li value="3">If the bottom end is below the seabed, then the catenary algorithm models touchdown by assuming that the line <i>levels out</i> at the level of the end. This will result in part of the line being below the seabed, but again this will be corrected by full statics.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

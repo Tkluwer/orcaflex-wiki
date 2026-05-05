@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_RunSimulation2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_RunSimulation2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_RunSimulation2</code> to run an OrcaFlex simulation. This function is the equivalent of selecting <b>Calculation | Run simulation</b> from the OrcaFlex menu.</p>
+        <div class="codesection">
+            <p><b>void</b> C_RunSimulation2(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>TDynamicsProgressHandlerProc <a href="DynamicsProgressHandlerProc.htm">DynamicsProgressHandlerProc</a>,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TRunSimulationParameters.htm">TRunSimulationParameters</a> *lpRunSimulationParameters,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>DynamicsProgressHandlerProc (IN)</h3>
+        <p>A callback function to handle progress notifications. If you do not want to receive progress notification pass <code>NULL</code>.</p>
+        <h3>lpRunSimulationParameters (IN)</h3>
+        <p>Points to a structure holding extra parameters for <code>C_RunSimulation2</code>. These parameters are to do with simulation auto save. See <code><a href="TRunSimulationParameters.htm">TRunSimulationParameters</a></code> for details.</p>
+        <p>If <code>NULL</code> is passed for this parameter then simulation auto save is disabled. In this case <code>C_RunSimulation2</code> behaves identically to <code><a href="C_RunSimulation.htm">C_RunSimulation</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>The model must be in the correct state (either <code>msInStaticState</code> or <code>msSimulationStopped</code>) before calling <code>C_RunSimulation2</code>. To find out what state the model is you can call <code><a href="C_GetModelState.htm">C_GetModelState</a></code>.</p>
+        <p>The model will be in state <code>msInStaticState</code> immediately following a successful call to <code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code>. Following successful calls to <code><a href="C_ExtendSimulation.htm">C_ExtendSimulation</a></code> or <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code> the model will be in state <code>msSimulationStopped</code>.</p>
+        <p>If the simulation goes unstable then the simulation will be aborted. When this happens <code>C_RunSimulation2</code> exits and returns <code>stOK</code> for the status and the model is placed in state <code>msSimulationStoppedUnstable</code>. You should test the model state by calling <code><a href="C_GetModelState.htm">C_GetModelState</a></code>.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_RunSimulation2W</code> and the ANSI function name is <code>C_RunSimulation2A</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code>, <code><a href="C_ExtendSimulation.htm">C_ExtendSimulation</a></code>, <code><a href="C_GetModelState.htm">C_GetModelState</a></code>, <code><a href="C_LoadData.htm">C_LoadData</a></code>, <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code>, <code><a href="C_RunSimulation.htm">C_RunSimulation</a></code>, <code><a href="C_SaveData.htm">C_SaveData</a></code>, <code><a href="C_SaveSimulation.htm">C_SaveSimulation</a></code>, <code><a href="DynamicsProgressHandlerProc.htm">DynamicsProgressHandlerProc</a></code>, <code><a href="TRunSimulationParameters.htm">TRunSimulationParameters</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

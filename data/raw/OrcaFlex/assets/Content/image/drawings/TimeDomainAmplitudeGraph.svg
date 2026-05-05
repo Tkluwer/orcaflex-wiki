@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1173.000" height="250.882" viewbox="0 0 1173.000 250.882">
+  <!--Original dimensions (w,h) 1173.000 853.000
+Desired dimensions 345.000 250.882-->
+  <ns0:defs>
+    <ns0:clipPath id="clip0">
+      <ns0:rect x="932" y="1341" width="1173" height="853" />
+    </ns0:clipPath>
+    <ns0:clipPath id="clip1">
+      <ns0:rect x="1161" y="1443" width="884" height="523" />
+    </ns0:clipPath>
+  </ns0:defs>
+  <ns0:g clip-path="url(#clip0)" transform="scale(0.294) translate(-932 -1341)">
+    <ns0:rect x="932" y="1341" width="1172" height="852" fill="#FFFFFF" />
+    <ns0:g>
+      <ns0:rect x="1162" y="1444" width="880" height="519" fill="#C0C0C0" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M1161.5 1876.56 2041.5 1876.56M1161.5 1789.56 2041.5 1789.56M1161.5 1703.56 2041.5 1703.56M1161.5 1616.55 2041.5 1616.55M1161.5 1530.55 2041.5 1530.55M1161.5 1443.5 2041.5 1443.5" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:rect x="1161.5" y="1443.5" width="880" height="519" stroke="#808080" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M0 0 0.000360892 519" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 1161.5 1962.5)" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M1148.5 1962.5 1161.5 1962.5M1148.5 1876.56 1161.5 1876.56M1148.5 1789.56 1161.5 1789.56M1148.5 1703.56 1161.5 1703.56M1148.5 1616.55 1161.5 1616.55M1148.5 1530.55 1161.5 1530.55M1148.5 1443.5 1161.5 1443.5" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M1161.5 1962.5 2041.5 1962.5" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M1161.5 1962.5 1161.5 1976.5M1337.54 1962.5 1337.54 1976.5M1513.55 1962.5 1513.55 1976.5M1689.56 1962.5 1689.56 1976.5M1865.56 1962.5 1865.56 1976.5M2041.5 1962.5 2041.5 1976.5" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g clip-path="url(#clip1)">
+      <ns0:path d="M2335.5 1530.5C2139.89 1531.08 1879.07 1530.79 1748.66 1532.23 1650.8 1533.31 1589.74 1536.18 1553.04 1539.15 1504.14 1543.12 1481.32 1548.24 1455.24 1556.02 1429.16 1563.81 1412.85 1574.05 1396.55 1585.87 1380.25 1597.69 1368.61 1612.55 1357.43 1626.97 1346.25 1641.39 1337.64 1657.46 1329.48 1672.39 1321.33 1687.31 1314.74 1702.74 1308.53 1716.51 1302.32 1730.28 1297.12 1743.19 1292.23 1755.01 1287.33 1766.83 1283.14 1777.65 1279.18 1787.46 1275.23 1797.26 1271.77 1805.84 1268.51 1813.84 1265.25 1821.85 1262.36 1828.91 1259.62 1835.47 1256.89 1842.03 1254.43 1847.87 1252.1 1853.21 1249.77 1858.54 1247.66 1863.16 1245.65 1867.48 1243.64 1871.81 1241.81 1875.56 1240.06 1879.16 1238.31 1882.77 1236.71 1886.08 1235.17 1889.11 1233.64 1892.14 1232.21 1894.81 1230.86 1897.33 1229.5 1899.85 1228.23 1902.09 1227.02 1904.25 1225.81 1906.42 1224.68 1908.43 1223.59 1910.31 1222.5 1912.18 1221.53 1913.77 1220.5 1915.5" stroke="#000080" stroke-width="4.58333" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1096.95 1978)">0</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1058.72 1891)">0.2</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1058.72 1805)">0.4</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1058.72 1718)">0.6</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1058.72 1632)">0.8</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1096.95 1545)">1</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1058.72 1459)">1.2</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1149.13 2032)">0</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1325.13 2032)">1</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1501.13 2032)">2</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1677.13 2032)">3</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1853.13 2032)">4</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 2029.13 2032)">5</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="700" font-size="46" transform="matrix(6.12323e-17 -1 1 6.12323e-17 1029.55 1942)">Filter RAO Amplitude</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="700" font-size="46" transform="matrix(1 0 0 1 1371.56 2112)">Period / FilterPeriod</ns0:text>
+    </ns0:g>
+    <ns0:rect x="932.5" y="1341.5" width="1172" height="852" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+  </ns0:g>
+</ns0:svg>

@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Callback">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>LicenceNotFoundHandlerProc</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>LicenceNotFoundHandlerProc</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>LicenceNotFoundHandlerProc</code> function is an application-defined callback function that can be called if the program licence cannot be found. This callback function is specified by calling <code><a href="C_RegisterLicenceNotFoundHandler.htm">C_RegisterLicenceNotFoundHandler</a></code>.</p>
+        <div class="codesection">
+            <p><b>void __stdcall</b> LicenceNotFoundHandlerProc(</p>
+            <div class="indent">
+                <p>int Action,</p>
+                <p>BOOL *lpAttemptReconnection,</p>
+                <p>INT_PTR *lpData</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>Action (IN)</h3>
+        <p>An integer value that identifies the current stage of the licence reconnection. Can be one of the following values: <code>lrBegin</code>, <code>lrContinue</code> or <code>lrEnd</code>.</p>
+        <h3>lpAttemptReconnection (IN/OUT)</h3>
+        <p>Points to a <code>BOOL</code> variable which determines whether reconnection should be attempted – set this <code>BOOL</code> variable non-zero to attempt reconnection.</p>
+        <h3>lpData (IN/OUT)</h3>
+        <p>Points to an application defined value that can be used to maintain state between successive invocations of the callback function. Typically the callback function would assign a value to <code>*lpData</code> when handling the <code>lrBegin</code> action. This value could then be used in subsequent <code>lrContinue</code> actions. If any tidy up is needed that would be performed when handling <code>lrEnd</code>.</p>
+        <h2>Remarks</h2>
+        <p>If a callback function is registered, and the licence cannot be found, then the callback function is called in the following sequence:</p>
+        <ul>
+            <li value="1">An initial call is made with the <code>lrBegin</code> action. If <code>*lpAttemptReconnection</code> is non-zero when the callback returns, then the program attempts to reconnect to the licence. Otherwise no attempt to reconnect is made.</li>
+            <li value="2">If the reconnection attempt fails, calls are made with the <code>lrContinue</code> action. Again, the value of <code>*lpAttemptReconnection</code> is used to indicate whether or not the program should attempt to reconnect. Repeated calls with the <code>lrContinue</code> action are made until either reconnection succeeds, or <code>*lpAttemptReconnection</code> is set to zero.</li>
+            <li value="3">A final call is made with the <code>lrEnd</code> action. This would typically be used to deallocate any memory allocated in previous calls and held in <code>*lpData</code>. The value of <code>*lpAttemptReconnection</code> can be used to determine whether or not reconnection succeeded. This value is simply the value returned by the most recent invocation of the callback. Hence, a zero value indicates that reconnection was not attempted in the prior step, and so reconnection failed. A non-zero step indicates that reconnection was attempted in the prior step, and succeeded.</li>
+        </ul>
+        <p>As an example of how this callback might be implemented, this function attempts to reconnect every minute and gives up after 10 attempts.</p>
+        <div class="codesection">
+            <p><b>void __stdcall</b> LicenceNotFoundHandlerProc(int Action, BOOL *lpAttemptReconnection, INT_PTR *lpData)</p>
+            <p>{</p>
+            <div class="indent">
+                <p><b>switch</b> (Action)</p>
+                <p>{</p>
+                <div class="indent">
+                    <p><b>case</b> lrBegin:</p>
+                    <div class="indent">
+                        <p>Sleep(60*1000); <span class="Comment">// wait for a minute</span></p>
+                        <p>*lpAttemptReconnection = TRUE;</p>
+                        <p>*lpData = 1; <span class="Comment">// initialise reconnection attempt count</span></p>
+                        <p><b>return</b>;</p>
+                    </div>
+                    <p><b>case</b> lrContinue:</p>
+                    <div class="indent">
+                        <p>*lpAttemptReconnection = *lpData &lt; 10; <span class="Comment">// stop after 10 failures</span></p>
+                        <p>*lpData++; <span class="Comment">// increment reconnection count</span></p>
+                        <p>if (*lpAttemptReconnection)</p>
+                        <div class="indent">
+                            <p>Sleep(60*1000); <span class="Comment">// wait for a minute</span></p>
+                        </div>
+                        <p><b>return</b>;</p>
+                    </div>
+                    <p><b>case</b> lrEnd:</p>
+                    <div class="indent">
+                        <p>; <span class="Comment">// nothing to do, test *lpAttemptReconnection to determine whether connection succeeded</span></p>
+                    </div>
+                </div>
+                <p>}</p>
+            </div>
+            <p>}</p>
+        </div>
+        <h2>See also</h2>
+        <p><code><a href="C_RegisterLicenceNotFoundHandler.htm">C_RegisterLicenceNotFoundHandler</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

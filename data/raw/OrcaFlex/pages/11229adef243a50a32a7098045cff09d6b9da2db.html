@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Statics</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Statics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linestatics.htm">line statics calculation</a> is one stage of the overall <a href="Staticanalysis.htm">statics analysis</a> in OrcaFlex. While global <a href="Generaldata,Statics.htm#LineStaticsStep1Policy">line statics policies</a> give you model-wide control, there are also specific data which govern the statics calculation behaviour and methods of each individual line.</p>
+        <h2><a name="LineIncludedInStatics"></a>Included in statics</h2>
+        <p>This switch allows you to exclude a particular line from the statics analysis completely, and may be useful if, when building a model, you find a particular line is not converging. In this situation you might find it helpful to exclude all the <i>other</i> lines from statics (which you can do conveniently via the <a href="Allobjectsdataform.htm">all objects data form</a>), allowing you to experiment with different statics convergence parameters for the problematic line in isolation.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Results are not available for lines excluded from statics, and these lines have no influence on other objects in the model. The dynamic simulation will not proceed if any lines are excluded from statics: only the statics analysis is permitted.</td>
+            </tr>
+        </table>
+        <h2><a name="LineStaticsStep1Method"></a>Step 1 statics method</h2>
+        <p>This can be <b>quick</b>, <b>analytic catenary</b>, <b>catenary</b>, <b>spline</b>, <b>prescribed</b> or <b>user specified</b>.</p>
+        <p>The <a href="Linestatics,Quick.htm">quick</a> method provides a simple approximation that leaves the line in an approximate catenary shape, but neglects many effects that may be important, such as seabed contact and buoyancy.</p>
+        <p>The <b>analytic catenary</b> method uses an <a href="Lines,Analyticcatenary.htm">analytic catenary</a> solver to determine the shape of the line. This is more sophisticated than the <b>quick</b> method because it accounts for effects such as seabed contact and buoyancy.</p>
+        <p><a href="Linestatics,Catenary.htm">Catenary</a> is the most commonly used method, wherein the static analysis finds the equilibrium catenary position of the line allowing for weight, buoyancy, and drag, but <i>not</i> bend stiffness or interaction with shapes.</p>
+        <p>While the catenary method is usually effective, some systems, such as those with slack or neutrally buoyant lines, can be troublesome. For such lines you might instead choose the <a href="Linestatics,Spline.htm">spline</a> solution, whereby the line is set to a 3D spline curve based on user-defined spline control points.</p>
+        <p>The <a href="Linedata,Prescribedstartingshape.htm">prescribed</a> method is most suitable for pull-in analysis: you define the starting position of the line as a sequence of straight line or curved sections on the seabed. This option cannot be used in conjuntion with the <b>calculated from end positions</b> <![CDATA[ ]]><a href="Linedata.htm#LineLengthAndEndOrientations">length and end orientations</a> option.</p>
+        <p><a href="Linestatics,Userspecifiedstartingshape.htm">User specified</a> allows you to specify the position of each node on the line. No calculations are involved, the nodes are simply placed at the given positions.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <a href="Generaldata,Statics.htm#LineStaticsStep1Policy">line statics step 1 policy</a> governs whether or not step 1 statics is calculated. This is a global setting which applies to all lines in the model.</td>
+            </tr>
+        </table>
+        <h2><a name="LineStaticsStep2Method"></a>Step 2 statics method (full statics)</h2>
+        <p>This may be either <b>none</b> or <b>full statics</b>.</p>
+        <p>If <b>none</b> is selected then the position remains that at the end of step 1 statics.</p>
+        <p>Otherwise, the <a href="Linestatics,Fullstatics.htm">full statics</a> calculation takes the result of step 1 statics as the starting shape for the line and finds an equilibrium position for the model, taking full account of bend stiffness and interaction with shapes.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <a href="Generaldata,Statics.htm#LineStaticsStep2Policy">line statics step 2 policy</a> governs whether or not step 2 statics is calculated. This is a global setting which applies to all lines in the model.</td>
+            </tr>
+        </table>
+        <h2><a name="LineStaticsSeabedFrictionPolicy"></a>Seabed friction policy</h2>
+        <p>This determines whether or not to include the effects of seabed friction on a line in the statics analysis and, if so, then how to go about applying this friction. There are three options:</p>
+        <ul>
+            <li value="1"><b>None:</b> no seabed friction will be applied to the line during the statics analysis.</li>
+            <li value="2"><b>As laid:</b> with friction included there is not, in general, a unique static position for the line, since the position it adopts depends on how it was originally laid and its history since then. If friction is included then, in order to define a unique solution, we must make some assumptions about how the line was originally laid; the frictional force then acts towards this <i>originally laid</i> position. If the step 1 statics method is <b>prescribed</b>, the originally laid position is taken to be that defined by the prescribed track; if the step 1 statics method is <i>not</i> <![CDATA[ ]]><b>prescribed</b>, the originally laid position is defined by the <b>lay azimuth</b> and <b>as laid tension</b> values.</li>
+            <li value="3"><b>Restart:</b> this option is only valid when <a href="Restartanalyses.htm">restarting</a> from a <a href="Variationmodels.htm#VariationModelsParentModels">parent</a> simulation in which the current line was also present. In this case, the parent simulation provides a history from which to initialise the friction calculation.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The seabed friction policy applies to all sources of seabed <a href="Linetheory,Seabedtangentialresistance.htm">tangential resistance</a>, not just friction. In particular, it also applies to <a href="Linedata,Seabed.htm#SeabedSections">user-specified seabed resistance profiles</a>.</td>
+            </tr>
+        </table>
+        <h2><a name="LineLayAzimuth"></a>Lay azimuth</h2>
+        <p>This value is only used in the static analysis when seabed friction is included and the <a href="#LineStaticsStep1Method">step 1 statics method</a> is <i>not</i> <![CDATA[ ]]><b>prescribed</b>. It then defines the position in which the line is assumed to have been originally laid and towards which friction acts. We assume about this originally laid position that:</p>
+        <ol>
+            <li value="1">The line was originally laid starting with the <a href="Linedata.htm#LineTopEnd">bottom end</a> at its specified position (or at the point on the seabed directly below, if the bottom end is not on the seabed).</li>
+            <li value="2">The line was then laid in the <b>lay azimuth</b> direction, leading away from the bottom end position and with the given <b>as laid tension</b>.</li>
+            <li value="3">The line was laid following the profile of the seabed.</li>
+            <li value="4">The <a href="Linedata.htm#LineTopEnd">top end</a> was then moved slowly from that original position to its given position.</li>
+        </ol>
+        <p>To help you set this data item, the <a href="Dataforms.htm#DataFormPopupMenu">popup menu</a> for lay azimuth has a <b>set lay azimuth</b> option. Clicking this sets the lay azimuth value to be the direction from the bottom end towards the top end, based on their current positions.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Whilst OrcaFlex will accept any value for lay azimuth, the statics convergence routine will have increasing difficulty in finding a solution as the angle between the lay azimuth direction and the vertical plane through the line ends increases. For example, if we have a line top end at $X{=}0$, $Y{=}0$, and anchor at $X{=}100$, $Y{=}0$, we would expect trouble for a lay azimuth of 90°.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The <a href="Linesetupwizard.htm">line setup wizard</a> also uses the lay azimuth direction.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Lines that use the <a href="Lines,Analyticcatenary.htm">analytic catenary</a> representation also use the lay azimuth direction, to determine an effective seabed slope.</td>
+            </tr>
+        </table>
+        <h2><a name="LineAsLaidTension"></a>As laid tension</h2>
+        <p>This data item defines the effective tension with which the line was originally laid. OrcaFlex uses this to determine the as-laid node positions towards which friction acts in the static analysis. This value is therefore only used if seabed friction is included.</p>
+        <p>If the <a href="#LineStaticsStep1Method">step 1 statics method</a> is <b>prescribed</b>, then the statics friction target positions are laid out along the prescribed shape with a strain determined by the axial stiffness and this as-laid effective tension value.</p>
+        <p>If the <a href="#LineStaticsStep1Method">step 1 statics method</a> is <i>not</i> <![CDATA[ ]]><b>prescribed</b>, then this value is used as described under <b>lay azimuth</b> above.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

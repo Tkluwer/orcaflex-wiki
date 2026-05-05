@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Seabed</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Seabed</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The data on this page can be used to control the interaction (normal and tangential resistance) between the line and the seabed, and to designate any parts of the line which may be <a href="#CoveredSections">buried</a>. The normal reaction is the component of the seabed reaction force normal to the seabed tangent plane (i.e. the plane perpendicular to the seabed normal) at each point of contact; it resists penetration of the line into the seabed. The tangential reaction is the component that lies within the seabed tangent plane. The archetypal example of a tangential reaction force is the friction which resists the sliding of the line across the seabed. On this page you can modify the form of the applied friction force and define more general reaction forces to model phenomena such as soil resistance, lateral breakout (perpendicular to the axis of the line) and axial slip (parallel to the axis of the line).</p>
+        <h3><a name="DecoupleLateralAndAxialFriction"></a>Decouple lateral and axial friction</h3>
+        <p>When this option is selected, the <a href="Frictiontheory.htm#DecoupledLateralAndAxialFriction">decoupled friction model</a> will be applied to this line whenever it makes contact with the seabed. If the option is not selected, then the <a href="Frictiontheory.htm#CoupledLateralAndAxialFriction">coupled friction model</a> will be used.</p>
+        <h3><a name="ApplyContactForcesAtCentreline"></a>Apply contact forces at centreline</h3>
+        <p>Determines whether contact resistance forces (including <a href="Frictiontheory.htm">friction</a> and general <a href="#SeabedTangentialResistanceProfiles">tangential resistance profiles</a>) <a href="Frictiontheory.htm#MomentsInducedByFriction">generate a moment</a> about the line centreline. Applying the contact force at the contact point is appropriate in an idealised situation between two impenetrable solid surfaces. However, there may be other effects that are not being modelled, such as embedment of the line into soft soil, which make it more physically appropriate to ignore any twisting forces.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This option is only available for lines that include <a href="Linedata.htm#IncludeTorsion">torsion</a>; if the line does not include torsion, then the friction force is always applied at the centreline.</td>
+            </tr>
+        </table>
+        <h2><a name="SeabedSections"></a>Seabed sections</h2>
+        <p>This table allows seabed contact properties to be controlled on a per arc length basis and permits general <a href="Linetheory,Seabedtangentialresistance.htm">tangential resistance profiles</a> to be defined. Each row in the table specifies a particular arc length range within which to apply bespoke seabed contact behaviour.</p>
+        <h3>Arc length from/to</h3>
+        <p>Defines the arc length range, $[L_-, L_+)$, within which the bespoke contact data should be applied. Nodes of the line whose reference arc length, $L$, satisfies $L_- \leq L \lt L_+$, will be affected by the remaining data associated with this row. Setting $L_-$ (arc length from) equal to ~ means <i>beyond and including end A</i> of the line; setting $L_+$ (arc length to) equal to ~ means <i>up to and including end B</i> of the line.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>It is inadvisable to choose $L_-$ or $L_+$ to lie exactly on a node. If this happens, numerical precision issues may make it hard to predict which side of the boundary the node in question will fall.</td>
+            </tr>
+        </table>
+        <h3>Normal stiffness</h3>
+        <p>The seabed normal stiffness. Either a constant value or <a href="Variabledata.htm">variable data</a>, overriding the <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">seabed normal stiffness</a> value of the environment. A value of N/A means that the environment value will continue to be used.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <a href="Environment,Seabeddata.htm#SeabedNonLinearModel">nonlinear soil model</a> cannot be specified on a per arc length basis; only elastic stiffnesses are permitted. If an elastic stiffness has been defined in the seabed sections table, then the nonlinear soil model will be not be used for the nodes within that seabed section and the elastic stiffness will be applied instead. Otherwise, the choice of whether to use the nonlinear soil model will be determined by the environment data.</td>
+            </tr>
+        </table>
+        <h3>Lateral stiffness</h3>
+        <p>The seabed shear stiffness used to compute frictional forces in the lateral direction. A value of N/A means that the original <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">seabed shear stiffness</a> determined by the environment data will be used; a value of ~ indicates that the normal stiffness value is to be used (in the case that the normal stiffness is nonlinear, then the value corresponding to zero penetration is used).</p>
+        <h3>Axial stiffness</h3>
+        <p>The seabed shear stiffness used to compute frictional forces in the axial direction. A value of N/A means that the original <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">seabed shear stiffness</a> determined by the environment data will be used; a value of ~ means that the axial stiffness is the same as the lateral stiffness.</p>
+        <h3>Damping</h3>
+        <p>The constant of proportionality of the damping force as a percentage of critical damping. A value of N/A means that the original <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">seabed damping</a> determined by the environment data will be used. Seabed damping is always zero when using the <a href="Generaldata,Dynamics.htm#ImplicitIntegration">implicit integration scheme</a>.</p>
+        <h3>Lateral friction coefficient</h3>
+        <p>The <a href="Frictiontheory.htm">friction coefficient</a> for lateral motion of the line. A value of N/A means to use the <a href="Linetypes,Frictiondata.htm">lateral friction coefficient</a> of the underlying line type.</p>
+        <h3>Axial friction coefficient</h3>
+        <p>The friction coefficient for axial motion of the line. A value of N/A means to use the <a href="Linetypes,Frictiondata.htm">axial friction coefficient</a> of the underlying line type; a value of ~ means that the axial friction coefficient is the same as the lateral friction coefficient.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warnings:</td>
+                <td>Each node of the line can be associated with at most one bespoke value (i.e. values that are not N/A) for each of the above properties (normal, lateral and axial stiffnesses; damping; lateral and axial friction coefficients). Multiple N/A values are permitted and will effectively be ignored.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Bespoke friction coefficients are not applied in <a href="Lines,Analyticcatenary.htm">analytic catenary</a> calculations. For technical reasons, the friction coefficients of the underlying line type are always used by the analytic catenary model.</td>
+            </tr>
+        </table>
+        <h3><a name="SeabedTangentialResistanceProfiles"></a>Lateral/axial resistance profiles</h3>
+        <p>The lateral and axial <a href="Linetheory,Seabedtangentialresistance.htm">resistance profiles</a> that apply within the specified arc length range. These are specified by <a href="Variabledata.htm">variable data</a> tables, with displacement as the independent value and <i>normalised resistance</i> as the dependent one. Normalised resistance is the ratio of the magnitude of the tangential resistance to the magnitude of the normal resistance. It is also known as <i>effective friction coefficient</i> because of the similarity with the standard definition of a friction coefficient, $\mu$.</p>
+        <p>For each profile table you must also define an <a href="Linetheory,Seabedtangentialresistance.htm#UnloadingStiffness">unloading stiffness</a>, $\lambda$. This can be set to ~, N/A, or any non-negative number. A value of ~ specifies that the initial slope of the profile, taken at zero displacement, will be used; a value of N/A specifies that the resistance unloads elastically upon reversal of motion (i.e. the resistance tracks back down the original profile whenever the displacement decreases).</p>
+        <p>The variable data table must define zero normalised resistance at zero displacement. This is to avoid a discontinuous force being applied following a change in the direction of motion. Failure to satisfy this condition will lead to an error message being displayed.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Resistance profiles are designed to be used in conjunction with Coulomb friction. Coulomb friction can be disabled, if desired, by simply setting the seabed friction coefficients to zero.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>The <a href="Linedata,Statics.htm#LineStaticsSeabedFrictionPolicy">seabed friction policy</a> also applies to lateral and axial seabed resistance profiles.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>It is possible for a single node to have multiple resistance profiles associated with it. In this case, the resultant tangential resistance forces are summed.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>In a <a href="Restartanalyses.htm">restart analysis</a>, the <a href="Linetheory,Seabedtangentialresistance.htm">internal history</a> of the tangential resistance calculation (the analogue of the <a href="Frictiontheory.htm#FrictionTargetPosition">target position</a> for <a href="Frictiontheory.htm">Coulomb friction</a>) will be persisted from the parent model, except in certain <a href="Linetheory,Seabedtangentialresistance.htm#Restarts">circumstances</a>.</td>
+            </tr>
+        </table>
+        <h2><a name="CoveredSections"></a>Covered sections</h2>
+        <p>This feature can be used to model buried lines. Each row in the table specifies an interval of the line that has been buried. The material under which the line is buried is known as <i>cover</i>; it will tend to resist any upwards motion of the line, thereby protecting the line against upheaval buckling (UHB).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The cover on top of a line is specified on a per arc length basis. This means that the cover above each line node moves with that node when it translates. The cover resistance always acts vertically and is a one dimensional function of the vertical separation between the line and the seabed. Motions of the node that are tangent to the seabed do not change the vertical separation and therefore do not change the value of the cover resistance.</td>
+            </tr>
+        </table>
+        <h3>Arc length from/to</h3>
+        <p>Defines the arc length range, $[L_-, L_+)$, within which the nodes of the line are considered to be buried. Nodes of the line whose reference arc length, $L$, satisfies $L_- \leq L \lt L_+$, will be affected by the remaining data associated with this row. Setting $L_-$ (arc length from) equal to ~ means <i>beyond and including end A</i> of the line; setting $L_+$ (arc length to) equal to ~ means <i>up to and including end B</i> of the line.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>It is inadvisable to choose $L_-$ or $L_+$ to lie exactly on a node. If this happens, numerical precision issues may make it hard to predict which side of the boundary the node in question will fall.</td>
+            </tr>
+        </table>
+        <h3><a name="AsBuriedSeabedPenetration"></a>As-buried seabed penetration</h3>
+        <p>The penetration into the seabed (of the nodes in the covered section) immediately after the line was buried. This specifies the vertical position of the underside of the line, relative to the seabed. The underside of the line is assumed to lie one outer contact radius (i.e. half the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter">outer contact diameter</a>) below each node.</p>
+        <p>The penetration can be either a constant value or a <a href="Variabledata.htm">variable data</a> function of <i>covered arc length</i> (the arc length measured from the start of the covered section). It defines an origin for the cover resistance model that is analogous to the <a href="Linedata,Statics.htm#LineLayAzimuth">as laid position</a> used to compute meaningful friction forces in statics.</p>
+        <p>Covered sections are primarily intended to be used in <a href="Restartanalyses.htm">restart analyses</a>. With this in mind, a special value of ~ indicates that the line is considered to have been buried in whatever position it was in at the start of the analysis. For a restart, this will be its position at the end of the parent analysis.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>For a standard analysis, ~ should be used with care because the position at the start of the analysis will generally be its reset position. It is therefore advisable to set an actual value for the as-buried seabed penetration (i.e. not ~); or, even better, run a static analysis without cover first, then add the cover in a restart.</td>
+            </tr>
+        </table>
+        <p>The seabed penetration can be positive or negative. Negative values mean that the underside of the line was above the seabed surface when it was buried. In this situation, the cover is considered to completely fill the gap between the line and the seabed. The associated <a href="Linetheory,Buriedlines.htm">theory topic</a> explains this in more detail.</p>
+        <h3>Cover type</h3>
+        <p>The <a href="Covertypes.htm">cover type</a> embodies the properties of the material under which this covered section is buried.</p>
+        <h3><a name="CoverHeight"></a>Cover height</h3>
+        <p>The height of cover, measured from the uppermost point of the line's cross-section (at each node) to the surface of the cover, immediately after burial (i.e. with the line at its <a href="#AsBuriedSeabedPenetration">as-buried seabed penetration</a>). The cover height can be either a constant value, a <a href="Variabledata.htm">variable data</a> function of <i>covered arc length</i> (the arc length measured from the start of the covered section), or can be provided by a <a href="#CoverHeightModels">cover height model</a>. In general, cover resistance forces depend upon both the type and height of cover above the line.</p>
+        <p>Sometimes, you might just want to apply a cover resistance load profile that is independent of cover height, or for which the notion of cover height has no physical meaning. You can indicate this by setting the cover height to <b>N/A</b>, which informs OrcaFlex that this property is not relevant; in this case, an error will be raised if any cover height dependent data has been associated with this covered section. You might use this approach when modelling the weight of <a href="Linetheory,Buriedlineexamples.htm#ConcreteMattress">concrete mattresses</a> laid over a line.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The definitions of cover height and as-buried seabed penetration are illustrated <a href="Linetheory,Buriedlines.htm#UpliftNomenclatureDiagram">diagrammatically</a> in the associated <a href="Linetheory,Buriedlines.htm">theory topic</a>.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>It is possible for a single node to belong to multiple covered sections. In this case, the interactions between the cover types are ignored and the resultant resistance forces are summed. This approach has been adopted for maximum flexibility, such as when laying additional concrete mattresses over an already buried line.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>In a <a href="Restartanalyses.htm">restart analysis</a>, the <a href="Linetheory,Buriedlines.htm">internal history</a> of the cover resistance calculation will be persisted from the parent model, except in certain special <a href="Linetheory,Buriedlines.htm#Restarts">circumstances</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="WarnIfLineLeavesCover"></a>Warn if line leaves cover</h3>
+        <p>Specifies whether a warning should be reported if any part of the line's outer contact surface emerges from the cover. This choice is for the line as a whole, not for each covered section individually.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Covered sections with a cover height of N/A are always considered to cover the line.</td>
+            </tr>
+        </table>
+        <h2><a name="CoverHeightModels"></a>Cover height models</h2>
+        <p>A cover height model allows you to specify the <a href="#CoverHeight">cover height</a> in terms of an exact mathematical formula. It is a <a href="Pythonvariabledata.htm">Python variable data source</a> with the following outputs and inputs:</p>
+        <h3>Outputs</h3>
+        <ul>
+            <li value="1"><code>H</code>: the <a href="#CoverHeight">cover height</a>. This should be an ordinary number for a single-<a href="Covertypes.htm#Layers">layer</a> cover type (the most common case). For cover types with more than one layer, <code>H</code> should be a set to a tuple or list whose length is equal to the number of layers. Each component of <code>H</code> is the thickness of the corresponding layer, ordered from bottom to top.</li>
+        </ul>
+        <h3>Inputs</h3>
+        <ul>
+            <li value="1"><code>s</code>: the <i>covered arc length</i> (the arc length measured from the start of the covered section).</li>
+        </ul>
+        <p>More details and an example of a cover height model can be found in the associated <a href="Linetheory,Buriedlines.htm">theory topic</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

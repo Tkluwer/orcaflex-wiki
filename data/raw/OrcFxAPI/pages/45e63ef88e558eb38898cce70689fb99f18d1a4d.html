@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions|Python external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external function examples: Wing angle depth control</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external function examples: Wing angle depth control</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Pythonexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/PythonExternalFunctionExamples.zip"><button>Download Python external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the Python external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>This example illustrates how external function parameters specified in the OrcaFlex model can be read by the external function and used in the calculations.</p>
+        <p>This example comprises OrcaFlex file: <code>WingAngleDepthControl.dat</code> and Python script <code>WingAngleDepthControl.py</code>.</p>
+        <p>The example implements control of the gamma angle of two wings attached to a towed fish, in order to maintain level flight at a specified depth. Active control only starts once a specified simulation time (<span><code>ControlStartsAtTime</code></span>) has been reached, and this time, the target depth and other parameters, are all specified in the object tags on the <code>Towed Fish</code> data form.</p>
+        <p>The external function <code>Initialise</code> method reads these parameters, and its <code>Calculate</code> method checks if the simulation time has reached the <code>ControlStartsAtTime</code>, and if so calculates the new wing gamma angle. Before that time the <code>Calculate</code> method leaves the function value unchanged, so the wing gamma angles remain at the <b>initial value</b> that is specified on the variable data form in OrcaFlex, which is 90 degrees in this example. When the time <code>ControlStartsAtTime</code> is reached the control system becomes active and the wing gamma angles are controlled to make the towed fish dive to and then remain at the target depth.</p>
+        <p>The control system is a very basic proportional control, i.e. the wing angle is set to a constant multiplied by the error signal (the error signal being the difference between the actual and the target depth). Because the wings are independently controlled, each wing seeks out the target depth, and this gives roll control of the towed fish as well as depth control. A real control system would be more sophisticated than this basic example.</p>
+        <h3>Parameters taken from object tags</h3>
+        <p>Using object tags to provide information to your external function is recommended over the use of the external function info parameters field. However, older external functions did not have object tags available for use, and so we demonstrate the previous method in this example, in order that anyone maintaining or receiving an old model can still understand the associated code.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

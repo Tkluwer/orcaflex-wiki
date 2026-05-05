@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns2="http://www.inkscape.org/namespaces/inkscape" xml:space="preserve" overflow="hidden" version="1.1" id="svg6104" ns1:docname="proportionWet.svg" ns2:version="1.2.2 (732a01da63, 2022-12-09)" width="1758.208" height="182.871" viewbox="0 0 1758.208 182.871">
+  <!--Original dimensions (w,h) 1758.208 629.208
+Desired dimensions 511.000 182.871-->
+  <ns0:defs id="defs6108" />
+  <ns1:namedview id="namedview6106" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" ns2:showpageshadow="2" ns2:pageopacity="0.0" ns2:pagecheckerboard="0" ns2:deskcolor="#d1d1d1" showgrid="false" ns2:zoom="0.5528355" ns2:cx="879.10419" ns2:cy="314.74101" ns2:window-width="1080" ns2:window-height="1857" ns2:window-x="-8" ns2:window-y="32" ns2:window-maximized="1" ns2:current-layer="g6102" />
+  <ns0:g transform="scale(0.291) translate(1.104329,-164.89584)" id="g6102">
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="41px" transform="translate(1134.95,367)" id="text6070">B</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="41px" transform="translate(645.104,291)" id="text6072">A</ns0:text>
+    <ns0:rect x="0.499836" y="166.5" width="1755" height="626" stroke="#000000" stroke-width="3.20833" stroke-miterlimit="8" fill="none" id="rect6074" />
+    <ns0:path d="M 104,521 H 1663" stroke="#0000ff" stroke-width="4.35417" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path6076" />
+    <ns0:path d="M 104,547 H 234" stroke="#0000ff" stroke-width="4.35417" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path6078" />
+    <ns0:path d="m 104,573 h 65" stroke="#0000ff" stroke-width="4.35417" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path6080" />
+    <ns0:path d="M 0,0 130,3.60892e-4" stroke="#0000ff" stroke-width="4.35417" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,1663,547)" id="path6082" />
+    <ns0:path d="M 0,0 65,3.60892e-4" stroke="#0000ff" stroke-width="4.35417" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,1663,573)" id="path6084" />
+    <ns0:path d="m 378,308 988,357" stroke="#ff0000" stroke-width="4.35417" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path6086" />
+    <ns0:path d="m 398.31,259.945 587.172,107.828 -0.787,4.283 -587.171,-107.828 z m 36.131,27.222 -42.439,-26.167 48.967,-9.38 c 1.181,-0.227 2.322,0.547 2.548,1.728 0.226,1.181 -0.548,2.322 -1.729,2.548 l -43.469,8.327 0.733,-3.991 37.675,23.228 c 1.023,0.631 1.341,1.973 0.71,2.996 -0.631,1.024 -1.972,1.342 -2.996,0.711 z m 514.118,57.666 42.439,26.167 -48.967,9.38 c -1.181,0.226 -2.322,-0.547 -2.548,-1.728 -0.226,-1.181 0.548,-2.322 1.728,-2.548 l 43.469,-8.328 -0.732,3.992 -37.675,-23.229 c -1.023,-0.631 -1.341,-1.972 -0.71,-2.995 0.631,-1.024 1.972,-1.342 2.996,-0.711 z" id="path6088" />
+    <ns0:path d="m 1018.31,374.98 368.19,69.762 -0.81,4.278 -368.19,-69.762 z m 35.98,27.426 L 1012,376 l 49.02,-9.104 c 1.18,-0.219 2.32,0.561 2.54,1.743 0.22,1.182 -0.56,2.318 -1.74,2.538 l -43.52,8.082 0.76,-3.987 37.54,23.44 c 1.02,0.637 1.33,1.98 0.69,3 -0.63,1.02 -1.98,1.331 -3,0.694 z m 295.42,19.188 42.29,26.406 -49.02,9.104 c -1.18,0.219 -2.32,-0.561 -2.54,-1.743 -0.22,-1.182 0.56,-2.319 1.74,-2.538 l 43.52,-8.082 -0.76,3.987 -37.54,-23.44 c -1.02,-0.637 -1.33,-1.98 -0.69,-3 0.63,-1.02 1.98,-1.331 3,-0.694 z" id="path6090" />
+    <ns0:path d="M 0,0 3.60892e-4,65.3125" stroke="#000000" stroke-width="4.35417" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-0.984808,-0.173648,-0.173648,0.984808,1007.13,337.371)" id="path6092" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="41px" transform="translate(324.271,705)" id="text6094">Proportion Wet = B / (A+B)</ns0:text>
+    <ns0:path d="M 374.338,307.036 1397.82,487.503 1366.18,666.923 342.701,486.455 Z" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" fill-rule="evenodd" id="path6096" />
+    <ns0:path d="M 0,0 3.60892e-4,64.7394" stroke="#000000" stroke-width="4.35417" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-0.984808,-0.173648,-0.173648,0.984808,391.194,225.648)" id="path6098" />
+    <ns0:path d="M 0,0 3.60892e-4,64.7398" stroke="#000000" stroke-width="4.35417" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-0.984808,-0.173648,-0.173648,0.984808,1408.12,409.554)" id="path6100" />
+  </ns0:g>
+</ns0:svg>

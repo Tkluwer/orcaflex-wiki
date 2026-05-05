@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Variable data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Python applied loads</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python applied loads</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A Python applied load allows you to apply forces and moments as general functions of simulation time and (where appropriate) line arc length. It is a <a href="Pythonvariabledata.htm">Python variable data source</a> with the following outputs and inputs:</p>
+        <h3>Outputs</h3>
+        <ul>
+            <li value="1"><code>F</code>: the applied force. This can be either a scalar (an ordinary number) or a vector (a tuple or list with three components). In the case of a scalar, the specified value will be used in all contexts, regardless of whether the applied force is being used to compute the $x$, $y$ or $z$ component of applied force; in the case of a vector, the component used directly corresponds to the component of the applied force ($x$, $y$ or $z$) being asked for by the model object using the Python applied load.</li>
+            <li value="2"><code>M</code>: the applied moment. This can also be either a scalar or a vector.</li>
+        </ul>
+        <h3>Inputs</h3>
+        <ul>
+            <li value="1"><code>t</code>: the <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a>.</li>
+            <li value="2"><code>s</code>: the arc length of the line node at which the load acts. This input can only by used by lines.</li>
+        </ul>
+        <p>In addition, the following quantities can also be used in your Python variable data <a href="Pythonvariabledata.htm#EquationScript">equation script</a>:</p>
+        <ul>
+            <li value="1"><code>t0</code>, the simulation time at the start of the simulation.</li>
+            <li value="2"><code>rampStartTime</code>, the simulation time at which the ramp becomes non-zero.</li>
+            <li value="3"><code>rampFinishTime</code>, the simulation time at which the ramp becomes equal to one.</li>
+            <li value="4"><code>ramp</code>, the current value of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+            <li value="5"><code>rampDot</code>, the first time derivative of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+            <li value="6"><code>rampDotDot</code>, the second time derivative of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+            <li value="7"><code>intRamp</code>, the time integral of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

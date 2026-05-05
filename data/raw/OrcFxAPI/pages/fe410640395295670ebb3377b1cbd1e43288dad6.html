@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CalculateMooringStiffness</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CalculateMooringStiffness</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_CalculateMooringStiffness</code> calculates the mooring stiffness matrix for one or more vessel objects.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CalculateMooringStiffness(</p>
+            <div class="indent">
+                <p><b>int</b> VesselCount,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpVessels,</p>
+                <p><b>double</b> *lpStiffness,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>VesselCount (IN)</h3>
+        <p>The number of vessels to be considered in the analysis.</p>
+        <h3>lpVessels (IN)</h3>
+        <p>Points to an array of <code><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a></code> of length <code>VesselCount</code> containing the vessels to be considered.</p>
+        <h3>lpStiffness (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $6N \times 6N$ where $N$ is the number of vessels to be considered, that is <code>VesselCount</code>. The function populates the array with the stiffness matrix, stored in row-major order.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>The vessel objects must all be part of the same model. The model must be in the statics completed state.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

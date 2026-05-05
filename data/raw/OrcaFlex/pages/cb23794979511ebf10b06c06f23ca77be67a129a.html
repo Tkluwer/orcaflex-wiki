@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel response reports</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="VesselResponseForm"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel response reports</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The vessel response form can be opened from the <a href="Resultsmenu.htm">results menu</a> or with the <b>report vessel response</b> button on the <a href="Vesseldata.htm">vessel data form</a>. Generation of vessel response reports can also be automated through the <a href="Batchscript,Scriptcommands.htm#BatchScriptVesselResponseReportsCommands">batch script</a>, or from the <a href="Automation,Introduction.htm#OrcFxAPI">OrcaFlex programming interface</a>. From this form you may <a href="#VesselResponseRAOs">report displacement RAOs</a> and <a href="#VesselResponseSpectral">report spectral values</a> of the vessel's response to waves, based on its <a href="Vesseltypes,RAOs.htm">vessel type's displacement RAOs</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The reported RAOs are first order RAOs calculated using small-angle theory to transform the RAOs from the vessel RAO origin to the points specified on the vessel response form. These results are accurate for small-angle rotational motion, but if the vessel undergoes large-angle rotational motion it will exhibit a nonlinear higher-order response that can only be approximated by RAOs. More accurate results can be obtained in this case by running a simulation, which does not use the small-angle approximation, and this can often be done very quickly by removing from the model all other objects that do not affect the motion of the vessel.</td>
+            </tr>
+        </table>
+        <h2><a name="VesselResponseDirections"></a><a name="VesselResponsePoints"></a>Directions and output points</h2>
+        <p>You list one or more <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">vessel-relative</a> wave <b>directions</b>, and one or more <b>output points</b> on the vessel, for which you wish the RAOs and spectral response to be reported.</p>
+        <p>A direction of ~ means that the direction of the primary wave direction (that of the first <a href="Environment,Wavedata.htm#NumberOfWaveTrains">wave train</a>), relative to the vessel, is used.</p>
+        <p>The output points are specified by giving their coordinates relative to <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a>.</p>
+        <h2><a name="VesselResponseRAOs"></a>Report RAOs</h2>
+        <p>The <b>report RAOs</b> button opens a <a href="Spreadsheets.htm">spreadsheet window</a> with a separate worksheet for each requested direction, containing the RAOs for all the requested output points, derived from the vessel type displacement RAOs.</p>
+        <p>The reported RAOs allow for the following effects:</p>
+        <ul>
+            <li value="1">the position of the output point relative to the <a href="Vesseltypes,RAOs.htm#VesselTypeRAOOrigin">RAO origin</a> to which the vessel type RAOs apply</li>
+            <li value="2"><a href="Vesseltypes,RAOs.htm#RAOInterpolation">interpolation on direction</a> of the RAOs, if the requested direction is not precisely one of those for which RAOs are defined</li>
+            <li value="3"><a href="Vesseldata.htm#VesselDataLength">Froude scaling</a> if there is a difference between the <a href="Vesseltypes,Structure.htm#VesselTypeLength">vessel type length</a> and the <a href="Vesseldata.htm#VesselDataLength">vessel length</a>. This affects the periods at which the RAOs are reported.</li>
+        </ul>
+        <p>RAOs are given for the position, velocity and acceleration of the output points, for all 6 degrees of freedom and for <a href="#VesselResponseZAboveWave">Z above wave</a>.</p>
+        <p>The RAOs are reported at the original wave periods defining the RAOs (subject to Froude scaling) plus, if appropriate, the <a href="Environment,Dataforregularwaves.htm#SeaRegularWaves">regular wave period</a> prevailing in the model.</p>
+        <h3><a name="VesselResponsePhaseOrigin"></a>Phase origin</h3>
+        <p>You can choose the <b>phase origin</b> to use for reporting phases, the options being</p>
+        <ul>
+            <li value="1"><b>RAO phase origin</b>: phases are reported relative to the time that the given point on the wave (<a href="Vesseltypes,Conventions.htm#VesselTypePhaseConvention">crest, trough, zero up- or down-crossing</a>) passes the given <a href="Vesseltypes,RAOs.htm#RAOPhaseOrigin">RAO phase origin</a>.</li>
+            <li value="2"><b>each point</b>: phases are reported relative to the time that the given point on the wave (<a href="Vesseltypes,Conventions.htm#VesselTypePhaseConvention">crest, trough, zero up- or down-crossing</a>) passes each <b>output point</b>. The necessary phase shifts are calculated based on deep-water wavelengths.</li>
+        </ul>
+        <p>The translational RAOs depend on the position of the output point. The rotational RAO <i>amplitudes</i> do not depend on the output point, since the roll, pitch and yaw of a vessel are the same everywhere on it; the rotational RAO <i>phases</i> depend on the output point, but only if the <b>phase origin</b> is <b>each point</b>.</p>
+        <h3><a name="VesselResponseUseOrcinaStdConventions"></a>Conventions</h3>
+        <p>You can choose to have the RAOs reported in the same <a href="Vesseltypes,Conventions.htm">RAO conventions</a> as defined for this vessel's type or in the default <a href="Vesseltheory,RAOsandphases.htm#StandardRAOConventions">Orcina conventions</a>.</p>
+        <h3><a name="VesselResponseZAboveWave"></a>Z above wave</h3>
+        <p>This is the amplitude of the heave motion of the vessel relative to the water surface. It may be useful in evaluating whether an object at some point on the vessel will contact the water surface and, if so, with what relative velocity.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Z above wave does <b>not</b> take account of wave surface disturbance due to the presence of the vessel.</td>
+            </tr>
+        </table>
+        <h2><a name="VesselResponseSpectral"></a><a name="VesselResponseStormDuration"></a>Report spectral response</h2>
+        <p>The spectral response report contains a separate worksheet for each (<i>wavetrain, direction</i>) combination of the given <a href="#VesselResponseDirections">directions</a> and <a href="Environment,Dataforrandomwaves.htm#SeaRandomWaves">random wave trains</a>. Each worksheet contains tables of spectral values for position, velocity and acceleration, for all 6 degrees of freedom and for <a href="#VesselResponseZAboveWave">Z above wave</a>. Separate tables are given for each <a href="#VesselResponsePoints">output point</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The spectral response report is not available if the environment has no random wave trains.</td>
+            </tr>
+        </table>
+        <p>The following spectral values are reported:</p>
+        <ul>
+            <li value="1">significant amplitude</li>
+            <li value="2">most probable maximum amplitude for a period of the specified <b>storm duration</b></li>
+            <li value="3">average period of the response: the mean period between zero up-crossings.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The significant and maximum values are reported as single amplitudes, i.e. the motion is +/- the value reported.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warnings:</td>
+                <td>Wave directional spreading spectra are not taken into account. The calculation assumes that all the spectral energy is in the given wave direction for each wave train.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The standard formulae used to calculate the spectral values (see below) are based on the further assumptions that the spectrum is narrow-banded and Gaussian, and that the extremes are Rayleigh distributed. They are also based purely on small-amplitude linear theory.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The storm duration should be short-term, i.e. of the order of hours rather than days or years, since the sea state, as represented by $(\Hs,\Tz)$, is assumed to remain constant over this duration.</td>
+            </tr>
+        </table>
+        <p>These spectral values are calculated as follows:</p>
+        <p>The spectrum of the wave train is combined with the vessel response specified by its RAOs, <a href="Vesseltypes,RAOs.htm#RAOInterpolation">linearly interpolated</a> as necessary, to obtain the response spectrum for each degree of freedom. This requires that the zero period RAO is present and has zero amplitude – OrcaFlex will <a href="Vesseltypes,RAOs.htm#VesselTypeZeroPeriodRAOs">override the given values</a> if this is not the case. The zeroth and second <a href="Environment,Dataforrandomwaves.htm#SpectralMoments">spectral moments</a>, $m_0$ and $m_2$, of the response spectrum are calculated, and the spectral values are then given by
+        \begin{align}
+            \text{significant amplitude, } A_s &amp;= 2 m_0^{1/2} \\
+            \text{average period, } \Tz &amp;= (m_0/m_2)^{1/2} \\
+            \text{max amplitude} &amp;= A_\mathrm{s} \left[\tfrac12 \ln(60^2d/\Tz)\right]^{1/2}
+        \end{align}
+        where $A_\mathrm{s}$ is the significant amplitude, $d$ is the given <b>duration</b> (in hours) and $\Tz$ is the average period (in seconds). See, for example, <a href="Referencesandlinks.htm#Faltinsen1990">Faltinsen</a>, pages 24-27, or <a href="Referencesandlinks.htm#Ochi1998">Ochi</a>, pages 151-152.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>For Z above wave, no spectral values can be reported for acceleration, and only the significant amplitude can be reported for velocity. This is because the RAO of Z above wave does not decay to zero as wave period goes to zero, so some of the spectral moment integrals do not converge. For velocity of Z above wave you could perhaps estimate the expected maximum amplitude by assuming that the ratio of maximum amplitude to significant amplitude is roughly the same for velocity as for position.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>All these reports are based on the vessel type <b>displacement</b> RAOs. <b>Wave load</b> RAO data are not used.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

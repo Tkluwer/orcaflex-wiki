@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SavePanelMeshMem</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SavePanelMeshMem</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SavePanelMeshMem</code> to save a panel mesh to memory.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SavePanelMeshMem(</p>
+            <div class="indent">
+                <p><b>int</b> PanelCount,</p>
+                <p><a href="TPanel.htm">TPanel</a> *lpPanels,</p>
+                <p><b>int</b> Format,</p>
+                <p>void *lpHeader,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpBufferHandle,</p>
+                <p>int64_t *lpBufferLen,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>PanelCount (IN)</h3>
+        <p>The number of panels to be exported, $N$.</p>
+        <h3>lpPanels (IN)</h3>
+        <p>Points to an array of length $N$ which contains the panels to be saved.</p>
+        <h3>Format (IN)</h3>
+        <p>The panel mesh file format. The only supported format is <code>mfWamitGdf</code>.</p>
+        <h3>lpHeader (IN)</h3>
+        <p>Points to a structure containing additional information to be written to the file alongside the panels. The type of the structure to be passed depends on the file format being used. Because WAMIT GDF is the only supported format, this parameter must be a pointer to a <code><a href="TWamitGdfHeader.htm">TWamitGdfHeader</a></code> structure.</p>
+        <h3>lpBufferHandle (OUT)</h3>
+        <p>Points to a variable in which a handle to the saved buffer will be returned.</p>
+        <h3>lpBufferLen (OUT)</h3>
+        <p>Points to a variable in which the length of the saved buffer will be returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>In order to extract the contents of the buffer, you must follow the call to <code>C_SaveSpreadsheetMem</code> with calls to <code><a href="C_CopyBuffer.htm">C_CopyBuffer</a></code> and <code><a href="C_FreeBuffer.htm">C_FreeBuffer</a></code>. Use the value returned in <code>lpBufferLen</code> to allocate a suitably sized buffer. Pass this to <code><a href="C_CopyBuffer.htm">C_CopyBuffer</a></code> to perform the copy. Finally, call <code><a href="C_FreeBuffer.htm">C_FreeBuffer</a></code> to free the buffer handle.</p>
+        <p>Such code typically looks like this:</p>
+        <div class="codesection">
+            <p>TOrcFxAPIHandle BufferHandle;</p>
+            <p>int64_t BufferLen;</p>
+            <p>int Status;</p>
+            <p>C_SavePanelMeshMem(PanelCount, Panels, mfWamitGdf, &amp;WamitGdfHeader, &amp;BufferHandle, &amp;BufferLen, &amp;Status);</p>
+            <p>unsigned char *lpBuffer = new unsigned char[BufferLen];</p>
+            <p>C_CopyBuffer(BufferHandle, lpBuffer, BufferLen, &amp;Status);</p>
+            <p>C_FreeBuffer(BufferHandle, &amp;Status);</p>
+            <p>// use lpBuffer</p>
+            <p>delete[] lpBuffer;</p>
+        </div>
+        <p>Note that, for the sake of brevity, error checking has been omitted from the above code.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_SavePanelMeshMemW</code> and the ANSI function name is <code>C_SavePanelMeshMemA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TWamitGdfHeader.htm">TWamitGdfHeader</a></code>, <code><a href="C_CreatePanelMesh2.htm">C_CreatePanelMesh2</a></code>, <code><a href="C_SavePanelMesh.htm">C_SavePanelMesh</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For general information on selecting and producing results, see the <a href="Results,Producingresults.htm">producing results</a> topic.</p>
+        <p>For environment results you must specify the global $X,Y,Z$ coordinates of the point for which you want results. A value of ~ for the $Z$-coordinate is interpreted as the instantaneous sea surface elevation at the $(X,Y)$ position (but see <a href="#EnvironmentResultsVelAccel">below</a> regarding velocity and acceleration with a disturbance vessel).</p>
+        <p>Results are for the sea conditions that apply during the simulation and therefore include the build-up of wave motion during the <a href="Dynamicanalysis.htm#SimulationStages">build-up period</a>.</p>
+        <h3><a name="EnvironmentResultsElevation"></a>Elevation</h3>
+        <p>The global $Z$-coordinate of the sea surface at the given global $(X,Y)$ position. You may also specify that the results should be subject to sea state disturbance due to the presence of a <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbanceVessels">disturbance vessel</a>. The option to select a disturbance vessel will only be visible if there is at least one vessel in the model that has <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateRAOs">sea state RAO</a> data associated with it.</p>
+        <h3><a name="EnvironmentResultsVelAccel"></a>Velocity, X velocity, Y velocity, Z velocity,<br />Acceleration, X acceleration, Y acceleration, Z acceleration</h3>
+        <p>The magnitude and global $X, Y\text{ and }Z$ components of the water particle velocity (due to current and waves) and acceleration (due to waves) at the given $(X,Y,Z)$ position. If $Z$ is below the seabed then the result <i>at</i> the seabed is reported. A <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbanceVessels">disturbance vessel</a> may also be selected to have an influence on the reported results. If, however, the sea state RAO data associated with this disturbance vessel use the <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaState2DInterpolation">direction and period only</a> sea state RAO interpolation option, then choosing a value of ~ for the $Z$-coordinate will compute the requested result at the instantaneous sea surface using the sea state RAO data corresponding to $Z$ being the <i>mean sea surface elevation</i>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>These results can be non-zero for points above the water surface. This is required in OrcaFlex to avoid discontinuous changes in fluid loading for objects close to the surface. The transition between fully submerged loading and fully emerged loading is handled by scaling the fully submerged load value by the proportion wet of the object. Since objects can be above the water surface and yet have non-zero proportion wet, it is essential that the fluid velocity and fluid acceleration are continuous functions through the water surface. For linear waves, the calculation of fluid velocity and fluid acceleration for points above the water surface is determined by the <a href="Environment,Wavedata.htm#KinematicStretchingMethod">kinematic stretching method</a>. For nonlinear waves, the values at points above the water surface are taken to be the values <i>at</i> the water surface.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>All wave kinematics results are calculated using the <a href="Environment,Wavecalculation.htm#InstantaneousExact">instantaneous position (exact)</a> wave calculation method. The choice of wave calculation method specified on the environment form does not alter this behaviour.</td>
+            </tr>
+        </table>
+        <h3><a name="EnvironmentResultsCurrentSpeedDirection"></a>Current speed and direction</h3>
+        <p>The speed and <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a> of the current at $(X,Y,Z)$.</p>
+        <h3><a name="EnvironmentResultsWindSpeedAndDirection"></a>Wind speed and direction</h3>
+        <p>The wind speed and <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a> at $(X,Y,Z)$.</p>
+        <h3>Wind X velocity, wind Y velocity, wind Z velocity</h3>
+        <p>The global $X, Y\text{ and }Z$ components of the wind velocity at $(X,Y,Z)$.</p>
+        <h3><a name="EnvironmentResultsStaticPressure"></a>Static pressure</h3>
+        <p>The pressure due to the static head of water at $(X,Y,Z)$.</p>
+        <h3>Density</h3>
+        <p>The density of the water at $(X,Y,Z)$.</p>
+        <h3><a name="EnvironmentResultsSeabedZ"></a>Seabed Z</h3>
+        <p>The $Z$-coordinate of the seabed at $(X,Y)$.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

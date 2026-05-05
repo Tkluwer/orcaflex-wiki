@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions|Python external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external function examples: Line type axial stiffness</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external function examples: Line type axial stiffness</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Pythonexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/PythonExternalFunctionExamples.zip"><button>Download Python external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the Python external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>In this example we present a linear axial stiffness, but implemented using an external function, rather than directly specifying an EA value for an OrcaFlex line type. This example comprises only an OrcaFlex data file, <code>LinearEA.dat</code>. The Python code is embedded within the data file. You can access the script from the OrcaFlex variable data item. The OrcaFlex pop out editor presents the code in a separate window, with syntax highlighting, which makes for easier reading.</p>
+        <p>For an overview of the OrcaFlex line model, and the details of precisely where within OrcaFlex your axial stiffness external function is applied, see the <a href="Externalfunctions.htm#ExternalFunctionLineTypeStiffnesses">line type stiffnesses</a> section.</p>
+        <h3>Instancing and run time considerations</h3>
+        <p>An instance of the <code>LinearEA</code> class is created for each line segment that is assigned a line type using our variable data for axial stiffness. The number of line segments in a model is often large, and so there can be very many instances of your external function, if your line type is used for a lot of the line in the model. Because of this possibility, implementation of line type stiffness by external functions can be more sensitive to the slower execution speed of Python compared to native code.</p>
+        <p>Our recommendation for line type stiffness external functions is that initial development of mathematical models and test cases can be done in Python, taking advantage of its readability and short development cycle. When moving from that initial development phase to full analysis workloads using line type stiffness external functions for many load cases with large numbers of line segments, a port of your code to a <a>native external function</a> could offer improved run time.</p>
+        <h3>Code details</h3>
+        <p>The <code>LinearEA</code> class has both <code>Calculate</code> and <code>CalculateNominalValue</code> methods, which OrcaFlex calls for different purposes. The call to <code>CalculateNominalValue</code> comes first. For OrcaFlex line objects using a line type that uses our external function for axial stiffness, the nominal value of stiffness is used to draw those lines. Within <code>CalculateNominalValue</code>, we assign a constant EA to <code>info.Value</code>.</p>
+        <p>Method <code>Calculate</code> should be familiar from other external function examples. For a class that implements an axial stiffness, we assign the wall tension in the line segment to <code>info.Value</code>. For emphasis we repeat that the value given to OrcaFlex in <code>Calculate</code> is a tension, not a stiffness.</p>
+        <p>Our function is implementing an axial stiffness. In order to calculate the tension in a line segment, we require a strain value as input to the tension calculation. OrcaFlex provides strain values as part of the <a href="Pythonexternalfunctions,InstantaneousCalculationData.htm#NodeInstantaneousData">node instantaneous calculation data</a>. Each instance of the external function presents strain values for the line segment that it represents. Each line segment has a line node at either end. Of those two nodes, it is the line node closer to End A of the OrcaFlex line which hosts the external function for the segment.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

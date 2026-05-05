@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|OrcaFlex files">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Log files</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Log files</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex stores the results of a simulation by sampling at regular intervals and storing the samples in a temporary log file. When you save the simulation OrcaFlex writes the data to the simulation file, followed by a copy of the log file, so that the sampled values can be read back in again at a later date. Log files are used internally by OrcaFlex, and are never used directly by the user.</p>
+        <h3><a name="LogFileLocation"></a>Log file location</h3>
+        <p>By default, the log files are stored in the user's temporary directory. However, the temporary directory may be located on a drive that does not have sufficient free space to accommodate the log files. If this is the case, then the location of the log files can be modified by making changes to the registry. The location of the log files is determined checking the following values, in order, and using the first one that is found:</p>
+        <ol>
+            <li value="1">Per-user registry setting
+                <div class="indent">Key: <code>HKEY_CURRENT_USER\SOFTWARE\Orcina\OrcaFlex</code><br />Name: <code>Log file location</code><br />Type: <code>REG_SZ</code></div></li>
+            <li value="2">Machine-wide registry setting
+                <div class="indent">Key: <code>HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Orcina\OrcaFlex</code><br />Name: <code>Log file location</code><br />Type: <code>REG_SZ</code></div></li>
+            <li value="3">The user's temporary directory, as returned by the Windows <code><a href="https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppatha" target="_blank">GetTempPath</a></code> function.</li>
+        </ol>
+        <p>The machine-wide registry key stated above assumes a 64 bit operating system. On a 32 bit operating system the key would be <code>HKEY_LOCAL_MACHINE\SOFTWARE\Orcina\OrcaFlex</code></p>
+        <p>If you do need to specify the log file location, then you should use the machine-wide registry setting if possible, because this will apply to all users.</p>
+        <p>The user's temporary directory is determined by a checking a number of environment variables, and using the first path found. The first environment variable checked is <code>TMP</code>, and then <code>TEMP</code>. Therefore, a simple way to customise the log file location without modifying the registry, is to create a batch command file (<code>.bat</code> or <code>.cmd</code>) that sets the environment variables, and then starts OrcaFlex. For instance:</p>
+        <p class="Code">set TMP=path\to\temp\directory<br />set TEMP=%TMP%<br />start OrcaFlex</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

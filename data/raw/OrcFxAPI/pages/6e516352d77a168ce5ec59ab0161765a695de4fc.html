@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: ViewParameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: ViewParameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ViewParameters</code> represents the C API structure <code><a href="TViewParameters.htm">TViewParameters</a></code>.</p>
+        <h2>Construction</h2>
+        <p>To create an instance of <code>ViewParameters</code>, call the <code><a href="Pythonreference,Model.htm">Model</a></code> property <code>defaultViewParameters</code> and then modify the attributes as required.</p>
+        <div class="codesection">
+            <p>params = model.defaultViewParameters</p>
+        </div>
+        <h2>Attributes</h2>
+        <p>The attributes of <code>ViewParameters</code> are the same as in <code><a href="TViewParameters.htm">TViewParameters</a></code> and take the same values. There are additional attributes which provide convenient alternatives to handle attributes:</p>
+        <ul>
+            <li value="1"><code>RelativeToObject</code> provides an alternative to <code>RelativeToObjectHandle</code>, allowing an OrcaFlex object to be used instead of a handle.</li>
+            <li value="2"><code>DisturbanceVessel</code> provides an alternative to <code>DisturbanceVesselHandle</code>, allowing an OrcaFlex object to be used instead of a handle.</li>
+            <li value="3"><code>Filter</code> provides an alternative to <code>FilterHandle</code>, allowing a <code><a href="Pythonreference,ViewFilter.htm">ViewFilter</a></code> object to be used instead of a handle.</li>
+        </ul>
+        <p>You can use either the handle attribute or its corresponding class based alternative, both approaches will work. However, it is generally more convenient to use the class based alternatives. For example:</p>
+        <div class="codesection">
+            <p>params = model.defaultViewParameters</p>
+            <p>filter = OrcFxAPI.ViewFilter()</p>
+            <p>filter.Add(...)</p>
+            <p>params.Filter = filter</p>
+            <p>&#160;</p>
+            <p># equivalent to the above, but slightly more verbose</p>
+            <p>params.FilterHandle = filter.handle</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

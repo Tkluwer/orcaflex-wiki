@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Feeding</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Feeding</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Line feeding allows line to be dynamically introduced into or removed from the model. See the <a href="Modellinglinefeeding.htm">modelling line feeding</a> topic for more details and an explanation of the terminology. The feeding data are defined independently for end A and end B on the <i>feeding</i> page of the line data form.</p>
+        <h3><a name="InitialArclength"></a>Initial arc length</h3>
+        <p>The arc length of the line end in <a href="Modelstates.htm#ModelStatesReset">reset state</a>, relative to <a href="Modellinglinefeeding.htm#FullvsActiveLineEnds">end A of the full line</a> (i.e. of the line as defined on the <a href="Linedata,Structure.htm">structure</a> page of the line data form). The initial arc lengths of end A and end B defined here together determine the length of <a href="Modellinglinefeeding.htm#FullLinevsActiveLine">active line</a> in reset state. The default value is '~', which means that the active line end and the full line end are initially coincident. If the initial arc length data are not valid, a message will be displayed at the bottom of the page giving more information.</p>
+        <h3><a name="PayoutRate"></a>Payout rate</h3>
+        <p>The rate at which line is fed into, or out of, the <a href="Modellinglinefeeding.htm#FullLinevsActiveLine">active</a> line at this end. A positive value means that line is being paid out at this line end; a negative value means that line is being hauled in. You can also define <a href="Variabledata.htm">variable data</a> to represent a time-varying feeding rate.</p>
+        <h3><a name="ApplyRamp"></a>Apply ramp</h3>
+        <p>Determines whether the defined payout rate should be <a href="Dynamicanalysis,Ramping.htm">ramped</a> during the build-up period. We recommend ramping the payout rate, to avoid introducing discontinuities between statics and dynamics. It may, however, be desirable to disable the ramp in some cases, such as variable payout rate data which already account for build-up.</p>
+        <h2><a name="ControlParameters"></a>Control parameters</h2>
+        <h3><a name="ShortestViableSegmentFactor"></a>Shortest viable segment factor</h3>
+        <p>The length, as a fraction of the <a href="Modellinglinefeeding.htm#NodeArcLengths">reference unstretched length</a>, of a new segment as it is introduced into the active line. Ideally, this should be as small as possible, in order to minimise discontinuous behaviour resulting from changing the segmentation of the line. In practice, however, very short segments can cause convergence problems, so there is a balance to be struck here. When hauling in, this value determines when segments are removed from the active line.</p>
+        <h3><a name="UseSmoothGrowth"></a>Use smooth growth</h3>
+        <p>Determines which <a href="Modellinglinefeeding.htm#GrowthModel">growth model</a> is used to pay out or haul in. If smooth growth is enabled, then nodes are introduced and removed slowly, relative to the line end, in order to minimise any noise that may arise from adding or removing degrees of freedom. We recommend that smooth growth is enabled whenever possible. In some circumstances, however, the smooth growth model can lead to poor convergence; in such cases, you may need to disable it.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

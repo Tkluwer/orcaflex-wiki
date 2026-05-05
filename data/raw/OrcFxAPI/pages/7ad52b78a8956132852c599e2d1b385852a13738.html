@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TObjectExtra2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TObjectExtra2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TObjectExtra2</code> data structure is used to specify where on an object results are required.</p>
+        <ul>
+            <li value="1">For the <b>environment</b> you need to specify which point in the sea results are for and whether these results are for the undisturbed sea state, or the sea state owing to the presence of a particular disturbance vessel.</li>
+            <li value="2">For a <b>line</b> you specify either end A, end B, touchdown, the node number or the arclength. For stress component results you specify the position within the pipe cross section by setting <code>RadialPos</code> and Theta. Also if you want clearance results to be reported as clearances from a specified line then you can specify that line.</li>
+            <li value="3">For a <b>6D buoy</b>, if you want results for a particular <b>wing</b> attached to the 6D buoy, you must specify that wing.</li>
+            <li value="4">For a <b>winch</b>, if you want position results, you must specify the winch connection point at which results are reported.</li>
+        </ul>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> EnvironmentPos;</p>
+                <p><b>int</b> LinePoint;</p>
+                <p><b>int</b> NodeNum;</p>
+                <p><b>double</b> ArcLength;</p>
+                <p><b>int</b> RadialPos;</p>
+                <p><b>double</b> Theta;</p>
+                <p>LPCTSTR WingName;</p>
+                <p>LPCTSTR ClearanceLineName;</p>
+                <p><b>int</b> WinchConnectionPoint;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> RigidBodyPos;</p>
+                <p>LPCTSTR ExternalResultText;</p>
+                <p>LPCTSTR DisturbanceVesselName;</p>
+                <p><b>int</b> SupportIndex;</p>
+                <p>LPCTSTR SupportedLineName;</p>
+                <p><b>int</b> BladeIndex;</p>
+                <p><b>int</b> ElementIndex;</p>
+                <p><b>double</b> SeaSurfaceScalingFactor;</p>
+                <p><b>int</b> FrequencyDomainSolveType;</p>
+                <p><b>double</b> r;</p>
+            </div>
+            <p>} TObjectExtra2;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TObjectExtra2)</code> before calling a function with a <code>TObjectExtra2</code> parameter.</p>
+        <h3><a name="TObjectExtra2.EnvironmentPos"></a>EnvironmentPos</h3>
+        <p>You only need to set this member if you are requesting results for the <b>environment</b>. This is a position in global coordinates. Results such as Surface Elevation, X Velocity etc. are given at this point.</p>
+        <h3><a name="TObjectExtra2.LinePoint"></a>LinePoint</h3>
+        <p>You only need to set this member if you are requesting results for a <b>line</b>, a <b>turbine</b> or a <b>Morison element</b> of a <b>vessel</b> or <b>6D buoy</b>.</p>
+        <p>Can be one of:</p>
+        <ul>
+            <li value="1"><code>ptEndA</code>: results at end A of the line or turbine. Note that this value cannot be used for a Morison element.</li>
+            <li value="2"><code>ptEndB</code>: results at end B of the line or turbine. Note that this value cannot be used for a Morison element.</li>
+            <li value="3"><code>ptTouchdown</code>: results at the line's touchdown point. Note that this value cannot be used for a turbine or Morison element.</li>
+            <li value="4"><code>ptNodeNum</code>: results at the point specified by <code>NodeNum</code>. Note that this value cannot be used for a turbine or Morison element.</li>
+            <li value="5"><code>ptArcLength</code>: results at the point specified by <code>ArcLength</code>.</li>
+        </ul>
+        <h3><a name="TObjectExtra2.NodeNum"></a>NodeNum</h3>
+        <p>You only need to set this member if you are requesting results for a <b>line</b> and <code>LinePoint</code> is <code>ptNodeNum</code>. Otherwise it is ignored.</p>
+        <p>Set this to be the number of the node for which you want results. Nodal results will be given for this node and segment results will be given for the following segment, or for the preceding segment if it is the last node.</p>
+        <h3><a name="TObjectExtra2.Arclength"></a>ArcLength</h3>
+        <p>You only need to set this member if you are requesting results for a <b>line</b>, <b>turbine</b> or <b>Morison element</b> and <code>LinePoint</code> is <code>ptArcLength</code>. Otherwise it is ignored.</p>
+        <p>Set this to be the arclength for which you want results. Nodal results will be given for the nearest node to this arclength and segment results will be given for the segment that contains this arclength. (If the arclength is exactly at the boundary between segments n and n+1 then segment results will be given for segment n+1.)</p>
+        <h3><a name="TObjectExtra2.RadialPos"></a>RadialPos</h3>
+        <p>You only need to set this member if you are requesting results for a <b>line</b> and the results variable requires specification of the position of the point within the cross section through the specified arclength. Otherwise it is ignored.</p>
+        <p>Set this to <code>rpInner</code>, <code>rpOuter</code>, <code>rpMid</code> or <code>rpSpecified</code>. When set to <code>rpSpecified</code> you must also set <code><a href="#TObjectExtra2.r">r</a></code>. For more details see the diagram in the Pipe Stress Calculation section of the OrcaFlex calculation.</p>
+        <h3><a name="TObjectExtra2.Theta"></a>Theta</h3>
+        <p>You only need to set this member if you are requesting results for a <b>line</b> and the results variable requires specification of the position of the point within the cross section through the specified arclength. Otherwise it is ignored.</p>
+        <p>Set this to the angle, in degrees, from the line's local x-axis measured towards the line's local y-axis. For more details see the diagram in the Pipe Stress Calculation section of the OrcaFlex calculation.</p>
+        <h3>WingName</h3>
+        <p>You only need to set this member if you are requesting results for a <b>wing</b> attached to a <b>6D buoy</b>. Otherwise you must set it to <code>NULL</code>.</p>
+        <p>Set this to the name of the wing for which you want results.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The results variables which require <code>WingName</code> are those which begin with <code>Wing</code> (e.g. <code>"Wing lift"</code>, <code>"Wing drag"</code>, <code>"Wing X"</code> etc.)</td>
+            </tr>
+        </table>
+        <h3><a name="TObjectExtra2.ClearanceLineName"></a>ClearanceLineName</h3>
+        <p>You only need to set this member if you are requesting line clearance results for a <b>line</b> or <b>turbine</b>. Otherwise you must set it to <code>NULL</code>.</p>
+        <p>If this is set to <code>NULL</code> then reported clearances are from all other lines in the model. If this is set to the name of a line in the model then reported clearances are clearances from the named line.</p>
+        <h3>WinchConnectionPoint</h3>
+        <p>You only need to set this member if you are requesting position results for a <b>winch</b>.</p>
+        <p>Set this to the number of the winch connection point for which you want position results. This is an integer in the range 1 to number of winch connections inclusive.</p>
+        <h3>RigidBodyPos</h3>
+        <p>You only need to set this member if you are requesting position, velocity or acceleration results for <b>6D buoys</b> or <b>vessels</b>. This is a position in the local coordinate system of the object. Position, velocity and acceleration results are given at this point.</p>
+        <h3>ExternalResultText</h3>
+        <p>This member is only set if you are passing user specified parameters when requesting an external result from an <b>external function</b>, otherwise this member should be set to <code>NULL</code>.</p>
+        <h3>DisturbanceVesselName</h3>
+        <p>This member must be set if you are requesting elevation, velocity or acceleration results for the <b>environment</b>. If it is set to <code>NULL</code> then the results reported will be for the undisturbed sea state; otherwise, the results will be for the disturbed sea state owing to the presence of a particular disturbance vessel.</p>
+        <h3>SupportIndex</h3>
+        <p>This member must be set if you are requesting <b>supports</b> results. Set this member to the 1-based index of the support for which results are requested.</p>
+        <h3>SupportedLineName</h3>
+        <p>This member must be set if you are requesting <b>supports</b> results. Set this member to <code>NULL</code> to request results over all supported lines, or to the name of a supported line. If the result variable is not dependent on the supported line, this member should be set to <code>NULL</code>.</p>
+        <h3><a name="TObjectExtra2.BladeIndex"></a>BladeIndex</h3>
+        <p>This member must be set if you are requesting results for individual <b>turbine</b> blades. Set this member to the 1-based index of the blade for which results are requested.</p>
+        <h3>ElementIndex</h3>
+        <p>This member must be set if you are requesting results for individual <b>Morison elements</b> of a <b>vessel</b> or <b>6D buoy</b>. Set this member to the 1-based index of the element for which results are requested.</p>
+        <h3>SeaSurfaceScalingFactor</h3>
+        <p>This member must be set if you are requesting air gap results for a <b>vessel</b>.</p>
+        <h3><a name="TObjectExtra2.FrequencyDomainSolveType"></a>FrequencyDomainSolveType</h3>
+        <p>Following a frequency-domain analysis at <i>low frequency, combined linearisation</i> solution frequencies, this member enables you to define the prevailing solve type for the requested results. Set it to <code>fdstLatest</code>, <code>fdstWaveFrequency</code>, or <code>fdstLowFrequency</code>.</p>
+        <p>If set to <code>fdstLatest</code>, the returned result depends on the solution frequencies: for <i>wave frequency</i>, the wave frequency results are returned; for <i>low frequency</i>, the low frequency results are returned; and for <i>low frequency, combined linearisation</i>, the results at low frequency are returned.</p>
+        <h3><a name="TObjectExtra2.r"></a>r</h3>
+        <p>The specified radius value, used only when <code>RadialPos</code> is <code>rpSpecified</code>. For other values of <code>RadialPos</code> this member's value is not used.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> structure name is <code>TObjectExtra2W</code> and the ANSI structure name is <code>TObjectExtra2A</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_EnumerateVars2.htm">C_EnumerateVars2</a></code>, <code><a href="C_GetStaticResult2.htm">C_GetStaticResult2</a></code>, <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>, <code><a href="C_OpenLinkedStatistics2.htm">C_OpenLinkedStatistics2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

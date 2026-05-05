@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xml:space="preserve"
+   overflow="hidden"
+   version="1.1"
+   id="svg5120"
+   sodipodi:docname="ModelStates.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   width="1718.438"
+   height="464.350"
+   viewbox="0 0 1718.438 464.350"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <!--Original dimensions (w,h) 1718.438 1543.438
+Desired dimensions 517.000 464.350-->
+  <defs
+   id="defs5124" />
+  <sodipodi:namedview
+   id="namedview5122"
+   pagecolor="#ffffff"
+   bordercolor="#000000"
+   borderopacity="0.25"
+   inkscape:showpageshadow="2"
+   inkscape:pageopacity="0.0"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   showgrid="false"
+   inkscape:zoom="3.1930675"
+   inkscape:cx="204.50554"
+   inkscape:cy="51.361269"
+   inkscape:window-width="2160"
+   inkscape:window-height="3806"
+   inkscape:window-x="2149"
+   inkscape:window-y="-11"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="g5118" />
+  <g
+   transform="scale(0.301) translate(-0.7811501,-165.78125)"
+   id="g5118">
+    <rect
+   x="596.5"
+   y="238.5"
+   width="324"
+   height="109"
+   stroke="#000000"
+   stroke-width="4.58333"
+   stroke-miterlimit="8"
+   fill="none"
+   id="rect5018" />
+    <text
+   fill="#0000ff"
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(673.177,301)"
+   id="text5020">RESET</text>
+    <path
+   d="m 569.5,639 c 0,-45.563 84.394,-82.5 188.5,-82.5 104.106,0 188.5,36.937 188.5,82.5 0,45.564 -84.394,82.5 -188.5,82.5 -104.106,0 -188.5,-36.936 -188.5,-82.5 z"
+   stroke="#000000"
+   stroke-width="4.58333"
+   stroke-linejoin="round"
+   stroke-miterlimit="10"
+   fill="none"
+   fill-rule="evenodd"
+   id="path5022" />
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(621.89,632)"
+   id="text5024">Calculating</text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(675.171,692)"
+   id="text5026">Statics</text>
+    <path
+   d="m 759.219,348.492 0.977,203.256 -3.437,0.016 -0.978,-203.256 z m 16.706,162.553 -17.425,45.453 -17.861,-45.283 c -0.349,-0.883 0.085,-1.882 0.968,-2.23 0.883,-0.348 1.881,0.085 2.229,0.968 l 16.24,41.173 -3.204,0.015 15.844,-41.327 c 0.339,-0.886 1.333,-1.329 2.22,-0.989 0.886,0.34 1.329,1.334 0.989,2.22 z"
+   id="path5028" />
+    <path
+   d="M 1.71875,-5.63894e-6 1.7191,105.256 H -1.7184 L -1.71875,5.63894e-6 Z M 17.6438,64.6291 3.60947e-4,109.998 -17.6433,64.6293 c -0.3441,-0.8847 0.0942,-1.8808 0.9789,-2.2249 0.8847,-0.344 1.8808,0.0942 2.2248,0.9789 L 1.60223,104.633 H -1.60154 L 14.44,63.3832 c 0.344,-0.8846 1.3401,-1.3229 2.2248,-0.9789 0.8847,0.3441 1.323,1.3401 0.979,2.2248 z"
+   transform="matrix(-1,0,0,1,757.5,724.5)"
+   id="path5030" />
+    <path
+   d="m 569.5,1173.5 c 0,-47.5 84.394,-86 188.5,-86 104.106,0 188.5,38.5 188.5,86 0,47.5 -84.394,86 -188.5,86 -104.106,0 -188.5,-38.5 -188.5,-86 z"
+   stroke="#000000"
+   stroke-width="4.58333"
+   stroke-linejoin="round"
+   stroke-miterlimit="10"
+   fill="none"
+   fill-rule="evenodd"
+   id="path5032" />
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(620.755,1168)"
+   id="text5034">Calculating </text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(637.37,1229)"
+   id="text5036">Dynamics</text>
+    <rect
+   x="467.5"
+   y="838.5"
+   width="579"
+   height="106"
+   stroke="#000000"
+   stroke-width="4.58333"
+   stroke-miterlimit="8"
+   fill="none"
+   id="rect5038" />
+    <text
+   fill="#0000ff"
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(500.729,901)"
+   id="text5040">STATICS COMPLETE</text>
+    <path
+   d="m 759.219,945.488 0.966,134.252 -3.438,0.03 -0.966,-134.257 z m 16.598,93.512 -17.317,45.5 -17.969,-45.24 c -0.351,-0.88 0.08,-1.88 0.963,-2.23 0.882,-0.35 1.881,0.08 2.231,0.96 l 16.338,41.13 -3.203,0.03 15.744,-41.37 c 0.338,-0.89 1.331,-1.33 2.218,-0.99 0.887,0.33 1.333,1.33 0.995,2.21 z"
+   id="path5042" />
+    <rect
+   x="512.5"
+   y="1462.5"
+   width="493"
+   height="142"
+   stroke="#000000"
+   stroke-width="4.58333"
+   stroke-miterlimit="8"
+   fill="none"
+   id="rect5044" />
+    <text
+   fill="#0000ff"
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(623.918,1523)"
+   id="text5046">DYNAMICS</text>
+    <text
+   fill="#0000ff"
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(618.463,1584)"
+   id="text5048">COMPLETE</text>
+    <path
+   d="M 9.98847e-7,-1.71875 616.256,-1.71839 v 3.4375 L -9.98847e-7,1.71875 Z M 575.629,-17.6432 620.998,3.60486e-4 575.629,17.6439 c -0.885,0.344 -1.881,-0.0942 -2.225,-0.9789 -0.344,-0.8847 0.094,-1.8808 0.979,-2.2249 l 41.25,-16.04163 v 3.20377 l -41.25,-16.04174 c -0.885,-0.344 -1.323,-1.3401 -0.979,-2.2248 0.344,-0.8847 1.34,-1.323 2.225,-0.9789 z"
+   transform="matrix(1,0,0,-1,1007.5,1533.5)"
+   id="path5050" />
+    <path
+   d="M 1.71875,-5.01442e-7 1.71911,1232.25 h -3.4375 L -1.71875,5.01442e-7 Z M 17.6439,1191.63 3.60797e-4,1237 -17.6432,1191.63 c -0.3441,-0.89 0.0942,-1.88 0.9789,-2.23 0.8847,-0.34 1.8808,0.1 2.2249,0.98 l 16.04164,41.25 h -3.20376 l 16.04162,-41.25 c 0.3441,-0.88 1.3402,-1.32 2.2249,-0.98 0.8847,0.35 1.3229,1.34 0.9789,2.23 z"
+   transform="matrix(1,0,0,-1,1631.5,1532.5)"
+   id="path5052" />
+    <path
+   d="m 1631.5,294.219 -704.257,-10e-4 v -3.437 H 1631.5 Z M 967.871,310.143 922.502,292.5 967.871,274.856 c 0.885,-0.344 1.881,0.094 2.225,0.979 0.344,0.885 -0.095,1.881 -0.979,2.225 l -41.25,16.042 v -3.204 l 41.25,16.041 c 0.885,0.345 1.323,1.341 0.979,2.225 -0.344,0.885 -1.34,1.323 -2.225,0.979 z"
+   id="path5054" />
+    <path
+   d="m 948.5,636.781 h 671.26 v 3.438 H 948.5 Z m 630.63,-15.924 45.37,17.643 -45.37,17.644 c -0.89,0.344 -1.88,-0.095 -2.23,-0.979 -0.34,-0.885 0.1,-1.881 0.98,-2.225 l 41.25,-16.042 v 3.204 l -41.25,-16.042 c -0.88,-0.344 -1.32,-1.34 -0.98,-2.224 0.35,-0.885 1.34,-1.323 2.23,-0.979 z"
+   id="path5056" />
+    <path
+   d="m 1047.5,886.781 573.26,0.001 v 3.437 H 1047.5 Z m 532.63,-15.924 45.37,17.643 -45.37,17.644 c -0.89,0.344 -1.88,-0.094 -2.23,-0.979 -0.34,-0.885 0.1,-1.881 0.98,-2.225 l 41.25,-16.041 v 3.203 l -41.25,-16.041 c -0.88,-0.344 -1.32,-1.34 -0.98,-2.225 0.35,-0.885 1.34,-1.323 2.23,-0.979 z"
+   id="path5058" />
+    <path
+   d="m 759.219,1260.49 0.976,194.26 -3.437,0.01 -0.977,-194.25 z m 16.696,153.55 -17.415,45.46 -17.871,-45.28 c -0.349,-0.88 0.085,-1.88 0.968,-2.23 0.882,-0.35 1.881,0.08 2.229,0.97 l 16.249,41.17 -3.204,0.01 15.835,-41.33 c 0.339,-0.89 1.333,-1.33 2.219,-0.99 0.887,0.34 1.33,1.33 0.99,2.22 z"
+   id="path5060" />
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(529.948,423)"
+   id="text5062">Calculate </text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(572.344,484)"
+   id="text5064">Static </text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(545.417,544)"
+   id="text5066">Position</text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(1168.18,613)"
+   id="text5068">Reset</text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(1243.8,1580)"
+   id="text5070">Reset</text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(1184.22,807)"
+   id="text5072">Edit or</text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(1191.09,869)"
+   id="text5074">Reset</text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(640.521,1027)"
+   id="text5076">Run</text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(909.792,1084)"
+   id="text5078">Pause</text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(943.88,1286)"
+   id="text5080">Run</text>
+    <rect
+   x="2.4999001"
+   y="167.5"
+   width="1715"
+   height="1540"
+   stroke="#000000"
+   stroke-width="3.4375"
+   stroke-miterlimit="8"
+   fill="none"
+   id="rect5082" />
+    <rect
+   x="1091.5"
+   y="1096.5"
+   width="338"
+   height="152"
+   stroke="#000000"
+   stroke-width="4.58333"
+   stroke-miterlimit="8"
+   fill="none"
+   id="rect5084" />
+    <text
+   fill="#0000ff"
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(1124.92,1157)"
+   id="text5086">DYNAMICS</text>
+    <text
+   fill="#0000ff"
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(1154.14,1219)"
+   id="text5088">PAUSED</text>
+    <path
+   d="m 912.5,1120.78 h 170.26 v 3.44 H 912.5 Z m 129.63,-15.92 45.37,17.64 -45.37,17.64 c -0.89,0.35 -1.88,-0.09 -2.23,-0.98 -0.34,-0.88 0.1,-1.88 0.98,-2.22 l 41.25,-16.04 v 3.2 l -41.25,-16.04 c -0.88,-0.34 -1.32,-1.34 -0.98,-2.22 0.35,-0.89 1.34,-1.33 2.23,-0.98 z"
+   id="path5090" />
+    <path
+   d="M 917.244,1221.78 H 1087.5 v 3.44 H 917.244 Z m 40.627,19.36 -45.369,-17.64 45.369,-17.64 c 0.885,-0.35 1.881,0.09 2.225,0.98 0.344,0.88 -0.094,1.88 -0.979,2.22 l -41.25,16.04 v -3.2 l 41.25,16.04 c 0.885,0.34 1.323,1.34 0.979,2.22 -0.344,0.89 -1.34,1.33 -2.225,0.98 z"
+   id="path5092" />
+    <path
+   d="m 1429.5,1170.78 h 190.26 v 3.44 H 1429.5 Z m 149.63,-15.92 45.37,17.64 -45.37,17.64 c -0.89,0.35 -1.88,-0.09 -2.23,-0.98 -0.34,-0.88 0.1,-1.88 0.98,-2.22 l 41.25,-16.04 v 3.2 l -41.25,-16.04 c -0.88,-0.34 -1.32,-1.34 -0.98,-2.22 0.35,-0.89 1.34,-1.33 2.23,-0.98 z"
+   id="path5094" />
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(1459.79,1138)"
+   id="text5096">Reset</text>
+    <path
+   d="M 1.25992,-1.16906 191.034,203.354 188.514,205.692 -1.25992,1.16906 Z M 175.073,162.74 l 17.926,45.259 -43.793,-21.257 c -0.854,-0.415 -1.21,-1.443 -0.795,-2.297 0.414,-0.854 1.442,-1.21 2.296,-0.795 l 39.817,19.326 -2.348,2.18 -16.299,-41.15 c -0.349,-0.882 0.083,-1.881 0.965,-2.231 0.883,-0.349 1.882,0.083 2.231,0.965 z"
+   transform="matrix(1,0,0,-1,983.5,1459.5)"
+   id="path5098" />
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(1120.62,1370)"
+   id="text5100">Extend</text>
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(1081.09,1432)"
+   id="text5102">Simulation</text>
+    <rect
+   x="70.5"
+   y="1099.5"
+   width="363"
+   height="148"
+   stroke="#000000"
+   stroke-width="4.58333"
+   stroke-miterlimit="8"
+   fill="none"
+   id="rect5104" />
+    <text
+   fill="#0000ff"
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   transform="translate(116.313,1160)"
+   id="text5106">DYNAMICS</text>
+    <text
+   fill="#0000ff"
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="700"
+   font-size="50px"
+   id="text5108"
+   x="126.44003"
+   y="1222">ABORTED</text>
+    <path
+   d="M 566.5,1174.22 H 442.244 v -3.44 H 566.5 Z m -83.629,15.92 -45.369,-17.64 45.369,-17.64 c 0.885,-0.35 1.881,0.09 2.225,0.98 0.344,0.88 -0.094,1.88 -0.979,2.22 l -41.25,16.04 v -3.2 l 41.25,16.04 c 0.884,0.34 1.323,1.34 0.979,2.22 -0.344,0.89 -1.34,1.33 -2.225,0.98 z"
+   id="path5110" />
+    <path
+   d="M 1.71875,-0.00213782 2.71288,799.251 -0.72462,799.255 -1.71875,0.00213782 Z M 18.5871,758.607 1.00003,803.998 -16.6999,758.651 c -0.3452,-0.884 0.0919,-1.881 0.9761,-2.226 0.8843,-0.345 1.8809,0.092 2.2261,0.976 l 16.09294,41.23 -3.203764,0.004 15.990324,-41.27 c 0.343,-0.885 1.3385,-1.324 2.2236,-0.981 0.8852,0.343 1.3247,1.338 0.9817,2.223 z"
+   transform="matrix(1,0,0,-1,250.5,1098.5)"
+   id="path5112" />
+    <path
+   d="M 585.757,294.219 253.5,294.218 v -3.437 h 332.257 z m -40.628,-19.363 45.369,17.644 -45.369,17.644 c -0.884,0.344 -1.881,-0.095 -2.225,-0.979 -0.344,-0.885 0.095,-1.881 0.979,-2.225 l 41.25,-16.042 v 3.204 l -41.25,-16.042 c -0.884,-0.344 -1.323,-1.34 -0.979,-2.225 0.344,-0.884 1.341,-1.323 2.225,-0.979 z"
+   id="path5114" />
+    <text
+   font-family="Arial, Arial_MSFontService, sans-serif"
+   font-weight="400"
+   font-size="50px"
+   transform="translate(77.3436,971)"
+   id="text5116">Reset</text>
+  </g>
+</svg>

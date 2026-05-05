@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns2="http://www.inkscape.org/namespaces/inkscape" xml:space="preserve" overflow="hidden" version="1.1" id="svg1081" ns1:docname="cylinderShape.svg" ns2:version="1.2.2 (732a01da63, 2022-12-09)" width="1892.000" height="269.286" viewbox="0 0 1892.000 269.286">
+  <!--Original dimensions (w,h) 1892.000 999.000
+Desired dimensions 510.000 269.286-->
+  <ns0:defs id="defs1085" />
+  <ns1:namedview id="namedview1083" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" ns2:showpageshadow="2" ns2:pageopacity="0.0" ns2:pagecheckerboard="0" ns2:deskcolor="#d1d1d1" showgrid="false" ns2:zoom="0.3615222" ns2:cx="946" ns2:cy="500.66082" ns2:window-width="1080" ns2:window-height="1857" ns2:window-x="-8" ns2:window-y="32" ns2:window-maximized="1" ns2:current-layer="g1079" />
+  <ns0:g transform="scale(0.270) translate(1 -165)" id="g1079">
+    <ns0:path d="M1199.5 465C1199.5 313.398 1300.01 190.5 1424 190.5 1547.99 190.5 1648.5 313.398 1648.5 465 1648.5 616.602 1547.99 739.5 1424 739.5 1300.01 739.5 1199.5 616.602 1199.5 465Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" id="path1023" />
+    <ns0:path d="M1334.5 463.5C1334.5 388.389 1372.33 327.5 1419 327.5 1465.67 327.5 1503.5 388.389 1503.5 463.5 1503.5 538.611 1465.67 599.5 1419 599.5 1372.33 599.5 1334.5 538.611 1334.5 463.5Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" id="path1025" />
+    <ns0:path d="M133.5 859C133.5 707.398 234.236 584.5 358.5 584.5 482.764 584.5 583.5 707.398 583.5 859 583.5 1010.6 482.764 1133.5 358.5 1133.5 234.236 1133.5 133.5 1010.6 133.5 859Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" id="path1027" />
+    <ns0:path d="M269.5 857.5C269.5 782.389 307.332 721.5 354 721.5 400.668 721.5 438.5 782.389 438.5 857.5 438.5 932.611 400.668 993.5 354 993.5 307.332 993.5 269.5 932.611 269.5 857.5Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" id="path1029" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 309.375 927)" id="text1033">d</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 46.9792 284)" id="text1035">d = inner diameter</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 46.9792 344)" id="text1037">D = outer diameter</ns0:text>
+    <ns0:path d="M0 0 1054 390" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 308.5 591.5)" id="path1039" />
+    <ns0:path d="M0 0 1066 396" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 427.5 1121.5)" id="path1041" />
+    <ns0:path d="M 352.00255,841.99371 1634.7635,374.54869" stroke="#000000" stroke-width="2.30264" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="2.29167, 2.29167" fill="none" fill-rule="evenodd" id="path1043" />
+    <ns0:path d="M 350,720 1391,334" stroke="#000000" stroke-width="2.29167" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="2.29167, 2.29167" fill="none" fill-rule="evenodd" id="path1045" />
+    <ns0:path d="M0 0 1041 386" stroke="#000000" stroke-width="2.29167" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="2.29167 2.29167" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 377 989)" id="path1047" />
+    <ns0:path d="M 348.69519,843.37521 39.996325,960.00783" stroke="#000000" stroke-width="2.28094" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path1049" />
+    <ns0:path d="M0 0 189 65" stroke="#000000" stroke-width="2.29167" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 1824 309)" id="path1051" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 213.125 765)" id="text1055">D</ns0:text>
+    <ns0:path d="m 348.26653,841.7004 c 0,-3.59 2.91,-6.5 6.5,-6.5 3.59,0 6.5,2.91 6.5,6.5 0,3.59 -2.91,6.5 -6.5,6.5 -3.59,0 -6.5,-2.91 -6.5,-6.5 z" stroke="#000000" stroke-width="2.29167" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="2.29167, 2.29167" fill-rule="evenodd" id="path1057" />
+    <ns0:path d="m 1409,454.5 c 0,-3.59 3.13,-6.5 7,-6.5 3.87,0 7,2.91 7,6.5 0,3.59 -3.13,6.5 -7,6.5 -3.87,0 -7,-2.91 -7,-6.5 z" stroke="#000000" stroke-width="2.29167" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="2.29167, 2.29167" fill-rule="evenodd" id="path1059" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 663.437 1100)" id="text1063">End Position</ns0:text>
+    <ns0:path d="M652.096 1068.31 368.097 848.188 370.905 844.565 654.904 1064.69ZM390.31 885.503 364.502 842.501 412.582 856.769C413.795 857.129 414.487 858.405 414.127 859.618 413.767 860.831 412.491 861.523 411.278 861.163L368.847 848.572 371.464 845.195 394.24 883.145C394.891 884.23 394.539 885.638 393.454 886.289 392.369 886.94 390.961 886.589 390.31 885.503Z" id="path1065" />
+    <ns0:rect x="2.4999" y="167.5" width="1887" height="994" stroke="#000000" stroke-width="2.75" stroke-miterlimit="8" fill="none" id="rect1067" />
+    <ns0:path d="m 354.87432,969.49383 2.68862,-223.71131 -3.43721,-0.0418 -2.68865,223.71101 z m -15.41193,-4.82016 13.41506,27.95124 14.08284,-27.61389 z M 369.53773,750.56065 356.12255,722.60901 342.0397,750.223 Z" id="path1069" style="stroke-width:1.00516" />
+    <ns0:path d="M502.169 1038.38 224.106 676.716 226.831 674.621 504.894 1036.28ZM511.639 1025.32 517.5 1055.5 489.837 1042.08ZM217.361 687.682 211.5 657.5 239.162 670.92Z" id="path1071" />
+    <ns0:path d="M 384.69588,832.04786 1393.6987,463.85095 1392.521,460.63139 383.51877,828.82845 Z m -0.99576,-16.05697 -21.07214,22.28537 30.48928,3.46986 z M 1393.519,476.68732 l 21.0691,-22.28566 -30.4908,-3.46983 z" id="path1073" style="stroke-width:0.997572" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 874.884 702)" id="text1077">Length</ns0:text>
+  </ns0:g>
+</ns0:svg>

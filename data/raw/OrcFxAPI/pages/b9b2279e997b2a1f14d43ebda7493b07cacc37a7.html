@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxFatigueAnalysis</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxFatigueAnalysis</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ofxFatigueAnalysis</code> is the MATLAB interface to the OrcaFlex Fatigue Analysis functions. This class encapsulates the following functions from the C API:</p>
+        <ul>
+            <li value="1"><code><a href="C_CreateFatigue.htm">C_CreateFatigue</a></code>
+            </li>
+            <li value="2"><code><a href="C_CalculateFatigue.htm">C_CalculateFatigue</a></code>
+            </li>
+            <li value="3"><code><a href="C_GetFatigueOutput.htm">C_GetFatigueOutput</a></code>
+            </li>
+            <li value="4"><code><a href="C_LoadFatigue.htm">C_LoadFatigue</a></code>
+            </li>
+            <li value="5"><code><a href="C_SaveFatigue.htm">C_SaveFatigue</a></code>
+            </li>
+            <li value="6"><code><a href="C_DestroyFatigue.htm">C_DestroyFatigue</a></code>
+            </li>
+        </ul>
+        <p>To perform a fatigue analysis through the MATLAB interface an <code>ofxFatigueAnalysis</code> object must first created by calling the constructor. An existing OrcaFlex fatigue file can be loaded (either during construction or by calling the <code>ofxFatigueAnalysis.Load</code> method), and the fatigue data items set before calling <code>ofxFatigueAnalysis.Calculate</code> to perform the fatigue calculation.</p>
+        <p>The fatigue data items are set in the same way as data items are set for model objects, this is described under <a href="MATLABinterface,Objectdata.htm">MATLAB interface: Object data</a>. The data item names are obtained from the Fatigue Analysis data form by selecting the data item of interest and pressing F7 or opening the popup menu and selecting the 'data names' option. Some indexed data items themselves contain indexed data, for example S-N Curve and T-N Curve. In these situations, the parent curve must first be selected (either by name or by index) before its associated data can be set, for example to select an S-N curve named 'SNCurve2':</p>
+        <div class="codesection">
+            <p>fatigue.SelectedSNCurve = 'SNCurve2'</p>
+        </div>
+        <p>Calls to set S-N curve data items will be applied to <code>SNCurve2</code> until the selected curve is changed. More information can also be found in the C API documentation for <code><a href="C_CreateFatigue.htm">C_CreateFatigue</a></code>.</p>
+        <h2>Construction</h2>
+        <div class="codesection">
+            <p>fatigue = ofxFatigueAnalysis([filename][, threadCount])</p>
+        </div>
+        <p>The constructor creates a new OrcaFlex fatigue analysis object by calling the C API function <code><a href="C_CreateFatigue.htm">C_CreateFatigue</a></code>.</p>
+        <p>If the optional <code>filename</code> parameter is specified then the constructor will open this file after creating the fatigue analysis object.</p>
+        <p>The optional <code>threadCount</code> parameter specifies the number of processing threads used for calculations, if omitted then the default is the number of processing cores of the computer.</p>
+        <h2>Properties and functions</h2>
+        <h3>latestFileName</h3>
+        <p>The name of file that was most recently loaded or saved.</p>
+        <p>This property can also be assigned to. This is sometimes necessary when loading memory files in order to provide a root for relative paths.</p>
+        <h3>threadCount</h3>
+        <p>The <code>threadCount</code> property gets and sets the number of processing threads the used for calculation. See <code><a href="C_GetModelThreadCount.htm">C_GetModelThreadCount</a></code> and <code><a href="C_SetModelThreadCount.htm">C_SetModelThreadCount</a></code>.</p>
+        <h3>progressHandler</h3>
+        <p>A progress function can be assigned to this property to receive progress callbacks during the fatigue calculation. The progress handler function must match the following function signature:</p>
+        <div class="codesection">
+            <p>function cancel = FatigueProgress(fatigueObj, progress)</p>
+        </div>
+        <p>Where the <code>fatigueObj</code> parameter is a MATLAB <code>ofxFatigueAnalysis</code> object reference, the <code>progress</code> parameter is a string indicating the current state of progress. The return value <code>cancel</code> from the progress handler function should be <code>false</code> to continue processing or <code>true</code> to cancel the operation. The example below shows how to set the progress handler:</p>
+        <div class="codesection">
+            <p>% Define the progress handler function somewhere in your code:</p>
+            <p>function cancel = FatigueProgress(fatigueObj, progress)</p>
+            <div class="indent">
+                <p>disp(progress)</p>
+                <p>cancel = false</p>
+            </div>
+            <p>end</p>
+            <br />
+            <p>fatigue = ofxFatigueAnalysis('MyFatigueFile.ftg')</p>
+            <p>fatigue.progressHandler = @FatigueProgress</p>
+            <p>fatigue.Calculate('MyResults.xlsx')</p>
+        </div>
+        <h3>Calculate</h3>
+        <div class="codesection">
+            <p>Calculate([resultsFileName])</p>
+        </div>
+        <p>This function performs the fatigue calculation. If the optional <code>resultsFileName</code> parameter is specified then the results will be saved to this file. The file type saved can be either a text file (<code>.txt</code>), an Excel file (<code>.xlsx</code> or <code>.xls</code>) or a comma separated text file (<code>.csv</code>). The decision is taken based on the file extension you specify. This function calls the C API function <code><a href="C_CalculateFatigue.htm">C_CalculateFatigue</a></code>.</p>
+        <h3>Load</h3>
+        <div class="codesection">
+            <p>Load(filename)</p>
+        </div>
+        <p>This function loads an existing OrcaFlex fatigue file <code>filename</code>.</p>
+        <h3>LoadMem</h3>
+        <div class="codesection">
+            <p>LoadMem(buffer[, dataFileType])</p>
+        </div>
+        <p>Load a fatigue analysis from <code>buffer</code> which should be an array of bytes. The <code>dataFileType</code> parameter can be either <code>ofx.dftBinary</code> or <code>ofx.dftText</code> to specify the data format. If the <code>dataFileType</code> parameter is omitted then <code>ofx.dftBinary</code> is used.</p>
+        <h3>Save</h3>
+        <div class="codesection">
+            <p>Save(filename)</p>
+        </div>
+        <p>This function saves the fatigue analysis data to an OrcaFlex fatigue file <code>filename</code>. If the results of fatigue analysis are available, they will be saved within the fatigue file.</p>
+        <h3>SaveMem</h3>
+        <div class="codesection">
+            <p>result = SaveMem([dataFileType])</p>
+        </div>
+        <p>Saves the fatigue analysis returning it as an array of bytes. The <code>dataFileType</code> parameter can be either <code>ofx.dftBinary</code> or <code>ofx.dftText</code> to specify the data format. If the <code>dataFileType</code> parameter is omitted then <code>ofx.dftBinary</code> is used.</p>
+        <h3>outputPointDetails<br />theta<br />loadCaseDamage<br />overallDamage<br />bins<br />loadCaseCycleRate<br />combinedCycleRate</h3>
+        <p>These properties return the fatigue analysis output. For more details on the structure and dimensions of these arrays, refer to the C API function <code><a href="C_GetFatigueOutput.htm">C_GetFatigueOutput</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

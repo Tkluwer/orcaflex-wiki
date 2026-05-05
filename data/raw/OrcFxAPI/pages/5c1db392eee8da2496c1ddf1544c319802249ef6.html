@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TMoveObjectSpecification</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TMoveObjectSpecification</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TMoveObjectSpecification</code> data structure is used to specify how to move the objects in a call to <code><a href="C_MoveObjects.htm">C_MoveObjects</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> MoveSpecifiedBy;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Displacement;</p>
+                <p><b>double</b> PolarDisplacementDirection;</p>
+                <p><b>double</b> PolarDisplacementDistance;</p>
+                <p><a href="TMoveObjectPoint.htm">TMoveObjectPoint</a> NewPositionReferencePoint;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> NewPosition;</p>
+                <p><b>double</b> RotationAngle;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> RotationCentre;</p>
+                <p><b>double</b> RotationAxisAzimuth;</p>
+                <p><b>double</b> RotationAxisDeclination;</p>
+            </div>
+            <p>} TMoveObjectSpecification;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TMoveObjectSpecification)</code> before calling a function with a <code>TMoveObjectSpecification</code> parameter.</p>
+        <h3>MoveSpecifiedBy</h3>
+        <p>Specifies the type of move to perform. Can be <code>sbDisplacement</code>, <code>sbPolarDisplacement</code>, <code>sbNewPosition</code>, <code>sbHorizontalRotation</code> or <code>sbGeneralRotation</code>.</p>
+        <h3>Displacement</h3>
+        <p>Only used when <code>MoveSpecifiedBy</code> is <code>sbDisplacement</code>.</p>
+        <p>A vector, with respect to global axes, that specifies the displacement applied to each point.</p>
+        <h3>PolarDisplacementDirection, PolarDisplacementDistance</h3>
+        <p>Only used when <code>MoveSpecifiedBy</code> is <code>sbPolarDisplacement</code>.</p>
+        <p>The azimuth direction measured in degrees, relative to global axes, and the distance, of the polar displacement applied to each point.</p>
+        <h3>NewPositionReferencePoint, NewPosition</h3>
+        <p>Only used when <code>MoveSpecifiedBy</code> is <code>sbNewPosition</code>.</p>
+        <p>each point will be offset to arrange that the point specified by <code>NewPositionReferencePoint</code> is moved to <code>NewPosition</code>. The point specified by <code>NewPositionReferencePoint</code> must be in the list of points passed to <code><a href="C_MoveObjects.htm">C_MoveObjects</a></code>.</p>
+        <h3>RotationAngle, RotationCentre, RotationAxisAzimuth, RotationAxisDeclination</h3>
+        <p>Only used when <code>MoveSpecifiedBy</code> is <code>sbHorizontalRotation</code> or <code>sbGeneralRotation</code>.</p>
+        <ul>
+            <li value="1">When <code>MoveSpecifiedBy</code> is <code>sbHorizontalRotation</code>, each point will be rotated in the horizontal plane about <code>RotationCentre</code>, by an angle of <code>RotationAngle</code>, measured in degrees. Note that <code>RotationCentre.Z</code>, <code>RotationAxisAzimuth</code> and <code>RotationAxisDeclination</code> are not used when <code>MoveSpecifiedBy</code> is <code>sbHorizontalRotation</code>.</li>
+            <li value="2">When <code>MoveSpecifiedBy</code> is <code>sbGeneralRotation</code>, each point will be rotated through an angle of <code>RotationAngle</code>, measured in degrees, around a specified axis. The axis has direction defined by <code>RotationAxisAzimuth</code> and <code>RotationAxisDeclination</code> angles, measured in degrees, and passes through <code>RotationCentre</code>.</li>
+        </ul>
+        <h2>See also</h2>
+        <p><code><a href="TMoveObjectPoint.htm">TMoveObjectPoint</a></code>, <code><a href="C_MoveObjects.htm">C_MoveObjects</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

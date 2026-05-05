@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetRangeGraph2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetRangeGraph2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><code>C_GetRangeGraph2</code> has been superseded by <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>. We recommend that any new code you write uses <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</td>
+            </tr>
+        </table>
+        <p>Call <code>C_GetRangeGraph2</code> to extract range graph results.</p>
+        <p>In many circumstances you will not wish to use all the parameters of this procedure. For instance you may be interested only in knowing the maximum value of a variable over the length of a line. In this case you can pass <code>NULL</code> for the parameters you wish to ignore. For example the function might be called as such:</p>
+        <div class="codesection">
+            <p>C_GetRangeGraph2(ObjectHandle, VarID, &amp;Period, NULL, NULL, MaxValues, NULL, NULL, NULL, NULL, &amp;Status);</p>
+        </div>
+        <p>Note that for some variables not all the parameters are meaningful. For instance a clearance range graph only has one curve, the minimum. In this case, if you use the other parameters, then the blocks of memory will be filled with zeros.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetRangeGraph2(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>int</b> VarID,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TPeriod.htm">TPeriod</a> *lpPeriod,</p>
+                <p><b>double</b> *lpXValues,</p>
+                <p><b>double</b> *lpMinValues,</p>
+                <p><b>double</b> *lpMaxValues,</p>
+                <p><b>double</b> *lpMeanValues,</p>
+                <p><b>double</b> *lpStdDevValues,</p>
+                <p><b>double</b> *lpUpperValues,</p>
+                <p><b>double</b> *lpLowerValues,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#ObjectHandle">ObjectHandle</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>VarID (IN)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#VarID">VarID</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>lpPeriod (IN)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#lpPeriod">lpPeriod</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>lpXValues (OUT)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#lpXValues">lpXValues</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>lpMinValues (OUT)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#lpMinValues">lpMinValues</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>lpMaxValues (OUT)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#lpMaxValues">lpMaxValues</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>lpMeanValues (OUT)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#lpMeanValues">lpMeanValues</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>lpStdDevValues (OUT)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#lpStdDevValues">lpStdDevValues</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>lpUpperValues (OUT)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#lpUpperValues">lpUpperValues</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>lpLowerValues (OUT)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#lpLowerValues">lpLowerValues</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>See the <code><a href="C_GetRangeGraph4.htm#lpStatus">lpStatus</a></code> parameter of <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>, <code><a href="C_GetRangeGraphNumOfPoints3.htm">C_GetRangeGraphNumOfPoints3</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetWarningText</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetWarningText</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetWarningText</code> to get the text of all the warnings issued for the given model. You should first call <code><a href="C_GetNumOfWarnings.htm">C_GetNumOfWarnings</a></code> to find out how many warnings have been issued in total. Each individual warning can then be obtained by calling <code>C_GetWarningText</code> with an <code>Index</code> value in the range 0 to <code><a href="C_GetNumOfWarnings.htm">C_GetNumOfWarnings</a>-1</code> inclusive.</p>
+        <div class="codesection">
+            <p><b>int</b> C_GetWarningText(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>int</b> Index,</p>
+                <p><b>int</b> *lpStage,</p>
+                <p>LPCTSTR lpWarningText,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>Index (IN)</h3>
+        <p>The index of the warning message, ranging from 0 to <code><a href="C_GetNumOfWarnings.htm">C_GetNumOfWarnings</a>-1</code> inclusive.</p>
+        <h3>lpStage (OUT)</h3>
+        <p>Unused. Callers should pass <code>NULL</code>.</p>
+        <h3>lpWarningText (OUT)</h3>
+        <p>Points to a block of memory to receive the warning string. The block of memory must be large enough for the warning string. To find out how much memory to allocate call <code>C_GetWarningText</code> passing <code>NULL</code> as the <code>lpWarningText</code> parameter and use the return value to determine how much memory to allocate.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h3>Return Value</h3>
+        <p>The length of the warning string (including the null-terminating character).</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetWarningTextW</code> and the ANSI function name is <code>C_GetWarningTextA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetNumOfWarnings.htm">C_GetNumOfWarnings</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel data: Prescribed motion</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel data: Prescribed motion</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The prescribed motion data only apply if the vessel's <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> is <b>prescribed</b>. It enables you to <i>drive</i> the vessel around the sea surface along a predetermined path, by specifying how the vessel's <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary position and heading</a> change during the simulation.</p>
+        <p>The vessel is driven by defining, for each stage of the simulation, the velocity (speed and direction) of the primary position and the rate of change of the heading.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Prescribed motion can cause discontinuities of velocity at stage boundaries, and these may cause transients in the system. OrcaFlex issues a warning at the start of the simulation if the data will result in a discontinuous vessel velocity.</td>
+            </tr>
+        </table>
+        <h3>Speed of motion</h3>
+        <p>For each <a href="Generaldata,Analysis.htm#AnalysisStages">simulation stage</a>. the speed of the motion can be given either directly as a <b>constant speed</b> or indirectly as <b>speed change</b>.</p>
+        <p>A constant speed applies throughout the stage.</p>
+        <p>Speed change is the amount by which speed is incremented (or decremented) during the stage. For example, a speed change of 1m/s over a stage of length 10 seconds causes a uniform acceleration of 0.1m/s<sup>2</sup> to be applied throughout the stage, so that if the vessel starts at rest then at the end of the stage the vessel is travelling at 1m/s.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Negative speeds may be given.</td>
+            </tr>
+        </table>
+        <h3>Direction of motion</h3>
+        <p>For each stage the direction of the motion can be given, either relative to the <b>global X</b> direction or relative to <b>vessel heading</b>.</p>
+        <p>The direction value is interpreted as an <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth</a>. So a value of 90° relative to global $X$ direction, for instance, would result in the motion being in the global $Y$ direction. And if the vessel's <a href="Vesseldata.htm#VesselPositionAndOrientation">heading</a> was 130° and the direction of motion was 50° relative to the vessel heading, then the motion would be an azimuth of 130° + 50° = 180° relative to global, that is in the global $-X$ direction.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The direction of motion is not restricted to be in the same direction as the vessel heading.</td>
+            </tr>
+        </table>
+        <h3>Rate of turn</h3>
+        <p>In addition to varying the velocity of the primary position, you can define a <b>rate of turn</b> for each stage. This is the angle change per second to be applied to the vessel's heading throughout the stage.</p>
+        <p>If the direction of motion is specified relative to the vessel heading and the rate of turn is non-zero, then the vessel velocity direction will vary during the stage. In addition, if the direction is 0° relative to vessel heading, then the vessel velocity, whilst varying, will be always in the vessel heading direction.</p>
+        <p>If the direction is specified relative to the global $X$ direction, then the vessel velocity direction is not affected by the rate of turn.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

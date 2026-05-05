@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TBitmapCanvasSaveFormat</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TBitmapCanvasSaveFormat</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TBitmapCanvasSaveFormat</code> data structure is used to control how a bitmap canvas is saved.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> FileFormat;</p>
+                <p><b>int</b> JpegCompressionQuality;</p>
+            </div>
+            <p>} TBitmapCanvasSaveFormat;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TBitmapCanvasSaveFormat)</code> before calling a function with a <code>TBitmapCanvasSaveFormat</code> parameter.</p>
+        <h3>FileFormat</h3>
+        <p>Determines which bitmap file format is output by calls to <code><a href="C_SaveBitmapCanvas.htm">C_SaveBitmapCanvas</a></code> and <code><a href="C_SaveBitmapCanvasMem.htm">C_SaveBitmapCanvasMem</a></code>. Can be one of the following: <code>bffWindowsBitmap</code>, <code>bffPNG</code>, <code>bffGIF</code>, <code>bffJPEG</code>, <code>bffPDF</code> or <code>bffRGB</code>.</p>
+        <p>When <code>bffRGB</code> is specified, the pixel data is returned as a packed array of RGB values, with 8 bit colour channels. Thus the pixel data has size equal to <code>Height * Width * 3</code>.</p>
+        <h3>JpegCompressionQuality</h3>
+        <p>A value between 1 and 100 that determines the quality of JPEG files. Lower values have poorer visual quality, but greater compression (i.e. smaller file size). Higher values have better visual quality, but less compression (i.e. larger file size). If a negative value is specified then a default value of 95 is used.</p>
+        <h2>Remarks</h2>
+        <p>The values of <code>FileFormat</code> and <code>JpegCompressionQuality</code> specified in this structure are always used instead of any values specified in the <code><a href="TViewParameters.htm">TViewParameters</a></code> structure passed to <code><a href="C_DrawModel3DViewToBitmapCanvas.htm">C_DrawModel3DViewToBitmapCanvas</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_SaveBitmapCanvas.htm">C_SaveBitmapCanvas</a></code>, <code><a href="C_SaveBitmapCanvasMem.htm">C_SaveBitmapCanvasMem</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

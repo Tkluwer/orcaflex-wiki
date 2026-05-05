@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_DisableInMemoryLogging</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_DisableInMemoryLogging</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_DisableInMemoryLogging</code> to force all log files to be stored on disk.</p>
+        <div class="codesection">
+            <p><b>void</b> C_DisableInMemoryLogging(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>OrcaFlex use log files to store the logged values from a simulation. Log files are either held in memory or stored in temporary disk files. An OrcaFlex simulation file essentially comprises the data file and the log file: when OrcaFlex saves a simulation, the log file is copied to the simulation file.</p>
+        <p>Storing the log file in memory results in faster read and write access. However, system memory is a limited resource and it is quite possible to have log files which are larger than the total available system memory. Multithreading compounds this problem since, if multiple simulations are running simultaneously, then they each require a separate log file. OrcaFlex will only use an in-memory log if there is sufficient memory available.</p>
+        <p>There are two main scenarios to consider:</p>
+        <ul>
+            <li value="1">When running a simulation, OrcaFlex <i>writes to</i> the log file. The performance benefits of in-memory logging are less significant when running simulations, because the time spent performing the calculations tends to dominate the time spent logging.</li>
+            <li value="2">When post-processing results, OrcaFlex <i>reads from</i> the log file. Here the time spent reading the log is rather more significant, and the performance benefit of in-memory logging is very valuable.</li>
+        </ul>
+        <p>This analysis suggests the following strategy: use file-based logs when running simulations, and in-memory log files when extracting results. This avoids consuming a lot of system memory resources for minimal performance gain. OrcaFlex implements this strategy as follows:</p>
+        <ul>
+            <li value="1">Models run from the OrcaFlex batch form always use file-based logs.</li>
+            <li value="2">Models run from Distributed OrcaFlex always use file-based logs.</li>
+            <li value="3">Models accessed interactively use in-memory logs (provided that sufficient memory is available).</li>
+        </ul>
+        <p>The <code><a href="C_DefaultInMemoryLogging.htm">C_DefaultInMemoryLogging</a></code>, <code>C_DisableInMemoryLogging</code> and <code><a href="C_ForceInMemoryLogging.htm">C_ForceInMemoryLogging</a></code> functions enable you to implement a similar policy for your application.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Existing log files are not converted between disk files and and in-memory files. Therefore the typical use is to call this function immediately after calling <code><a href="C_CreateModel.htm">C_CreateModel</a></code>.</td>
+            </tr>
+        </table>
+        <h2>See also</h2>
+        <p><code><a href="C_DefaultInMemoryLogging.htm">C_DefaultInMemoryLogging</a></code>, <code><a href="C_ForceInMemoryLogging.htm">C_ForceInMemoryLogging</a></code>, <code><a href="C_UseVirtualLogging.htm">C_UseVirtualLogging</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

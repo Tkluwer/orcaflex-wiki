@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Environment theory|Waves">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Waves: Seabed effects</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Waves: Seabed effects</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The depth used for all the wave theory calculations is the <a href="Environment,Seabeddata.htm#NominalDepth">nominal depth</a>. For nonlinear waves in particular, in shallow water, the form of the wave is heavily dependent on the water depth. For non-horizontal seabeds this depth varies, so you should in this case take care that you choose a nominal depth that is appropriate for the part of your model which is most sensitive to wave motion.</p>
+        <p>OrcaFlex adopts the policy of <i>truncating</i> the wave motion at all points below the wave reference depth. In other words, for all points $(x,y,z)$ for which $z{\lt}{-}d$, we take the wave kinematics to be those at position $(x,y,-d)$.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Automation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Automation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The fatigue analysis capabilities can be automated in a number of different ways.</p>
+        <h3>YAML text files</h3>
+        <p>The YAML format fatigue files can be used for automation in exactly the same manner as <a href="Textdatafiles.htm#Automation">OrcaFlex data files</a>. In particular the <a href="Textdatafiles,Automatinggeneration.htm">OrcaFlex spreadsheet</a> provides a simple, yet effective, facility for automating the production of text fatigue files.</p>
+        <p>A typical text fatigue file would load a base file, and then make a small number of modifications. For example:</p>
+        <div class="codesection"><span class="YAML-comment"># Type: Fatigue</span>
+            <br /><span class="YAML-identifier">BaseFile</span>: base.ftg<br /><span class="YAML-identifier">RadialPosition[1]</span>: Inner</div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The comment line in the above example is needed if you are going to <a href="Automation,Batchprocessing.htm">batch process</a> YAML text files. Without the comment line, the batch processing code assumes that the YAML file specifies an OrcaFlex model rather than a fatigue analysis.</td>
+            </tr>
+        </table>
+        <h3>Batch script</h3>
+        <p>The <a href="Batchscript,Introduction.htm">batch script</a> facility includes a number of <a href="Batchscript,Scriptcommands.htm">commands</a> for fatigue analysis automation. The available commands are: <b>Select</b>, <b>Load</b>, <b>Save</b>, <b>Run</b> and <b>NewFatigue</b>. Assignment using the <code>Name&#160;=&#160;Value</code> syntax is also supported.</p>
+        <p>The following contrived example illustrates all these commands.</p>
+        <div class="codesection">NewFatigue<br />&#160;&#160;DamageCalculation = "Homogeneous pipe stress"<br />&#160;&#160;AnalysisType = Rainflow<br />&#160;&#160;ArclengthIntervalsCount = 1<br />&#160;&#160;FromArclength[1] = 0.0<br />&#160;&#160;ToArclength[1] = 30.0<br />&#160;&#160;SCF[0] = 1.5<br />&#160;&#160;SNcurveCount = 2<br />&#160;&#160;SNcurveName[2] = ProjectSteel<br />&#160;&#160;Select SNcurve ProjectSteel<br />&#160;&#160;&#160;&#160;SNDataEnduranceLimit = 0.0<br />Save fatigue.ftg<br /><br />Load base.ftg<br />&#160;&#160;RadialPosition[1] = Outer<br />Run outer.ftg<br /><br />Load base.ftg<br />&#160;&#160;RadialPosition[1] = Inner<br />Run inner.ftg</div>
+        <p>The OrcaFlex spreadsheet facility for <a href="Batchscript,Automatingscriptgeneration.htm">automating script file generation</a> can be used to generate batch script files for fatigue.</p>
+        <h3>OrcaFlex programming interface</h3>
+        <p>The C/C++, Delphi, Python and MATLAB <a href="Automation,Introduction.htm#OrcFxAPI">programming interfaces</a> to OrcaFlex all support automation of fatigue analysis. As with all other functionality, the Python and MATLAB interfaces are the easiest to use.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

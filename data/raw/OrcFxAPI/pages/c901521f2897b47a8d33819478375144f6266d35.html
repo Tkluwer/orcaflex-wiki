@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_UseVirtualLogging</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_UseVirtualLogging</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_UseVirtualLogging</code> to use speed-up post-processing of simulation files, in certain scenarios.</p>
+        <div class="codesection">
+            <p><b>void</b> C_UseVirtualLogging(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>OrcaFlex use log files to store the logged values from a simulation. Log files are either held in memory or stored in temporary disk files. An OrcaFlex simulation file essentially comprises the data file and the log file: when OrcaFlex saves a simulation, the log file is copied to the simulation file.</p>
+        <p>When post-processing results it is often more efficient to avoid the creation of a log file and simply read the log directly from the simulation file – this is known as virtual logging.</p>
+        <p>Virtual logging is particularly beneficial when post-processing multiple simulation files in parallel. This is because virtual logging  avoids overloading the file I/O system of the machine with multiple simulataneous reads of large simulation files. Instead small blocks of data are read on demand which often proves to be more efficient.</p>
+        <p>In addition, if you are only extracting results for a relatively short period of time (where relative means in comparison with the entire simulation duration) then virtual logging is usually more efficient. In such a scenario it is wasteful to read the entire simulation file when you only wish to extract results for a small portion of it and virtual logging takes advantage of this. OrcaFlex uses virtual logging when performing fatigue analyses.</p>
+        <p>You must call <code>C_UseVirtualLogging</code> before loading a simulation file. Once you have enabled virtual logging for a model, you will not be able to run, save or extend simulation files since these actions are not compatible with virtual logging.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_DisableInMemoryLogging.htm">C_DisableInMemoryLogging</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

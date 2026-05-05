@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Introduction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Running OrcaFlex</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Running OrcaFlex</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A shortcut to run OrcaFlex is set up on the Start menu when you install OrcaFlex (see Start\Programs\Orcina\ or the All Apps screen, Orcina group, depending on your version of Windows).</p>
+        <p>This shortcut passes no parameters to OrcaFlex so it gives the default start-up behaviour; see below. If this is not suitable you can configure the start-up behaviour using command-line parameters, for example by setting up your own shortcuts with particular parameter settings.</p>
+        <h2><a name="DynamicsNotAvailable"></a>Default start-up</h2>
+        <p>OrcaFlex has two basic modules: full OrcaFlex and statics-only OrcaFlex. A full OrcaFlex licence is needed for <a href="Dynamicanalysis.htm">dynamic analysis</a>.</p>
+        <p>When you start OrcaFlex, the first thing it does is look for a licence (either a full licence or a statics-only licence); if it fails to find one it will not run. By default, when searching for a licence, OrcaFlex searches for licences provided by both FlexNet and dongles, both locally and on a networked server. This default behaviour, and the order of the searches, can be changed by the <a href="#LicenceSystemSwitches">switches</a> described below.</p>
+        <p>If OrcaFlex finds licences for both statics-only and full OrcaFlex, a licence for full OrcaFlex will be claimed, unless you use the <b>/DisableDynamics</b> switch described below.</p>
+        <h2><a name="CommandLineParameters"></a>Command line parameters</h2>
+        <p>OrcaFlex can accept various parameters on the command line to modify the way it starts up. The syntax is:</p>
+        <p class="Code">OrcaFlex.exe Filename Option1 Option2 … etc.</p>
+        <p>Filename is optional. If present it should be the name of an OrcaFlex <a href="Datafiles.htm">data file</a> (<code>.dat</code> or <code>.yml</code>) or <a href="Simulationfiles.htm">simulation file</a> (<code>.sim</code>). After starting up OrcaFlex will automatically open that file.</p>
+        <p>Option1, Option2 etc. are optional parameters that allow you configure the start-up behaviour. They can be any of the following switches. For the first character of an option switch, the hyphen character '-' can be used as an alternative to the '/' character.</p>
+        <h3><a name="LicenceSystemSwitches"></a>Licence system switches</h3>
+        <p>By default, OrcaFlex will first search for whichever type, FlexNet or dongle, it most recently used. The following switches allow you to modify this default behaviour.</p>
+        <ul>
+            <li value="1"><b>/FlexNetOnly</b> Only search for FlexNet licences. No search will be made for dongle licences.</li>
+            <li value="2"><b>/DongleOnly</b> Only search for dongle licences. No search will be made for FlexNet licences.</li>
+            <li value="3"><b>/FlexNetFirst</b> Search for FlexNet licences before dongle licences. This switch is ignored if <b>/FlexNetOnly</b> or <b>/DongleOnly</b> has been specified.</li>
+            <li value="4"><b>/DongleFirst</b> Search for dongle licences before FlexNet licences. This switch is ignored if <b>/FlexNetOnly</b> or <b>/DongleOnly</b> has been specified.</li>
+        </ul>
+        <h3>Dongle search switches</h3>
+        <p>By default, when searching for a licence on a dongle, OrcaFlex searches first for a licence on a local dongle and then for a licence on a network dongle. The following switches allow you to modify this default behaviour.</p>
+        <ul>
+            <li value="1"><b>/LocalDongle</b> Only search for licences on a local dongle. No search will be made for network dongles.</li>
+            <li value="2"><b>/NetworkDongle</b> Only search for licences on a network dongle. Any local dongle will be ignored. This can be useful if you have a local dongle but want to use a network dongle that has licences for more modules.</li>
+        </ul>
+        <p>Note that FlexNet licence searches follow the same default pattern, local first then server; in this case the default cannot be changed.</p>
+        <h3>Module choice switches</h3>
+        <p>These switches are only relevant where both statics-only and full OrcaFlex licences are available:</p>
+        <ul>
+            <li value="1"><b>/DisableDynamics</b> Choose the statics-only licence. If no statics-only licences are available, OrcaFlex will fail to start.</li>
+            <li value="2"><b>/RequireDynamics</b> Choose the full OrcaFlex licence. If no full OrcaFlex licences are available, OrcaFlex will fail to start.</li>
+        </ul>
+        <h3><a name="RunningOrcaFlexBatchCalculationSwitches"></a>Batch calculation switches</h3>
+        <p>These switches allow you to instruct OrcaFlex to start a <a href="Automation,Batchprocessing.htm">batch calculation</a> as soon as the program has loaded. The following switches are available:</p>
+        <ul>
+            <li value="1"><b>/Batch</b> Start a batch calculation as soon as the program has loaded. The batch calculation will contain all the files specified on the command line (you can have more than one) in the order in which they are specified. You can use <a href="Relativepaths.htm">relative paths</a> which will be relative to the working directory.</li>
+            <li value="2"><b>/CloseAfterBatch</b> Instructs OrcaFlex to close once the batch is complete.</li>
+            <li value="3"><b>/FileList</b> instructs OrcaFlex that any text files (with extensions <code>.txt</code> or <code>.lst</code>) specified on the command line contain a list of files to include in the batch calculation. The command line can contain more than one file list. Text files within the file list will be treated as batch script files.</li>
+        </ul>
+        <p>Note that the batch calculation switches are provided for backwards compatibility. We recommend that automation of analysis be carried out using <a href="DistributedOrcaFlex.htm">Distributed OrcaFlex</a> or one of the <a href="Automation,Introduction.htm">programming interfaces</a>.</p>
+        <h3><a name="ProcessPriorityCommandLineSwitches"></a>Process priority switches</h3>
+        <p>These switches determine the processing priority of OrcaFlex. The available switches are <b>/RealtimePriority</b>, <b>/HighPriority</b>, <b>/AboveNormalPriority</b>, <b>/NormalPriority</b>, <b>/BelowNormalPriority</b>, <b>/LowPriority</b>.</p>
+        <h3>SuppressProcessorGroupingMapSupport switch (only applicable to 64 bit processes on machines with <a href="https://learn.microsoft.com/en-us/windows/win32/procthread/processor-groups" target="_blank">processor groups</a>)</h3>
+        <p>By default, when performing calculations with multiple threads, OrcaFlex attempts to assign threads evenly between all processor groups. This behaviour can be suppressed by this command line switch. If group mapping support is suppressed then all threads will run on the same processor group, and will respect the affinity mask of the OrcaFlex process.</p>
+        <h3><a name="ThreadCountSwitch"></a>ThreadCount switch</h3>
+        <p>The <b>/ThreadCount</b> switch allows you to set the number of <a href="Parallelprocessing.htm">execution threads</a> used by OrcaFlex for parallel processing. For example /ThreadCount=1 forces OrcaFlex to use a single execution thread which has the effect of disabling parallel processing.</p>
+        <p>The thread count can also be modified by using the <a href="Toolsmenu.htm#ThreadCount">Tools | Set thread count</a> menu item.</p>
+        <h3><a name="ThickLinesSwitch"></a>ThickLines switch</h3>
+        <p>The <b>/ThickLines</b> switch allows you to specify a minimum thickness for lines drawn on OrcaFlex 3D view windows. For example using the switch /ThickLines=5 forces OrcaFlex to draw all lines at a thickness of at least 5. If no value is specified (i.e. the switch is /ThickLines) then the minimum thickness is taken to be 2.</p>
+        <p>This switch has been added to make OrcaFlex 3D views clearer when projected onto a large screen.</p>
+        <h2><a name="Executable64bit"></a>32 and 64 bit OrcaFlex</h2>
+        <p>Installation is only supported on 64 bit systems. The installation package copies both 32 and 64 bit versions of the executables. The shortcuts and file associations are configured to execute the 64 bit version. If you wish to create a shortcut to the 32 bit version, you will need to set it up yourself – the installation program does not do so. The 32 bit executable is named <code>OrcaFlex.exe</code> and the 64 bit executable is named <code>OrcaFlex64.exe</code>.</p>
+        <p>The 64 bit version runs quicker and can access more memory than the 32 bit version. This is especially significant for machines with a very large number of processors.</p>
+        <p>OrcaFlex <a href="Automation,Introduction.htm">automation</a> capabilities are implemented in the OrcaFlex DLL, OrcFxAPI, which is available in both 32 and 64 bit versions. The different versions of the DLL are both named <code>OrcFxAPI.dll</code>. The installation program installs binary files (<code>.dll</code>, <code>.lib</code>) to <code>&lt;InstallationDir&gt;\OrcFxAPI\Win32</code> and <code>&lt;InstallationDir&gt;\OrcFxAPI\Win64</code> respectively. Please refer to the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?C++.htm" target="_blank">OrcFxAPI documentation</a> for details of how to link to <code>OrcFxAPI.dll</code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

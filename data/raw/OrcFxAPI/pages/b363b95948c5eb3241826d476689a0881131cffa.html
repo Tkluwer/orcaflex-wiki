@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_LoadDataMem</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_LoadDataMem</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_LoadDataMem</code> to load OrcaFlex data, held in memory, into a model.</p>
+        <div class="codesection">
+            <p><b>void</b> C_LoadDataMem(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>int</b> DataFileType,</p>
+                <p><b>const unsigned char</b> *lpBuffer,</p>
+                <p>int64_t BufferLen,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>DataFileType (IN)</h3>
+        <p>Either <code>dftBinary</code> or <code>dftText</code>, to indicate whether the buffer contains data in binary or text format.</p>
+        <h3>lpBuffer (IN)</h3>
+        <p>Pointer to the buffer.</p>
+        <h3>BufferLen (IN)</h3>
+        <p>The length of the buffer.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_LoadData.htm">C_LoadData</a></code>, <code><a href="C_LoadSimulationMem.htm">C_LoadSimulationMem</a></code>, <code><a href="C_SaveDataMem.htm">C_SaveDataMem</a></code>, <code><a href="C_SaveSimulationMem.htm">C_SaveSimulationMem</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

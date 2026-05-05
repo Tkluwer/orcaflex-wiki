@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Spar buoy and towed fish drag &amp; slam</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Spar buoy and towed fish drag &amp; slam</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="StackedBuoyMunkMoment"></a>Munk moment coefficient</h3>
+        <p>Slender bodies in near-axial flow experience a destabilising moment called the <a href="6Dbuoytheory,Sparbuoyandtowedfishdrag.htm#SparBuoyTheoryMunkMoment">Munk moment</a>. This effect can be modelled by specifying a non-zero Munk moment coefficient.</p>
+        <h3><a name="StackedBuoyNormalDragAreaCalculatedFromGeometry"></a>Normal drag area calculated from geometry</h3>
+        <p>If this option is checked then the normal drag area for each cylinder is calculated directly from the cylinder geometry as the product of outer diameter and cylinder length.</p>
+        <p>If this option is not checked then the normal drag area for each cylinder must be defined explicitly.</p>
+        <h3><a name="StackedBuoyDrag"></a>Drag forces and moments</h3>
+        <p>Drag loads are the hydrodynamic and aerodynamic loads that are proportional to the square of fluid velocity relative to the cylinder. For details of the drag load formulae see <a href="6Dbuoytheory,Sparbuoyandtowedfishdrag.htm#SparBuoyTheoryDragForces">the drag theory topic</a>. For specific information on modelling a SPAR or CALM buoy see <a href="6Dbuoys,Modellingasurface-piercingbuoy.htm">modelling a surface-piercing buoy</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Aerodynamic drag is only included if the <a href="Environment,Winddata.htm#WindLoadsIncluded">include wind loads on 6D buoys</a> option is enabled in the environment data.</td>
+            </tr>
+        </table>
+        <p>The drag forces are calculated on each cylinder by the <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#CrossFlow">cross-flow principle</a>. That is, the relative velocity of the fluid past the cylinder is split into its normal and axial components and these components, together with the drag areas and coefficients, determine the normal and axial components of the drag force.</p>
+        <p>The drag forces are specified by giving separate <b>drag area</b> and <b>drag coefficient</b> values for flow in the normal direction (local $x$ and $y$-directions) and the axial direction (local $z$-direction). The drag area is a reference area that multiplies the drag coefficient in the <a href="6Dbuoytheory,Sparbuoyandtowedfishdrag.htm#SparBuoyTheoryDragForces">drag force formula</a>. You can use any positive drag area that suits your needs, so long as the drag coefficient is consistent with that reference area.</p>
+        <p>The drag moments are specified and calculated in a similar way to the drag forces, except that the reference drag area is replaced by a reference <b>area moment</b>. This and the drag coefficient are multiplied together in the <a href="6Dbuoytheory,Sparbuoyandtowedfishdrag.htm#SparBuoyTheoryDragMoments">drag moment formula</a>, so again you can use any positive area moment that suits your need, providing that the drag coefficient is consistent.</p>
+        <h3>Setting the data</h3>
+        <p>There are two different methods to choose from when specifying the drag data. The first is to set the OrcaFlex data to get the best possible match with real-world results for the buoy (e.g. from model tests or full scale measurements). This is the most accurate method, and we recommend it for <a href="6Dbuoys,Modellingasurface-piercingbuoy.htm">CALM and discus buoys in particular</a>. Because the drag area and drag coefficient are simply multiplied together, you can calibrate the model to the real results by fixing one of these values and adjusting the other. For example, you might set the axial drag coefficient to 1 and adjust the axial drag area until the heave response decay rate in your OrcaFlex model best matches your model test results.</p>
+        <p>The second method is to set the data using values derived from theory and/or given in the literature. For the drag forces, set the drag areas to the projected cylinder area exposed to drag in each direction, and base the drag force coefficients on literature values from <a href="Referencesandlinks.htm#Barltrop1991">Barltrop &amp; Adams, 1991</a>, <a href="Referencesandlinks.htm#Hoerner">Hoerner,1965</a> and <a href="Referencesandlinks.htm#DNV-RP-C205">DNV-RP-C205</a>. Note that the drag area specified should be the total projected area exposed to drag when the buoy is fully submerged, since OrcaFlex calculates and allows for the proportion wet. For a simple cylinder of diameter $d$ and length $l$, the total projected drag area is $dl$ for the normal direction and $\pi d^2/4$ for the axial direction; if, however, the buoy has attachments that will experience drag then their areas must also be included.</p>
+        <p>For the moments, set the drag area moments to the <a href="6Dbuoytheory,Sparbuoyandtowedfishdrag.htm#DragAreaMoments">third absolute moments of projected area</a> exposed to drag in the direction concerned, and the drag moment coefficients based on values given in the literature.</p>
+        <h3><a name="StackedBuoyCylinderSlamForceCoefficients"></a>Slam/water exit force</h3>
+        <p>The <a href="6Dbuoytheory,Slamforce.htm">slam force</a> as the buoy enters or exits the water can be modelled by defining non-zero <b>slam data</b>. Separate values are given for water entry and water exit, and each can be set either to a constant slam coefficient value or to be <a href="6Dbuoytheory,Slamforce.htm#VariableSlamData">variable with submerged depth</a>.</p>
+        <p>The constant coefficient case requires an associated waterplane <b>slam area</b>. For spar buoys and towed fish, this is calculated by OrcaFlex as the instantaneous water plane area. Lumped buoys, however, do not have a defined geometry so this cannot be calculated: you must specify this value yourself in this case.</p>
+        <p>If a slam coefficient is zero then no slam force is applied for motion in the corresponding direction. If both water entry and exit slam coefficients are zero then the <a href="6Dbuoys,Results.htm#6DBuoySlamForceResults">slam force results</a> will not be available.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Calculated DOFs</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Calculated DOFs</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="ConstraintModelType"></a>Model type</h3>
+        <p>Calculated DOF constraints can be either <b>Cartesian</b> or <b>curvilinear</b>. The Cartesian type will be sufficient in the vast majority of modelling applications, but many advanced capabilities become available when using <a href="Constraints,Curvilinearcoordinates.htm">curvilinear constraints</a>, such as the ability to model the motion of the out-frame along arbitrary curves and surfaces, mixed calculated and imposed motion, and dynamic release of the out-frame based upon user-specified criteria.</p>
+        <h3><a name="ConstraintDOFs"></a>Degrees of freedom</h3>
+        <p>Determines which degrees of freedom (DOFs) are calculated. In each case, if <b>free</b> is checked then the DOF is calculated, otherwise it is fixed. The translational DOFs are <b>x</b>, <b>y</b>, <b>z</b>, and the rotational DOFs are <b>Rx</b>, <b>Ry</b>, <b>Rz</b>. These degrees of freedom are relative to the <a href="Constraints.htm">in-frame</a> axes.</p>
+        <p>An <b>initial value</b> is required for each free DOF for the initial iteration of the static analysis. Often this can be left at the default of zero, but in some cases static convergence can only be achieved if this value is specified appropriately. The <a href="Modelmenu.htm#StaticsDataUseCalculatedPositions">use calculated positions</a> function can be used to capture this value following a successful statics analysis. If the constraint has a <a href="Constraints,Solutionmethod.htm#DoubleSidedConnections">double-sided connection</a>, then the initial DOF values are not available because they are superseded by the out-frame's initial <a href="Constraints,Commondata.htm#OutFrameInitialPosition">position</a> and <a href="Constraints,Commondata.htm#OutFrameInitialAttitude">orientation</a> data.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The degrees of freedom page is only relevant to Cartesian constraints. It is not available when the model type is <a href="Constraints,Curvilinearcoordinates.htm">curvilinear</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="ConstraintOutFrameRelease"></a>Out-frame release stage</h3>
+        <p>The out-frame can be disconnected from the in-frame at the start of any stage of the simulation, to <a href="Generaldata,Analysis.htm#AnalysisStageRelease">release</a> it from the in-frame. It will then move completely independently of the in-frame, as if all six of its DOFs are free. Constraint <a href="Constraints,Stiffnessanddamping.htm">stiffness and damping forces</a> will be ignored, but any <a href="#ConstraintAppliedLoads">applied loads</a> will still have an effect. Any child objects of the constraint will remain connected to the out-frame after it has been released. For no disconnection, set this item to '~'.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If a constraint has no children connected to it, other than other constraint objects, then the dynamic equations associated with its free DOFs become singular because the constraint is effectively a massless object with no physical properties of its own. In this case, all free DOFs are ignored and the out-frame is assumed to remain rigidly attached to the in-frame in the position it was in when the last of its children (ignoring other constraints) was released.</td>
+            </tr>
+        </table>
+        <h3><a name="ConstraintAppliedLoads"></a>Applied loads</h3>
+        <p>Multiple applied loads can be defined, with respect to either global axes or local out-frame axes. An applied load is defined by specifying its point of application, relative to the out-frame, and its components. Each component may be constant, vary with <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> (via a <a href="Variabledata.htm#TabularVariableData">tabular variable data source</a> or a <a href="Pythonappliedloads.htm">Python applied load</a>) or be given by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a>. An applied load acts as if its point of application were rigidly attached to the out-frame.</p>
+        <h3>Characteristic scales</h3>
+        <p>For some models it may be desirable to explicitly set a <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic length and characteristic force</a> for the constraint. These characteristic scales directly affect the convergence criteria of the iterative solvers employed in the analysis. The data does not appear on the constraint data form but can be found on the <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">all objects data form</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>These data appeared on the constraint data form prior to version 11.1; however, now that all objects with free degrees of freedom now have associated characteristic scales, the data have been moved to a single location on the all objects data form.</td>
+            </tr>
+        </table>
+        <h3>Stiffness and damping</h3>
+        <p>Constraint stiffness and damping data is explained in a <a href="Constraints,Stiffnessanddamping.htm">separate topic</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

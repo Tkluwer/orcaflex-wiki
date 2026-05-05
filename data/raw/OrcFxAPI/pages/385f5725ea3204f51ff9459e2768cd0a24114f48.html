@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetFrequencyDomainResultsFromProcess</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetFrequencyDomainResultsFromProcess</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetFrequencyDomainResultsFromProcess</code> to obtain frequency domain results from a process. The model must use the frequency domain dynamics solution method and be in the simulation complete state.</p>
+        <p>Typically frequency domain results would be extracted using <code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code>. The intended scenario for <code>C_GetFrequencyDomainResultsFromProcess</code> is where the process supplied is a linear combination of processes obtained by calls to <code><a href="C_GetFrequencyDomainResultsProcess.htm">C_GetFrequencyDomainResultsProcess</a></code>.</p>
+        <p>Following a solve at <i>low-frequency, combined linearisation</i> solution frequencies, the component count is used to determine if the prevailing solve type is wave frequency or low frequency.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetFrequencyDomainResultsFromProcess(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>int</b> ComponentCount,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TComplex.htm">TComplex</a> *lpProcess,</p>
+                <p><a href="TFrequencyDomainResults.htm">TFrequencyDomainResults</a> *lpValue,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>ComponentCount (IN)</h3>
+        <p>The number of components.</p>
+        <h3>lpProcess (IN)</h3>
+        <p>The process, an array of complex numbers of length <code>ComponentCount</code>.</p>
+        <h3>lpValue (OUT)</h3>
+        <p>Points to a <code><a href="TFrequencyDomainResults.htm">TFrequencyDomainResults</a></code> variable in which the frequency domain results will be returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code>, <code><a href="C_GetFrequencyDomainResultsProcess.htm">C_GetFrequencyDomainResultsProcess</a></code>, <code><a href="C_GetFrequencyDomainSpectralDensityGraphFromProcess.htm">C_GetFrequencyDomainSpectralDensityGraphFromProcess</a></code>, <code><a href="C_GetFrequencyDomainSpectralResponseGraphFromProcess.htm">C_GetFrequencyDomainSpectralResponseGraphFromProcess</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Results: Cycle histograms</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Results: Cycle histograms</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>These graphs plot a histogram of the rainflow cycle counts for the selected result, generated as follows:</p>
+        <ol>
+            <li value="1">A time history is extracted for the specified variable and period.</li>
+            <li value="2">This time history is cycle-counted using the rainflow cycle-counting algorithm which produces a list of half-cycles.</li>
+            <li value="3">The half-cycles are binned.</li>
+            <li value="4">Finally, the half-cycle counts are divided by two to give full cycle counts.</li>
+        </ol>
+        <h3>To obtain a cycle histogram:</h3>
+        <ul>
+            <li value="1">Select the <b>cycle histogram</b> <![CDATA[ ]]><a href="Results,Producingresults.htm#ResultType">result type</a>.</li>
+            <li value="2">Select the <a href="Results,Producingresults.htm#ResultsObject">object</a>.</li>
+            <li value="3">Select the <a href="Results,Producingresults.htm#ResultsPeriod">period</a>.</li>
+            <li value="4">Select the <a href="Results,Selectingresults.htm">variable</a>. More than one variable can be selected.</li>
+            <li value="5">Choose whether to report the cycles as counts or as percentages of the total number of cycles. Note that this can also be specified on the options panel of the histogram as described below.</li>
+            <li value="6">Click the <b>show</b> button.</li>
+        </ul>
+        <p><a name="CycleHistogramOptions"></a>The histogram display can be customised from the options panel which can be opened by clicking on the arrow in the bottom right of the window, as highlighted in the image below:</p>
+        <p class="Figure">
+            <img src="../image/175/HistogramOptions.png" width="798px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Cycle histogram options panel</td>
+            </tr>
+        </table>
+        <p>The options panel allows you to choose between reporting the cycles as counts or as percentages. You can also modify the bin size. A value of ~ means that OrcaFlex chooses a default bin size based on the range of the data and the total number of cycles.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

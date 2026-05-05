@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|3D views">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>View filters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>View filters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For complex or large models, <a href="3Dviews.htm">3D views</a> can be excessively cluttered. OrcaFlex offers facilities to allow control over which aspects of the model are drawn:</p>
+        <ul>
+            <li value="1">Individual objects can be <a href="Howobjectsaredrawn.htm#HidingObjects">hidden</a>. The hidden state is part of the object's data and so impacts all views. This state is saved to and loaded from <a href="Datafiles.htm">data files</a>.</li>
+            <li value="2">Different drawing aspects (e.g. local axes, node axes, name labels, etc.) can be shown or hidden using the <a href="Preferences.htm#Preferences3DViewAxes">view preferences</a>. Because these are preferences they persist in the user profile, rather than in <a href="Datafiles.htm">data files</a>. Again, changes to view preferences impact all views.</li>
+            <li value="3">View filters allow fine-grained control of all aspects of model drawing, and can be applied to individual view windows. View filters are an advanced feature based on <a href="https://en.wikipedia.org/wiki/Regular_expression" target="_blank">regular expression</a> pattern matching, and do have a significant learning curve.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Because view filters are an advanced feature with significant complexity, we recommend that you read through the <a href="Viewfilterexamples.htm">view filter examples</a>.</td>
+            </tr>
+        </table>
+        <h2>View filter data</h2>
+        <p class="Figure">
+            <img src="../image/175/View filter.png" width="698px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>View filter data</td>
+            </tr>
+        </table>
+        <p>The view filter data for a specific 3D view window is opened using the view filter button <img src="../image/175/Edit View Filter.png" width="22px" /> on the view window's toolbar, or via <a href="Viewmenu.htm#MenuViewEditViewFilter">Menu | Edit view filter</a>.</p>
+        <p>View filter data is associated with, and owned by, the view window to which it is applied. Each view window has its own filter, and therefore each view window can use a different filter. However, if you wish to apply a filter to all view windows, you can use the <b>apply to all views</b> button.</p>
+        <p>You can save view filters using the file menu or save button on the toolbar. View filter files can be opened in a similar way. View filter files are YAML format text files that by default use a <code>.vflt</code> file extension. Any view filter data, for each view window, is included in <a href="Workspaces.htm">workspace</a> files when they are saved.</p>
+        <p>The data are defined by a number of filter items. Each item specifies the <b>property</b> which is to be filtered, the <b>action</b> to perform (exclude or include) and the regular expression <b>patterns</b> that are matched against object names and object types.</p>
+        <h3>Property</h3>
+        <p>The property specifies which aspect of drawing is to be filtered. This can be one of the following values:</p>
+        <table>
+            <col style="width:13em;" />
+            <tr class="leftAlign">
+                <th>Property name</th>
+                <th>Effect</th>
+            </tr>
+            <tr>
+                <td>Shown</td>
+                <td>Whether the entire object is drawn</td>
+            </tr>
+            <tr>
+                <td>View axes</td>
+                <td>Whether view axes are drawn. These show the same directions as the <a href="Coordinatesystems.htm">global axes</a>, but are drawn in the top right-hand corner of 3D views.</td>
+            </tr>
+            <tr>
+                <td>Scale bar</td>
+                <td>Whether the scale bar is drawn.</td>
+            </tr>
+            <tr>
+                <td>Global axes</td>
+                <td>Whether the <a href="Coordinatesystems.htm">global axes</a> are drawn, at the model's global origin (0,0,0).</td>
+            </tr>
+            <tr>
+                <td>Environment axes</td>
+                <td>Whether the wave, current and wind directions are drawn.</td>
+            </tr>
+            <tr>
+                <td>Local axes</td>
+                <td>Whether local axes for vessels, buoys, wings, Morison elements, line supports, line connections, turbines, shapes and wind are shown.</td>
+            </tr>
+            <tr>
+                <td>Node axes</td>
+                <td>Whether axes for individual line nodes and turbine blade nodes are shown.</td>
+            </tr>
+            <tr>
+                <td>Support cylinder axes</td>
+                <td>Whether axes for individual cylinders within <a href="Supports,Modelling.htm">line supports</a> are shown.</td>
+            </tr>
+            <tr>
+                <td>Origins</td>
+                <td>Whether indicator marks are drawn at the origins of <a href="Vesseldata,Origindrawing.htm">vessels</a> and <a href="6Dbuoys,Origindrawing.htm">6D buoys</a>.</td>
+            </tr>
+            <tr>
+                <td>Name labels</td>
+                <td>Whether text labels are drawn to identify each object in the model.</td>
+            </tr>
+            <tr>
+                <td>Connections</td>
+                <td>Whether symbols are <a href="Howobjectsaredrawn.htm#ConnectionDrawing">drawn to represent connections</a>.</td>
+            </tr>
+            <tr>
+                <td>Out of balance forces</td>
+                <td>Whether, during static analysis, lines representing the out-of-balance force acting on vessels and buoys are drawn.</td>
+            </tr>
+            <tr>
+                <td>Compass</td>
+                <td>Whether the <a href="Generaldata,Drawing.htm#GeneralNorthDirection">compass</a> is drawn.</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The compass can only be drawn if the north direction is defined, and is only drawn in plan view.</td>
+            </tr>
+        </table>
+        <h3>Action</h3>
+        <p>Either <b>include</b> or <b>exclude</b>. This determines how the filter acts when the patterns match. For example, consider the <i>shown</i> property. If the patterns match, and the action is <i>include</i>, then the object will be drawn. If the action is <i>exclude</i>, then the object will not be drawn.</p>
+        <h3><a name="ViewFilterPatterns"></a>Name and type patterns</h3>
+        <p>These are regular expression patterns that are matched with object name and object type, respectively. If both patterns match then the action will be applied.</p>
+        <p>Pattern matching ignores letter case, and an empty pattern matches any text.</p>
+        <p>OrcaFlex uses the <a href="https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions" target="_blank">PCRE</a> flavour of <a href="https://en.wikipedia.org/wiki/Regular_expression" target="_blank">regular expression</a>. The PCRE version used by OrcaFlex is displayed in the <a href="Helpmenu.htm#MenuHelpAbout">about window</a>.</p>
+        <p>Most properties apply to individual objects and so the pattern matching is against the object's unique name, and its type. However, some properties apply model wide and so the name and type do not need to be used to filter. For such properties a value of <i>global</i> is used for both name and type, although you never need to filter for this value. Model wide properties should always be used with empty name and type patterns. The model wide properties are: view axes, scale bar, global axes, environment axes and compass.</p>
+        <h2><a name="ViewFilterAlgorithm"></a>Filtering algorithm</h2>
+        <p>The filter items are processed sequentially to update the drawing state (a boolean true or false) for each specific property of each object which potentially can draw this property. The final value of this drawing state determines whether or not the property is drawn.</p>
+        <h3>Initialise state</h3>
+        <p><a name="ViewFilterDefaultValue"></a>A boolean state flag is set to its default value, as follows:</p>
+        <table>
+            <col style="width:13em;" />
+            <tr class="leftAlign">
+                <th>Property name</th>
+                <th>Default</th>
+            </tr>
+            <tr>
+                <td>Shown</td>
+                <td>Determined by object data (<a href="Howobjectsaredrawn.htm#HidingObjects">hidden</a>)</td>
+            </tr>
+            <tr>
+                <td>Compass</td>
+                <td>Determined by object data (<a href="Generaldata,Drawing.htm#GeneralNorthDirection">north direction</a>)</td>
+            </tr>
+            <tr>
+                <td>All other properties</td>
+                <td><i>GUI</i>: determined by <a href="Preferences.htm#Preferences3DViewAxes">view preferences</a><br /><i>API</i>: determined by view parameters (<a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?TViewParameters.htm" target="_blank">TViewParameters</a>)</td>
+            </tr>
+        </table>
+        <h3>Iterate over filter items</h3>
+        <ul>
+            <li value="1">Each filter item in the list is evaluated in order.</li>
+            <li value="2">Only items that explicitly specify the property under consideration are relevant; others are ignored.</li>
+        </ul>
+        <h3>Pattern matching</h3>
+        <p>For items specifying the property, two regular expression matches are performed:</p>
+        <ul>
+            <li value="1">Object name is matched against the item's name pattern.</li>
+            <li value="2">Object type is matched against the item's type pattern.</li>
+        </ul>
+        <p>The item is considered a match only if both regex tests succeed.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>As well as the named objects in your model, some additional parts of the drawing are named, e.g. sea, seabed, etc. The full list of such names can be discovered by using the <b>populate text with object names</b> button on the <b>pattern matching</b> page of the <b>test and audit</b> form, as introduced below. Similarly, the full list of object types can be discovered by using the <b>populate text with object types</b> button.</td>
+            </tr>
+        </table>
+        <h3>Apply action</h3>
+        <p>If the item matches, the item's action is applied to the state:</p>
+        <ul>
+            <li value="1">Include: set state to true</li>
+            <li value="2">Exclude: set state to false</li>
+        </ul>
+        <h3>Finalise decision</h3>
+        <p>After all filter items have been processed, the final state determines whether the drawing aspect associated with the property is drawn.</p>
+        <h2>Testing and debugging view filters</h2>
+        <p>OrcaFlex provides a tool to help develop and debug filters, available by clicking on the <i>test</i> button. This tool allows you to test pattern matching in isolation, and to audit the filtering algorithm step by step.</p>
+        <h3>Pattern matching</h3>
+        <p class="Figure">
+            <img src="../image/175/View filter test pattern matching.png" width="479px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>View filter testing: pattern matching</td>
+            </tr>
+        </table>
+        <p>The <i>pattern matching</i> page allows you to test regular expression patterns interactively. You need to populate the <i>test text</i> field with a range of values, typically these will be either object names, or object types. This text field can be populated automatically with the names of the objects from the current model, or the list of possible type names.</p>
+        <p>You can then enter a <i>pattern</i> to be tested. Each line in the test text field is tested against the pattern, one by one, and all matches are highlighted.</p>
+        <h3>Filter audit</h3>
+        <p class="Figure">
+            <img src="../image/175/View filter test audit.png" width="616px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>View filter testing: audit filter</td>
+            </tr>
+        </table>
+        <p>The <i>audit filter</i> page allows you to debug and inspect, step by step, how the filtering algorithm (as described above) is applied to a specific <i>property</i>, <i>object name</i> and <i>object type</i>.</p>
+        <p>You would typically use this to check that more complex filters are working as you expect. If you find that a specific drawing aspect is not showing when you expect it to show, or vice versa, then you can set the input fields on this form to specify that drawing aspect, the name of the object in question, and its type.</p>
+        <p>The <i>default value</i> is the initial value of the boolean state flag, as <a href="#ViewFilterDefaultValue">documented above</a>. This allows you to experiment with different default values, and not rely on the current default, as determined by user data or view preferences.</p>
+        <p>The audit output reports the outcome of each of the steps of the filtering algorithm. The output does not record any filter items that don't have a property matching the property under test.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

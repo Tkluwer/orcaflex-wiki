@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Modelling introduction</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Modelling introduction</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>To analyse a system using OrcaFlex, you first build a mathematical model of the real-world system, using the various modelling facilities provided by OrcaFlex. The <a href="Generaldata.htm">model</a> consists of the marine <a href="Environment.htm">environment</a> to which the system is subjected, plus a variable number of model objects chosen by the user, placed in the environment and connected together as required. The objects represent the structures being analysed and the environment determines the current, wave excitation, etc. to which the objects are subjected.</p>
+        <p>The objects available are summarised below; detailed information on each is given later.</p>
+        <h3><a href="Vessels.htm">Vessels</a>
+        </h3>
+        <p class="Indented">are used to model ships, floating platforms, barges etc. They are rigid bodies whose motions are prescribed by the user. The motion can be specified in a number of ways: directly by a time history motion data file or specifying response amplitude operators (RAOs) for each of 6 degrees of freedom (surge, sway, heave, roll, pitch and yaw), indirectly by giving first order wave load RAOs and/or second order wave drift QTFs, or a combination of the two. They can also be driven around the sea surface, at user-specified velocities and headings, during the course of the simulation.</p>
+        <h3><a href="3Dbuoys.htm">3D buoys</a>
+        </h3>
+        <p class="Indented">are simple point bodies with just three degrees of freedom – the translational degrees of freedom (X,Y and Z). Unlike a vessel, whose response to waves can be defined by its data, the motion of a buoy is calculated by OrcaFlex. 3D buoys are not allowed to rotate and are intended only for modelling objects that are small enough for rotations to be unimportant.</p>
+        <h3><a href="6Dbuoys.htm">6D buoys</a>
+        </h3>
+        <p class="Indented">are much more sophisticated than 3D buoys – they are rigid bodies with all six degrees of freedom, and OrcaFlex calculates their translational and rotational motion. Several different types of 6D buoy are available, for modelling different sorts of marine object.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Although called buoys, 3D and 6D buoys do not need to be buoyant and so can readily be used to model any rigid body whose motion you want OrcaFlex to calculate.</td>
+            </tr>
+        </table>
+        <h3><a name="Lines"></a><a href="Lines.htm">Lines</a>
+        </h3>
+        <p class="Indented">are catenary elements used to represent pipes, flexible hoses, cables, mooring lines, etc. Line properties may vary along the length, for example to allow a buoyant section to be represented. Line ends may be fixed or free, or connected to other objects such as vessels or buoys, and ends can be disconnected in the course of a simulation.</p>
+        <p class="Indented">Each line can also have a number of <a href="Attachmenttypes.htm">attachments</a>. These are elements attached to lines at user-specified locations, and provide a convenient way of modelling items such as floats, clump weights, or drag chains.</p>
+        <h3><a href="Links.htm">Links</a>
+        </h3>
+        <p class="Indented">are massless <a href="Objectconnections.htm">connections</a> linking two other objects in the model. Two types are available. <i>Tethers</i> are simple linear elastic ties that can take tension but not compression. <i>Spring / dampers</i> can take both compression and tension and both spring and damper components can be nonlinear.</p>
+        <h3><a href="Winches.htm">Winches</a>
+        </h3>
+        <p class="Indented">are also massless <a href="Objectconnections.htm">connections</a> between two (or more) objects in the model. The connection is by a winch wire, which is fed from and controlled by a winch drive mounted on the first object. The winch drive can be operated in either length-controlled mode, in which it pays out or hauls in the winch wire at a user-specified rate, or in tension-controlled mode, in which it applies a user-specified tension to the winch wire.</p>
+        <h3><a href="Shapes.htm">Shapes</a>
+        </h3>
+        <p class="Indented">are geometric shapes and three types are available. Elastic solids can be used to act as physical barriers to restrict the movement of the other objects in the system; they are made of an elastic material and so apply a reaction force to any object that penetrates them. Trapped water shapes can be used to model parts of the sea, such as moonpools, that are shielded from the waves. Drawing shapes are purely for visualisation; they have no influence on or interaction with the rest of the model.</p>
+        <p class="Indented">Several different elementary shapes (cuboids, planes and cylinders) are available, and they may be placed together to build more complex compound shapes. They may be fixed or connected to other objects such as vessels or buoys.</p>
+        <h3><a href="Constraints.htm">Constraints</a>
+        </h3>
+        <p class="Indented">are massless objects intended to provide general-purpose <a href="Objectconnections.htm">connections between objects</a>. Constraint objects comprise two frames of reference that can translate and rotate independently. One frame may be connected to a parent object, and the other frame can have one or more child objects connected to it. Constraint objects allow degrees of freedom to be introduced, to be fixed, or to have imposed motions.</p>
+        <h3><a href="Turbines.htm">Turbines</a>
+        </h3>
+        <p class="Indented">are composite objects which model horizontal axis wind turbines. An OrcaFlex turbine object comprises dedicated models for the generator, gearbox, hub and blades. Blades can be rigid or flexible to capture aeroelastic coupling effects; they share many of the structural characteristics of <a href="#Lines">lines</a>. A blade element momentum (BEM) method, generalised to 3D, is applied to calculate the aerodynamic load.</p>
+        <p>Of these various object types, the lines, links, winches and constraints all have the property that they may be used to connect together other objects. To assemble a model, therefore, involves creating objects and using the lines, links, winches and constraints, as appropriate, to <a href="Objectconnections.htm">connect the objects together</a> as required.</p>
+        <p>The number of objects in the model is only limited by the memory and other resources available on the computer being used. Similarly, there are no built-in limits to the number of connections between objects. As a result very complex systems can be modelled, though of course the more complex the model the longer the analysis takes. A comprehensive collection of <a href="OrcaFlexexamples.htm">example models</a> of varying complexity is provided for OrcaFlex.</p>
+        <p>Computer programs cannot exactly represent every aspect of a real-world system – the data and computation required would be too great. So when building the model you must decide which are the important features of the system being analysed, and then set up a model that includes those features. The first model of a system might be quite simple, only including the most important aspects, so that early results and understanding can be gained quickly. Later, the model can be extended to include more features of the system, thereby giving more accurate predictions of its behaviour, though at the cost of increased analysis time.</p>
+        <p>Once the model has been built, OrcaFlex offers a variety of analyses:</p>
+        <ul>
+            <li value="1"><a href="Staticanalysis.htm">Static analysis</a>, in which OrcaFlex calculates the static equilibrium position of the model; current and wind loads are included, but not wave loads.</li>
+            <li value="2"><a href="Modalanalysis,Dataandresults.htm">Modal analysis</a>, in which OrcaFlex calculates and reports the undamped natural modes of the model, or of an individual line in the model.</li>
+            <li value="3"><a href="Dynamicanalysis.htm">Time domain dynamic analysis</a>, in which OrcaFlex carries out a time simulation of the response of the system to waves, current and a range of user-defined inputs. A choice of implicit and explicit integration scheme is offered.</li>
+            <li value="4"><a href="Dynamicanalysis.htm">Frequency domain dynamic analysis</a>, in which OrcaFlex carries out linear frequency domain analysis of the response of the system to waves, current and a range of user-defined inputs.</li>
+            <li value="5"><a href="Restartanalyses.htm">Restart analysis</a>, in which OrcaFlex restarts an from an existing analysis after modifying its data.</li>
+            <li value="6"><a href="Fatigueanalysis,Introduction.htm">Fatigue analysis</a>, in which OrcaFlex calculates and collates fatigue damage.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

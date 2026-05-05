@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SetCallerLong</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SetCallerLong</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_SetCallerLong</code> sets the caller defined value associated with an object handle. This value can be retrieved by <code><a href="C_GetCallerLong.htm">C_GetCallerLong</a></code>. A typical use of the caller long is to store a pointer to information associated with the object.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SetCallerLong(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p>INT_PTR CallerLong,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of an object.</p>
+        <h3>CallerLong (IN)</h3>
+        <p>The new value of caller long.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetCallerLong.htm">C_GetCallerLong</a></code>, <code><a href="C_GetNamedValue.htm">C_GetNamedValue</a></code>, <code><a href="C_SetNamedValue.htm">C_SetNamedValue</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

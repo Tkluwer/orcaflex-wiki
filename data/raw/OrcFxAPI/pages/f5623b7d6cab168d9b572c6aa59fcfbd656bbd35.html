@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetLineTypeHandles</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetLineTypeHandles</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetLineTypeHandles</code> to find the object handles for the line types used to define the properties of the segments either side of a node.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetLineTypeHandles(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>int</b> NodeNum,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpInLineTypeHandle,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpOutLineTypeHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of an OrcaFlex line object.</p>
+        <h3>NodeNum (IN)</h3>
+        <p>The number of the node object you are referring to. The first node is numbered 1, the next node 2 and so on. These are the same node numberings as used by OrcaFlex.</p>
+        <h3>lpInLineTypeHandle (OUT)</h3>
+        <p>Points to a variable which will receive the handle of the OrcaFlex line type object used to define the properties of the segment before the specified node. For the first node no such object exists and <code>NULL</code> will be returned.</p>
+        <h3>lpOutLineTypeHandle (OUT)</h3>
+        <p>Points to a variable which will receive the handle of the OrcaFlex line type object used to define the properties of the segment following the specified node. For the last node no such object exists and <code>NULL</code> will be returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

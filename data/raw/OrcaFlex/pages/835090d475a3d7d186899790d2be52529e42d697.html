@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Dynamic analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Dynamic analysis</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Dynamic analysis</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex offers two approaches to dynamic analysis: frequency domain and time domain.</p>
+        <h2><a name="FrequencyDomainDynamicAnalysis"></a>Frequency domain dynamic analysis</h2>
+        <p><a href="Dynamicanalysis,Frequencydomainsolution.htm">Frequency domain</a> analysis is linear. Any nonlinearites present are approximated to be linear by the frequency domain solver in a process known as <a href="Dynamicanalysis,Frequencydomainsolution.htm#Linearisation">linearisation</a>.</p>
+        <p>The frequency domain solver uses the result of the <a href="Staticanalysis.htm">static analysis</a> as the system's configuration at which to generate linear transfer functions that map the underlying stochastic environmental (e.g. the wave elevation) or loading process to the system's response process. Because the system is defined by its static state, frequency domain analysis is not appropriate for analysing time-varying operations.</p>
+        <p>These linear transfer functions are used to calculate the system's response at each frequency of interest. The linearisation of the quadratic viscous drag load requires this process to be conducted iteratively until a converged solution is found.</p>
+        <p>The frequency domain solver can be used to solve at either <b>wave frequency</b> or <b>low frequency</b> <![CDATA[ ]]><a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">solution frequencies</a>.</p>
+        <p>Because of the stochastic nature of frequency domain analysis, the primary results output are <a href="Results,Statistics.htm">statistics</a> and <a href="Results,Spectraldensitygraphs.htm">spectral density</a>. It is also possible to <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesise time histories</a> from the frequency domain solution, although this is primarily intended for qualitative inspection of the result.</p>
+        <p>Frequency domain analysis can be considerably more efficient than time domain analysis. However, because of the constraints on the linearity and time-invariance of the system, frequency domain analysis is more <a href="Generaldata,Dynamics.htm#LimitationsOfFrequencyDomain">limited in its applicability</a>.</p>
+        <h2><a name="TimeDomainDynamicAnalysis"></a>Time domain dynamic analysis</h2>
+        <p><a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">Time domain analysis</a> is fully nonlinear. Mass, damping, stiffness, loading etc. are evaluated at each time step, taking into account the instantaneous, time-varying geometry. Two time domain integration schemes are available: <a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">implicit</a> and <a href="Dynamicanalysis,Timedomainsolution.htm#Explicit">explicit</a>.</p>
+        <p>Both integration schemes use numerical time stepping algorithms to solve the equations of motion in the time domain. The dynamic simulation uses the static analysis as its initial configuration and time then evolves forward from there. For time domain analysis, the primary results output are time histories of response variables.</p>
+        <h3><a name="SimulationStages"></a>Time and simulation stages</h3>
+        <p>The period of simulation is defined as a number of consecutive <a href="Generaldata,Analysis.htm#AnalysisStages">stages</a>, the durations of which are specified in the data. Various controlling aspects of the model can be set on a stage-by-stage basis, for example the way winches are controlled, the velocities and rates of turn of vessels and the releasing of lines, constraints, links and winches. This allows quite complex operational sequences to be modelled.</p>
+        <p>Before the main simulation stage(s) there is usually a <b>build-up</b> stage, during which wave and vessel motions are <a href="Dynamicanalysis,Ramping.htm">smoothly ramped up</a> from zero to their full size. This gives a gentle start to the simulation and helps reduce the transients that are generated by the change from the static position to full dynamic motion. This build-up stage is usually numbered 0, and its length should normally be set to at least one wave. The ramping period can be controlled precisely by setting the <a href="Generaldata,Analysis.htm#AnalysisRampStartTime">ramp start time</a> and <a href="Generaldata,Analysis.htm#AnalysisRampFinishTime">ramp finish time</a> on the general data form. The remaining stages, usually numbered 1, 2, 3, … are intended as the main <a href="Generaldata,Analysis.htm#AnalysisStages">stages of analysis</a>.</p>
+        <p><a name="TimeOrigins"></a>Time is measured in OrcaFlex in seconds. To allow you to time-shift one aspect of the model relative to the others, different parts of the OrcaFlex model have their own user-specified time origins relative to the simulation time. See the diagram below.</p>
+        <p>A simulation time of $t=0$ usually (but not always) corresponds to the end of the build-up stage, so negative simulation time is the build-up stage and the remaining stages are in positive simulation time. The figure below shows a simulation using a build-up of 10 seconds, followed by two stages of 15 seconds each.</p>
+        <p>Each <a href="Environment,Wavedata.htm#NumberOfWaveTrains">wave train</a> has its own <a href="Environment,Wavedata.htm#WaveTrainTimeOrigin">time origin</a>, as do <a href="Environment,Tabularcurrentdata.htm">tabular current</a>, <a href="Environment,Winddata.htm#WindTimeOrigin">time-varying and full field wind</a>, <a href="Linedata,Contents.htm#LineTabularContents">tabular line contents</a> and any <a href="Timehistorydata.htm">time history data</a> that you use. All of these time origins are defined as points in simulation time, so if necessary you can use the time origins to time-shift one aspect of the model relative to the others.</p>
+        <p>By default, all of the time origins are zero, so all of the time frames coincide with simulation time. For most cases this simple situation is all you need, but you might, for example, want to arrange that a wave crest, or a particularly large wave in a random sea, arrives at your vessel at a particular point in the simulation. If you use the <a href="Environment,Wavespreview.htm#WaveViewProfile">view profile</a> facility and find that the wave arrives at the vessel at simulation time 2590s, then you can arrange that this occurs at simulation time 10s (i.e. 10 seconds into stage 1) by setting the <a href="Environment,Wavedata.htm#WaveTrainTimeOrigin">wave train time origin</a> to -2580s. This shifts the wave back to the period the simulation covers.</p>
+        <p class="Figure"><a name="TimeandSimulationStagesDrawing"></a>
+            <img src="../image/drawings/timeAndStages.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Time and simulation stages</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

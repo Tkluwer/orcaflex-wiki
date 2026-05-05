@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Frequency domain</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Frequency domain</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="FrequencyDomainSolutionFrequencies"></a>Solution frequencies</h2>
+        <p>The frequency domain solver can be used to solve at the following solution frequencies:</p>
+        <ul>
+            <li value="1"><b>Wave frequency</b>: solves for the response of the <a href="Dynamicanalysis,Frequencydomainsolution.htm#Linearisation">linearised</a> system at each wave component frequency.</li>
+            <li value="2"><b>Low frequency</b>: solves for the response of the linearised system at <a href="Environment,Wavedriftfrequencies.htm">wave drift frequencies</a> and wind component frequencies.</li>
+            <li value="3"><b>Low frequency, combined linearisation</b>: initially conducts a <i>wave frequency</i> solve and then, subsequently, a <i>low frequency</i> solve. The initial wave frequency solve allows the <a href="Dynamicanalysis,Frequencydomainsolution.htm#CombinedLinearisation">drag linearisation to account for coupling across the response frequencies</a>. Results <a href="Results,Producingresults.htm#ResultsFrequencyDomainSolveType">are made available</a> for both the initial wave frequency solve and the subsequent low frequency solve.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>In the rest of the documentation when we refer to low frequency solves we mean both of the low frequency options above.</td>
+            </tr>
+        </table>
+        <h2><a name="FrequencyDomainSolutionParameters"></a>Solution parameters</h2>
+        <h3><a name="FrequencyDomainMaxNumberOfIterations"></a>Maximum number of iterations</h3>
+        <p>The frequency domain solver uses an iterative method to <a href="Dynamicanalysis,Frequencydomainsolution.htm#Linearisation">linearise</a> the quadratic viscous drag load. The calculation is abandoned if convergence has not been achieved after this number of iterations.</p>
+        <h3><a name="FrequencyDomainTolerance"></a>Tolerance</h3>
+        <p>A non-dimensional value used by the frequency domain solver to determine whether the drag linearisation has <a href="Dynamicanalysis,Frequencydomainsolution.htm#ConvergenceCriteria">converged</a>. Increasing this value can result in reduced computation time since fewer iterations are needed to find the linearised drag load. However, doing so may also result in inaccurate results.</p>
+        <h3><a name="FrequencyDomainConvergenceDamping"></a>Convergence damping</h3>
+        <p>A non-dimensional factor used to damp the convergence of the solution. If we denote by $x_i^*$ the 'pure' theoretical solution from the frequency domain solver, and $x_{i-1}$ the (damped) solution from the previous iteration, then the convergence damping $d$ is applied to obtain the damped solution for the present iteration, $x_i$, as
+        \begin{equation}
+            x_i = (1-d) x_i^* + d x_{i-1}
+        \end{equation}
+        If $d{=}0$, no convergence damping is applied. Increasing values correspond to increasing levels of convergence damping, up until a maximum value of 0.5.</p>
+        <p>Depending on the model, choosing higher or lower levels of convergence damping can reduce the number of iterations required before a converged solution is found.</p>
+        <h3><a name="FrequencyDomainSubIntervalCounts"></a>Numerical integration sub-interval counts</h3>
+        <p>Only required when low frequency <a href="#FrequencyDomainSolutionFrequencies">solution frequencies</a> are being used. Specifies the number of sub-intervals used when conducting numerical integration to calculate the <a href="Vesseltheory,Frequencydomain.htm#FrequencyDomainWaveDriftLoad">wave drift load</a> process and the <a href="Vesseltheory,Frequencydomain.htm#FrequencyDomainWaveDriftDamping">wave drift damping</a> matrix.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The wave drift load sub-interval count can have a significant impact on the calculation time, and you may find that reducing it speeds up your simulation. Should you do so, you may find however that the accuracy of the solution is reduced: we recommend that you perform sensitivity studies to confirm the accuracy of your results.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

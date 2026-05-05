@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Shapes">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shapes: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shapes: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For general information on selecting and producing results, see the <a href="Results,Producingresults.htm">producing results</a> topic.</p>
+        <h3>Contact force,<br />Contact GX force, contact GY force, contact GZ force,<br />Contact Lx force, contact Ly force and contact Lz force</h3>
+        <p>Available only for <a href="Shapes.htm#ShapesElasticSolids">elastic solids</a>, these are the magnitude and components of the total force applied by the elastic solid to other objects in the model. The components are reported with respect to both global axes $(G\urm{X}, G\urm{Y}, G\urm{Z})$ and local axes $(L\urm{x}, L\urm{y}, L\urm{z})$.</p>
+        <h3>X, Y, Z</h3>
+        <p>The global coordinates of the shape origin.</p>
+        <h3>Dynamic x, dynamic y and dynamic z</h3>
+        <p>The position of the shape, relative to its static position and with respect to its static orientation. By static position and static orientation we mean the position and orientation in the model's static state. So, if $P\urm{inst}$ is the instantaneous position, and $P\urm{static}$ the static position, then these results report $P\urm{inst} - P\urm{static}$ with respect to the shape's static axis directions.</p>
+        <h3>Rotation 1, rotation 2, rotation 3</h3>
+        <p>The orientation of the shape relative to global axes. These are three successive rotations that take the global axes directions $\GXYZ$ to the shape axes directions $\Sxyz$, applied as follows. First align the shape with global axes, so that $\Sxyz$ are in the same directions as $\GXYZ$. Then apply rotation 1 about $\vec{S}_x (=\vec{G}_X)$, followed by rotation 2 about the new $\vec{S}_y$ direction, and finally rotation 3 about the new (and final) $\vec{S}_z$ direction.</p>
+        <p>Rotation 2 is in the range -90° to +90°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to rotation 1 and rotation 3, so values outside the range -360° to +360° might be reported.</p>
+        <h3>Dynamic Rx, dynamic Ry and dynamic Rz</h3>
+        <p>These angles define the orientation of the shape relative to its static orientation. Considered as a vector, $\vec{R} = (R\urm{x}, R\urm{y}, R\urm{z})$ defines the rotation from the static orientation to the instantaneous orientation. The rotation is about the direction of $\vec{R}$, and has magnitude $|\vec{R}|$.</p>
+        <h3>Velocity, GX velocity, GY velocity, GZ velocity,<br />Acceleration, GX acceleration, GY acceleration, GZ acceleration</h3>
+        <p>The magnitude and components (with respect to global axes) of the velocity and acceleration of the shape origin.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

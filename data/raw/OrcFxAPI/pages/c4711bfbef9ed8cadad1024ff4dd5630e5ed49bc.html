@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: BitmapCanvas</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: BitmapCanvas</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>BitmapCanvas</code> class is used to create a bitmap image formed from multiple snapshots from one or more models.</p>
+        <p>A canvas is created by first constructing an instance of <code>BitmapCanvas</code>. The <code>Draw</code> method is then called repeatedly to draw snapshots to the canvas. When all snapshots are drawn, the <code>Save</code> or <code>SaveMem</code> methods are called to obtain the completed image. Finally, the <code>Close</code> method must be called to release memory and resources allocated by the canvas.</p>
+        <h2>Construction</h2>
+        <div class="codesection">
+            <p>BitmapCanvas(width=None, height=None, canvas=None)</p>
+        </div>
+        <p>The class can be created in two different ways:</p>
+        <ol>
+            <li value="1">Specify <code>width</code> and <code>height</code> parameters, measured in pixels, that determine the size of the canvas, or</li>
+            <li value="2">Specify <code>canvas</code>, an instance of <code>BitmapCanvas</code>, and the new instance will be initialised with the existing image in <code>canvas</code>.</li>
+        </ol>
+        <h2>Methods</h2>
+        <h3>Draw</h3>
+        <div class="codesection">
+            <p>Draw(model, viewParameters=None)</p>
+        </div>
+        <p>The <code>Draw</code> method is called repeatedly to draw snapshots on the canvas.</p>
+        <p>Each snapshot is created from the OrcaFlex model specified by the <code>model</code> parameter. To draw a snapshot at a specific time in a simulation, set <code>model.simulationDrawTime</code> before calling <code>Draw</code>.</p>
+        <p>The <code>viewParameters</code> parameter specifies the 3D view parameters for the frame. If the parameter is omitted then default view parameters for the model are used. Note that the <code>Height</code> and <code>Width</code> fields of the view parameters are ignored since they are specified for the canvas in the <code>BitmapCanvas</code> constructor. Similarly, the <code>FileFormat</code> and <code>JpegCompressionQuality</code> fields of the view parameters are ignored because they are specified in the calls to <code>Save</code> or <code>SaveMem</code>.</p>
+        <h3>Save</h3>
+        <div class="codesection">
+            <p>Save(fileName, fileFormat, jpegCompressionQuality=None)</p>
+        </div>
+        <p>Saves the completed image to the file named <code>fileName</code>.</p>
+        <p>The <code>fileFormat</code> parameter determines the image file format and should be one of the values from the <code>BitmapFileFormat</code> enum.</p>
+        <p>The <code>jpegCompressionQuality</code> parameter is a value between 1 and 100 that determines the quality of JPEG files. Lower values have poorer visual quality, but greater compression (i.e. smaller file size). Higher values have better visual quality, but less compression (i.e. larger file size). If the parameter is omitted then a default value of 95 is used.</p>
+        <h3>SaveMem</h3>
+        <div class="codesection">
+            <p>SaveMem(fileFormat, jpegCompressionQuality=None)</p>
+        </div>
+        <p>Saves the completed image file returning it as a <code>bytearray</code> object.</p>
+        <p>The <code>fileFormat</code> and <code>jpegCompressionQuality</code> parameters are treated in the same way as for the <code>Save</code> method.</p>
+        <h3>Close</h3>
+        <div class="codesection">
+            <p>Close()</p>
+        </div>
+        <p>Call this method after the image has been saved, to release memory and resources allocated by the canvas.</p>
+        <h2>Context managers</h2>
+        <p>The class can also be used with Python context managers created by the functions <code>CreateBitmapCanvas</code> or <code>CreateBitmapCanvasClone</code>. The context managers ensure that <code>Close</code> is called when the code leaves the context defined by the <code>with</code> block.</p>
+        <div class="codesection">
+            <p>CreateBitmapCanvas(width, height)</p>
+        </div>
+        <p>The function accepts <code>width</code> and <code>height</code> parameters, measured in pixels, that determine the size of the canvas, and returns an instance of <code>BitmapCanvas</code>.</p>
+        <p>A typical pattern of usage is:</p>
+        <div class="codesection">
+            <p>with OrcFxAPI.CreateBitmapCanvas(width, height) as canvas:</p>
+            <div class="indent">
+                <p>for model in models:</p>
+                <div class="indent">
+                    <p>canvas.Draw(model, viewParameters)</p>
+                </div>
+                <p>canvas.Save("image.png", OrcFxAPI.BitmapFileFormat.PNG)</p>
+            </div>
+        </div>
+        <div class="codesection">
+            <p>CreateBitmapCanvasClone(canvas)</p>
+        </div>
+        <p>The <code>canvas</code> parameter must be an instance of <code>BitmapCanvas</code>, and the function returns a new instance of <code>BitmapCanvas</code> that is initialised with the existing image in <code>canvas</code>.</p>
+        <p>A typical pattern of usage is:</p>
+        <div class="codesection">
+            <p>with OrcFxAPI.CreateBitmapCanvasClone(existingCanvas) as canvas:</p>
+            <div class="indent">
+                <p>for model in models:</p>
+                <div class="indent">
+                    <p>canvas.Draw(model, viewParameters)</p>
+                </div>
+                <p>canvas.Save("image.png", OrcFxAPI.BitmapFileFormat.PNG)</p>
+            </div>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

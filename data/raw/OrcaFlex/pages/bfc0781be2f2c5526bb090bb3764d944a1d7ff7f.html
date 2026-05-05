@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Pipe stress matrix</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Pipe stress matrix</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\us}{_\textrm{stress}}$
+            $\newcommand{\as}{a\us}$
+            $\newcommand{\IDs}{I\!D\us}$
+            $\newcommand{\ODs}{O\!D\us}$
+        </div>
+        <p>The pipe stress matrix at <a href="Linetheory,Pipestresscalculation.htm#Figure">point $\vec{p}$</a> can be written as
+        \begin{bmatrix}
+            \sigma_\textrm{RR} &amp; \sigma_\textrm{RC} &amp; \sigma_\textrm{RZ} \\
+            \sigma_\textrm{RC} &amp; \sigma_\textrm{CC} &amp; \sigma_\textrm{CZ} \\
+            \sigma_\textrm{RZ} &amp; \sigma_\textrm{CZ} &amp; \sigma_\textrm{ZZ}
+              %use \textrm to get smaller subscripts than with \mathrm
+        \end{bmatrix}
+        These stress components are calculated as follows. For terminology see <a href="Linetheory,Pipestresscalculation.htm#Terminology">pipe stress calculation</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If homogeneous pipe <a href="Linetypes,Structuredata.htm#HomogeneousPipeAdditionalBendStiffness">additional bending stiffness</a> is in use, then while the stress loading factors used below must each have their default value of 1, the input loads to these calculations of stress will have been automatically scaled to represent the load share between the original bending stiffness and the additional stiffness.</td>
+            </tr>
+        </table>
+        <h2>Diagonal terms</h2>
+        <p>The three diagonal entries of the stress matrix, $\sigma_\textrm{RR}$, $\sigma_\textrm{CC}$ and $\sigma_\textrm{ZZ}$, are the radial, circumferential (or hoop) and axial (or longitudinal) stresses, respectively.</p>
+        <h3><a name="PipeHoopStress"></a>Radial and hoop stresses</h3>
+        <p>$\sigma_\textrm{RR}$ and $\sigma_\textrm{CC}$ are due to the internal and external pressure. They are calculated using Lamé's equation for a thick-walled cylinder whose internal and external diameters are $\IDs$ and $\ODs$, as specified on the <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">line types form</a>. This gives
+        \begin{align}
+            \sigma_\textrm{RR} &amp;= \text{ radial stress } = a - \frac{b}{r_\textrm{wall}^2} \\
+            \sigma_\textrm{CC} &amp;= \text{ hoop stress } = a + \frac{b}{r_\textrm{wall}^2}
+        \end{align}
+        where
+        \begin{equation}
+            r_\textrm{wall} =
+            \begin{cases}
+                0.5\ \IDs &amp; \text{ for } r \lt 0.5\ \IDs \\
+                0.5\ \ODs &amp; \text{ for } r \gt 0.5\ \ODs \\
+                r        &amp; \text{ otherwise } \\
+            \end{cases}
+        \end{equation}
+        and where a and b satisfy
+        \begin{align}
+            a - \frac{b}{(0.5\ \IDs)^2} &amp;= -p_\mathrm{i} \\
+            a - \frac{b}{(0.5\ \ODs)^2} &amp;= -p_\mathrm{o}
+        \end{align}
+        </p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>$\IDs$ and $\ODs$ are by default equal to the geometric ID and OD on the line type form. They can, however, be set to different values, in which case the above calculation assumes that the material between ID and $\IDs$, and between $\ODs$ and OD, is transparent to pressure. That is, the internal pressure applies right through to the $\IDs$ and the external pressure applies right through to $\ODs$.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>If $\IDs$ is zero, then OrcaFlex assumes that external pressure applies throughout the structure – i.e. that $\sigma_\textrm{RR} = \sigma_\textrm{CC} = -p_\mathrm{o}$.</td>
+            </tr>
+        </table>
+        <h3><a name="AxialStress"></a>Axial stress (linear stress-strain)</h3>
+        <p>The axial stress $\sigma_\textrm{ZZ}$ is given by
+        \begin{equation}
+            \sigma_\textrm{ZZ} = \text{direct tensile stress} + \text{bending stress}
+        \end{equation}
+        The direct tensile stress is the contribution due to wall tension; the bending stress is the contribution due to bend moment. The wall tension is assumed to be uniformly distributed across the stress area, so its contribution is  $T_\mathrm{w}/\as$, while the contribution due to bend moment varies across the cross section and is given by $C_2 r (m_\mathrm{x}\sin\theta - m_\mathrm{y}\cos\theta) / I_\mathrm{xy}$ where $C_2$ is the bending <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factor</a>.</p>
+        <p>The axial stress in the linear case is therefore
+        \begin{equation}
+            \sigma_\textrm{ZZ} = \frac{T_\mathrm{w}}{\as} + \frac{C_2 r}{I_\mathrm{xy}} (m_\mathrm{x}\sin\theta - m_\mathrm{y}\cos\theta)
+        \end{equation}
+        </p>
+        <h3>Axial stress (nonlinear stress-strain)</h3>
+        <p>For a <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe</a> with <a href="Linetypes,Structuredata.htm#LineTypeYoungsModulus">nonlinear stress-strain</a>, the nonlinearity means that $\sigma_\textrm{ZZ}$ cannot be split into tensile and bending components. Instead, it is calculated directly from the supplied <a href="Modellingnonlinearhomogeneouspipes.htm">stress-strain relationship</a>\begin{equation}
+            \sigma_\textrm{ZZ} = \sigma(\epsilon_\textrm{ZZ})
+        \end{equation}
+        where $\epsilon_\textrm{ZZ}$ is the axial strain given by
+        \begin{equation}
+            \epsilon_\textrm{ZZ} = \epsilon_t + r(c_\mathrm{x}\sin\theta + c_\mathrm{y}\cos\theta)
+        \end{equation}
+        and $\epsilon_t$ is the direct tensile strain.</p>
+        <h2>Off-diagonal terms</h2>
+        <p>The six off-diagonal terms are the shear stresses, but there are in fact only three independent terms since the matrix is symmetric. They are given by
+        \begin{align}
+            \sigma_\textrm{RC} &amp;= 0 \\
+            \sigma_\textrm{RZ} &amp; = \frac{C_3}{\as} (s_\mathrm{x}\cos\theta + s_\mathrm{y}\sin\theta)  \label{srz} \\
+            \sigma_\textrm{CZ} &amp; = C_4\frac{\tau r}{I_\mathrm{z}} + \frac{C_3}{\as} (s_\mathrm{y}\cos\theta - s_\mathrm{x}\sin\theta) \label{scz}
+        \end{align}
+        where $C_3$ and $C_4$ are the shear and torsional <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factors</a>.</p>
+        <p>The contribution $C_4\frac{\tau r}{I_\mathrm{z}}$ in equation (\ref{scz}) is the shear stress contribution due to torque. If torsion is not <a href="Linedata.htm#IncludeTorsion">included</a> in the model, then it is zero. The remaining $C_3$ contribution in (\ref{scz}), and that in (\ref{srz}), is due to the shear force, which is assumed to be uniformly distributed across the stress area.</p>
+        <p>Finally, for two useful references on this subject, see <a href="Referencesandlinks.htm#Sparks1980">Sparks (1980)</a> and <a href="Referencesandlinks.htm#Sparks1984">Sparks (1984)</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

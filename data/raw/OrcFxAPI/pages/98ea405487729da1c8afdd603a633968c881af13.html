@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TFatigueDeterministicLoadCaseDamage</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TFatigueDeterministicLoadCaseDamage</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TFatigueDeterministicLoadCaseDamage</code> structure contains load case damage results for deterministic fatigue analysis.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>double</b> MinResponse;</p>
+                <p><b>double</b> MaxResponse;</p>
+                <p><b>double</b> MeanResponse;</p>
+                <p><b>double</b> Damage;</p>
+                <p><b>double</b> DamageRate;</p>
+            </div>
+            <p>} TFatigueDeterministicLoadCaseDamage;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>MinResponse, MaxResponse, MeanResponse</h3>
+        <p>The minimum, maximum and mean values of the response variable. For instance, for homogeneous pipe fatigue the response variable is ZZ stress, for mooring fatigue the response variable is tension, etc.</p>
+        <h3>Damage</h3>
+        <p>The load case damage.</p>
+        <h3>DamageRate</h3>
+        <p>The load case damage rate, reported as damage per second.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetFatigueOutput.htm">C_GetFatigueOutput</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

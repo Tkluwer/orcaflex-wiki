@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreateClone</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreateClone</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_CreateClone</code> to create a new object that is a clone of another source object. The newly created cloned object will have identical data to the source object.</p>
+        <p>The newly created object is created in the same model as the source object. If you wish to create the new object in a different model, use <code><a href="C_CreateClone2.htm">C_CreateClone2</a></code> instead.</p>
+        <p>If you need to clone multiple objects, or browser groups, use <code><a href="C_CreateClone3.htm">C_CreateClone3</a></code> which also clones any dependencies such as type objects.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreateClone(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> SourceObjectHandle,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpClonedObjectHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>SourceObjectHandle (IN)</h3>
+        <p>The handle to the object to be cloned.</p>
+        <h3>lpClonedObjectHandle (OUT)</h3>
+        <p>Points to a variable in which the new cloned object's handle will be returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>If you are maintaining a list of objects associated with this model handle, you must update it to include the new object created by this procedure.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateClone2.htm">C_CreateClone2</a></code>, <code><a href="C_CreateClone3.htm">C_CreateClone3</a></code>, <code><a href="C_CreateObject.htm">C_CreateObject</a></code>, <code><a href="C_DestroyObject.htm">C_DestroyObject</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

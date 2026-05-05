@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Properties report</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Properties report</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The line properties report is available from the popup menu on the <a href="Dataforms.htm#DataFormProperties">data form</a>.</p>
+        <h2>Summary page</h2>
+        <h3><a name="LinePropertiesReferenceContentsDensity"></a>Reference contents density</h3>
+        <p>The values are calculated using a representative value for contents density, as follows:</p>
+        <ul>
+            <li value="1">If a value is specified for reference contents density, then this value will be used to calculate the reported properties.</li>
+            <li value="2">If '~' is specified for reference contents density, then the reported properties will be based on <b>nominal contents density</b>. For the <a href="Linedata,Contents.htm#LineContentsMethod">uniform contents method</a>, this is the same as the actual density used in the calculation; however, this may not be the case for the other contents methods, which choose representative values when reporting the nominal contents density. In the case of the <a href="Linedata,Contents.htm#LineTabularContents">tabular</a> contents method, the nominal contents density is a user <a href="Linedata,Contents.htm#LineTabularContentsNominalDensity">data item</a>.</li>
+        </ul>
+        <h3>Total length</h3>
+        <p>The sum of all the <a href="Linedata,Structure.htm#LineSectionLength">section lengths</a>.</p>
+        <h3><a name="LineTotalWeight"></a>Total weight excluding contents, total weight including reference/nominal contents</h3>
+        <p>The force due to gravity acting on the mass of the entire line. The weight of any attachments is excluded.</p>
+        <h3>Total buoyancy</h3>
+        <p>The weight of water displaced by the entire line's volume. The buoyancy of any attachments is excluded. The value is calculated based on a <a href="Environment,Seadensitydata.htm#NominalSeaDensity">nominal water density</a>.</p>
+        <h3>Total submerged weight including reference/nominal contents</h3>
+        <p>Calculated as total weight including reference/nominal contents $-$ total buoyancy.</p>
+        <h3>Total mass excluding contents, total mass including reference/nominal contents</h3>
+        <p>The mass of the entire line, excluding the mass of any attachments.</p>
+        <h3>Total displaced mass</h3>
+        <p>The mass of water displaced by the entire line's volume. The volume of any attachments is excluded. The value is calculated based on a <a href="Environment,Seadensitydata.htm#NominalSeaDensity">nominal water density</a>.</p>
+        <h3>Total submerged mass including reference/nominal contents</h3>
+        <p>Calculated as total mass including reference/nominal contents $-$ total displaced mass.</p>
+        <h3><a name="LineDataFullStaticsAccuracies"></a>Statics force accuracy, statics moment accuracy</h3>
+        <p>Static analysis finds an equilibrium configuration – that is, a set of node positions for which the resultant force and moment on each node is zero. We refer to the resultant force and moment as the out-of-balance load. Because computers have finite numerical precision the static analysis cannot always find a configuration where the out-of-balance load is exactly zero. OrcaFlex accepts a position as a static equilibrium position if the largest out-of-balance load component is less than the statics accuracy.</p>
+        <p>The statics force accuracy is $\textit{tol} \times |\vec{f}_\textrm{char}|$ and the statics moment accuracy $\textit{tol} \times |\vec{m}_\textrm{char}|$, where $\textit{tol}$ is the <a href="Generaldata,Statics.htm#WholeSystemStaticsConvergenceParameters">whole system statics tolerance</a> and the <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic force</a>, $\vec{f}_\textrm{char}$, and <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic moment</a>, $\vec{m}_\textrm{char}$, are calculated internally based on the forces and moments applied by coupled objects. Reducing this tolerance value will give a more accurate static equilibrium position, but will take more iterations. OrcaFlex may not be able to achieve the tolerance specified if it is too small, since the computer has limited numerical precision.</p>
+        <p>Statics <i>moment</i> accuracy is only reported if <a href="Linedata.htm#IncludeTorsion">torsion is included</a></p>
+        <h2><a name="LinePropertiesDetailsPage"></a>Details page</h2>
+        <p>This contains a spreadsheet with the following information:</p>
+        <ul>
+            <li value="1">The values reported on the summary page, as described above.</li>
+            <li value="2"><a href="Linetypes,Propertiesreport.htm">Properties</a> for each line type used by the line: weight, buoyancy, submerged weight etc.</li>
+            <li value="3">Properties for each section of the line. This table includes details of segmentation, structure, hydrodynamics, contact and friction. When the section's line type uses a profiled diameter the properties are reported for each segment in that section.</li>
+        </ul>
+        <p>If the line uses a <a href="P-ymodels,Data.htm">P-y model</a> then a page of detailed output is included which describes how the P-y model data have been interpreted.</p>
+        <p>If the line uses <a href="Linetypes,Structuredata.htm#AxialStaticDynamicStiffness">axial static-dynamic stiffness</a> then a page is included which tabulates the axial stiffnesses used in statics and in dynamics.</p>
+        <h2>Compound page</h2>
+        <p>This page contains the <a href="Compoundobjectpropertiesreport.htm">compound object properties report</a> for all nodes of the line.</p>
+        <p>The reported compound properties are based on an assumption that the nodes move as a single rigid body. No attempt is made by OrcaFlex to verify whether or not that assumption is valid. Therefore, this report is only useful for lines used to model structures such as spool pieces, rigid jumpers, etc.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions|Python external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external function examples: Current functions used elsewhere</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external function examples: Current functions used elsewhere</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Pythonexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/PythonExternalFunctionExamples.zip"><button>Download Python external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the Python external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>The example classes that provide current speed in our previous example can also be used for other OrcaFlex variable data. In the provided data file we link the output values from these classes to a line applied load and to winch behaviour.</p>
+        <p>This example comprises OrcaFlex data file <code>CurrentExamplesUsedElsewhere.dat</code> and workspace files <code>CurrentExamplesUsedElsewhere_lines.wrk</code> and <code>CurrentExamplesUsedElsewhere_winches.wrk</code>. The Python script is unchanged from the <a href="Pythonexternalfunctionexamples,Currentfunctions.htm">Current functions</a> topic.</p>
+        <p>We do not make use of the final class <code>MovingAverageSpeedAndDirection</code>, because the methods there check for the expected current data names. If this class was used for a line applied load, or a winch payout rate, as in this file, those checks on <code>info.DataName</code> would fail, as should be expected.</p>
+        <p>Renaming of variables etc. within the code to match the script to the language of the domain would be strongly recommended. However, this example demonstrates that it is not essential to do so. We hope that this emphasises the freedom that you can have with external functions - they can implement general mathematical models, and then you can use those across the range of available entry points that OrcaFlex provides.</p>
+        <h3>Workspace notes</h3>
+        <p>The workspace for our demonstration winches presents winch velocity, and also includes a plot of the wind speed. Winch velocity shows directly the output from the external functions, because they are used to control payout rate on the winch data form. The close relationship between wind speed and wind-proportional winch 2 is clear. Winch 3 uses the moving average variable data, and you can observe both the smoothing effect and the time lag that a moving average value creates relative to the source history.</p>
+        <p>The workspace presenting line results shows dynamic x offset of each mid point for the lines in the model. There is an applied load at the middle node of each line, using one of the three different external functions. The wind speed is also shown, so that the relationship with the offsets can be noted.</p>
+        <p>Our output from OrcaFlex from lines is further removed from the external function outputs, because lines do not provide applied load results at their nodes. It is therefore useful to have viewed the winch velocities before looking at the line results, because the applied loads on the lines will match the corresponding winch velocities.</p>
+        <p>Because we show dynamic x results, we should begin by understanding the static state. The line with load from increasing speed has zero load and zero offset in statics. The variable data source initial value is zero, and this is not changed in the class <code>Initialise</code> method. The line with wind-proportional load has an initial value of 1.7 on the OrcaFlex variable data form, and again this is not changed in the class <code>Initialise</code> method. Finally the line with moving average load has an initial value of 1.7 on the OrcaFlex variable data form, but this is changed to 0.45 in the class <code>Initialise</code> method. These three different values explain the initial static offsets of the line catenaries along the global X direction.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

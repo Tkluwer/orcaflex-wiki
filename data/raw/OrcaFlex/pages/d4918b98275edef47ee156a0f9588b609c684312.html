@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Vessel theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel theory: Stiffness, added mass and damping</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel theory: Stiffness, added mass and damping</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\rad}{\textrm{rad}}$
+        </div>
+        <p>The stiffness load, and constant frequency added mass and damping loads, are calculated using the formulae given below.</p>
+        <p>All these loads are applied at the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">stiffness, added mass and damping reference origin</a> unless otherwise stated.</p>
+        <h2><a name="VesselTypeStiffnessLoad"></a>Stiffness load</h2>
+        <p>The theory here gives details of the stiffness load when using the <b>displacement</b> <![CDATA[ ]]><a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessMethod">stiffness method</a>. The theory for the <b>sectional</b> method is different, and is described in <a href="#VesselTypeSectionalStiffnessLoad">sectional stiffness load</a>.</p>
+        <p>The <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">hydrostatic stiffness matrix</a> specifies how the net weight and buoyancy load (force and moment) on the vessel varies with heave, roll and pitch relative to the vessel in its <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum configuration</a>. Only the heave, roll and pitch rows of the matrix are specified; the rows for the surge, sway and yaw degrees of freedom are all zero.</p>
+        <p>The hydrostatic stiffness matrix, $\mat{K}$, encodes how the weight and buoyancy loads on the vessel change due to small changes in the vessel's position and orientation. Two effects contribute to $\mat{K}$: the change in load due to the change in the submerged volume of the vessel as it heaves, rolls and pitches (often referred to as waterplane area effects), and  the change in moment caused by movement of the vessel's centre of mass and centre of buoyancy as it rolls and pitches (moment arm effects). The hydrostatic stiffness matrices output by most diffraction packages (e.g. OrcaWave, WAMIT, AQWA) account for both of these contributions. As stated, the hydrostatic stiffness matrix is only applicable for small changes in the vessel's position and orientation; it is a linearisation of what is, in general, a nonlinear problem. Whilst OrcaFlex cannot account for the waterplane area effects in a nonlinear fashion (since it does not have detailed information about the shape of the vessel hull), it <i>is</i> able to capture the moment arm effects during a simulation by simply applying the weight and buoyancy forces at the instantaneous positions of the centres of mass and buoyancy respectively (under the assumption that the volume of water displaced by the vessel remains constant). To do this, we must subtract the linearised approximation to the moment arm effects from the user's stiffness matrix. This is only possible if vessel's centre of buoyancy has been specified explicitly: if it has instead been input as (~,~,~), meaning that it is at an unspecified position on the same vertical line as the centre of mass, then we do not know the length of the moment arm needed to adjust K. OrcaFlex therefore has two modes of calculation:</p>
+        <h3>Centre of buoyancy unspecified</h3>
+        <p>The net weight and buoyancy load is calculated using the matrix equation
+        \begin{equation}
+            \vec{l} = \vec{l}_0 - \mat{K}\vec{p}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\vec{l} = [\fz,\mx,\my]^T$ is a column 3-vector containing the heave, roll and pitch components of the net weight + buoyancy load that acts on the vessel at the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">reference origin</a>. The moments $M_x$ and $M_y$ are about the vessel <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> x- and y-directions, while the force $F_z$ acts along the diffraction frame z-axis. The superscript ${}^T$ denotes transpose, simply to turn the row-vector written into a column vector.</p>
+        <p class="Indented">$\vec{l}_0$ is the  value of $\vec{l}$ when the vessel is in its <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum position</a>. This will be zero if the datum position is a free-floating equilibrium position of the vessel when no other <a href="Themodel.htm">objects</a> are connected. Otherwise, when the mass of water displaced by the vessel in its datum position is not equal to structural mass of the vessel, $\vec{l}_0$ will be a pure force acting vertically.</p>
+        <p class="Indented">$\mat{K}$ is the user-specified hydrostatic stiffness matrix.</p>
+        <p class="Indented">$\vec{p}$ is a column 3-vector containing the heave position and roll and pitch angles (in radians) at the reference origin, relative to the user-specified <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum Z, heel and trim</a> of that reference origin.</p>
+        <p class="Indented">So $p_1 = \text{Z coordinate of reference origin} - (\text{mean surface Z} + \text{datum Z relative to surface})$. And $p_2$ and $p_3$ are the roll and pitch (in radians) needed to rotate the vessel from its datum heel and trim orientation to its current orientation.</p>
+        <p><a name="StiffnessMatrixUnits"></a>The angular offsets in $\vec{p}$ are in radians, so the units of the stiffness matrix are
+        \begin{equation} \nonumber
+            \left[
+                \begin{matrix}
+                    \dfrac{F}{L}  &amp; \dfrac{F}{\rad}  &amp; \dfrac{F}{\rad}  \\
+                    \dfrac{FL}{L} &amp; \dfrac{FL}{\rad} &amp; \dfrac{FL}{\rad} \\
+                    \dfrac{FL}{L} &amp; \dfrac{FL}{\rad} &amp; \dfrac{FL}{\rad}
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $F$ and $L$ denote the force and length <a href="Generaldata.htm">units</a> respectively.</p>
+        <h3><a name="CentreOfBuoyancySpecified"></a>Centre of buoyancy specified</h3>
+        <p>Alternatively, if the centre of buoyancy is given, then the buoyancy load arising from waterplane area effects is calculated from
+        \begin{equation}
+            \vec{l} = -\mat{K'}\vec{p}
+        \end{equation}
+        where $\mat{K'}$ is the user's stiffness matrix, $\mat{K}$, after the removal of the appropriate moment arm contributions. The moment arm contributions are removed by subtracting a term of the form $(m_wz_b - mz_g)g$ from the roll-roll and pitch-pitch components of $\mat{K}$, where $m$ is the structural mass of the vessel, $m_w$ the mass of displaced water and $z_b$ and $z_g$ are the vertical distances of the centre of buoyancy and centre of mass above the reference origin when the vessel is in its datum position.</p>
+        <p>In addition, OrcaFlex applies a weight force vertically at the vessel's centre of mass
+        \begin{equation}
+            f_g = -mg
+        \end{equation}
+        and a buoyancy force vertically at the vessel's centre of buoyancy
+        \begin{equation}
+            f_b = m_wg
+        \end{equation}
+        These two forces are applied by OrcaFlex at every time step of the simulation, which means that the nonlinear effects of the shift in the moment arm between the centres of mass and buoyancy will be captured precisely. Conversely the change in the buoyancy load associated with the waterplane area effect can only be captured linearly because OrcaFlex has no knowledge of the vessel's geometry above and below the waterline.</p>
+        <p>Allowing the centre of buoyancy to be specified in this way enables OrcaFlex to model systems where the waterplane area effect is relatively small, e.g. spars. In such a system, allowing for the nonlinear shift in the centre of buoyancy moment arm will result in an accurate buoyancy load even at large angles. However, for some systems where the waterplane area effect is significant, the inconsistency between the linear treatment of the waterplane area effect and the nonlinear treatment of the moment arm may become undesirable at large angles.</p>
+        <h3><a name="CalcHydrostaticStiffnessAnglesBy"></a>Calculation of roll and pitch for hydrostatic stiffness load</h3>
+        <p>For a vessel using <a href="Vesseldata,Calculationdata.htm#VesselCalculationMode">filtering</a> calculation mode, a choice is offered for the calculation of the angles provided to hydrostatic stiffness in $\vec{p}$. The option named <b>orientation</b> is decomposition of an <a href="Vesseltheory,Vesselrotations.htm">orientation matrix</a>. The orientation matrix that describes the rotational offset between the vessel <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> and the vessel <a href="Vesseltheory,Framesofreference.htm#P">primary frame</a> is converted into Euler angles, and those roll and pitch angles are used in $\vec{p}$.</p>
+        <p>The option named <b>subtraction</b> is to subtract the vessel type <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum heel and trim</a> angles from the instantaneous roll and pitch angles of the primary frame. The rotational offset between the vessel primary frame and the global axes is converted into Euler angles, and then the datum angles are subtracted from these.</p>
+        <p>These two options will give the same results for a vessel type with zero datum trim angle. For cases with significant non-zero datum trim, we recommend the orientation calculation method, because we believe it to be more rigorous.</p>
+        <h2><a name="VesselTypeSectionalStiffnessLoad"></a>Sectional stiffness load</h2>
+        <p>The theory here is used when the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessMethod">stiffness method</a> is <b>sectional</b>. This theory must be used if the wet hull surface of the vessel is open ended in its <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum configuration</a>. If the wet hull surface is closed (i.e. not open ended), the two flavours of stiffness-load theory become equivalent and hence either method can be used.</p>
+        <p>As for the displacement method, the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeSectionalHydrostaticStiffness">hydrostatic stiffness matrix</a> specifies how the net weight and buoyancy load (force and moment) on the vessel varies with heave, roll and pitch relative to the vessel in its <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum configuration</a>. In contrast to the displacement method, all six rows of the matrix are specified since all can be non-zero.</p>
+        <p>The hydrostatic stiffness matrix, $\mat{K}$, encodes how the weight and buoyancy loads on the vessel change due to small changes in the vessel's position and orientation. Two effects contribute to $\mat{K}$: the change in hydrostatic water-pressure load owing to movement of each elemental area of the wet hull surface, and  the change in moment caused by movement of the vessel's centre of mass. There is no meaningful definition of displaced volume for an open-ended hull, and therefore no centre of buoyancy.</p>
+        <p>The net weight and buoyancy load is calculated using the matrix equation
+        \begin{equation}
+            \vec{l} = \vec{l}_0 - \mat{K}\vec{p}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\vec{l}=[\fx,\fy,\fz,\mx,\my,\mz]^T$ is the column 6-vector containing the components, in the vessel <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> directions, of the force $(\fx,\fy,\fz)$ and moment $(\mx,\my,\mz)$ that act on the vessel at the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">reference origin</a>.</p>
+        <p class="Indented">$\vec{l}_0$ is the  value of $\vec{l}$ when the vessel is in its <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum position</a>. This will be zero in the special case that the wet hull surface is closed <i>and</i> the datum position is a free-floating equilibrium.</p>
+        <p class="Indented">$\mat{K}$ is the user-specified hydrostatic stiffness matrix.</p>
+        <p class="Indented">$\vec{p}$ is a column 3-vector containing the heave position and roll and pitch angles (in radians), as above.</p>
+        <p><a name="SectionalStiffnessMatrixUnits"></a>The angular offsets in $\vec{p}$ are in radians, so the units of the stiffness matrix are
+        \begin{equation} \nonumber
+            \left[
+                \begin{matrix}
+                    \dfrac{F}{L}  &amp; \dfrac{F}{\rad}  &amp; \dfrac{F}{\rad}  \\
+                    \dfrac{F}{L}  &amp; \dfrac{F}{\rad}  &amp; \dfrac{F}{\rad}  \\
+                    \dfrac{F}{L}  &amp; \dfrac{F}{\rad}  &amp; \dfrac{F}{\rad}  \\
+                    \dfrac{FL}{L} &amp; \dfrac{FL}{\rad} &amp; \dfrac{FL}{\rad} \\
+                    \dfrac{FL}{L} &amp; \dfrac{FL}{\rad} &amp; \dfrac{FL}{\rad} \\
+                    \dfrac{FL}{L} &amp; \dfrac{FL}{\rad} &amp; \dfrac{FL}{\rad}
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $F$ and $L$ denote the force and length <a href="Generaldata.htm">units</a> respectively.</p>
+        <h2><a name="VesselTypeDampingLoad"></a>Added mass and damping loads</h2>
+        <p>The theory here gives details of the added mass and damping loads when using the <b>constant</b> <![CDATA[ ]]><a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingMethod">added mass and damping method</a>. The calculation for frequency-dependent added mass and damping loads is more complex, and is described in <a href="Vesseltheory,Impulseresponseandconvolution.htm">impulse response and convolution</a>, but the units given below apply in both cases.</p>
+        <h3>Damping load</h3>
+        <p>When using the <b>constant</b> <![CDATA[ ]]><a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingMethod">added mass and damping method</a>, the damping load is equal to $-\mat{D}\vec{v}$, where $\mat{D}$ is the specified constant <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeDamping">damping matrix</a> and $\vec{v}$ is the (6 degree of freedom) vector of vessel velocity and angular velocity relative to the earth at the specified <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">reference origin</a>.</p>
+        <p>The damping load is calculated from the matrix equation
+        \begin{equation}
+            \vec{l} = -\mat{D}\vec{v}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\vec{l}=[\fx,\fy,\fz,\mx,\my,\mz]^T$ is the column 6-vector containing the components, in the vessel <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> directions, of the damping force $(\fx,\fy,\fz)$ and moment $(\mx,\my,\mz)$ that act on the vessel at the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">reference origin</a>.</p>
+        <p class="Indented">$\mat{D}$ is the user-specified damping matrix.</p>
+        <p class="Indented">$\vec{v} = [v_\mathrm{x},v_\mathrm{y},v_\mathrm{z},\omega_\mathrm{x},\omega_\mathrm{y},\omega_\mathrm{z}]^T$ is the column 6-vector containing the components, in the vessel <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> directions, of the velocity $(v_\mathrm{x},v_\mathrm{y},v_\mathrm{z})$ at the specified <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">reference origin</a>, and the angular velocity $(\omega_\mathrm{x},\omega_\mathrm{y},\omega_\mathrm{z})$ of the vessel, relative to earth.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>All components referred to here are in the directions specified by the <a href="Vesseltypes,Conventions.htm#VesselTypeDirectionsConvention">conventions data</a>.</td>
+            </tr>
+        </table>
+        <p><a name="DampingMatrixUnits"></a>The angular velocities here are in $\text{radians}/T$, so the units of the $3{\times}3$ blocks of the damping matrix are
+        \begin{equation} \nonumber
+            \left[
+                \begin{matrix}
+                    \dfrac{F}{L/T}  &amp; \dfrac{F}{\rad/T}  \\
+                    \dfrac{FL}{L/T} &amp; \dfrac{FL}{\rad/T}
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $F$, $L$ and $T$ denote the <a href="Generaldata.htm#GeneralDataUnits">units</a> of force, length and time, respectively.</p>
+        <h3>Added mass load</h3>
+        <p>When using the <b>constant</b> <![CDATA[ ]]><a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingMethod">added mass and damping method</a>, the added mass load calculation is analogous to the <a href="#VesselTypeDampingLoad">damping load</a> described above.</p>
+        <p>The added mass and damping load (force and moment) at the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">reference origin</a> is therefore equal to $-\mat{M_\mathrm{a}}\vec{a}$, where $\mat{M_\mathrm{a}}$ is the given <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMass">added mass matrix</a> and $\vec{a}$ is the column 6-vector containing the components, in the vessel <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> directions, of the vessel translational and angular acceleration relative to earth at the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">reference origin</a>.</p>
+        <p><a name="AddedMassMatrixUnits"></a>The angular accelerations are expressed in $\text{radians}/T^2$, so the units of the $3{\times}3$ blocks of the added mass matrix are
+        \begin{equation} \nonumber
+            \left[
+                \begin{matrix}
+                    M  &amp; ML   \\
+                    ML &amp; ML^2
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $M$, $L$ and $T$ denote the <a href="Generaldata.htm#GeneralDataUnits">units</a> of mass, length and time, respectively.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the vessel's <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> is set to <b>calculated (3 DOF)</b> then reduced added mass and damping matrices are used, having only surge, sway and yaw components, and the damping and added mass loads are not calculated in the heave, roll and pitch directions. The stiffness matrix, having only heave, roll and pitch components, is not used at all in this case.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

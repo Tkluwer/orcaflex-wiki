@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetMultipleTimeHistories</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetMultipleTimeHistories</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_GetMultipleTimeHistories</code> extracts multiple time history results. Using this function is usually more efficient than making multiple calls to <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetMultipleTimeHistories(</p>
+            <div class="indent">
+                <p><b>int</b> Count,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TTimeHistorySpecification.htm">TTimeHistorySpecification</a> *lpSpecification,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TPeriod.htm">TPeriod</a> *lpPeriod,</p>
+                <p><b>double</b> *lpValues,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>Count (IN)</h3>
+        <p>The number of time histories to be extracted.</p>
+        <h3>lpSpecification (IN)</h3>
+        <p>Points to an array of <code><a href="TTimeHistorySpecification.htm">TTimeHistorySpecification</a></code> structures, of length <code>Count</code>, that specify which time histories are to be extracted.</p>
+        <h3>lpPeriod (IN)</h3>
+        <p>Points to a <code><a href="TPeriod.htm">TPeriod</a></code> variable which specifies the period of the simulation over which results are to be extracted.</p>
+        <h3>lpValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length <code>Count * N</code>, where $N$ is the number of samples for this period, obtained by calling <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>. The function populates the array with the time history values.</p>
+        <p>The output array is populated as a 2D array with time as the outer dimension. In other words, the time history value for variable <code>varIndex</code> and time sample <code>sampleIndex</code> is given by <code>lpValues[varIndex + sampleIndex * Count]</code> where <code>0 ≤ varIndex &lt; Count</code> and <code>0 ≤ sampleIndex &lt; N</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetMultipleTimeHistoriesW</code> and the ANSI function name is <code>C_GetMultipleTimeHistoriesA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TTimeHistorySpecification.htm">TTimeHistorySpecification</a></code>, <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

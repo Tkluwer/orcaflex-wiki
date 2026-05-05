@@ -1,0 +1,234 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Fatigue">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetFatigueOutput</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetFatigueOutput</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetFatigueOutput</code> to obtain the results of a fatigue analysis.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetFatigueOutput(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> FatigueHandle,</p>
+                <p><b>int</b> OutputType</p>
+                <p><b>int</b> *lpOutputSize</p>
+                <p><b>void</b> *lpOutput</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>FatigueHandle (IN)</h3>
+        <p>The fatigue analysis handle returned by <code><a href="C_CreateFatigue.htm">C_CreateFatigue</a></code>.</p>
+        <h3>OutputType (IN)</h3>
+        <p>Specifies which type of output is obtained. The available output types are listed below.</p>
+        <h3>lpOutputSize (IN/OUT)</h3>
+        <p>Points to a variable containing the output buffer size. On input this must be set to the size of output buffer provided by the caller in <code>lpOutput</code>. On output the function sets this variable to the required size of the output buffer.</p>
+        <p>If the results are not available, usually because the calculation data meant they have not been calculated, the output size is set to 0.</p>
+        <h3>lpOutput (OUT)</h3>
+        <p>Pointer to the output buffer, which is allocated by the caller. To determine the required size of the output buffer, make two calls <code>C_GetFatigueOutput</code>:</p>
+        <div class="codesection">
+            <p>int OutputSize = 0;</p>
+            <p>int Status;</p>
+            <p>C_GetFatigueOutput(FatigueHandle, OutputType, &amp;OutputSize, NULL, &amp;Status);</p>
+            <p>unsigned char *lpOutput = new unsigned char[OutputSize];</p>
+            <p>C_GetFatigueOutput(FatigueHandle, OutputType, &amp;OutputSize, lpOutput, &amp;Status);</p>
+            <p>// use lpOutput</p>
+            <p>delete[] lpOutput;</p>
+        </div>
+        <p>Note that, for the sake of brevity, error checking has been omitted from the above code.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <h3>Output format</h3>
+        <p>The output is a multidimensional array, in row-major order. Each output type is listed in the table below, together with the array base type and dimensions.</p>
+        <table class="leftAlign">
+            <tr>
+                <th>Output type</th>
+                <th>Base type</th>
+                <th>Dimensions&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</th> <![CDATA[ ]]><!-- nbsp to pad out the column because otherwise we get line breaks in the cells, and &nbsp; there can't defeat line breaking by mathjax --><th>Description / notes</th></tr>
+            <tr>
+                <td><code>fotOutputPointCount</code>
+                </td>
+                <td><code>int</code>
+                </td>
+                <td>1</td>
+                <td>The number of output points, $N_o$.</td>
+            </tr>
+            <tr>
+                <td><code>fotHomogeneousPipeOutputPointDetails</code>
+                </td>
+                <td><code><a href="TFatigueHomogeneousPipeOutputPointDetails.htm">TFatigueHomogeneousPipeOutputPointDetails</a></code>
+                </td>
+                <td>$N_o$</td>
+                <td>Details for each line output point of a homogeneous pipe damage calculation. This output type has been superseded by <code>fotHomogeneousPipeOutputPointDetails2</code> which should be used instead.</td>
+            </tr>
+            <tr>
+                <td><code>fotHomogeneousPipeOutputPointDetails2</code>
+                </td>
+                <td><code><a href="TFatigueHomogeneousPipeOutputPointDetails2.htm">TFatigueHomogeneousPipeOutputPointDetails2</a></code>
+                </td>
+                <td>$N_o$</td>
+                <td>Details for each line output point of a homogeneous pipe damage calculation.</td>
+            </tr>
+            <tr>
+                <td><code>fotComponentOutputPointDetails</code>
+                </td>
+                <td><code><a href="TFatigueComponentOutputPointDetails.htm">TFatigueComponentOutputPointDetails</a></code>
+                </td>
+                <td>$N_o$</td>
+                <td>Details for each line output point of a stress factor damage calculation or an externally calculated stress damage calculation.</td>
+            </tr>
+            <tr>
+                <td><code>fotMooringOutputPointDetails</code>
+                </td>
+                <td><code><a href="TFatigueMooringOutputPointDetails.htm">TFatigueMooringOutputPointDetails</a></code>
+                </td>
+                <td>$N_o$</td>
+                <td>Details for each line output point of a mooring damage calculation.</td>
+            </tr>
+            <tr>
+                <td><code>fotShear7OutputPointDetails</code>
+                </td>
+                <td><code><a href="TFatigueShear7OutputPointDetails.htm">TFatigueShear7OutputPointDetails</a></code>
+                </td>
+                <td>$N_o$</td>
+                <td>Details for each line output point of a Shear7 damage calculation.</td>
+            </tr>
+            <tr>
+                <td><code>fotHistogramOutputPointDetails</code>
+                </td>
+                <td><code><a href="THistogramOutputPointDetails.htm">THistogramOutputPointDetails</a></code>
+                </td>
+                <td>$N_o$</td>
+                <td>Details for each line output point of a histogram calculation. This output type has been superseded by <code>fotHistogramOutputPointDetails2</code> which should be used instead.</td>
+            </tr>
+            <tr>
+                <td><code>fotHistogramOutputPointDetails2</code>
+                </td>
+                <td><code><a href="THistogramOutputPointDetails2.htm">THistogramOutputPointDetails2</a></code>
+                </td>
+                <td>$N_o$</td>
+                <td>Details for each line output point of a histogram calculation.</td>
+            </tr>
+            <tr>
+                <td><code>fotTheta</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_t$</td>
+                <td>The circumferential positions, in degrees, at which results are reported. $N_t$, the number of thetas, can be obtained using the <code>"ThetaCount"</code> data name. If the analysis is not performed at circumferential positions (e.g. for mooring fatigue, Shear7 fatigue and certain histogram variables) then $N_t$ is defined to be zero.</td>
+            </tr>
+            <tr>
+                <td><code>fotDeterministicLoadCaseDamage</code>
+                </td>
+                <td><code><a href="TFatigueDeterministicLoadCaseDamage.htm">TFatigueDeterministicLoadCaseDamage</a></code>
+                </td>
+                <td>$N_l$, $N_o$, $N_c$, $N_t$</td>
+                <td>Fatigue damage results for each load case, output point, component and theta. This output type is available for deterministic analysis types, regular and rainflow. $N_l$, the number of load cases, can be obtained using the <code>"LoadCaseCount"</code> data name. $N_c$, the number of components, can be obtained using the <code>"ComponentCount"</code> data name. If the analysis does not use components (stress factor and externally calculated stress damage calculations use components), or the analysis is not performed at circumferential positions, then the corresponding dimensions are omitted. For example, the homogeneous pipe stress damage calculation does not use components, and so the damage array has dimensions $N_l$, $N_o$, $N_t$. Similarly, the mooring damage calculation uses neither components nor circumferential positions, and so the damage array has dimensions $N_l$, $N_o$.</td>
+            </tr>
+            <tr>
+                <td><code>fotSpectralLoadCaseDamage</code>
+                </td>
+                <td><code><a href="TFatigueSpectralLoadCaseDamage.htm">TFatigueSpectralLoadCaseDamage</a></code>
+                </td>
+                <td>$N_l$, $N_o$, $N_c$, $N_t$</td>
+                <td>Fatigue damage results for each load case, output point, component and theta. This output type is available for spectral analysis types. The dimensions are handled in exactly the same way as for <code>fotDeterministicLoadCaseDamage</code>.</td>
+            </tr>
+            <tr>
+                <td><code>fotShear7LoadCaseDamage</code>
+                </td>
+                <td><code><a href="TFatigueShear7LoadCaseDamage.htm">TFatigueShear7LoadCaseDamage</a></code>
+                </td>
+                <td>$N_l$, $N_o$</td>
+                <td>Fatigue damage results for each load case and output point. This output type is available for Shear7 analysis. $N_l$, the number of load cases, can be obtained using the <code>"LoadCaseCount"</code> data name.</td>
+            </tr>
+            <tr>
+                <td><code>fotOverallDamage</code>
+                </td>
+                <td><code><a href="TFatigueOverallDamage.htm">TFatigueOverallDamage</a></code>
+                </td>
+                <td>$N_o$, $N_c$, $N_t$</td>
+                <td>Overall (i.e. summed over all load cases) fatigue damage results for each output point, component and theta. If the analysis does not use components (stress factor and externally calculated stress damage calculations use components), or the analysis is not performed at circumferential positions, then the corresponding dimensions are omitted.</td>
+            </tr>
+            <tr>
+                <td><code>fotHistogramBins</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_b$</td>
+                <td>The upper end point of the histogram bins. $N_b$ is the number of bins.</td>
+            </tr>
+            <tr>
+                <td><code>fotHistogramLoadCaseCycleRate</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_l$, $N_o$, $N_t$, $N_b$</td>
+                <td>The cycle rates, in cycles per second, for each load case, output point and theta. If the analysis is not performed at circumferential positions, then the corresponding dimension is omitted. For example, if the selected variable is tension, because tension does not depend on circumferential position the dimensions would be $N_l$, $N_o$, $N_b$.</td>
+            </tr>
+            <tr>
+                <td><code>fotHistogramCombinedCycleRate</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_o$, $N_t$, $N_b$</td>
+                <td>The combined (i.e. summed over all load cases) cycle rates, in cycles per second, for each output point and theta. If the analysis is not performed at circumferential positions, then the corresponding dimension is omitted.</td>
+            </tr>
+        </table>
+        <h3>Dimensions</h3>
+        <p>Unless an alternative method is documented above, the dimensions should be inferred from the required array size. For example, consider the <code>fotHistogramLoadCaseCycleRate</code> and <code>fotHistogramCombinedCycleRate</code> output types. The value of $N_b$ can be inferred like this:</p>
+        <div class="codesection">
+            <p>int OutputSize = 0;</p>
+            <p>int Status;</p>
+            <p>C_GetFatigueOutput(FatigueHandle, fotHistogramBins, &amp;OutputSize, NULL, &amp;Status);</p>
+            <p>int Nb = OutputSize / sizeof(double);</p>
+        </div>
+        <p>Note that, for the sake of brevity, error checking has been omitted from the above code.</p>
+        <h3>Dimensions for output types with struct base types</h3>
+        <p>Output types that are arrays of struct require special consideration. Because these structs may be extended in future release, your code should account for that possibility if it is to be compatible with future releases of the OrcFxAPI DLL. For these output types you must find the array length ($N$) as documented in the output format table, and the required array size ($S$). The struct size can then be determined as $S / N$.</p>
+        <p>For example consider For example, consider <code>foTFatigueHomogeneousPipeOutputPointDetails</code> (again with error checking omitted):</p>
+        <div class="codesection">
+            <p>int No;</p>
+            <p>int OutputSize = sizeof(No);</p>
+            <p>int Status;</p>
+            <p>C_GetFatigueOutput(FatigueHandle, fotOutputPointCount, &amp;OutputSize, &amp;No, &amp;Status);</p>
+            <p>OutputSize = 0;</p>
+            <p>C_GetFatigueOutput(FatigueHandle, foTFatigueHomogeneousPipeOutputPointDetails, &amp;OutputSize, NULL, &amp;Status);</p>
+            <p>int StructSize = OutputSize / No;</p>
+            <p>if (StructSize &lt; sizeof(TFatigueHomogeneousPipeOutputPointDetails))</p>
+            <div class="indent">
+                <p>// incompatible version, handle error</p>
+            </div>
+            <p>&#160;</p>
+            <p>unsigned char *lpOutput = new unsigned char[OutputSize];</p>
+            <p>C_GetDiffractionOutput(FatigueHandle, foTFatigueHomogeneousPipeOutputPointDetails, &amp;OutputSize, lpOutput, &amp;Status);</p>
+            <p>for (int i = 0; i &lt; No; i++) {</p>
+            <div class="indent">
+                <p>TFatigueHomogeneousPipeOutputPointDetails* lpItem = static_cast&lt;TFatigueHomogeneousPipeOutputPointDetails*&gt;(lpOutput[i * StructSize]);</p>
+                <p>// use *lpItem</p>
+            </div>
+            <p>}</p>
+            <p>delete[] lpOutput;</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

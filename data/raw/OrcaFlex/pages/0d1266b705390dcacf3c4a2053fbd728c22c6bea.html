@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Properties report</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Properties report</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The constraints properties report is available from the popup menu on the <a href="Dataforms.htm#DataFormProperties">data form</a>. It reports the following:</p>
+        <h3><a name="ConstraintsStaticsAccuracies"></a>Statics force accuracy, statics moment accuracy</h3>
+        <p>These are only reported if the constraint has free degrees of freedom.</p>
+        <p>The <a href="Staticanalysis.htm">static analysis</a> searches for an equilibrium position of the constraint out-frame. The resultant force and moment is known as the out-of-balance load. The <a href="Staticanalysis.htm">static analysis</a> cannot always find a configuration where the out-of-balance load is exactly zero because computers have limited numerical precision. OrcaFlex accepts a position as a static equilibrium position if the largest out-of-balance load component is less than the statics accuracy.</p>
+        <p>The statics force accuracy is $\textit{tol} \times |\vec{f}_\textrm{char}|$ and the statics moment accuracy $\textit{tol} \times |\vec{m}_\textrm{char}|$, where $\textit{tol}$ is the <a href="Generaldata,Statics.htm#WholeSystemStaticsConvergenceParameters">whole system statics tolerance</a> and the <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic force</a>, $\vec{f}_\textrm{char}$, and <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic moment</a>, $\vec{m}_\textrm{char}$, are calculated internally based on the forces and moments applied by coupled objects.</p>
+        <p>The value of $\textit{tol}$ is the <a href="Generaldata,Statics.htm#WholeSystemStaticsConvergenceParameters">whole system statics tolerance</a>. Reducing this tolerance value will give a more accurate static equilibrium position, but will take more iterations. OrcaFlex may not be able to achieve the required tolerance if it is too small, since the computer has limited numerical precision.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

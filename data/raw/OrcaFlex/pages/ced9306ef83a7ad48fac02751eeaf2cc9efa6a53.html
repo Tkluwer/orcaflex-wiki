@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Winches">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Winches: Drive unit</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Winches: Drive unit</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The drive unit data apply to <a href="Winches.htm#Types">detailed winches</a> only</td>
+            </tr>
+        </table>
+        <h3>Winch drive</h3>
+        <p>The winch drive controls the winch wire in one of two <a href="Winches,Control.htm">control mode</a> classes: <i>length control</i> or <i>force control</i>. Which is appropriate depends largely on the nature of the winch being modelled:</p>
+        <ul>
+            <li value="1">Length control is appropriate for a <i>constant speed</i> winch. The winch tension then depends simply on the unstretched length of winch wire out, and the wire <a href="Winches,Wireproperties.htm">stiffness and damping</a> properties.</li>
+            <li value="2">Force control mode is for modelling a (nominally) <i>constant tension</i> winch. Because such winches often deviate quite seriously from the constant tension ideal, facilities are provided for modelling winch <b>deadband</b>, <b>stiffness</b>, <b>damping</b>, and <b>drag</b>.</li>
+        </ul>
+        <h3><a name="WinchDeadband"></a>Deadband</h3>
+        <p>A deadband of +/- this value is <a href="Winchtheory.htm#TensionControlled">applied to the winch drive force</a> between hauling in and paying out the winch.</p>
+        <h3><a name="WinchStiffness"></a>Stiffness</h3>
+        <p>This can be used to model, for example, winch hydraulic accumulators. It is the rate at which the zero-velocity <a href="Winchtheory.htm#TensionControlled">winch force</a> (the drive force applied when the winch is neither hauling in nor paying out) varies with the total unstretched length of winch wire paid out.</p>
+        <h3><a name="WinchDampingTermsAandB"></a>Damping</h3>
+        <p>These terms can be used to represent damping in a winch's hydraulic drive system. They are <a href="Winchtheory.htm#TensionControlled">linear damping coefficients</a> $c\urm{i}$, $c\urm{o}$, giving rise to a damping force proportional to haul-in or payout velocity respectively.</p>
+        <h3><a name="WinchDragTermsCandD"></a>Drag</h3>
+        <p>These terms can be used to represent drag in a winch's hydraulic drive system. They are <a href="Winchtheory.htm#TensionControlled">quadratic drag coefficients</a> $d\urm{i}$, $d\urm{o}$, giving a drag force proportional to haul-in/payout velocity squared respectively.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For general information on selecting and producing results, see the <a href="Results,Producingresults.htm">producing results</a> topic.</p>
+        <p>The names of the vessel results follow the convention that lower case letters x,y,z indicate components in the <a href="Coordinatesystems.htm">vessel axes directions</a> $\Vxyz$, whereas upper case letters X,Y,Z indicate components in the <a href="Coordinatesystems.htm">global axes directions</a> $\GXYZ$.</p>
+        <h2><a name="VesselMotionResults"></a><a name="VesselPointPosition"></a>Position and motion results</h2>
+        <p>All the position and motion results report the motion at a user-defined point $\vec{p}$ on the vessel whose <b>position</b> is given on the <a href="Results,Producingresults.htm">results form</a>. The position of $\vec{p}$ is given in the <a href="Coordinatesystems.htm">vessel local frame</a>, so is relative to the vessel origin: if $\vec{p} = (0,0,0)$ then the results reported are for the vessel origin.</p>
+        <p>Vessel motion can include both <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motions</a>. The position and orientation results are available for each of these contributions separately, as well as for the total combined vessel motion.</p>
+        <ul>
+            <li value="1"><a href="#PrimaryPositionResults">Primary X, Y, Z and primary rotation 1, 2, 3</a> report the primary motion of the point $\vec{p}$ relative to <a href="Coordinatesystems.htm">global axes</a>.</li>
+            <li value="2"><a href="#SuperimposedPositionResults">Surge, sway, heave, roll, pitch, yaw</a> report the superimposed motion of the point $\vec{p}$ relative to the vessel <i>primary motion</i> position and orientation. These results report the components in the directions of the vessel axes after only the primary motion has been applied.</li>
+            <li value="3"><a href="#TotalPositionResults">X, Y, Z, rotation 1, rotation 2, rotation 3</a> report the total combined motion of the point $\vec{p}$, due to <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">both primary and superimposed motion</a>, relative to <a href="Coordinatesystems.htm">global axes</a>.</li>
+        </ul>
+        <p>In addition, if the vessel <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">primary motion is treated as</a> being <b>both low frequency and wave frequency</b> then the low frequency (LF) and wave frequency (WF) parts of the primary motion are available separately:</p>
+        <ul>
+            <li value="1"><a href="#LFPrimaryPositionResults">Primary LF X, Y, Z and primary LF rotation 1, 2, 3</a> report the low frequency part of the primary motion of $\vec{p}$, relative to <a href="Coordinatesystems.htm">global axes</a>.</li>
+            <li value="2"><a href="#WFPrimaryPositionResults">Primary WF surge, sway, heave, roll, pitch, yaw</a> report the wave frequency part of the primary motion of $\vec{p}$, relative to its low frequency position and orientation. These results report the components in the directions of the vessel axes after only the low frequency part of the primary motion has been applied.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The position, velocity and acceleration results available for a point $\vec{p}$ are obtained from logged values of the vessel motion. So, unlike <a href="Lineresults,Motions.htm">line velocity results</a>, the vessel velocity and acceleration results do not have possible inaccuracy due to numerical differentiation of logged position values.</td>
+            </tr>
+        </table>
+        <h2><a name="TotalPositionResults"></a>Total position and motion results</h2>
+        <h3>X, Y, Z, rotation 1, rotation 2, rotation 3</h3>
+        <p>$X, Y, Z$ are the <a href="Coordinatesystems.htm">global axes coordinates</a> of the position of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel, due to the total combined <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a>.</p>
+        <p>Rotation 1, 2 and 3 define the orientation of the vessel, due to both <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a>, relative to global axes. The three rotations (called Euler angles) are <a href="Vesseltheory,Vesselrotations.htm">successive rotations</a> that take the global axes directions to the <a href="Coordinatesystems.htm">vessel axes directions</a>.</p>
+        <p>Rotation 2 is in the range -90° to +90°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to the rotation 1 and rotation 3 angles, so values outside the range -360° to +360° might be reported.</p>
+        <h3>Dynamic x, dynamic y and dynamic z</h3>
+        <p>The position of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel, relative to the static position of $\vec{p}$, and with respect to the static orientation of the vessel. By static position and static orientation we mean the position and orientation in the model's static state. So, if $\vec{p}_\textrm{inst}$ is the instantaneous position, and $\vec{p}_\textrm{static}$ is the static position, then these results report $\vec{p}_\textrm{inst} - \vec{p}_\textrm{static}$ with respect to the vessel's static axis directions.</p>
+        <h3>Dynamic Rx, dynamic Ry and dynamic Rz</h3>
+        <p>The orientation of the vessel relative to its static orientation. Considered as a vector, $\vec{R} = (Rx, Ry, Rz)$ defines the rotation from the static orientation to the instantaneous orientation. The rotation is about the direction of the vector $\vec{R}$, and has magnitude $\lvert\vec{R}\rvert$.</p>
+        <h3>Velocity, GX velocity, GY velocity, GZ velocity</h3>
+        <p>The magnitude and components, in the <a href="Coordinatesystems.htm">global axes directions</a>, of the velocity of the vessel at the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$, due to the total combined <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a>.</p>
+        <h3>x velocity, y velocity, z velocity</h3>
+        <p>The components, in the <a href="Coordinatesystems.htm">vessel axes directions</a>, of the velocity of the vessel at the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$, due to the total combined <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a>.</p>
+        <h3>Angular velocity, x angular velocity, y angular velocity, z angular velocity</h3>
+        <p>The magnitude and components, in <a href="Coordinatesystems.htm">vessel axes directions</a>, of the angular velocity of the vessel, due to the total combined <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a>.</p>
+        <h3>Acceleration, GX acceleration, GY acceleration, GZ acceleration</h3>
+        <p>The magnitude and components, in the <a href="Coordinatesystems.htm">global axes directions</a>, of the acceleration of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel, relative to earth. The acceleration is that of the point $\vec{p}$, relative to earth, due to the total combined <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a> of the vessel.</p>
+        <h3>x acceleration, y acceleration, z acceleration</h3>
+        <p>The components, in the <a href="Coordinatesystems.htm">vessel axes directions</a>, of the acceleration of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel, relative to earth. The acceleration is that of the point $\vec{p}$, relative to earth, due to the total combined <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a> of the vessel.</p>
+        <h3><a name="AccelerationRelG"></a>Acceleration rel. g, x acceleration rel. g, y acceleration rel. g, z acceleration rel. g</h3>
+        <p>The magnitude and components, in <a href="Coordinatesystems.htm">vessel axes directions</a>, of the acceleration of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel, relative to the vertically downwards acceleration due to gravity.</p>
+        <p>The acceleration vector is that of the point $\vec{p}$ due to the combination of both <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a> of the vessel, expressed relative to the (downwards) acceleration due to gravity.</p>
+        <p>This relative acceleration can be thought of as the acceleration of the point $\vec{p}$ relative to the free-falling state, and corresponds to the acceleration which would be reported by an accelerometer attached to the vessel at $\vec{p}$ (since an accelerometer reading of zero corresponds to free-falling), with its measurement directions aligned with the <a href="Coordinatesystems.htm">vessel local axes directions</a>.</p>
+        <h3>Angular acceleration, x angular acceleration, y angular acceleration, z angular acceleration</h3>
+        <p>The magnitude and components, in <a href="Coordinatesystems.htm">vessel axes directions</a>, of the angular acceleration of the vessel, due to the total combined <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a>.</p>
+        <h3><a name="PrimaryVelocity"></a>Primary velocity, primary x velocity, primary y velocity, primary z velocity</h3>
+        <p>The magnitude and components of the velocity of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel due to the vessel's <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary motion</a>. The components are reported in the directions of the vessel axes after only the primary motion has been applied.</p>
+        <h3>Primary angular velocity, primary x angular velocity, primary y angular velocity, primary z angular velocity</h3>
+        <p>The magnitude and components of the angular velocity of the vessel due to the vessel's <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary motion</a>. The components are reported in the directions of the vessel axes after only the primary motion has been applied.</p>
+        <h3><a name="PrimaryAcceleration"></a>Primary acceleration, primary x acceleration, primary y acceleration, primary z acceleration</h3>
+        <p>The magnitude and components of the acceleration of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel due to the vessel's <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary motion</a>. The components are reported in the directions of the vessel axes after only the primary motion has been applied.</p>
+        <h3>Primary angular acceleration, primary x angular acceleration, primary y angular acceleration, primary z angular acceleration</h3>
+        <p>The magnitude and components of the angular acceleration of the vessel due to the vessel's <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary motion</a>. The components are reported in the directions of the vessel axes after only the primary motion has been applied.</p>
+        <h2><a name="SeaStateResults"></a>Sea state results</h2>
+        <p>The sea state results are reported at the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel, which moves according to the total combined <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">primary and superimposed motion</a>.</p>
+        <h3><a name="SeaSurfaceZ"></a>Sea surface Z</h3>
+        <p>The global Z coordinate of the sea surface directly above or below $\vec{p}$.</p>
+        <h3><a name="SeaSurfaceClearance"></a>Sea surface clearance</h3>
+        <p>The vertical clearance of $\vec{p}$ above the instantaneous sea surface. A positive value means that $\vec{p}$ is above the sea surface.</p>
+        <h3>Sea velocity, sea X velocity, sea Y velocity, sea Z velocity,<br />Sea acceleration, sea X acceleration, sea Y acceleration, sea Z acceleration</h3>
+        <p>The magnitude and global $X$, $Y$ and $Z$ components of the water particle velocity (due to current and waves) and acceleration (due to waves) at $\vec{p}$. If $\vec{p}$ is above the water surface then the value at the water surface is reported.</p>
+        <h3>Disturbed sea surface Z,<br /> Disturbed sea surface clearance,<br /> Disturbed sea velocity, disturbed sea X velocity, disturbed sea Y velocity, disturbed sea Z velocity,<br />Disturbed sea acceleration, disturbed sea X acceleration, disturbed sea Y acceleration, disturbed sea Z acceleration</h3>
+        <p>These are directly analogous to their undisturbed equivalents, but take into account any <a href="Vesseltypes,SeastatedisturbanceRAOs.htm">sea state disturbance</a> associated with the vessel.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the sea state RAO interpolation method is set to <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaState2DInterpolation">direction and period only</a>, then the sea state RAOs used will be those at the position closest to $\vec{p}$ at the <i>start of the simulation</i>. This is consistent with how OrcaFlex computes the sea state for other model objects that experience the disturbed wave field generated by the vessel.</td>
+            </tr>
+        </table>
+        <h3><a name="AirGap"></a>Air gap</h3>
+        <p>The vertical clearance of $\vec{p}$ above a <i>scaled</i> instantaneous sea surface. In addition to providing coordinates for point $\vec{p}$, you also provide a sea surface scaling factor, $f$. Air gap is calculated as
+        \begin{equation}
+            Z_r - \{Z_\textrm{MWL} + f (Z_s - Z_\textrm{MWL})\}
+        \end{equation}
+        where</p>
+        <p class="Indented">$Z_r$ is the instantaneous global Z coordinate of reporting point $\vec{p}$</p>
+        <p class="Indented">$Z_\textrm{MWL}$ is the global Z coordinate of the <a href="Environment,Seadata.htm#SeaSurfaceZ">mean water level</a></p>
+        <p class="Indented">$Z_s$ is the sea surface elevation, sampled from the environment at the global XY position of point $\vec{p}$</p>
+        <p>Should the vessel type have <a href="Vesseltypes,SeastatedisturbanceRAOs.htm">sea state RAOs</a> specified, then air gap results will automatically use the disturbed sea surface elevation.</p>
+        <p>For convenience, vessels can specify a set of <a href="Vesseldata,Airgap.htm">air gap reporting points</a> and a <a href="Results,Airgapreport.htm">summary report of minimum clearance for those points is available</a>.</p>
+        <h2><a name="PrimaryPositionResults"></a>Primary motion results</h2>
+        <h3>Primary X, primary Y, primary Z, primary rotation 1, primary rotation 2 and primary rotation 3</h3>
+        <p>Primary X, primary Y and primary Z are the <a href="Coordinatesystems.htm">global axes coordinates</a> of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel, due to the <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">vessel primary motion</a> only.</p>
+        <p>Primary rotation 1, primary rotation 2 and primary rotation 3 are the <a href="Vesseltheory,Vesselrotations.htm">rotation angles</a> of the orientation of the vessel relative to global axes, due to the <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">vessel primary motion</a> only.</p>
+        <p>Primary rotation 2 is in the range -90° to +90°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to primary rotation 1 and primary rotation 3, so values outside the range -360° to +360° might be reported.</p>
+        <h3><a name="LFPrimaryPositionResults"></a>Primary LF X, primary LF Y, primary LF Z, primary LF rotation 1, primary LF rotation 2 and primary LF rotation 3</h3>
+        <p>These results are analogous to the <a href="#PrimaryPositionResults">primary X, Y, Z and primary rotation 1, 2, 3</a> results described above, but for only the <i>low frequency</i> (LF) component of the vessel primary motion. They report the components in the <a href="Coordinatesystems.htm">global axes directions</a> of the position of point $\vec{p}$ due to only this low frequency primary motion.</p>
+        <h3><a name="WFPrimaryPositionResults"></a>Primary WF surge, primary WF sway, primary WF heave, primary WF roll, primary WF pitch and primary WF yaw</h3>
+        <p>The <i>wave frequency</i> component of the primary motion of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel. They therefore represent the total primary motion position and orientation of the point $\vec{p}$, relative to its position and orientation after only the low frequency part of the primary motion has been applied. The components are, similarly, in the directions of the vessel axes after only the low frequency part of the primary motion has been applied.</p>
+        <p>Primary WF pitch is in the range -90° to +90°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to primary WF roll and primary WF yaw, so values outside the range -360° to +360° might be reported.</p>
+        <h2><a name="SuperimposedPositionResults"></a>Superimposed motion results</h2>
+        <h3>Surge, sway, heave, roll, pitch and yaw</h3>
+        <p>The position and orientation of the vessel due to <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a>, relative to the primary position of the vessel. These are typically the wave-generated part of the motion.</p>
+        <p>Surge, sway and heave are the superimposed translational displacement components, in the <a href="Coordinatesystems.htm">primary vessel axes directions</a>, of the <a href="#VesselPointPosition">user-defined point</a> $\vec{p}$ on the vessel, relative to its primary motion position.</p>
+        <p>Roll, pitch and yaw are the superimposed <a href="Vesseltheory,Vesselrotations.htm">rotation angles</a>, relative to the primary vessel axes directions, due to the superimposed motion.</p>
+        <p>Pitch is in the range -90° to +90°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to the roll and yaw angles, so values outside the range -360° to +360° might be reported.</p>
+        <h2><a name="VesselResultsForce"></a>Force and moment results</h2>
+        <p>Force and moment results are available for the <b>total load</b> on the vessel, and also separately for the various individual loads on the vessel that are in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>. If a load is not included, then it will not be calculated, will not appear in the list of available results, and will not be included in the total load results.</p>
+        <p>For each of these loads the results available are the magnitudes of the force and moment vectors, and the components $(Lx,Ly,Lz)$ of those vectors in the <a href="Coordinatesystems.htm">vessel axes directions</a> $\Vxyz$.</p>
+        <p>In all cases the moments given are those about the <a href="Vesseltheory,Framesofreference.htm#V">vessel origin</a>.</p>
+        <h3>Total load</h3>
+        <p>The magnitude and components (in vessel axes directions) of the sum of the constituent loads on the vessel which are <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included</a> in the calculation.</p>
+        <h3><a name="VesselResultsConnectionLoad"></a>Connections load</h3>
+        <p>The sum of the loads from all <a href="Objectconnections.htm">connected</a> lines, links, winches, shapes, etc. Note that the connections loads reported include the structural inertia loads and added inertia loads on the objects connected to the vessel due to the translational and rotational acceleration of their points of connection.</p>
+        <p>For convenience, the components of connection force and moment are also available as components $(GX,GY,GZ)$ in <a href="Coordinatesystems.htm">global axes directions</a> $\GXYZ$. Details of the loads exerted by each individual connected object are available as <a href="Results,Summary.htm">summary results</a>, and can also be found under the results for each object itself.</p>
+        <h3>Applied load</h3>
+        <p>The sum of all the local and global <a href="Vesseldata,Appliedloads.htm">applied loads</a>. Available only if <b>applied loads</b> is in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>.</p>
+        <h3>Hydrostatic stiffness load</h3>
+        <p>The <a href="Vesseltheory,Stiffness,addedmassanddamping.htm">hydrostatic stiffness</a> force and moment on the vessel.</p>
+        <h3>Wave load (1<sup>st</sup> order)</h3>
+        <p>The force and moment on the vessel due to the <a href="Vesseltypes,RAOs.htm">wave load RAOs</a>. Available only if <b>wave load (1<sup>st</sup> order)</b> is in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>.</p>
+        <h3><a name="VesselResultsWaveDriftLoads"></a>Wave drift load (2<sup>nd</sup> order)</h3>
+        <p>The <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm">wave drift force and moment</a> exerted on the vessel. If <b>wave drift damping</b> is also included, then its effect will be accounted for in this wave drift load (2<sup>nd</sup> order) result. These results are available only if <b>wave drift load (2<sup>nd</sup> order)</b> is in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>. For <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain</a> analyses, these results are available only for the <a href="Vesseldata,Calculationdata.htm#VesselLowFrequencyMotion">free degrees of freedom of the vessel</a>.</p>
+        <h3><a name="VesselResultsSumFrequencyLoads"></a>Sum frequency load (2<sup>nd</sup> order)</h3>
+        <p>The <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm">sum frequency wave force and moment</a> exerted on the vessel. These results are available only if <b>sum frequency load (2<sup>nd</sup> order)</b> is in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The content of second order wave drift and sum frequency loads from dynamic simulation changes depending on the choice of vessel <a href="Vesseldata,Calculationdata.htm#VesselCalculationMode">calculation mode</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>If vessel calculation mode is set to QTF modification, these results no longer contain contributions from <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFCommonSecondOrderLoads">common second order loads</a>, because such loads are subtracted from the input QTF data before dynamic simulation. The contributions to these results are therefore dependent on vessel <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a> in this case.</td>
+            </tr>
+        </table>
+        <h3><a name="VesselResultsDampingLoads"></a>Added mass and damping load</h3>
+        <p>The sum of the forces and moments on the vessel due to <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#VesselTypeDampingLoad">added mass and damping</a>. Available only if <b>added mass and damping</b> is in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If vessel <a href="Vesseldata,Calculationdata.htm#VesselCalculationMode">calculation mode</a> is set to QTF modification, the first order hydrostatic stiffness load, wave RAO load, added mass and damping loads, second order wave drift load and sum frequency load are all <b>applied</b> with respect to <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> axes, but their load results are <b>reported</b> with respect to vessel axes. In most cases there will be little difference between the two frames of reference, but in some cases large values of datum heel and trim or superimposed motion may have a significant effect on these results.</td>
+            </tr>
+        </table>
+        <h3>Manoeuvring load</h3>
+        <p>The <a href="Vesseltheory,Manoeuvringload.htm">manoeuvring load</a> on the vessel. Available only if <b>manoeuvring load</b> is in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>.</p>
+        <h3><a name="OtherDamping"></a>Other damping load</h3>
+        <p>The force and moment due to the specified <a href="Vesseltheory,Otherdamping.htm">other damping</a> on the vessel. Available only if <b>other damping</b> is in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>.</p>
+        <h3><a name="CurrentLoad"></a>Current load</h3>
+        <p>The <a href="Vesseltypes,Currentandwindloads.htm">current drag</a> force and moment on the vessel, plus any load from <a href="Vesseltypes,Currentandwindloads.htm#VesselTypeYawDragFactor">low frequency yaw rate drag</a>. Available only if <b>current load</b> is in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>. For <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain</a> analyses, these results are only available following a <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency solve</a>.</p>
+        <h3><a name="WindLoad"></a>Wind load</h3>
+        <p>The <a href="Vesseltypes,Currentandwindloads.htm">wind drag</a> force and moment on the vessel. Available only if <b>wind load</b> is in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a> and <a href="Environment,Winddata.htm#WindLoadsIncluded">wind loads on vessels</a> are included. For <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain</a> analyses, these results are only available following a <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency solve</a>.</p>
+        <h3><a name="TimeDomainPanelPressure"></a>Time domain panel pressure</h3>
+        <p>The <a href="Vesseltheory,Timedomainpanelpressure.htm">water pressure</a> acting on mesh panels of the vessel hull. For details see <a href="Vesseltheory,Timedomainpanelpressure.htm">vessel theory: Time domain panel pressure</a>. These results are only available following a <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> dynamic analysis and also require an <a href="https://www.orcina.com/webhelp/OrcaWave/" target="_blank">OrcaWave</a> model of the vessel. The calculation must be complete in the OrcaWave model, and the OrcaWave model must include the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm#OutputOptions" target="_blank">output option for intermediate results</a>.</p>
+        <p>Time domain panel pressure results are obtained in a post-processing calculation using the <a href="Automation,Introduction.htm#OrcFxAPI">API</a> (see the documentation for
+            <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,OrcaFlexVesselObject.htm#PanelPressureTimeHistory" target="_blank">Python</a>,
+            <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?MATLABreference,ofxVesselObject.htm#PanelPressureTimeHistory" target="_blank">Matlab</a>,
+            <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?C_GetPanelPressureTimeHistory.htm" target="_blank">C++</a>).</p>
+        <h2><a name="MorisonElementResults"></a>Morison element results</h2>
+        <p>Morison element results are available for the vessel if it has one or more <a href="Morisonelements.htm">Morison elements</a>. The results (other than the summed results) are specific to an individual element, chosen by its number. Segment results are reported at a user-specified arc length.</p>
+        <h3>Morison elements force and moment</h3>
+        <p>The magnitude and components (in vessel axes directions and at the vessel origin) of the sum of the loads on the vessel due to all of its <a href="Morisonelements.htm">Morison elements</a>.</p>
+        <h3>Morison element drag force</h3>
+        <p>The magnitude and components (in vessel axes directions) of the total drag force on an individual <a href="Morisonelements.htm">Morison element</a>.</p>
+        <h3>Morison element fluid inertia force</h3>
+        <p>The magnitude and components (in vessel axes directions) of the total fluid inertia force on an individual <a href="Morisonelements.htm">Morison element</a>.</p>
+        <h3>Morison element segment proportion wet</h3>
+        <p>The proportion of a <a href="Morisonelements.htm">Morison element</a> segment that is <a href="Morisonelements.htm#Modelling">submerged in the sea</a>. The value is in the range 0 to 1, a value of 0 meaning no submersion and 1 meaning completely submerged.</p>
+        <h3>Morison element segment relative velocity</h3>
+        <p>The magnitude and components (in element axes directions) of the relative fluid velocity for a <a href="Morisonelements.htm">Morison element</a> segment.</p>
+        <h3>Morison element segment drag coefficient</h3>
+        <p>The components (in element axes directions) of the drag coefficient for a <a href="Morisonelements.htm">Morison element</a> segment.</p>
+        <h3>Morison element segment drag force</h3>
+        <p>The magnitude and components (in element axes directions) of the drag force, per unit length, applied to a <a href="Morisonelements.htm">Morison element</a> segment.</p>
+        <h3>Morison element segment fluid inertia force</h3>
+        <p>The magnitude and components (in element axes directions) of the fluid inertia force, per unit length, applied to a <a href="Morisonelements.htm">Morison element</a> segment.</p>
+        <h2><a name="SupportResults"></a>Support results</h2>
+        <p>Support results are available for the vessel if it has one or more <a href="Supports,Modelling.htm">supports</a>. The results (other than the summed results) are specific to an individual support, chosen by its number. The <b>support contact clearance</b>, <b>support contact arc length</b>, <b>support lift out</b> and <b>support off end contact distance</b> results also allow a <a href="Supports,Data.htm#SupportedLines">supported line</a> to be selected, in which case the result is specific to that supported line; alternatively for those results, <i>(all supported lines)</i> may be selected to report the result across all lines supported by the vessel.</p>
+        <h3>Support reaction force</h3>
+        <p>The magnitude and components (in support axes directions) of the reaction load on the support due to <a href="Supports,Modelling.htm#SupportsContactModel">contact</a> between the support and the supported line(s).</p>
+        <h3>Support contact clearance</h3>
+        <p>The minimum distance between the <a href="Supports,Modelling.htm#SupportsContactModel">contact surfaces of the support cylinders</a> and the <a href="Supports,Modelling.htm#DesiredSide">supported line spline</a>. If <i>(all supported lines)</i> is chosen, then the minimum contact clearance across all supported lines is reported. If the result is negative it means one or more of the supported lines has penetrated one or more of the support cylinders and the result represents the greatest penetration. If the <a href="Supports,Modelling.htm#ClosestApproach">point of closest approach</a> on the supported line spline(s) falls <a href="Supports,Modelling.htm#OffEndContact">more than one support cylinder radius beyond either end</a> of the supported line(s), this result is not available: see the <b>support off end contact distance</b> result.</p>
+        <h3>Support contact arc length</h3>
+        <p>The <a href="Lineresults,Positions.htm#Arclength">arc length</a> along the selected supported line at which contact with the support occurs. For a support that has more than one <a href="Supports,Modelling.htm#SupportsAndSupportCylinders">support cylinder</a>, it is the arc length of the point of contact with the smallest <b>support contact clearance</b>. A negative value indicates that the support cylinder is beyond the end of the supported line, but by less than the support cylinder radius. If the <a href="Supports,Modelling.htm#ClosestApproach">point(s) of closest approach</a> on the supported line spline are <a href="Supports,Modelling.htm#OffEndContact">beyond the end of the supported line</a> by more than one support cylinder radius, then there is no contact and this result is not available.</p>
+        <p>A supported line must be specified to obtain values for this result – contact arc length for <i>(all supported lines)</i> is not available.</p>
+        <h3>Support lift out</h3>
+        <p>The maximum distance, in the <a href="Supports,Modelling.htm#VSupport">support z direction</a>, from the <a href="Supports,Data.htm#GeometrySpecification">support position</a> to the <a href="Supports,Modelling.htm#ClosestApproach">point of closest approach</a> on the <a href="Supports,Modelling.htm#DesiredSide">supported line(s) spline axis</a>. If <i>(all supported lines)</i> is selected, the maximum lift out over all supported lines is reported. If the point of closest approach on the supported line spline fall <a href="Supports,Modelling.htm#OffEndContact">beyond the end of the supported line</a> by more than one support cylinder radius, this result is not available.</p>
+        <p>Essentially this result gives the distance, in the support $z$ axis direction, by which the supported line axis has lifted away from the support position.</p>
+        <h3>Max support lift out</h3>
+        <p>The maximum <b>support lift out</b> across all of the vessel's supports.</p>
+        <h3>Support off end contact distance</h3>
+        <p>If the supported line is in contact with a <a href="Supports,Modelling.htm#SupportsAndSupportCylinders">support cylinder</a> at a point beyond the support cylinder's ends this result reports the distance from the end of the support cylinder to the <a href="Supports,Modelling.htm#ClosestApproach">point of closest approach</a> on the axis of the support cylinder. If the support has <a href="Supports,Supporttypedata.htm#SupportTypeGeometry">multiple support cylinders</a>, and more than one of them is in contact with the supported line, then the maximum off-end contact distance across all these cylinders is reported. If <i>(all supported lines)</i> is specified, then the maximum off-end contact distance over all supported lines is reported. If none of the support cylinders and specified supported line(s) are in contact, or all the points of contact on the support cylinders are within the length of the support cylinders, this result is zero.</p>
+        <p>This enables you to check for the potential escape of support lines from their supports; the support cylinders are drawn with finite length but for the purpose of contact they are <a href="Supports,Modelling.htm#OffEnd">assumed to have infinite axial extent</a>, so it is possible that the supported line is being contained by a non-physical part of the support.</p>
+        <h3>Max support off end contact distance</h3>
+        <p>The maximum <b>support off end contact distance</b> across all of the vessel's supports.</p>
+        <h3>Supports load</h3>
+        <p>The magnitude and components (in vessel axes directions) of the sum of reaction loads on <i>all</i> the vessel's supports.</p>
+        <h3><a name="ConnectionsAndSupportsLoads"></a>Connections + supports load</h3>
+        <p>The magnitude and components (in vessel axes directions) of the sum of the connections loads and <i>all</i> of the supports reaction loads.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

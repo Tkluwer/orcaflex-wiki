@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Structural model details</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Structural model details</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The following figure gives greater detail of the line model, showing a single mid-line node and the segments either side of it. The figure includes the various spring-dampers that model the structural properties of the line, and also shows the xyz-frames of reference and the angles referred to in the theory which follows.</p>
+        <p class="Figure"><a name="LineModelDetailDrawing"></a>
+            <img src="../image/drawings/lineModelDetail.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Detailed representation of OrcaFlex line model</td>
+            </tr>
+        </table>
+        <p>As shown in the diagram, there are 3 types of spring-dampers in the model:</p>
+        <ul>
+            <li value="1">The axial stiffness and damping of the line are modelled by the axial spring-damper at the centre of each segment, which applies an equal and opposite effective tension force to the nodes at each end of the segment.</li>
+            <li value="2">The bending properties are represented by rotational spring-dampers either side of the node, spanning between the node's axial direction $\vec{n}_\mathrm{z}$ and the segment's axial direction $\vec{s}_\mathrm{z}$.</li>
+            <li value="3">If <a href="Linedata.htm#IncludeTorsion">torsion is included</a> (this is optional) then the line's torsional stiffness and damping are modelled by the torsional spring-damper at the centre of each segment, which applies equal and opposite torque moments to the nodes at each end of the segment. If torsion is not included then this torsional spring-damper is missing and the two halves of the segment are then free to twist relative to each other.</li>
+        </ul>
+        <p>OrcaFlex uses five stages to calculate the forces and moments on the mid-node shown in the diagram:</p>
+        <ol>
+            <li value="1"><a href="Linetheory,Calculationstage1tensionforces.htm#LinesCalculatingTensionForces">Tension forces</a>
+            </li>
+            <li value="2"><a href="Linetheory,Calculationstage2bendmoments.htm#LinesCalculatingBendMoments">Bend moments</a>
+            </li>
+            <li value="3"><a href="Linetheory,Calculationstage3shearforces.htm#LinesCalculatingShearForces">Shear forces</a>
+            </li>
+            <li value="4"><a href="Linetheory,Calculationstage4torsionmoments.htm#LinesCalculatingTorsionMoments">Torsion moments</a>
+            </li>
+            <li value="5"><a href="Linetheory,Calculationstage5totalload.htm#LinesCalculatingTotalLoad">Total load</a>.</li>
+        </ol>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: ViewFilter</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: ViewFilter</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ViewFilter</code> is the Python interface to the view filter object. This class is used in conjunction with the <code><a href="Pythonreference,ViewParameters.htm">ViewParameters</a></code> object to control which components of a model are drawn.</p>
+        <p>The class encapsulates the following functions from the C API:</p>
+        <ul>
+            <li value="1"><code><a href="C_CreateViewFilter.htm">C_CreateViewFilter</a></code>
+            </li>
+            <li value="2"><code><a href="C_ViewFilterAddItem.htm">C_ViewFilterAddItem</a></code>
+            </li>
+            <li value="3"><code><a href="C_DestroyViewFilter.htm">C_DestroyViewFilter</a></code>
+            </li>
+        </ul>
+        <p>The standard pattern for using a view filter object is as follows:</p>
+        <ol>
+            <li value="1">Create the filter object.</li>
+            <li value="2">Call the <code>Add</code> method to define each item of the filter.</li>
+            <li value="3">Assign the filter object to the <code>Filter</code> attribute of the <code><a href="Pythonreference,ViewParameters.htm">ViewParameters</a></code> object.</li>
+        </ol>
+        <h2>Construction</h2>
+        <div class="codesection">
+            <p>ViewFilter()</p>
+        </div>
+        <p>The constructor creates a new, empty view filter object.</p>
+        <h2>Attributes and methods</h2>
+        <h3>Add</h3>
+        <div class="codesection">
+            <p>Add(propertyName, action, namePattern, typePattern)</p>
+        </div>
+        <p>The parameters are the four text values that define a view filter item.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

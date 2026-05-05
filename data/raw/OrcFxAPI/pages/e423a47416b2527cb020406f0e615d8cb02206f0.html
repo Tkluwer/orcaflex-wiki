@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TViewParameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TViewParameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TViewParameters</code> data structure defines the parameters of an OrcaFlex 3D View.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>double</b> ViewSize;</p>
+                <p><b>double</b> ViewAzimuth;</p>
+                <p><b>double</b> ViewElevation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> ViewCentre;</p>
+                <p><b>int</b> Height;</p>
+                <p><b>int</b> Width;</p>
+                <p>COLORREF BackgroundColour;</p>
+                <p>BOOL DrawViewAxes;</p>
+                <p>BOOL DrawScaleBar;</p>
+                <p>BOOL DrawGlobalAxes;</p>
+                <p>BOOL DrawEnvironmentAxes;</p>
+                <p>BOOL DrawLocalAxes;</p>
+                <p>BOOL DrawOutOfBalanceForces;</p>
+                <p>BOOL DrawNodeAxes;</p>
+                <p><b>int</b> GraphicsMode;</p>
+                <p><b>int</b> FileFormat;</p>
+                <p><b>double</b> ViewGamma;</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> RelativeToObjectHandle;</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> DisturbanceVesselHandle;</p>
+                <p><a href="TVector,TMatrix.htm">TVector2</a> DisturbancePosition;</p>
+                <p><b>int</b> ShadedFillMode;</p>
+                <p>BOOL DrawNameLabels;</p>
+                <p>BOOL DrawConnections;</p>
+                <p><b>int</b> LabelScale;</p>
+                <p>BOOL DrawOrigins;</p>
+                <p>BOOL MonochromeOutput;</p>
+                <p>BOOL AddDetailsToOutput;</p>
+                <p><b>int</b> JpegCompressionQuality;</p>
+                <p><b>int</b> PixelsPerInch;</p>
+                <p>BOOL DrawSupportCylinderAxes;</p>
+                <p>BOOL DrawTrails;</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> FilterHandle;</p>
+                <p><b>int</b> AntiAliasingMaxSampleCount;</p>
+                <p><b>int</b> ShadedProjectionMode;</p>
+            </div>
+            <p>} TViewParameters;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TViewParameters)</code> before calling a function with a <code>TViewParameters</code> parameter.</p>
+        <h3>ViewSize, ViewAzimuth, ViewElevation and ViewGamma</h3>
+        <p>Determines the size and orientation of the view. For more details please refer to the OrcaFlex documentation.</p>
+        <h3>ViewCentre</h3>
+        <p>Defines the 3D global coordinates of the point that is shown at the centre of the view.</p>
+        <h3>RelativeToObjectHandle</h3>
+        <p>The view settings will be relative to this object. Use <code>NULL</code> for relative to global axes.</p>
+        <h3>Height and Width</h3>
+        <p>Defines the height and width of the view in pixels.</p>
+        <h3>BackgroundColour</h3>
+        <p>Defines the background colour of the view. This member can be set using the RGB Windows macro.</p>
+        <h3>DrawViewAxes, DrawScaleBar, DrawGlobalAxes, DrawEnvironmentAxes, DrawLocalAxes, DrawOutOfBalanceForces, DrawNodeAxes, DrawSupportCylinderAxes, DrawNameLabels, DrawConnections and DrawOrigins</h3>
+        <p>Determines whether the view axes, scale bar etc. are drawn in the view. For more details please refer to the OrcaFlex documentation.</p>
+        <h3>GraphicsMode</h3>
+        <p>Determines which OrcaFlex graphics mode is used to produce the system view. Can be either <code>gmWireFrame</code> or <code>gmShaded</code>.</p>
+        <h3>FileFormat</h3>
+        <p>Determines which bitmap file format is output by calls to <code><a href="C_SaveModel3DViewBitmapMem.htm">C_SaveModel3DViewBitmapMem</a></code> and <code><a href="C_SaveModel3DViewBitmapToFile.htm">C_SaveModel3DViewBitmapToFile</a></code>. Can be one of the following: <code>bffWindowsBitmap</code>, <code>bffPNG</code>, <code>bffGIF</code>, <code>bffJPEG</code>, <code>bffPDF</code> or <code>bffRGB</code>. This member is ignored by <code><a href="C_CreateModel3DViewBitmap.htm">C_CreateModel3DViewBitmap</a></code> since that function creates a bitmap handle rather than a file or byte array.</p>
+        <p>When <code>bffRGB</code> is specified, the pixel data is returned as a packed array of RGB values, with 8 bit colour channels. Thus the pixel data has size equal to <code>Height * Width * 3</code>.</p>
+        <h3>DisturbanceVesselHandle</h3>
+        <p>Specifies that the sea surface will be drawn as if disturbed by the presence of this vessel. Use <code>NULL</code> to view the undisturbed sea surface. For more details please refer to the OrcaFlex documentation.</p>
+        <h3>DisturbancePosition</h3>
+        <p>Specifies the position on the sea surface at which the disturbance due to a vessel will be computed. This is only used if the sea state RAOs are being interpolated on <i>direction and period only</i> (see the OrcaFlex documentation for more details).</p>
+        <h3>ShadedFillMode</h3>
+        <p>Determines which fill mode is used for shaded graphics. Can be either <code>fmSolid</code> or <code>fmMesh</code>.</p>
+        <h3>LabelScale</h3>
+        <p>A percentage value that determines the size of name labels and label shape text.</p>
+        <h3>MonochromeOutput</h3>
+        <p>When set to <code>TRUE</code>, wire frame views are drawn in black and white.</p>
+        <h3>AddDetailsToOutput</h3>
+        <p>When set to <code>TRUE</code>, 3D views are drawn with a text label identifying the program version and giving details of the model's latest loaded or saved file.</p>
+        <h3>JpegCompressionQuality</h3>
+        <p>A value between 1 and 100 that determines the quality of JPEG files. Lower values have poorer visual quality, but greater compression (i.e. smaller file size). Higher values have better visual quality, but less compression (i.e. larger file size). If a negative value is specified then a default value of 95 is used.</p>
+        <h3>PixelsPerInch</h3>
+        <p>Used to control how line thickness and fonts are scaled. A value of 96 corresponds to 100% system font scaling. This is the minimum possible value, so if a value less than 96 is specified, then 96 will be used. A value of 144 corresponds to 150% font scaling, etc. This field should be set to match the target display device. For instance, if you are displaying on a high pixel density monitor then you should set this field to match the pixels per inch of that monitor.</p>
+        <h3>DrawTrails</h3>
+        <p>When set to <code>TRUE</code>, wire frame views are drawn to allow replication of the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Replayparameters.htm#ReplayShowTrails" target="_blank">show trails option of OrcaFlex replays</a>. The fixed parts of the drawing (global axes, scale bar, seabed etc.) are not drawn at all, nor is the sea surface. The remaining parts of the drawing (lines, vessels, etc.) are drawn in grey.</p>
+        <p>This functionality is expected to be used to create a replay with trails. This would typically be done using a <a href="C_CreateBitmapCanvas.htm">bitmap canvas</a>. The final frame added to the canvas would have <code>DrawTrails</code> set to <code>FALSE</code> so that the active frame, including fixed parts, could be drawn in colour. All earlier frames would have <code>DrawTrails</code> set to <code>TRUE</code>.</p>
+        <h3>FilterHandle</h3>
+        <p>Specifies a handle to a view filter object created by calling <code><a href="C_CreateViewFilter.htm">C_CreateViewFilter</a></code>. This is used to control which components of a model are drawn.</p>
+        <p>If this member is <code>NULL</code> then no filtering of the view will be performed.</p>
+        <h3>AntiAliasingMaxSampleCount</h3>
+        <p>For <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Shadedgraphics" target="_blank">shaded graphics views</a>, this specifies the maximum number of samples used per pixel in multi sample anti-aliasing (MSAA). OrcaFlex will choose the highest supported sample count on your machine equal to or less than this value. Set the max sample count to 1 to disable MSAA.</p>
+        <p>A higher sample count will improve the image quality, at a performance cost.</p>
+        <p>Typical sample counts are powers of 2 such as 2, 4 or 8. We would not advise setting the max sample count greater than 8. The improvement in quality at these levels is unlikely to be discernible, and the performance may be significantly impacted. In any case, very few graphics cards support values greater than 8.</p>
+        <h3>ShadedProjectionMode</h3>
+        <p>Determines which projection mode is used for shaded graphics. Can be either <code>pmPerspective</code> or <code>pmParallel</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateModel3DViewBitmap.htm">C_CreateModel3DViewBitmap</a></code>, <code><a href="C_CreateViewFilter.htm">C_CreateViewFilter</a></code>, <code><a href="C_GetDefaultViewParameters.htm">C_GetDefaultViewParameters</a></code>, <code><a href="C_SaveModel3DViewBitmapMem.htm">C_SaveModel3DViewBitmapMem</a></code>, <code><a href="C_SaveModel3DViewBitmapToFile.htm">C_SaveModel3DViewBitmapToFile</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

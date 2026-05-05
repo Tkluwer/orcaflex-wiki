@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Results: Range graphs</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Results: Range graphs</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Range graphs show results as a function of arc length along a <a href="Lines.htm">line</a> or a <a href="Turbines.htm">turbine</a> blade. Three different forms of range graph are available, as described below.</p>
+        <h3>Envelope range graphs</h3>
+        <p>These show the values the variable took, during a specified part of the simulation. In particular:</p>
+        <ul>
+            <li value="1">The graph shows the minimum, mean and maximum values that the variable took during the specified part of the simulation, with the exception that the line clearance range graphs only show the minimum value. Static state graphs show the value of the variable in statics. For frequency domain dynamics, the output is based on <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesised time histories</a>.</li>
+            <li value="2">Effective tension range graphs have extra curves showing the segment Euler load and the <a href="Linetypes,Limitsdata.htm#LineTypeMaxTension">allowable tension</a> value (as specified on the line types data form).</li>
+            <li value="3">Bend moment range graphs have an extra curve showing the maximum permitted bend moment (EI&#160;/&#160;<a href="Linetypes,Limitsdata.htm#LineTypeMinBendRadius">minimum bend radius</a> specified on the line types data form).</li>
+            <li value="4">Curvature range graphs have an extra curve showing the maximum permitted curvature (the reciprocal of the <a href="Linetypes,Limitsdata.htm#LineTypeMinBendRadius">minimum bend radius</a> specified on the line types data form).</li>
+            <li value="5">Bend radius range graphs have an extra curve showing the <a href="Linetypes,Limitsdata.htm#LineTypeMinBendRadius">minimum bend radius</a> specified on the line types data form.</li>
+            <li value="6">Stress range graphs show the <a href="Linetypes,Stressdata.htm#LineTypeAllowableStress">allowable stress</a> (as specified on the line types data form).</li>
+            <li value="7">Range graphs for <a href="Codechecks.htm">code check</a> results have an extra curve showing the maximum allowable value.</li>
+            <li value="8">A standard deviation curve can also be added to a range graph – to do this edit the graph's properties (by double clicking on the graph) and set the standard deviation curve's visible property (by default the curves are not visible). Two curves are then drawn, at $\textrm{Mean}\pm x\sigma$, where $x$ is a user chosen value and $\sigma$ is the standard deviation. The standard deviation is calculated from all the samples that lie in the simulation period chosen for the graph.</li>
+        </ul>
+        <h3>Std. dev. range graphs</h3>
+        <p>These show the standard deviation of the result, as a function of arc length along the line or turbine blade. These graphs are available for both time domain and frequency domain dynamics. For time domain, the standard deviation is calculated from the time history over the specified period. For frequency domain, the <a href="Results,Statistics.htm#FrequencyDomainStatistics">standard deviation</a> is calculated as the square root of the zeroth moment of the <a href="Results,Spectraldensitygraphs.htm">result spectrum</a>.</p>
+        <h3>Extremes range graphs</h3>
+        <p>These show the <a href="Results,Statistics.htm#FrequencyDomainStatistics">most probable maximum</a> (MPM) of the <i>dynamic</i> part of the result occurring in the <a href="Results,Producingresults.htm#ResultsFrequencyDomainExtremeStatisticsStormDuration">storm duration</a>, as a function of arc length along the line. These graphs are available for frequency domain dynamics only.</p>
+        <h3><a name="ObtainingRangeGraphs"></a>To obtain a range graph:</h3>
+        <ul>
+            <li value="1">Select the <b>range graph</b> <![CDATA[ ]]><a href="Results,Producingresults.htm#ResultType">result type</a>.</li>
+            <li value="2">Select the desired <b>range graph type</b>. This can be <b>envelope</b>, <b>std. dev.</b> or <b>extremes</b>.</li>
+            <li value="3">Select the <a href="Results,Producingresults.htm#ResultsObject">object</a>, which must be a line or turbine object.</li>
+            <li value="4">For a turbine object, select the <a href="Turbineresults.htm#TurbineBladeResults">turbine blade</a>.</li>
+            <li value="5">Select the arc lengths. This can be the entire line or turbine blade, a selected arc length range, or a selected section range.</li>
+            <li value="6">Select the <a href="Results,Producingresults.htm#ResultsPeriod">period</a>.</li>
+            <li value="7">For a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation at <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency, combined linearisation</a> solution frequencies, select the <a href="Results,Producingresults.htm#ResultsFrequencyDomainSolveType">frequency domain solve type</a>.</li>
+            <li value="8">Select the <a href="Results,Selectingresults.htm">variable</a>.</li>
+            <li value="9">For the frequency domain <b>extremes</b> range graph type, set the <a href="Results,Producingresults.htm#ResultsFrequencyDomainExtremeStatisticsStormDuration">storm duration</a> required.</li>
+            <li value="10">Click the <b>show</b> button.</li>
+        </ul>
+        <p>Time domain range graphs are displayed in <a href="Graphs.htm">graph windows</a> and they are updated during the simulation. You can therefore set up one or more graph windows at the start of a simulation and watch the graphs develop as the simulation progresses.</p>
+        <p>For both time and frequency domain analyses, when you reset the simulation the curves are removed but the graph windows remain. This means that you can adjust the model, re-run the simulation and the graphs are updated with the data from the new simulation. Graphs are automatically deleted if the object to which they refer is removed, for example by loading a new model.</p>
+        <h3><a name="RangeGraphRangeJumpSuppression"></a>Range jump suppression</h3>
+        <p>For time domain results, OrcaFlex applies <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">range jump suppression</a> for range graphs of angles.</p>
+        <h3><a name="RangeGraphLineFeeding"></a>Special considerations for lines that use line feeding</h3>
+        <p>The behaviour of range graphs for lines that use <a href="Modellinglinefeeding.htm">line feeding</a> depends upon the requested <a href="Results,Producingresults.htm#ResultsPeriod">period</a>:</p>
+        <ul>
+            <li value="1">The <b>static state</b> and <b>instantaneous value</b> periods are both associated with a single instant in time. Accordingly, results for nodes on the instantaneously <a href="Modellinglinefeeding.htm#FullLinevsActiveLine">active line</a> are shown on the range graph. The arc lengths shown on the x-axis of the range graph correspond to the node <a href="Modellinglinefeeding.htm#NodeArcLengths">actual arc lengths</a>.</li>
+            <li value="2">For any period that represents a time duration, e.g. <b>whole simulation</b> or a <b>specified period</b>, points are shown on the range graph for any node that remains at its <a href="Modellinglinefeeding.htm#NodeArcLengths">reference arc length</a> for the whole of that duration. Results for nodes whose <a href="Modellinglinefeeding.htm#NodeArcLengths">actual arc length</a> differs from its reference arc length during this time period are not shown because the arc length serves as an independent x-axis value that cannot be allowed to vary in the period over which the y-axis values are calculated.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

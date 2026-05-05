@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Turbines|Turbine data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine data: Generator</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine data: Generator</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Control mode</h3>
+        <p>You have a choice of different modes in which to control the generator: <b>specified rotation</b> or <b>specified torque</b>.</p>
+        <p>If you choose the <b>specified rotation</b> mode, you impose the rotation of the generator, about the turbine's $z$-axis, in the direction of the <a href="Turbinedata.htm#RotationSense">rotation sense</a>, relative to the turbine. You can do this either by setting the generator angular velocity, either to a constant value or by supplying and selecting an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a> which calculates the whole rotational motion (i.e. the generator angle and its first two derivatives).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the <a href="Turbinedata.htm#TurbineImposedMotionConsistentWithSolver">imposed motion consistent with solver</a> option is checked (<a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">implicit</a> integration scheme only), then only the generator angle is needed. The returned derivatives will be ignored and instead will be determined by the solver.</td>
+            </tr>
+        </table>
+        <p>A guide to using external functions to model turbine controllers is available at <a href="https://github.com/Orcina-Ltd/turbine-controllers" target="_blank">https://github.com/Orcina-Ltd/turbine-controllers</a>. This includes example Python controllers and an example of using external functions to wrap a Bladed style control DLL.</p>
+        <p>In the constant value case, to avoid a discontinuity between the <a href="Turbinedata,Hub.htm#TurbineInitialRotorAngle">initial rotor angular velocity</a> in the static state and the specified generator angular velocity, the generator shaft rotation is <a href="Dynamicanalysis,Ramping.htm">ramped</a> during the <a href="Dynamicanalysis.htm#SimulationStages">build-up period</a>.</p>
+        <p>In the <b>specified torque</b> mode, a moment is applied to the generator shaft, in the direction of the <a href="Turbinedata.htm#RotationSense">rotation sense</a>. Again, you may set this torque to be a constant value or to be calculated by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a> which you define. In this mode, the generator shaft rotation is a calculated degree of freedom of the OrcaFlex model.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine, with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, the sign convention for generator rotation/torque, for which a positive value defines an <i>anticlockwise</i> rotation/ torque about the turbine's $z$-axis, is contrary to the <a href="Coordinatesystems.htm">usual OrcaFlex convention</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="TurbineGeneratorGearRatio"></a>Gear ratio</h3>
+        <p>The number of turns the generator shaft makes when the main rotor shaft turns once. If a negative ratio is specified, the generator shaft and main rotor shaft will rotate in opposite directions.</p>
+        <h3><a name="TurbineGeneratorInertia"></a>Inertia</h3>
+        <p>The mass moment of inertia about the generator shaft.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

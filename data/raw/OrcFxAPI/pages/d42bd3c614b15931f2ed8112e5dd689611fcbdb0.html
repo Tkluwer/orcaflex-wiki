@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TMoveObjectPoint</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TMoveObjectPoint</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TMoveObjectPoint</code> data structure specifies a point to be moved by a call to <code><a href="C_MoveObjects.htm">C_MoveObjects</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle;</p>
+                <p><b>int</b> PointIndex;</p>
+            </div>
+            <p>} TMoveObjectPoint;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>ObjectHandle</h3>
+        <p>The handle to the object to be moved.</p>
+        <h3>PointIndex</h3>
+        <p>Identifies which point on the object is to be moved.</p>
+        <ul>
+            <li value="1">For lines, set this member to 1 to indicate end A, or to 2 to indicate end B. Any mid-line connections are numbered 3, 4, etc. Finally, spline control points are numbered sequentially following mid-line connections.</li>
+            <li value="2">For links, set this member to 1 to indicate end A, or to 2 to indicate end B.</li>
+            <li value="3">For winches, this member identifies the winch connection point.</li>
+            <li value="4">For turbines, set this member to 1 to indicate the turbine frame. If the turbine uses tower influence, set this member to 2 to indicate tower end A, or 3 to indicate tower end B.</li>
+            <li value="5">For vessels, 3D buoys, 6D buoys, shapes and constraints, there is only one point on the object which can be moved and so this member must be set to 1.</li>
+        </ul>
+        <h2>See also</h2>
+        <p><code><a href="TMoveObjectSpecification.htm">TMoveObjectSpecification</a></code>, <code><a href="C_MoveObjects.htm">C_MoveObjects</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

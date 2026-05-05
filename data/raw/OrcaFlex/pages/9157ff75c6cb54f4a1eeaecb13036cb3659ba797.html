@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Results: Summary</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Results: Summary</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>These <a href="Spreadsheets.htm">spreadsheet windows</a> give a summary of the current state of an object or of the whole model. For example, in statics complete state these tables report the state of objects in their static position. If a dynamic <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain simulation</a> is in progress, then they report the state of objects at the latest time calculated.</p>
+        <p>To obtain one of these results tables:</p>
+        <ul>
+            <li value="1">Select the <b>summary</b> result type on the <a href="Results,Producingresults.htm">select results form</a>.</li>
+            <li value="2">Select the object required. If <b>all objects</b> is selected then results for each object in the model are output.</li>
+            <li value="3">Some objects, e.g. lines and turbines, make available an abbreviated set of results tables. Check <b>report abbreviated summary</b> to select this option.</li>
+            <li value="4">Click the <b>show</b> button.</li>
+        </ul>
+        <h3>Explicit integration time steps</h3>
+        <p>When the model is in statics complete state, the results tables for <b>all objects</b> include estimates of the shortest natural periods of objects in the model. These can be used to determine suitable explicit integration time steps. The simulation <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">inner time step</a> should normally be no more than 1/10th of the shortest natural period of the model.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

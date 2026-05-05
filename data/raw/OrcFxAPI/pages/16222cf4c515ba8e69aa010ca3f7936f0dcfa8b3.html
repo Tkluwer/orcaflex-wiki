@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>External functions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>External functions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Overview</h2>
+        <p>Some data items in OrcaFlex can vary during the course of a simulation, and this can be achieved in a number of different ways. For example some data items can be specified by a time history or an interpolated table. Sometimes this may not provide sufficient flexibility, and for these cases OrcaFlex allows the data to be externally calculated by an external function that you can write yourself.</p>
+        <p>With externally calculated variable data, OrcaFlex calls an external function that calculates the value for a variable data item. OrcaFlex provides information on the model and current simulation state, and the external function can use this and additional information to determine the value for a data item.</p>
+        <p>Scenarios where external functions may be useful include modelling of PID controllers, thrusters in a dynamic positioning system, rate dependent line stiffness, etc. Note that this list is not meant to be exhaustive – we are just offering a flavour of the problems external functions might be used to solve.</p>
+        <p>There are two methods for creating external functions, described below.</p>
+        <h3>Python External Functions</h3>
+        <p>Python is a dynamically typed scripting language which offers many advantages, especially to those who feel they do not have the programming experience to use C++. The Python environment takes care of many of the low level programming tasks (such as memory management and type casting), the code is easy to read and it is straightforward to learn. The development cycle (write–test–modify) is short since there is no need to compile and link code. For these reasons Python is a productive language to use with OrcaFlex, and a fairly complex external function can be written in a just few lines of code. See <a href="Pythonexternalfunctions.htm">Python External Functions</a> for details on how to write a Python external function and <a href="Pythoninterface,Introduction.htm">Python interface</a> for details on using Python to interface to OrcaFlex.</p>
+        <p>The trade off for this convenience is speed: a Python external function will be slower to run than one written in C++. So Python is less suitable if the function does a significant amount of processing and simulation time is an important consideration.</p>
+        <h3>Native External Functions</h3>
+        <p>Native external functions can be implemented in any programming language that can produce Windows DLLs, with primary language support for C++ and Delphi. Native external functions are far more complex to write than Python external functions. The coder is responsible for memory management tasks, type conversions and compiling the code into a DLL. This means the development cycle is longer and demands more programming experience. The advantage of native external functions is that they offer improved speed over the interpreted Python code so native external functions should be used if this is a serious issue. See <a href="Nativeexternalfunctions.htm">native external functions</a> for more details.</p>
+        <h2>Examples</h2>
+        <p>A number of external function examples can be found within this documentation:</p>
+        <ul>
+            <li value="1"><a href="Pythonexternalfunctionexamples,Introduction.htm">Python external function examples</a>
+            </li>
+            <li value="2"><a href="Nativeexternalfunctionexamples,Introduction.htm">Native external function examples</a>
+            </li>
+        </ul>
+        <h2>External function schema</h2>
+        <p>Before starting to read our documentation for a specific language, this overview should describe the overall form and behaviour of external functions. We attempt that in this section.</p>
+        <h3><a name="ExternalFunctionLifeCycle"></a>External function life cycle</h3>
+        <p>External functions are managed by OrcaFlex using the following general life cycle, which begins whenever you run a simulation that uses an external function:</p>
+        <ul>
+            <li value="1"><b>Prepare</b> OrcaFlex loads and initialises your external function.</li>
+            <li value="2"><b>Initialise</b> OrcaFlex creates an instance of each external function used by the model and calls its initialisation once, if that code section exists. If your external function exports external results, it must register those results, and your code for registration will be called <i>before</i> initialisation in this phase. For line type stiffness external functions, the line type object is asked to execute its initialisation code, and then its code for calculation of a nominal stiffness value, both of these before initialisation from any line nodes that use the line type and its stiffness.</li>
+            <li value="3"><b>Calculate / Log / Track</b> At each time step of the simulation, OrcaFlex calls the external function calculation section. This might be called more than once per time step. The calculation section provides the data value for that variable data item to OrcaFlex. If external results are also calculated by the external function, then your results logging code section will be called at each logging interval following the calculation. For line bend stiffness tracking calculations, the tracking code section will be called before the results logging.</li>
+            <li value="4"><b>Derive result</b> If the external function defines external results then it must implement a results derivation code section. This will be called when one of the external results is requested. The derivation is called once for each log sample in the requested results query period.</li>
+            <li value="5"><b>Finalise / Store state</b> When the simulation is <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Modelstates.htm#ModelStatesReset" target="_blank">reset</a> then OrcaFlex calls the external function finalisation code section, if it exists. If the simulation is saved then your code section for state storage will be called, if one is present, before finalisation.</li>
+        </ul>
+        <h3>Information exchange</h3>
+        <p>During use of an external function, OrcaFlex provides information as input to your code. Your external function must also return information to OrcaFlex - at minimum, a value for a variable data item during calculation. This communication uses a special object that is shared between OrcaFlex and your external function. Data within that object can be updated by OrcaFlex as the simulation proceeds, for your code to read as input. Data within that object is also updated by your code for OrcaFlex to read, including the external function return value for use in the simulation.</p>
+        <p>Some of the information provided by OrcaFlex will locate your external function within the model. For each instance of your external function, OrcaFlex will confirm the model object using this instance, and the model data that this instance is required to provide. The current simulation time is also provided, so you are made aware of the progress of dynamics.</p>
+        <p>Some model objects using external functions provide additional state data (such as position, velocity etc.) to your code through the information exchange object. The state data will depend on the type of model object using the external function. This data should not be modified, and is intended as input to your calculations.</p>
+        <p>There are further categories of information available through this object, such as calculation options or choices made for reporting of external results. We defer to the more detailed documentation for a specific programming language to fully describe the elements of the exchange object.</p>
+        <h3><a name="ExternalFunctionCallingOrder"></a>External function calling order</h3>
+        <p>OrcaFlex is subject to some deliberate constraints when calling external functions, and we describe those here in case they are helpful to models where multiple external function instances are used.</p>
+        <p>For any given externally calculated data item (e.g. a single component of an applied load), the initialisation section will occur before any calculation calls. For any given model object, the externally calculated data items will always be called in the same order each time. But the ordering between different model objects (i.e. different objects in the model browser) is not defined and could change.</p>
+        <p>For the following situations, which we expect are the most likely coupling of data items, the order of calls is defined as follows:</p>
+        <ul>
+            <li value="1">Reference current speed and direction (if both are externally calculated) will be called in that order, i.e. speed before direction.</li>
+            <li value="2">For applied loads on a 6D buoy or a vessel, the external functions will be called in the order that they appear on the data form, i.e. left to right, starting at the top of the data form and working down. So global applied loads are called first, starting at the top row and working down, and then any local applied loads in the corresponding order. So if all components of both global and local applied loads were externally calculated, then the order of calls would be:
+          <ul><li value="1">Global applied load first row, x-force component, then y-force, then z-force, then x-moment component, then y-moment, then z-moment</li><li value="2">Global applied load second row, x-force component, then y-force, then z-force, then x-moment component, then y-moment, then z-moment...</li><li value="3">...Global applied load last row, x-force component, then y-force, then z-force, then x-moment component, then y-moment, then z-moment</li><li value="4">Local applied load first row, x-force component, then y-force, then z-force, then x-moment component, then y-moment, then z-moment</li><li value="5">Local applied load second row, x-force component, then y-force, then z-force, then x-moment component, then y-moment, then z-moment...</li><li value="6">...Local applied load last row, x-force component, then y-force, then z-force, then x-moment component, then y-moment, then z-moment</li></ul></li>
+            <li value="3">For applied loads on a node, the external functions are called in the following order: x-force, then y-force, then z-force, then x-moment, then y-moment, then z-moment<br />The node calling order is not defined (and can change from run to run or even time step to time step). So you cannot assume that the calls for any given node occur before those for higher numbered nodes.</li>
+            <li value="4">For externally calculated line bend stiffness, the order of calls for a given node is <b>in</b> bend moment, x-component, then y-component, <b>out</b> bend moment, x-component, then y-component. The node calling order is not defined (and can change from run to run or even time step to time step). So you cannot assume that the calls for any given node occur before those for higher numbered nodes.</li>
+            <li value="5">For a turbine, the external functions are called in the following order:
+          <ul><li value="1">Generator motion controller</li><li value="2">Pitch controller</li><li value="3">Generator torque controller</li></ul>Across multiple turbines, the calling order is not defined.</li>
+        </ul>
+        <p>If you want to write an external function that will be used for coupled data items, you should not assume anything else about the order of calls, other than what is defined above. If this is a problem, and you need to know more about the order of calls, then please contact us.</p>
+        <h3><a name="ExternalFunctionLineTypeStiffnesses"></a>Line type stiffnesses</h3>
+        <p>OrcaFlex line types allow their stiffness data to be externally calculated. In order to place those external functions in context it is helpful to present a brief overview of the OrcaFlex line model.</p>
+        <p class="Figure">
+            <img src="../image/svg/lineModelOverview.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>OrcaFlex line model</td>
+            </tr>
+        </table>
+        <p>The line is divided into a series of line <b>segments</b> which are then modelled by straight massless elements with a <b>node</b> at each end. Each node is effectively a short straight rod that represents the two half-segments either side of the node. The exception to this is end nodes, which have only one half-segment next to them, and so represent just one half-segment.</p>
+        <p>OrcaFlex lines are made up of sections and each section has properties as specified by an OrcaFlex line type. In turn, each section is made of a number of nodes and segments which get their properties from the appropriate section's line type.</p>
+        <p>At each node there are springs which model the stiffnesses of the line. These are shown in more detail below:</p>
+        <p class="Figure">
+            <img src="../image/svg/lineModelDetail.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Detailed representation of OrcaFlex line model</td>
+            </tr>
+        </table>
+        <p>For axial and torsional stiffness, the single springs at mid-segment for extension or twist are modelled within your external function.</p>
+        <p>For bend stiffness we note that, on each side of the node is a bending spring, as shown in the figure above. The functioning of these two bending springs at the line nodes is what the external function implements.</p>
+        <p>The bending springs that are associated with each node are named as follows. The spring on the side towards end A is called the <b>in</b> bending spring and the spring on the side towards end B is called the <b>out</b> bending spring. For the node at end A there is no <b>in</b> bending spring. Instead the bending connection stiffness is used – this can be thought of as the end fitting stiffness. Similarly there is no <b>out</b> bending spring at end B.</p>
+        <p>These node bending springs calculate a bend moment in vector form. The bend moment vectors have two components, $x$ and $y$. The third component $z$ is the torsional moment and is handled separately by the torsional spring. Each mid-node must calculate four bend moment values: $x_\textrm{in}$, $y_\textrm{in}$, $x_\textrm{out}$ and $y_\textrm{out}$. Likewise, the node at end A must calculate two bend moment values: $x_\textrm{out}$ and $y_\textrm{out}$. The node at end B must also calculate two bend moment values: $x_\textrm{in}$ and $y_\textrm{in}$.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Static analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Static analysis</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Static analysis</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The ultimate goal of the statics calculation in OrcaFlex is to find positions and orientations for each element in the model such that all forces and moments are in equilibrium. This may be an end in itself, or it may be done to provide a starting configuration for a dynamic simulation. If the system were linear, then the equilibrium configuration could be calculated directly with a single matrix solve; in practice, however, OrcaFlex models are invariably nonlinear and so calculating statics requires an iterative approach using the multi-dimensional form of <a href="https://en.wikipedia.org/wiki/Newton%27s_method" target="_blank">Newton's method</a>. The iterative stages OrcaFlex goes through are</p>
+        <ol>
+            <li value="1">fix the degrees of freedom (DOFs) of all objects (e.g. buoys, vessels, constraints etc.) other than lines</li>
+            <li value="2">calculate the <b>line statics</b> to determine the equilibrium configuration for all the lines (<a href="Linestatics.htm">itself a two-step iterative process</a>)</li>
+            <li value="3"><a name="WholeSystemStatics"></a>release all DOFs and perform a <b>whole system statics</b> analysis for the entire system using Newton's method, with the initial guess for the iteration coming from the previous two stages</li>
+        </ol>
+        <p>For the majority of systems, the static analysis process is quick and reliable. Occasionally, and generally only for very complex systems with multiple free bodies and many inter-connections, convergence may be difficult to achieve. To help overcome this, OrcaFlex provides facilities to <a href="Buoyandvesselstatics.htm">suppress some of the DOFs of the system</a> and approach the true equilibrium in a series of easy stages.</p>
+        <p>In addition, model-wide control of line statics can be exerted through the <a href="Generaldata,Statics.htm#LineStaticsStep1Policy">line statics policies</a>, fine-grained control is available for <a href="Linedata,Statics.htm">each line's statics methods</a>, and the <a href="Generaldata,Statics.htm#WholeSystemStaticsEnabled">whole system statics stage can be disabled</a>.</p>
+        <h3><a name="UnstableEquilibrium"></a>Unstable equilibria</h3>
+        <p>Sometimes statics may converge on an <i>unstable</i> equilibrium (think of, for example, a pencil balancing on its tip, or a coin on its edge). Typically, a dynamic run will excite the system enough to 'kick' it out of the unstable equilibrium, but you should not rely on this: statics and dynamics results from such unstable equilibria are invalid, and you will need to modify your statics analysis to obtain a stable equilibrium configuration.</p>
+        <h3>Starting velocity</h3>
+        <p>Static analysis can be turned into a steady-state analysis by specifying a non-zero <a href="Generaldata,Statics.htm#StaticsDataStartingVelocity">starting velocity</a> on the general data form. This can be useful when modelling towed systems, for instance, or other systems which have a steady velocity.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Static analysis is considered to occur immediately before the <a href="Generaldata,Analysis.htm#AnalysisFirstStage">actual first stage</a> of the simulation; and, if the model is a <a href="Restartanalyses.htm">restart analysis</a>, then also after the final stage of the <a href="Variationmodels.htm#VariationModelsParentModels">parent</a> simulation. Having the concept of a stage in the static analysis is useful for defining <a href="Generaldata,Analysis.htm#AnalysisStageRelease">release at stage</a> data in a chain of restart models. Similarly, the static analysis conceptually occurs at precisely the <a href="Generaldata,Analysis.htm#AnalysisStartTime">actual start time</a> specified on the general data form. This time is used to define the behaviour of those aspects of the model that are active in statics but are usually considered to have time-dependence, such as the value of <a href="Environment,Tabularcurrentdata.htm">tabular current velocity</a>.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

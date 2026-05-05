@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Code checks">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Code checks</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Code checks</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Standards organisations such as <a href="http://www.api.org/standards" target="_blank">API</a>, <a href="https://www.dnvgl.com/rules-standards/index.html" target="_blank">DNV</a>, and <a href="https://www.bsigroup.com/en-GB/standards/" target="_blank">BSI</a> lay down design standards, or codes, some of which are relevant to analysis work which may be carried out in OrcaFlex. To facilitate your checking for compliance with these codes, OrcaFlex implements a number of <b>code checks</b>, each of which addresses a particular standard.</p>
+        <p>A code check consists of a set of input data and a number of named <a href="Lineresults,Codechecks.htm">results</a>. You would usually define the input values by consulting the corresponding code for guidance; having done so, and run your OrcaFlex simulation, the relevant output variables will be available for selection and reporting, at which point it should be clear whether or not that particular analysis meets the code requirements.</p>
+        <p>Note that the code check input data do not influence the course of a simulation. You can, therefore, edit these data <i>after</i> a simulation has completed without having to re-run the simulation.</p>
+        <p>The code checks data form gathers together all input data related to code checks. The following code checks are implemented:</p>
+        <ul>
+            <li value="1"><a href="Codechecks,APIRP2RD.htm">API RP 2RD</a>.</li>
+            <li value="2"><a href="Codechecks,APISTD2RD.htm">API STD 2RD</a>.</li>
+            <li value="3"><a href="Codechecks,APIRP1111.htm">API RP 1111</a>.</li>
+            <li value="4"><a href="Codechecks,DNVSTF101.htm">DNV ST F101</a>.</li>
+            <li value="5"><a href="Codechecks,DNVOSF201.htm">DNV OS F201</a>.</li>
+            <li value="6"><a href="Codechecks,PD8010.htm">PD 8010</a>.</li>
+        </ul>
+        <p>The data form has a number of different pages – broadly speaking, one for each code check. The exception to this is the <a href="Codechecks,DNVfunctionalload.htm">DNV functional load</a> page, which contains data shared between the DNV ST F101 and F201 code checks. Some of the code checks require a large amount of input data; data for these may in turn span multiple pages.</p>
+        <p>The data fall into two main categories: <i>model-wide</i> and <i>per line type</i>. Model-wide values each have only a single value which applies thoughout, whereas per line type data are each associated with a specific line type and may take a different value for each line type in the model.</p>
+        <p>To automate modifications to code check data, please refer to</p>
+        <ul>
+            <li value="1"><a href="Batchscript,Examplesofsettingdata.htm#CodeChecks">Batch script: Examples of setting data</a>.</li>
+            <li value="2"><a href="Textdatafiles,Examplesofsettingdata.htm#CodeChecks">Text data files: Examples of setting data</a>.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

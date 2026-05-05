@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Batch script">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Batch script: Script commands</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Batch script: Script commands</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Support for batch script is maintained solely for historical reasons. The preferred way to specify variations on a base data file is to use <a href="Textdatafiles.htm">text data files</a>, specifically <a href="Variationmodels.htm">variation models</a>. The <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a> offers a <a href="Textdatafiles,Automatinggeneration.htm">facility to generate these text data files</a>.</td>
+            </tr>
+        </table>
+        <p>The script commands are executed in the context of an active model. This can be either an OrcaFlex model containing vessels, lines etc., or a <a href="Fatigueanalysis,Introduction.htm">fatigue analysis</a>. The active model defaults, at the start of script execution to being an OrcaFlex model. The active model can change due to a <b>Load/LoadData</b> command, or following a <b>NewModel/NewVariationModel/NewRestartAnalysis/NewFatigue</b> command. Some of the commands have different interpretations, depending on what type of model is active, as described below.</p>
+        <p>The following <a href="Batchscript,Introduction.htm">batch script</a> commands are available. You need to <a href="Batchscript,Scriptsyntax.htm">put quotes round</a> file names or other parameters that include spaces or non-alphanumeric characters.</p>
+        <h3><a name="BatchScriptLoadCommand"></a>Load &lt;FileName&gt;</h3>
+        <p>Opens the OrcaFlex file named &lt;FileName&gt;. The file can be a <a href="Datafiles.htm">data file</a>, a <a href="Simulationfiles.htm">simulation file</a> or a <a href="Fatigueanalysis,Introduction.htm">fatigue analysis file</a>.</p>
+        <h3><a name="BatchScriptLoadDataCommand"></a>LoadData &lt;FileName&gt;</h3>
+        <p>Opens the data from the OrcaFlex <a href="Datafiles.htm">data file</a> named &lt;FileName&gt;.</p>
+        <h3><a name="BatchScriptRunStaticsCommand"></a>RunStatics &lt;FileName&gt;</h3>
+        <p>Perform statics for the current model and save the resulting simulation to &lt;FileName&gt;. After the file is saved the model is reset.</p>
+        <h3><a name="BatchScriptRunCommand"></a>RunDynamics &lt;FileName&gt;</h3>
+        <p>Run dynamics for the current model and save the resulting simulation to &lt;FileName&gt;. After the file is saved the model is reset.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>We no longer recommend that you use the RunStatics and RunDynamics commands. The commands in a batch script are <a href="Automation,Batchprocessing.htm#BatchMultiThreading">executed sequentially</a>. This means that if your machine has multiple processors, those processors will not be fully utilised. The recommended approach is to use the batch script to generate OrcaFlex data files and then add those to the batch job list. This will result in the most effective use of processor resources.</td>
+            </tr>
+        </table>
+        <h3>Run &lt;FileName&gt;&#160;&#160;&#160;<span style="font-weight:normal;">(OrcaFlex model active)</span></h3>
+        <p>This command is identical to RunDynamics.</p>
+        <h3>Run &lt;FileName&gt;&#160;&#160;&#160;<span style="font-weight:normal;">(Fatigue active)</span></h3>
+        <p>This command:</p>
+        <ol>
+            <li value="1">Performs the fatigue analysis.</li>
+            <li value="2">Saves the results to &lt;FileName&gt; which should have the <code>.ftg</code> extension.</li>
+            <li value="3">Saves tabular results to an Excel workbook with the same name, but an <code>.xlsx</code> extension.</li>
+        </ol>
+        <h3><a name="BatchScriptSaveCommand"></a>Save &lt;FileName&gt;&#160;&#160;&#160;<span style="font-weight:normal;">(OrcaFlex model active)</span></h3>
+        <p>Save the current model to &lt;FileName&gt;. If calculation results (either statics or dynamics) are available then a <a href="Simulationfiles.htm">simulation file</a> will be saved. Otherwise a <a href="Datafiles.htm">data file</a> will be saved. When saving data, if the file extension is <code>.yml</code> then a <a href="Datafiles.htm">text data file</a> will be saved; otherwise a <a href="Datafiles.htm">binary data file</a> will be saved.</p>
+        <h3>Save &lt;FileName&gt;&#160;&#160;&#160;<span style="font-weight:normal;">(Fatigue active)</span></h3>
+        <p>Saves the fatigue model to &lt;FileName&gt; which should have the <code>.ftg</code> extension.</p>
+        <h3><a name="BatchScriptSaveDataCommand"></a>SaveData &lt;FileName&gt;</h3>
+        <p>Save the <a href="Datafiles.htm">data</a> from the current model to &lt;FileName&gt;.</p>
+        <p>If the file extension is <code>.yml</code> then a <a href="Datafiles.htm">text data file</a> will be saved; otherwise a <a href="Datafiles.htm">binary data file</a> will be saved.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>In the Load/LoadData, Save/SaveData and RunStatics/RunDynamics/Run commands, if &lt;FileName&gt; is a <a href="Relativepaths.htm">relative path</a> then it is taken to be relative to the directory from which the script file was loaded.</td>
+            </tr>
+        </table>
+        <h3><a name="BatchScriptExtendSimulationCommand"></a>ExtendSimulation &lt;StageDuration&gt;</h3>
+        <p>Adds a new stage of length &lt;StageDuration&gt;. This command is equivalent to the <a href="Calculationmenu.htm#MenuExtendSimulation">Calculation | Extend dynamic simulation</a> menu item. You would normally follow this command with a <a href="#BatchScriptSaveCommand">Save</a> command.</p>
+        <h3><a name="BatchScriptResetCommand"></a>Reset</h3>
+        <p>Resets the current model. This command is equivalent to the <a href="Calculationmenu.htm#MenuCalculationReset">Calculation | Reset</a> menu item.</p>
+        <h3><a name="BatchScriptNewModelCommand"></a>NewModel</h3>
+        <p>This command makes the active model an OrcaFlex model, deletes all objects from the model and then resets data to default values. This command is equivalent to the <a href="Filemenu.htm#MenuFileNew">File | New</a> menu item.</p>
+        <h3><a name="BatchScriptNewVariationModelCommand"></a>NewVariationModel &lt;ParentFileName&gt;</h3>
+        <p>This command makes the active model an OrcaFlex model, and creates a new <a href="Variationmodels.htm">variation model</a>, <a href="Variationmodels.htm#VariationModelsChangeTracking">tracking changes</a> against the specified <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a>. This command is equivalent to the <a href="Filemenu.htm#MenuFileNewVariationModel">File | New variation model</a> menu item.</p>
+        <h3><a name="BatchScriptNewRestartAnalysisCommand"></a>NewRestartAnalysis &lt;ParentFileName&gt;</h3>
+        <p>This command makes the active model an OrcaFlex model, and creates a new <a href="Restartanalyses.htm">restart analysis</a>, restarting from the specified <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a>. This command is equivalent to the <a href="Filemenu.htm#MenuFileNewRestartAnalysis">File | New restart analysis</a> menu item.</p>
+        <h3>NewFatigue</h3>
+        <p>This command makes the active model a fatigue analysis and then resets data to default values. This command is equivalent to the fatigue analysis <a href="Fatigueanalysis,Commands.htm#FatigueFileMenu">File | New</a> menu item.</p>
+        <h3><a name="BatchScriptCreateCommand"></a>Create &lt;ObjectType&gt; [&lt;ObjectName&gt;]</h3>
+        <p>Creates a new object of type &lt;ObjectType&gt;. The new object is automatically selected which means that subsequent assignment commands apply to this new object.</p>
+        <p>The &lt;ObjectType&gt; parameter can be "Line type", "Vessel type", "Line", "Winch" etc. Select Edit | Add from the model browser menu to see a list of possible values for this parameter.</p>
+        <p>Alternatively <a href="Variabledata.htm#EditingVariableData">variable data sources</a> can be created by setting the &lt;ObjectType&gt; parameter to "Bending stiffness", "Drag coefficient" etc. The list of possible variable data source object types can be found in the data source type tree on the variable data form.</p>
+        <p>If the optional &lt;ObjectName&gt; parameter is included then the new object will be given that name.</p>
+        <h3><a name="BatchScriptDeleteCommand"></a>Delete &lt;ObjectName&gt;</h3>
+        <p>Deletes the object called &lt;ObjectName&gt;.</p>
+        <h3><a name="BatchScriptSelectCommand"></a>Select [&lt;Object Type&gt;] &lt;ObjectName&gt;</h3>
+        <p>Specify the object to which subsequent assignment commands will apply.</p>
+        <p>The &lt;ObjectType&gt; parameter is optional, and by default is 'object', meaning select the named object. &lt;ObjectName&gt; must then be either the name of an object that exists in the current model or one of the reserved names 'General' (for the general data form) or 'Environment' (for the environment data form).</p>
+        <p>Some examples of the select and assignment commands are given in <a href="Batchscript,Examplesofsettingdata.htm">examples of setting data</a>.</p>
+        <p>Other &lt;ObjectType&gt; values only need to be specified in the following special cases.</p>
+        <p>If the environment has been selected and there is more than one <b>wave train</b>, then before you can specify any wave train data you must give another select command to select the wave train. This second select command has the form:</p>
+        <div class="codesection">Select WaveTrain &lt;WaveTrainName&gt;</div>
+        <p>So, for example:</p>
+        <div class="codesection">Select Environment<br />&#160;&#160;Select WaveTrain Primary<br />&#160;&#160;&#160;&#160;WaveDirection = 30.0</div>
+        <p>Similarly, if the environment has been selected and there is more than one <b>current data set</b>, then you must select one of them before specifying any current data. For example:</p>
+        <div class="codesection">Select Environment<br />&#160;&#160;Select Current Current2<br />&#160;&#160;&#160;&#160;RefCurrentDirection = 270.0</div>
+        <p>Note that this is not the same as setting the <a href="Environment,Currentdata.htm">active current</a>. In fact, you should avoid setting up multiple current data in batch scripts if possible: this is best done interactively on the environment form.</p>
+        <p>If a vessel type has been selected and it has more than one <b>draught</b>, then before specifying any draught-dependent data you must give another select command that selects the draught. This second select command has the form:</p>
+        <div class="codesection">Select Draught &lt;DraughtName&gt;</div>
+        <p>Before specifying data for RAOs you need to specify the type of RAOs – this can be <b>Displacement</b>, <b>WaveLoad</b> or <b>QTF</b>. This is done with a command of the form:</p>
+        <div class="codesection">Select RAOs &lt;RAO type&gt;</div>
+        <p>Similarly, before specifying vessel type data for a given wave direction you must give another select command to select that direction. This takes the form:</p>
+        <div class="codesection">Select Direction &lt;Direction&gt;</div>
+        <p>So, for example:</p>
+        <div class="codesection">Select "Vessel Type1"<br />&#160;&#160;Select Draught Transit<br />&#160;&#160;&#160;&#160;Select RAOs Displacement<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginX = 10<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginY = 0<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginZ = 2<br />&#160;&#160;&#160;&#160;&#160;&#160;Select Direction 45<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;RAOSurgeAmplitude[2] = 0.1<br />&#160;&#160;&#160;&#160;&#160;&#160;Select Direction 90<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;RAOSurgeAmplitude[2] = 0.16</div>
+        <p>When a fatigue analysis is active, you need to select S-N and T-N curves before assigning their data. For example:</p>
+        <div class="codesection">Select SNcurve "S-N Curve1"<br />&#160;&#160;SNDataA = 23.0<br />Select TNcurve "T-N Curve1"<br />&#160;&#160;TNcurvem = 2.8</div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Indentation with spaces or tabs is optional, but makes scripts more readable.</td>
+            </tr>
+        </table>
+        <h3><a name="BatchScriptCommandsAssignment"></a>Assignment</h3>
+        <p>Assignment commands take the form</p>
+        <div class="codesection">DataName = Value</div>
+        <p>The DataName on the left-hand side must be one of the recognised <a href="Batchscript,Obtainingdatanames.htm">data names</a> and the named variable must exist in the currently selected object. The Value on the right-hand side must be in the appropriate form for that variable (i.e. numeric or text) and it must be given in the same units as used in the current model.</p>
+        <p>For example:</p>
+        <div class="codesection">Select Vessel1<br />&#160;&#160;Length = 110<br />&#160;&#160;Draught = "Operating draught"</div>
+        <p>If DataName is the name of a variable that appears as a check box in OrcaFlex then the Value should be Yes or No. For example:</p>
+        <div class="codesection">Select Environment<br />&#160;&#160;CurrentRamp = Yes</div>
+        <p>If DataName is the name of a variable that appears in a table in OrcaFlex, then its row number must be given. The row number is given as an index enclosed by either square or round brackets (do not mix them on the same line), and is always 1-based, i.e. [1] is the first row of the table. Note that this sometimes requires care, since in OrcaFlex the table might not be 1-based. For example, when setting the prescribed motion for a vessel, the command</p>
+        <div class="codesection">PrescribedMotionVelocity[2] = 4.8</div>
+        <p>sets the velocity in the second row of the table, but in this case the first row of the table is stage 0 (the build-up stage) so this command (slightly confusingly) sets the velocity for stage 1.</p>
+        <p>More examples of the select and assignment commands are given in <a href="Batchscript,Examplesofsettingdata.htm">examples of setting data</a>.</p>
+        <h3><a name="BatchScriptInvokeWizardCommand"></a>InvokeWizard</h3>
+        <p>Sets the data for the <a href="#BatchScriptSelectCommand">selected object</a> using either the <a href="Linetypewizard.htm">line type wizard</a> or the <a href="Linetypes,Plasticitywizard.htm">plasticity wizard</a>. The selected object must be either a line type or a bend stiffness variable data source. The input data for the wizard should first be set using data assignment commands.</p>
+        <p>An example of how to use this command is given in <a href="Batchscript,Examplesofsettingdata.htm">examples of setting data</a>.</p>
+        <h3><a name="BatchScriptInvokeLineSetupWizardCommand"></a>InvokeLineSetupWizard</h3>
+        <p>Invokes the <a href="Linesetupwizard.htm">line setup wizard</a> calculation. The input data for the wizard should first be set using data assignment commands.</p>
+        <p>An example of how to use this command is given in <a href="Batchscript,Examplesofsettingdata.htm">examples of setting data</a>.</p>
+        <h3><a name="BatchScriptWaveSearchCommand"></a>WaveSearch &lt;FileName&gt;</h3>
+        <p>Exports the <a href="Environment,Wavespreview.htm#WaveListEvents">wave search</a> spreadsheet to the specified file. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab-delimited file (<code>.txt</code>) or a comma-separated file (<code>.csv</code>). The file type is chosen based on the file extension that you specify. The input data for the wave search should first be set using data assignment commands.</p>
+        <h3><a name="BatchScriptVesselResponseReportsCommands"></a>DisplacementRAOsReport &lt;FileName&gt; [&lt;VesselName&gt;]<br />SpectralResponseReport &lt;FileName&gt; [&lt;VesselName&gt;]</h3>
+        <p>Exports the <a href="Vesselresponsereports.htm">vessel response report</a> spreadsheets to the specified file for the specified vessel. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The file type is chosen based on the file extension that you specify. If no vessel is specified, and there is only one vessel in the model, then that vessel will be used. The input data for the response reports should first be set using data assignment commands.</p>
+        <h3><a name="BatchScriptSHEAR7DataFileCommand"></a>SHEAR7DataFile &lt;LineName&gt; &lt;FileName&gt;</h3>
+        <p>Exports to &lt;FileName&gt; a <a href="SHEAR7datafile.htm">SHEAR7 data file</a> for the line named &lt;LineName&gt;.</p>
+        <h3><a name="BatchScriptSHEAR7MdsFileCommand"></a>SHEAR7MdsFile &lt;LineName&gt; &lt;FileName&gt; [&lt;FirstMode&gt; &lt;LastMode&gt;] [&lt;IncludeCoupledObjects&gt;]</h3>
+        <p>Exports to &lt;FileName&gt; a <a href="SHEAR7modesfile.htm">SHEAR7 modes file</a> for the line named &lt;LineName&gt;.</p>
+        <p>The &lt;FirstMode&gt; and &lt;LastMode&gt; parameters are optional. If they are specified then mode numbers in the range &lt;FirstMode&gt; to &lt;LastMode&gt; inclusive are exported. If these parameters are omitted then all modes are exported.</p>
+        <p>The &lt;IncludeCoupledObjects&gt; parameter is optional. If specified it determines whether or not coupled objects are included in the modal analysis. If omitted, coupled objects are not included.</p>
+        <p>Only the <a href="SHEAR7modesfile.htm#ModeSelectionTable">transverse and mostly transverse modes</a> are included in the exported file. If you have specified first and last modes to export, then these mode numbers refer to the transverse and mostly transverse modes. OrcaFlex takes the following steps:</p>
+        <ol>
+            <li value="1">Calculate all modes.</li>
+            <li value="2">Sort the modes into order of decreasing period / increasing frequency.</li>
+            <li value="3">Remove all modes which are not <a href="SHEAR7modesfile.htm#ModeSelectionTable">transverse or mostly transverse</a>.</li>
+            <li value="4">Export the modes in the range &lt;FirstMode&gt; to &lt;LastMode&gt; inclusive.</li>
+        </ol>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If you have specified that SHEAR7 is to <a href="SHEAR7datafile.htm#SHEAR7Response">analyse inline response</a>, then <a href="SHEAR7modesfile.htm#ModeSelectionTable">inline and mostly inline modes</a> are exported.</td>
+            </tr>
+        </table>
+        <h3><a name="BatchScriptSHEAR7OutputFileCommand"></a>SHEAR7OutputFile &lt;LineName&gt; &lt;FileName&gt;</h3>
+        <p>Exports to &lt;FileName&gt; the SHEAR7 output file for the line named &lt;LineName&gt;. The file extension that you specify (e.g. <code>.out</code>, <code>.plt</code> etc.) is used to determine which output file is exported. This command is only available if the <a href="SHEAR7.htm#SHEAR7Interface">SHEAR7 interface</a> is in use.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

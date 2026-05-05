@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line types: Coatings &amp; linings data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line types: Coatings &amp; linings data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a name="CoatingsAndLinings"></a>Coatings and linings are available for homogeneous pipe only.</p>
+        <p>They are typically used with steel pipes to model the additional mass and displacement of concrete coatings, plastic linings etc. They contribute mass, weight and displacement, and modify the pipe's inner and outer diameters. However, they contribute no additional structural strength and are assumed not to be load bearing. The stress diameters used in calculating stress results are those of the underlying pipe.</p>
+        <h3>Thickness and material density</h3>
+        <p>The <b>thickness</b> is the physical dimension of the coating or lining. For a coating the outer diameter, contact diameter and drag diameters are all increased by twice the coating thickness. Similarly the pipe's inner diameter is reduced by twice the lining thickness, which has the effect of reducing the contents mass and weight.</p>
+        <p>The <b>material density</b> is used, together with the thickness, to calculate the additional mass and weight of the coating or lining.</p>
+        <h3>Multiple layers</h3>
+        <p>The data on the line type data form only allow single coating or lining layers to be specified. It is, however, also possible to apply multiple layers of coatings or linings by defining <b>coatings or linings</b> <![CDATA[ ]]><a href="Variabledata.htm">variable data sources</a>, which are then referenced by the thickness data on the line type data form.</p>
+        <p>These data sources specify a list of layers defined by thickness and material density. The layers are listed in the order of application. In other words the first layer is immediately adjacent to the pipe, the second layer is next to the first layer, and so on.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

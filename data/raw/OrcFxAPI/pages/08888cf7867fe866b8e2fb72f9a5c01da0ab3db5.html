@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Native external functions: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Native external functions: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This is the mechanism that allows external functions to provide custom results that can then be tabulated or graphed just like any other OrcaFlex result. The external function registers any results it supports in response to the <code>eaRegisterResult</code> action. The <code>eaRegisterResult</code> is called before the <code>eaInitialise</code> action for each external function, and before the first <code>eaCalculate</code>. The external function registers a result by calling <code><a href="C_RegisterExternalFunctionResult.htm">C_RegisterExternalFunctionResult</a></code>.</p>
+        <h3>Storing results to an OrcaFlex simulation file</h3>
+        <p>At every log interval, after the <code>eaCalculate</code> action, <code>eaLogResultCreate</code> is called. The external function must now store all data required to derive this result by allocating memory in the <code>lpExtFnInfo-&gt;lpLogData</code> pointer and copy the state information into this block of memory. The <code>lpExtFnInfo-&gt;LengthOfLogData</code> member must be set to the length of the block of memory allocated.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>As an alternative, an existing block of memory could be used here.</td>
+            </tr>
+        </table>
+        <p>OrcaFlex now has access to this set of data and can write it to the simulation file.</p>
+        <p>The next action is <code>eaLogResultDestroy</code> where the external function must then free any memory allocated.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If this is a tracking external function then at each log interval the <code>eaTrackCalculation</code> action is called instead of the <code>eaCalculate</code> action.</td>
+            </tr>
+        </table>
+        <h3>Calculating External Function Results from an OrcaFlex simulation file</h3>
+        <p>When results are required, OrcaFlex will call the external function with the <code>eaDeriveResult</code> action passing a pointer to the data stored above in <code><a href="TExtFnInfo.htm#lpLogData">lpLogData</a></code>, the <code>ResultID</code> and a <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> containing the user defined <code>ExternalResultText</code> string. The external function should set <code>lpValue</code> to the calculated result.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>External Function Results are only available once a model has begun dynamic simulation.</td>
+            </tr>
+        </table>
+        <h2>See also</h2>
+        <p><a href="Nativeexternalfunctions.htm">Native External Functions</a>, <code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <code><a href="TExtFnResultInfo.htm">TExtFnResultInfo</a></code>, <code><a href="C_RegisterExternalFunctionResult.htm">C_RegisterExternalFunctionResult</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

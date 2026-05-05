@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Drawing</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Drawing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="SeaSurfacePen"></a>Sea surface pen</h3>
+        <p>Determines how the <a href="Howobjectsaredrawn.htm#DrawingSeaSurface">sea surface</a>, current direction arrow and wave direction arrows are drawn. The current direction arrow is an arrow drawn on the <a href="Preferences.htm#PreferencesDrawViewAxes">view axes</a> which indicates the direction of the <a href="Environment,Currentdata.htm">current</a>. It is only drawn if the current speed is non-zero and the <a href="Preferences.htm#PreferencesDrawEnvironmentAxes">environment axes preference</a> is selected. The wave direction arrows are described below.</p>
+        <h3><a name="SecondaryWaveDirectionPen"></a>Secondary wave direction pen</h3>
+        <p>When the <a href="Preferences.htm#PreferencesDrawEnvironmentAxes">environment axes preference</a> is selected, a wave direction arrow is drawn indicating the direction of the wave. If there are multiple <a href="Environment,Wavedata.htm#NumberOfWaveTrains">wave trains</a> whose directions are not all equal, then a wave direction arrow is drawn for each wave direction. The first wave train uses the sea surface pen: it is regarded as the primary one for drawing purposes. All other direction arrows are drawn with the secondary wave direction pen.</p>
+        <h3><a name="WindPen"></a>Wind pen</h3>
+        <p>Determines how the <a href="#FullFieldWindDrawing">full field wind bounding box</a> and the <a href="Environment,Winddata.htm#WindDirection">wind direction</a> arrow is drawn. This arrow is drawn on the view axes to indicate the direction of the wind. This arrow is only drawn if the wind speed is non-zero and the <a href="Preferences.htm#PreferencesDrawEnvironmentAxes">environment axes preference</a> is selected.</p>
+        <h3><a name="SeabedPen"></a>Seabed pen</h3>
+        <p>The seabed grid is drawn in this pen.</p>
+        <h3><a name="SeabedProfilePen"></a>Seabed profile pen</h3>
+        <p>For a <a href="Environment,Seabeddata.htm#SeabedShapeType">profile seabed</a> an extra grid line is drawn through each data point used to specify the <a href="Environment,Seabeddata.htm#SeabedProfile">profile</a> in the direction normal to the seabed direction. Using a differently-coloured pen to the seabed here will emphasise the seabed profile data.</p>
+        <h3><a name="NominalDepthPen"></a>Nominal depth pen</h3>
+        <p>When a <a href="Environment,Seabeddata.htm#NominalDepth">nominal depth</a> is specified, a flat grid is drawn at that depth using this pen.</p>
+        <h3>Sea surface type</h3>
+        <p>The sea surface may be drawn <a href="Howobjectsaredrawn.htm#DrawingSeaSurface">as a grid or a single line</a>.</p>
+        <h3><a name="SeaSurfaceGridDensity"></a><a name="SeabedGridDensity"></a><a name="NominalDepthGridDensity"></a>Sea surface, seabed, and nominal depth grid density</h3>
+        <p>The density of each grid, in terms of the length of the <a href="Preferences.htm#PreferencesDrawScaleBar">scale bar</a> on the 3D view; a density of $d$ means that there are $d$ lines per scale bar length, so higher density values give a finer grid (but take longer to draw).</p>
+        <h3><a name="Seabed3DShowDataPoints"></a>Draw 3D seabed data points</h3>
+        <p>This options allows you to omit 3D seabed data points from the wire frame drawing, which may speed up the drawing of 3D seabeds with extremely large numbers of data points.</p>
+        <h2>Shaded drawing</h2>
+        <p>These settings control the appearance of the model in the <a href="Shadedgraphics.htm#ViewShadedGraphics">shaded graphics mode</a>.</p>
+        <h3><a name="SunPosition"></a>Sun position</h3>
+        <p>Determines the position of the sun as a <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a> from the viewer. This affects the lighting and shadows in the scene.</p>
+        <h3><a name="SunShadows"></a>Sun shadows</h3>
+        <p>Determines whether the model is rendered using <a href="Shadedgraphics.htm#Shadows">shadows</a> according to the sun position.</p>
+        <h3><a name="SeaSurfaceClarity"></a>Sea clarity</h3>
+        <p>Attenuates the <a href="Shadedgraphics.htm#SeaSurface">absorption and scattering</a> of light in the sea volume. A value of 0% results in low visibility whilst a value of 100% is completely clear.</p>
+        <h3><a name="SeaSurfaceGridResolution"></a>Sea grid resolution</h3>
+        <p>Controls the number of grid points representing the shaded sea surface per <a href="Shadedgraphics.htm#SeaSurface">tile</a>. A higher value samples the sea state with a finer grid, but takes longer to draw.</p>
+        <h3><a name="SeaSurfaceUnderwaterPOV"></a>Underwater point of view (POV)</h3>
+        <p>Determines whether <a href="Shadedgraphics.htm#SeaSurface">absorption and scattering</a> effects apply to the scene when the viewer is underwater.</p>
+        <p>When underwater POV is enabled, the view when underwater is more realistic. However, this may also result in objects being harder to see from a distance. Increasing the <a href="#SeaSurfaceClarity">sea clarity</a> can make such objects more readily visible.</p>
+        <h3><a name="SeaSurfaceRipples"></a>Sea surface ripples</h3>
+        <p>Small <a href="Shadedgraphics.htm#SeaSurface">ripples</a> added to the sea surface enhance the visual realism of the scene without changing the model. <b>Effect</b> modulates their presence, <b>speed</b> controls their movement during replays (in the <a href="Environment,Winddata.htm#WindDirection">mean wind direction</a>), and <b>choppiness</b> exaggerates their appearance.</p>
+        <h3><a name="Clouds"></a>Clouds</h3>
+        <p>Two layers (low and high altitude) of volumetric clouds can be added to the <a href="Shadedgraphics.htm#Sky">sky</a>. <b>Coverage</b> determines the cloud cover at each altitude, and <b>speed</b> controls their movement in replays (in the <a href="Environment,Winddata.htm#WindDirection">mean wind direction</a>).</p>
+        <h3><a name="ShadedSeabedDrawType"></a>Seabed type</h3>
+        <p>You can choose from one of the following options as a base rendering model for your seabed:</p>
+        <ul>
+            <li value="1"><b>Solid fill</b>: solid fill of the <a href="#SeabedPen">seabed pen colour</a> with an optional <a href="#ShadedSeabedGrid">grid overlay</a></li>
+            <li value="2"><b>Sand</b>: pure sand seabed</li>
+            <li value="3"><b>Rock</b>: a mixture of rock, sand and algae</li>
+            <li value="4"><b>Silt</b>: a mixture of silt and algae</li>
+        </ul>
+        <h3><a name="SeabedTranslucency"></a>Seabed translucency</h3>
+        <p>Controls how translucent the seabed appears. A value of 0% gives a solid surface; objects behind the surface will not be visible. A value of 100% represents transparency and gives a completely see-through surface.</p>
+        <h3><a name="ShadedSeabedGrid"></a>Seabed grid</h3>
+        <p>If you have chosen a solid fill <a href="#ShadedSeabedDrawType">seabed type</a>, you can specify whether to show a grid overlay. If <b>shown</b>, you can modify its <b>density</b> and <b>colour</b>.</p>
+        <h3><a name="SeabedColours"></a>Seabed colours</h3>
+        <p>If you have chosen the sand, rock, or silt <a href="#ShadedSeabedDrawType">seabed type</a>, you can specify the colour of the materials present (sand, rock, silt, and algae).</p>
+        <h3><a name="ShadedSeabedCurrent"></a>Seabed current</h3>
+        <p>If you have chosen the sand, rock, or silt <a href="#ShadedSeabedDrawType">seabed type</a> you can procedurally influence the look of the seabed, through a simple erosion model. The algorithm iteratively moves the sand and silt sediment, dissolves rock to sand, and adds algae to regions of low current.</p>
+        <p>You can modify the seabed current driving the erosion model (only used for this drawing) – <b>direction</b> determines the angle of the effect, <b>turbulence</b> controls the random deviation from this direction, and <b>strength</b> modulates its impact.</p>
+        <p>OrcaFlex uses this process to generate a texture and tiles it over the seabed mesh to render a realistic sea floor.</p>
+        <h2><a name="TabularCurrentDrawing"></a>Tabular current</h2>
+        <h3>Draw velocity</h3>
+        <p>Draws a vector field of arrows representing the current velocity at the points specified by the <a href="Environment,Tabularcurrentdata.htm">tabular current</a> data.</p>
+        <h3>Draw acceleration</h3>
+        <p>Draws a vector field of arrows representing the current acceleration at the points specified by the <a href="Environment,Tabularcurrentdata.htm">tabular current</a> data.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The velocity and acceleration field drawings only appear once the analysis is underway. This is because the current data needs to be processed and validated before the drawing can be rendered.</td>
+            </tr>
+        </table>
+        <h2><a name="FullFieldWindDrawing"></a>Full field wind</h2>
+        <h3>Draw bounding box</h3>
+        <p>If checked, a 3D box representing the <a href="Environment,Winddata.htm#WindFullField">full field wind</a> will be included in the wire frame drawing. If the wind field is periodic, then a series of 3D boxes will be drawn.</p>
+        <h3>Vector field planes</h3>
+        <p>If <b>draw vector field</b> is checked, arrows representing wind vectors will be drawn for a number of $yz$ planes. <b>Offset</b> is the downwind distance, from the <a href="Environment,Winddata.htm#WindFullField">full field wind origin</a>, at which the first $yz$ plane will be drawn. <b>Count</b> determines how many $yz$ planes are to be drawn. If count is greater than one, additional planes are drawn upwind up of the first plane, i.e. along $-x$, separated by the <b>spacing</b>. If the <b>spacing</b> is set to "~", then it is determined from the <a href="Environment,Winddata.htm#WindFullField">full field wind data</a>. The separation of the arrows, and the extent of them, within the $yz$ plane is always determined by the data.</p>
+        <h3>Vector field scale</h3>
+        <p>If <b>draw vector field</b> is checked, the scale is used to determine the size and colour of the arrows drawn. If a value of ~ is given, the <a href="Environment,Winddata.htm#WindFullField">mean speed</a> is used to scale the drawing.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

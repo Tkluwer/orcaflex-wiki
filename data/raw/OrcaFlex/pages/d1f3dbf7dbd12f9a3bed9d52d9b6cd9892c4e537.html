@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Data for regular waves</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="SeaRegularWaves"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Data for regular waves</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A regular wave is a single wave component defined by wave <b>direction</b>, <b>height</b>, and <b>period</b>. Wave height is measured from trough to crest, so is twice the amplitude.</p>
+        <h3><a name="SeaCurrentSpeedInWaveDirection"></a>Current speed in wave direction</h3>
+        <p>The <a href="Waves,Nonlinearwavetheories.htm">nonlinear wave theories</a> implemented in OrcaFlex cannot account for time-varying currents, or those that vary with position. Each theory requires a constant current speed (in the wave direction) as input, which is what this data represents. This value is used in conjunction with the more general current profile to compute a <a href="Waves,Handlingofcurrent.htm">broadly representative model</a> of their combined kinematics. A value of '~' means to use the <a href="Environment,Currentdata.htm#SeaCurrentRamp">unramped</a> current speed at the start of the simulation, at the point where vertical line through the current origin intersects the mean water level. The current origin is the origin of the <a href="Environment,Variationschemecurrentdata.htm#SeaCurrentHorizontalVariation">horizontal variation factor</a> or <a href="Environment,Tabularcurrentdata.htm">current table</a>, if either of these features are in use; otherwise, it is the same as OrcaFlex's global origin.</p>
+        <p>This data is relevant for <a href="Waves,Deanstreamfunctiontheory.htm">Dean</a>, <a href="Waves,Stokes'5th.htm">Stokes' 5<sup>th</sup></a> and <a href="Waves,Cnoidaltheory.htm">Cnoidal</a> waves.</p>
+        <h3><a name="SeaStreamFunctionOrder"></a>Stream function order</h3>
+        <p>For the <a href="Waves,Deanstreamfunctiontheory.htm">Dean wave theory</a>, you can set the order of stream function to be used. For most waves the default value will suffice but, for nearly breaking waves, the method sometimes has problems converging. If this is the case then it may be worth experimenting with different values.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

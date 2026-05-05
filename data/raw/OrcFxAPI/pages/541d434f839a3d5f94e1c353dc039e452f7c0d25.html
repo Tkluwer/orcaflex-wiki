@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_LoadData</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_LoadData</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_LoadData</code> to load an OrcaFlex data file into a model. The following file types are supported:</p>
+        <ul>
+            <li value="1"><a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Datafiles.htm" target="_blank">OrcaFlex data file</a> in binary or text format</li>
+            <li value="2"><a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Simulationfiles.htm" target="_blank">OrcaFlex simulation file</a> (only the data part of the file is loaded)</li>
+            <li value="3"><a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Importinghydrodynamicdata,OrcaWave.htm" target="_blank">OrcaWave results file</a>
+            </li>
+        </ul>
+        <div class="codesection">
+            <p><b>void</b> C_LoadData(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>LPCTSTR lpDataFileName,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpDataFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the data file to load.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_LoadDataW</code> and the ANSI function name is <code>C_LoadDataA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_LoadDataMem.htm">C_LoadDataMem</a></code>, <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code>, <code><a href="C_RunSimulation.htm">C_RunSimulation</a></code>, <code><a href="C_RunSimulation2.htm">C_RunSimulation2</a></code>, <code><a href="C_SaveData.htm">C_SaveData</a></code>, <code><a href="C_SaveSimulation.htm">C_SaveSimulation</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

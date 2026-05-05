@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: Contact</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: Contact</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="LineResultsClearance"></a>Line clearance results</h2>
+        <p>The results selection form lets you <a href="Lineresults.htm#LineResultsClearanceLine">choose how to report clearances</a>:</p>
+        <ul>
+            <li value="1">from this line to all other lines</li>
+            <li value="2">from this line to a specified other line.</li>
+        </ul>
+        <p>In the text below we refer to the other lines used in the clearance calculations as the <i>clearance lines</i>, be they all other lines or a single specified other line.</p>
+        <p>Some lines are not available for clearance results, and some pairs of lines are not considered when calculating clearance:</p>
+        <ul>
+            <li value="1">Lines which are <a href="Linedata,Statics.htm#LineIncludedInStatics">not included in statics</a> are not available for static state clearance results.</li>
+            <li value="2">Lines which use the <a href="Lines,Analyticcatenary.htm">analytic catenary representation</a> are not available for clearance results.</li>
+            <li value="3">Clearance between a <a href="Attachments,Stiffeners.htm">stiffener</a> and its protected line is not considered when calculating clearance results.</li>
+        </ul>
+        <p>In all of these cases, clearance results may still be reported, but the lines and pairs of lines listed above will not be considered when calculating these clearance results. For instance, consider a model with both analytic catenary representation and finite element representation lines. Clearance results from the finite element representation lines to all other lines will be reported, but will not account for the analytic catenary representation lines. Similarly, consider a model with some, but not all, lines included in statics. Static state clearance results are available for the lines which are included in statics, but will not account for the lines which are not included in statics.</p>
+        <h3>Line centreline clearance, line clearance</h3>
+        <p>Available at mid-segment points and line ends. These line clearance results report shortest distances between the segment or line end and the segments of other lines in the model. These distances are the shortest distance between centrelines (<b>line centreline clearance</b>) and the shortest distance between outer edges (<b>line clearance</b>).</p>
+        <p><b>Line centreline clearance</b> reports the centreline clearance from the selected line to the clearance lines. More precisely, the clearance reported for a segment is the shortest distance from the centreline of the segment to the centreline of any segment on the clearance lines. Note that the clearance reported therefore does not allow for the radii of the lines involved. When clearance is reported for a line end it reports the shortest distance from the centreline of the point at the end node to the centreline of any segment on the clearance lines.</p>
+        <p><b>Line clearance</b> is similar but it reports the clearance between line outer edges, allowing for their <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameters</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Line clearance can report negative values. This means that the segments in question are penetrating each other. If <a href="Linetheory,Clashing.htm">clashing</a> is being modelled for both segments then a <a href="#LineResultsClashForce">clash force</a> will result from this penetration.</td>
+            </tr>
+        </table>
+        <p>The line clearance results are useful for checking for clashing between lines. They are available in both range graph and time history form. The range graph, for a given period of the simulation, enables you to see <i>where</i> on the line clashing may be a problem. You can then examine the time history of line clearance for that point on the line, to see <i>when</i> closest approach occurs. You can then use the replay to determine <i>which</i> other line is coming closest.</p>
+        <p>It is sometimes worth choosing carefully which line to check for clearance. An example is checking for clashing between a single mooring line and one or more of a number of closely spaced flowlines. Let us assume that you are reporting clearances from all other lines. The clearance graphs for the flowlines will include clearance to the other flowlines, between which clashing may not be a concern. The mooring line clearance is probably more useful, since it only includes clearance to the flowlines.</p>
+        <p>Line clearance only checks against other <i>lines</i>, not against edges of vessels, buoys, etc. However you can check clearance against part of a vessel (for example) by connecting a dummy single-segment line to the vessel, spanning across the area of interest. The line clearance graphs for that dummy line will then show how close other lines come to that area of the vessel.</p>
+        <h3><a name="LineResultsHorizontalVerticalClearance"></a>Line horizontal centreline clearance, line vertical centreline clearance</h3>
+        <p>Available at mid-segment points and line ends. As above, the results selection form lets you <a href="Lineresults.htm#LineResultsClearanceLine">choose</a> to report clearances to all other lines or to a specified other line; again, we refer to the other lines used in the clearance calculations as the clearance lines, be they all other lines or a single specified other line.</p>
+        <p><b>Line horizontal centreline clearance</b> is essentially the same as centreline clearance, except that all coordinates are projected onto a horizontal plane before the calculation is performed.</p>
+        <p><b>Line vertical centreline clearance</b> is the vertical distance between the two points that determine the horizontal clearance. Positive values mean that this line is above the other lines. Negative values mean that this line is below the other lines.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>For mid-segment result points the segment used is the one containing the selected arc length.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Line clearance results are only available if there are at least 2 lines in the model.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>For complex models, building and updating clearance graphs can be slow. Having "live" clearance graphs open while a simulation is running can significantly slow down the calculation.</td>
+            </tr>
+        </table>
+        <h2><a name="LineResultsWholeLineClearance"></a>Whole line clearance results</h2>
+        <p>The above clearance results can also be reported for the whole line as opposed to at a specific point on the line. Consequently the selected <a href="Lineresults.htm#LineResultsSpecifyingPosition">position on the line</a> is ignored for whole line clearance results. Because whole line clearance results consider the entire line, they are not available as <a href="Results,Rangegraphs.htm">range graphs</a>.</p>
+        <h3>Whole line centreline clearance, whole line clearance, whole line horizontal centreline clearance</h3>
+        <p><b>Whole line centreline clearance</b> reports the minimum, taken over all points on the line, of <b>line centreline clearance</b>. <b>Whole line clearance</b> and <b>whole line horizontal centreline clearance</b> are defined analogously.</p>
+        <h3>Whole line vertical centreline clearance</h3>
+        <p>The vertical distance between the two points that determine the whole line horizontal centreline clearance. Positive values mean that this line is above the other lines. Negative values mean that this line is below the other lines.</p>
+        <h2>Line clashing results</h2>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>In addition to the results documented here, OrcaFlex also provides a <a href="Results,Lineclashingreport.htm">line clashing report</a>.</td>
+            </tr>
+        </table>
+        <p>Clashing results are only available if <a href="Linedata,Structure.htm#LineStructureClashCheck">clash checking</a> has been included for the lines concerned.</p>
+        <h3><a name="LineResultsClashForce"></a>Line clash force</h3>
+        <p>Available at mid-segment points. The magnitude of the <a href="Linetheory,Clashing.htm">clash force</a> between this segment and other lines.</p>
+        <p>Line clash force is reported for the segment containing the selected arc length. Results are available in the form of time histories and range graphs. If multiple clashes occur simultaneously on the same segment then the value reported is the magnitude of the vector sum of the clash forces involved.</p>
+        <h3><a name="LineResultsLineClashImpulse"></a>Line clash impulse</h3>
+        <p>Available at mid-segment points. The integral of line clash force with respect to time.</p>
+        <h3><a name="LineClashEnergy"></a>Line clash energy</h3>
+        <p>Available at mid-segment points. Clash energy is calculated by integrating the magnitude of clash force with respect to depth of penetration. The contact between two segments is represented by a notional spring-damper; the clash energy then is the potential energy stored in the spring-damper.</p>
+        <p>If multiple clashes occur simultaneously on the same segment then the value reported is the sum of all individual clash energies between this segment and other segments.</p>
+        <h2><a name="LineContactResults"></a>Line contact results</h2>
+        <h3>Line contact force,<br />Line contact x force, line contact y force, line contact z force</h3>
+        <p>Available at nodes. <b>Line contact force</b> is the magnitude of the total force per unit length, due to <a href="Linecontact,Modelling.htm">line contact</a> with any of the lines in the model with which the selected line has a <a href="Linecontact,Data.htm">line contact relationship</a>. <b>Line contact x force</b>, <b>line contact y force</b> and <b>line contact z force</b> are the components of that line contact force in the <a href="Linetheory,Structuralmodeldetails.htm">axes directions of the node</a> at the result point.</p>
+        <h2>Solid contact results</h2>
+        <h3>Solid contact force</h3>
+        <p>Available at nodes. The magnitude of the total force per unit length, due to contact with any of the elastic solids in the model.</p>
+        <h2>Seabed contact results</h2>
+        <h3><a name="SeabedClearance"></a>Seabed clearance</h3>
+        <p>Available at nodes. The clearance is the shortest distance between the node at the result point and any point on the seabed, allowing for the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>. A negative value indicates that the node is in contact with the seabed.</p>
+        <p>This result is not available for <a href="Environment,Seabeddata.htm#SeabedShapeType">3D seabeds</a> because, for that case, it is difficult to calculate. Instead you should use the vertical seabed clearance result.</p>
+        <h3><a name="VerticalSeabedClearance"></a>Vertical seabed clearance</h3>
+        <p>Available at nodes. The clearance is the vertical distance between the node at the result point and the seabed, allowing for the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>. A negative value indicates that the node is in contact with the seabed.</p>
+        <h3><a name="SeabedNormalPenetrationOverD"></a>Seabed normal penetration/D</h3>
+        <p>Available at nodes. The component of seabed penetration normal to the seabed, divided by the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>.</p>
+        <h3><a name="LineResultsSeabedReactionForce"></a>Seabed normal resistance, seabed normal resistance/D</h3>
+        <p>Available at nodes. <b>Seabed normal resistance</b> is the component of seabed resistance normal to the seabed, where seabed resistance means the <a href="Seabedtheory.htm">seabed reaction force</a> per unit length of line. <b>Seabed normal resistance/D</b> is the seabed normal resistance divided by the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>.</p>
+        <p>The forces due to both seabed <a href="Seabedtheory.htm#SeabedTheoryStiffness">stiffness</a> and seabed <a href="Seabedtheory.htm#SeabedTheoryDamping">damping</a> are included.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warnings:</td>
+                <td>The reported damping force depends upon node velocity. If this is <a href="Linedata,Results.htm#LineDataLogVelocity">derived by numerically differentiating the logged positions of the node with respect to time</a>, the accuracy of the results will depend on the <a href="Generaldata,Logging.htm">log sample interval</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Seabed resistance results from interaction with a <a href="Environment,Seabeddata.htm#SeabedElasticModel">linear</a> seabed are reported without taking into account possible containment arising from participation in line contact. For more details, see the <a href="Linecontact,Modelling.htm#LineContactContainmentScaling">containment scaling</a> section of the line contact documentation.</td>
+            </tr>
+        </table>
+        <h3><a name="PyResults"></a>P-y deflection, P-y resistance</h3>
+        <p>Available at nodes. The magnitude of deflection and resistance of the <a href="P-ymodels,Modellingdetails.htm">P-y model</a> at the node.</p>
+        <h2>Covered section results</h2>
+        <p>These results are only present if the line has <a href="Linedata,Seabed.htm#CoveredSections">covered sections</a>.</p>
+        <h3>Remaining cover height</h3>
+        <p>The instantaneous <a href="Linedata,Seabed.htm#CoverHeight">cover height</a> remaining above the line. This is the remaining thickness of the covering material (<a href="Covertypes.htm">cover type</a>) between the top edge of the line and the top of the covering material, when the line is in its <i>current</i> position. It can never exceed the initial cover height, nor can it ever be negative. When it reaches zero it means that the line is no longer buried.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Some covered sections can have N/A for their cover height, meaning that the cover height is not relevant. If this is the case, then zero will be reported for the cover height result. Similarly, we also report zero cover height at arc lengths on the line that do not lie within a covered section.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Some cover types can have multiple <a href="Covertypes.htm#Layers">layers</a>. If this is the case, then the remaining cover height is reported as the sum over all layers.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Some nodes can be buried under under multiple covered sections simultaneously. If this is the case, then the remaining cover height at a node is taken to be the maximum (excluding any covered sections for which the cover height has been set to N/A) over all the covered sections to which the node belongs.</td>
+            </tr>
+        </table>
+        <h3>Total cover force</h3>
+        <p>The force (per unit length) applied to the line by its covered sections. A positive force means that the cover is pushing the line downwards; a negative force means that the cover is pushing the line upwards.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Some nodes can be buried under multiple covered sections simultaneously. If this is the case, then the cover force at a node is taken to be the sum over all the covered sections to which the node belongs.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

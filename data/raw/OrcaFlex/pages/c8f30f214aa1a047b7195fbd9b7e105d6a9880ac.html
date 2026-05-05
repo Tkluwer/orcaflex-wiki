@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|6D buoy theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoy theory: Overview</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoy theory: Overview</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\wet}{_\textrm{wet}}$
+        </div>
+        <p>6D buoys are treated as rigid bodies with six degrees of freedom: three translational and three rotational. We describe here the various contributions to their equation of motion; there is also some more detailed documentation available at <a href="https://www.orcina.com/wp-content/uploads/Spar-Buoy-Equation-of-Motion.pdf" target="_blank">www.orcina.com/wp-content/uploads/Spar-Buoy-Equation-of-Motion.pdf</a> for <a href="6Dbuoys.htm#Spar6DBuoys">spar buoys</a> in particular.</p>
+        <h2>Weight</h2>
+        <p>The weight force is
+        \begin{equation}
+            \vec{f}_\mathrm{w} = -m\ g\ \vec{u}_\mathrm{Z}
+        \end{equation}
+        where</p>
+        <p class="Indented">$m=$ buoy <a href="6Dbuoys,Commondata.htm#Buoy6DMass">mass</a></p>
+        <p class="Indented">$g=$ <a href="Generaldata.htm#GeneralDataUnits">acceleration due to gravity</a></p>
+        <p class="Indented">$\vec{u}_\mathrm{Z}$ is a unit vector vertically upwards.</p>
+        <p>This force is applied (vertically downwards, due to the minus sign) at the buoy <a href="6Dbuoys,Commondata.htm#BuoyCentreOfMass">centre of mass</a>.</p>
+        <h2>Buoyancy</h2>
+        <h3><a name="LumpedBuoyBuoyancy"></a>Lumped buoys</h3>
+        <p><a name="6DBuoyProportionWet"></a>The instantaneous <i>proportion wet</i>, $\PW$, is an important property of a surface-piercing lumped buoy and is used in a large part of the theoretical calculations. It is defined as
+        \begin{equation}
+            \PW = h\wet / h
+        \end{equation}
+        where</p>
+        <p class="Indented">$h\wet=$ wetted height $= \frac12 h + (\text{depth of the specified centre of volume below the surface})$, taking depth as negative above the surface, so $0 \leq h\wet \leq h$</p>
+        <p class="Indented">$h=$ buoy height, as given on the <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyGeometry">buoy data form</a>.</p>
+        <p>Further notation:</p>
+        <p class="Indented">$\rho=$ <a href="Environment,Seadensitydata.htm">water density</a></p>
+        <p class="Indented">$V\wet=$ wetted volume $= \PW V$</p>
+        <p class="Indented">$V=$ volume, as given on the <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyGeometry">buoy data form</a></p>
+        <p>With this notation, the buoyancy force on a <a href="6Dbuoys.htm#Lumped6DBuoys">lumped buoy</a> is given by
+        \begin{equation}
+            \vec{f}_\mathrm{b} = \rho\ g\ V\wet \vec{u}_\mathrm{Z}
+        \end{equation}
+        and is applied (vertically upwards) at the centre of wetted volume of the buoy, which is taken to be
+        \begin{equation}
+            (1-\PW) \frac{h}{2}
+        \end{equation}
+        below the specified <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyGeometry">centre of volume</a>.</p>
+        <p>Under this model the proportion wet $\PW$, buoyancy force and centre of wetted volume all vary linearly with vertical position of the centre of volume relative to the surface. So, for instance,</p>
+        <ul>
+            <li value="1">When the centre of volume is $\frac{h}{2}$ or more above the surface, $\PW = h\wet = V\wet = 0$ and the buoyancy force is zero.</li>
+            <li value="2">When the centre of volume is on the surface, $\PW=\frac12$ and the buoyancy force is half the fully-submerged Archimedean buoyancy, and it is applied $\frac{h}{4}$ below the surface, i.e. half way along the assumed $h\wet$.</li>
+            <li value="3">When the centre of volume is $\frac{h}{2}$ or more below the surface, then $\PW=1$, the buoyancy force is the fully-submerged Archimedean buoyancy, and it is applied at the centre of volume.</li>
+        </ul>
+        <p><a name="LumpedBuoySurfacePiercing"></a>This model is equivalent to considering the buoy, for buoyancy purposes, as a cylinder of the given <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyGeometry">volume</a> and <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyGeometry">height</a>, which pivots about its centre of volume such that its axis is always normal to the instantaneous water surface tangent plane.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>This lumped buoy surface-piercing model is not realistic or accurate – OrcaFlex does not have enough geometry information for lumped buoys to model the surface-piercing accurately. It is just a simple way to give a buoyancy force, wetted volume and centre of wetted volume that vary in the right sort of way as the buoy passes through the surface. The model gives no contribution to roll and pitch stiffness from free surface effects when the buoy pierces the surface, so static stability of a floating lumped buoy is therefore not correctly represented. To model surface-piercing accurately you will need to use a spar buoy or towed fish, or multiple such buoys connected together to represent the actual buoy geometry.</td>
+            </tr>
+        </table>
+        <h3><a name="StackedBuoyBuoyancy"></a>Spar buoys and towed fish</h3>
+        <p>For <a href="6Dbuoys.htm#Spar6DBuoys">spar buoys</a> and <a href="6Dbuoys.htm#6DTowedFish">towed fish</a>, separate buoyancy forces are calculated and applied to each <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm#StackedBuoyCylinders">cylinder</a>. The buoyancy force on an individual cylinder is given by
+        \begin{equation}
+            \vec{f}_\mathrm{b} = \rho\ g\ V\wet \vec{u}_\mathrm{Z}
+        \end{equation}
+        where in this case $V\wet$ is the volume of that part of the <i>cylinder</i> that is below the water surface. This force is applied (vertically upwards) at the centroid of that wetted volume.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The precise form of the water surface used to calculate the cylinder $V\wet$ depends on the choice of <a href="6Dbuoytheory,Sparbuoyandtowedfishaddedmassanddamping.htm">added mass and damping</a> data. If the data are specified by <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm#SparBuoyValuesForEachCylinder">values for each cylinder</a>, then the instantaneous water surface is used, while if the specification is by <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm#StackedBuoyRAOsAndMatricesForBuoy">RAOs and matrices for buoy</a>, then the (horizontal) mean water surface is used; this latter excludes buoyancy effects due to the waves, which are assumed to be included in the RAOs.</td>
+            </tr>
+        </table>
+        <h2>Hydrodynamic loads</h2>
+        <p>In general, the hydrodynamic loads are calculated using <a href="Morison'sequation.htm">Morison's equation</a>, with additional components described below. The exception to this is if spar buoy added mass and damping effects are specified by <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm#StackedBuoyRAOsAndMatricesForBuoy">wave load RAOs and added mass and damping matrices</a>.</p>
+        <p>For a <a href="6Dbuoys.htm#Lumped6DBuoys">lumped buoy</a>, the <a href="6Dbuoytheory,Lumpedbuoyaddedmass,dampinganddrag.htm">hydrodynamic loads</a> are calculated using the fluid kinematics at the buoy <a href="#LumpedBuoyBuoyancy">centre of wetted volume</a>. These loads are scaled by the buoy <a href="#6DBuoyProportionWet">proportion wet</a> and applied at the centre of wetted volume.</p>
+        <p>For a <a href="6Dbuoys.htm#Spar6DBuoys">spar buoy</a> the calculation of hydrodynamic loads depends on the form of <a href="6Dbuoytheory,Sparbuoyandtowedfishaddedmassanddamping.htm">added mass and damping</a> chosen.</p>
+        <ul>
+            <li value="1">If the added mass and damping are specified by <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm#SparBuoyValuesForEachCylinder">values for each cylinder</a>, then all the hydrodynamic loads are calculated and applied separately on each cylinder. The hydrodynamic load on a cylinder is applied at the centroid of wetted volume of the cylinder and is scaled by the <a href="#6DBuoyProportionWet">proportion wet</a> of the cylinder. The water surface is assumed to be the tangent plane to the instantaneous wave surface directly above the centre of the cylinder, and so allows for the buoyancy variation due to the wave.</li>
+            <li value="2">If the added mass and damping are specified by <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm#StackedBuoyRAOsAndMatricesForBuoy">RAOs and matrices</a>, then the wave loads, added mass and damping are calculated <i>for the whole buoy</i>, using the given RAOs and matrices, and they are applied at the specified <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm#StackedBuoyRAOAddedMassDampingOrigin">RAO, added mass and damping origin</a>. The buoyancy and drag loads are calculated and applied <i>for each cylinder</i>, as described above, with the buoyancy load calculated using the (horizontal) mean water surface instead of the instantaneous wave surface. This excludes the wave contribution to buoyancy load, which is assumed to be included in the specified wave load RAOs.</li>
+        </ul>
+        <p>For precise details of the calculations, see <a href="6Dbuoytheory,Sparbuoyandtowedfishaddedmassanddamping.htm">added mass and damping</a> and <a href="6Dbuoytheory,Sparbuoyandtowedfishdrag.htm">drag</a>.</p>
+        <h3>Linear hydrodynamic damping</h3>
+        <p>You can apply additional damping forces and moments that are directly proportional to the fluid velocity and angular velocity relative to the buoy. See <a href="6Dbuoytheory,Lumpedbuoyaddedmass,dampinganddrag.htm#hcLumpedBuoyDamping">lumped buoy damping</a> and <a href="6Dbuoytheory,Sparbuoyandtowedfishaddedmassanddamping.htm">added mass and damping</a> for details of these calculations.</p>
+        <p>The main use of these terms is to represent wave radiation damping for surface-piercing buoys. Data may be obtained theoretically from a 3D diffraction model of the buoy or, more commonly, from empirical results such as a roll decay test.</p>
+        <h3>Hydrodynamic moments</h3>
+        <p>Rotation of the body relative to the fluid generates hydrodynamic moments which are analogous to the hydrodynamic forces given by <a href="Morison'sequation.htm">Morison's equation</a>. These fluid moments are calculated based on the angular velocity and acceleration of the buoy, without any contribution due to angular velocity and acceleration of the fluid. This is because the sea is treated as being irrotational, so there is no unique definition of fluid angular velocity and angular acceleration at a point. The sea angular velocity and acceleration are therefore taken to be zero.</p>
+        <p>If you are in any doubt as to the correctness of the model, then we recommend setting the moment terms to zero. Hydrodynamic moments will then be omitted completely for a lumped buoy. For a spar buoy represented by several cylindrical sections, moments will arise naturally as a result of the distribution of hydrodynamic forces along the buoy axis.</p>
+        <h3>Estimation of hydrodynamic properties</h3>
+        <p>See the technical note <a href="6Dbuoys,Hydrodynamicpropertiesofarectangularbox.htm">hydrodynamic properties of a rectangular box</a> for an example of the way in which hydrodynamic data may be derived.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

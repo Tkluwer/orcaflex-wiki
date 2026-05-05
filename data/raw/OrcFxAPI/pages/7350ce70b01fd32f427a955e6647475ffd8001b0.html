@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreateCollatedResultsAdmin</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreateCollatedResultsAdmin</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_CreateCollatedResultsAdmin</code> is used to extract collated results for a chain of restart analyses. This feature corresponds to the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Restartanalyses.htm#RestartsResults" target="_blank">include restart parent models</a> option on the OrcaFlex results form.</p>
+        <p>In order to extract collated results, you must make a sequence of function calls, always starting with a call to <code>C_CreateCollatedResultsAdmin</code>. For example, to extract time histories and range graphs you would call the following functions:</p>
+        <ol>
+            <li value="1"><code>C_CreateCollatedResultsAdmin</code> specifying the simulation period and which restart models to include.</li>
+            <li value="2"><code><a href="C_GetNumOfSamplesCollated.htm">C_GetNumOfSamplesCollated</a></code> to find out how many samples are needed for the time history arrays.</li>
+            <li value="3"><code><a href="C_GetSampleTimesCollated.htm">C_GetSampleTimesCollated</a></code> to obtain the sample times.</li>
+            <li value="4">Multiple calls to <code><a href="C_GetTimeHistoryCollated.htm">C_GetTimeHistoryCollated</a></code>, or a single call to <code><a href="C_GetMultipleTimeHistoriesCollated.htm">C_GetMultipleTimeHistoriesCollated</a></code>, to extract the time history values.</li>
+            <li value="5">Multiple calls to <code><a href="C_GetRangeGraphCollated.htm">C_GetRangeGraphCollated</a></code> to extract the range graphs for lines or turbine blades.</li>
+            <li value="6"><code><a href="C_DestroyCollatedResultsAdmin.htm">C_DestroyCollatedResultsAdmin</a></code> to free memory allocated by <code>C_CreateCollatedResultsAdmin</code>.</li>
+        </ol>
+        <p>As indicated above, you can make a single call to <code>C_CreateCollatedResultsAdmin</code> followed by multiple calls to collated results extraction functions using the same collated results handle obtained from <code>C_CreateCollatedResultsAdmin</code>.</p>
+        <p>Once you have finished extracting collated results, you must call <code><a href="C_DestroyCollatedResultsAdmin.htm">C_DestroyCollatedResultsAdmin</a></code> to free memory allocated by <code>C_CreateCollatedResultsAdmin</code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreateCollatedResultsAdmin(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>int</b> RestartModelCount,</p>
+                <p><b>int</b> *lpRestartModels,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TPeriod.htm">TPeriod</a> *lpPeriod,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpCollatedResultsHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model. This must be the latest model in the restart chain for which you want to extract results.</p>
+        <h3>RestartModelCount (IN)</h3>
+        <p>The length of the array passed in <code>lpRestartModels</code>. If a value of 0 is passed for <code>RestartModelCount</code> then the <code>lpRestartModels</code> parameter is ignored, and all models in the restart chain are used.</p>
+        <h3>lpRestartModels (IN)</h3>
+        <p>An array, whose length is given by the <code>RestartModelCount</code> parameter, of 1-based integer indices specifying which models are to be included. You can use <code><a href="C_GetRestartParentFileNames.htm">C_GetRestartParentFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain.</p>
+        <p>If a value of 0 is passed for <code>RestartModelCount</code> then the <code>lpRestartModels</code> parameter is ignored, and <code>NULL</code> can be passed.</p>
+        <h3>lpPeriod (IN)</h3>
+        <p>Points to a <code><a href="TPeriod.htm">TPeriod</a></code> variable which specifies the period of the simulation over which results are to be extracted. The <code>PeriodNum</code> member of <code>lpPeriod</code> must be either <code>pnWholeSimulation</code> or <code>pnSpecifiedPeriod</code>.</p>
+        <p>For <code>pnSpecifiedPeriod</code> a <code>FromTime</code> value of <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code> can be used to mean the first sample of the first model in the restart chain. Similarly, a <code>ToTime</code> value of <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code> can be used to mean the lasst sample of the last model in the restart chain.</p>
+        <p>If <code>pnWholeSimulation</code> is specified, then all samples from each specified model in the restart chain will be used. This is equivalent to specifying <code>pnSpecifiedPeriod</code> with <code>FromTime</code> and <code>ToTime</code> both set to <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code>.</p>
+        <h3>lpCollatedResultsHandle (OUT)</h3>
+        <p>Points to a variable in which the collated results handle will be returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_DestroyCollatedResultsAdmin.htm">C_DestroyCollatedResultsAdmin</a></code>, <code><a href="C_GetTimeHistoryCollated.htm">C_GetTimeHistoryCollated</a></code>, <code><a href="C_GetMultipleTimeHistoriesCollated.htm">C_GetMultipleTimeHistoriesCollated</a></code>, <code><a href="C_GetNumOfSamplesCollated.htm">C_GetNumOfSamplesCollated</a></code>, <code><a href="C_GetRangeGraphCollated.htm">C_GetRangeGraphCollated</a></code>, <code><a href="C_GetSampleTimesCollated.htm">C_GetSampleTimesCollated</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

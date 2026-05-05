@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Libraries">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Building a library</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Building a library</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A library file is simply an OrcaFlex data file – you can use any OrcaFlex data file as a library. In practice it is most convenient to put your commonly used OrcaFlex objects into files designated as OrcaFlex library files.</p>
+        <p>You build a library file in the same way as you build a standard OrcaFlex data file. Starting with a blank model you can add objects in the usual way and set their data. Typically, however, you would want to reuse objects that had previously been created and used for a project.</p>
+        <p>To do this you would open the <a href="Modelbrowser.htm">model browser</a> and load your project data file as a library using the open button <img src="../image/175/Open.png" width="22px" /> on the <a href="Modelbrowser.htm">model browser</a>. Then you import the required objects as described in <a href="Usinglibraries.htm">using libraries</a>. This procedure can be repeated with a number of different data files until you have all the objects you wish to keep in the library. Then you should close the model browser and save the data file by clicking the <img src="../image/175/Save.png" width="22px" /> button on the main OrcaFlex form. This data file can now be used as a library.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Because they are OrcaFlex models, libraries contain general and environment data, but these would not usually be used, except perhaps for the general data <a href="Generaldata.htm#GeneralDataComments">comment</a> field, which can act as a title for the library.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Because the library file is just an ordinary OrcaFlex data file, it can also be opened using <a href="Filemenu.htm#MenuFileOpen">File | Open</a>. This allows you to edit the data of the objects in the library.</td>
+            </tr>
+        </table>
+        <p>You can set up as many library files as you wish. For example you might have separate libraries for <a href="Linetypes,Data.htm">line types</a>, <a href="Attachmenttypes.htm">attachment types</a>, <a href="Vesseltypes.htm">vessel types</a>, <a href="Variabledata.htm">variable data sources</a> etc., or you may choose to use just one library for everything. The <a href="Modelbrowser.htm">model browser's</a> <![CDATA[ ]]><b>Library</b> menu contains a list of the most recently used libraries.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

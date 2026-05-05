@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Constraint objects provide an enhanced, versatile means of <a href="Objectconnections.htm">connecting objects</a>. They can</p>
+        <ul>
+            <li value="1">fix individual degrees of freedom (DOFs)</li>
+            <li value="2">introduce individual DOFs</li>
+            <li value="3">impose displacements on individual DOFs</li>
+        </ul>
+        <p>A constraint comprises two coordinate systems, or frames of reference: the <i>in-frame</i> and the <i>out-frame</i>. Both frames may be rigidly connected to a parent object and will translate and rotate with this parent. Children of the constraint are rigidly connected to the out-frame and so translate and rotate with the out-frame. The out-frame can translate and rotate, independently in all six DOFs, relative to the in-frame, and it is this capacity for motion between the in-frame and the out-frame, in particular, that makes constraints so versatile and useful.</p>
+        <p>There are three distinct types of constraint, <a href="Constraints,CalculatedDOFs.htm">calculated DOFs</a>, <a href="Constraints,Imposedmotion.htm">imposed motion</a> and <a href="#FreeConstraints">free</a>, reflecting the different ways of controlling the relative movement between the out-frame and the in-frame. Two <a href="Constraints,Commondata.htm#SolutionMethod">solution methods</a> are available to enforce the resulting constraint equations: <a href="Constraints,Solutionmethod.htm#DirectSolutionMethod">direct</a> and <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect</a>. The indirect solution method permits the in-frame and the out-frame to form independent connections to other objects. We call this a <a href="Constraints,Commondata.htm#DoubleSidedConnection">double-sided connection</a>.</p>
+        <h2><a name="CalculatedDOFs"></a>Calculated DOFs constraint type</h2>
+        <p>Each individual DOF of the three translational and three rotational can be chosen to be either <a href="Constraints,CalculatedDOFs.htm#ConstraintDOFs">calculated or fixed</a>. It is even possible to define the motion of the individual DOFs in terms of bespoke <a href="Constraints,Curvilinearcoordinates.htm">user-specifed coordinates</a>. Some examples:</p>
+        <ul>
+            <li value="1">All DOFs are fixed: the out-frame is rigidly connected to the in-frame, and the two frames translate and rotate together.</li>
+            <li value="2">The three translational DOFs are free, and the three rotational DOFs are fixed: the out-frame translates independently from the in-frame, but the orientations of the two frames are aligned.</li>
+            <li value="3">The three translational DOFs are fixed, and the three rotational DOFs are free: the out-frame and in-frame origins are co-incident, but the out-frame can rotate independently from the in-frame.</li>
+            <li value="4">All DOFs are free: the two frames are free to translate and rotate independently.</li>
+            <li value="5">A single translational DOF is free: the orientations of the two frames are aligned and the origins are free to move relative to each other, along a line.</li>
+            <li value="6">A single rotational DOF is free: the frame origins are co-incident and the out-frame can rotate relative to the in-frame, about an axis.</li>
+            <li value="7">Translational motion along an arbitrary curve or surface.</li>
+        </ul>
+        <p>This list is not exhaustive, and any combination of free and fixed DOFs is permitted.</p>
+        <p>You may define <a href="Constraints,Stiffnessanddamping.htm">stiffness and damping</a>, each of which may be linear or nonlinear, for both translational and rotational relative displacement of the out-frame. <a href="Constraints,CalculatedDOFs.htm#ConstraintAppliedLoads">Applied loads</a> may also be specified on the out-frame, as constant, time-varying, or by an external function.</p>
+        <h2><a name="ImposedMotion"></a>Imposed motion constraint type</h2>
+        <p>Here, the out-frame's displacement relative to the in-frame is not calculated, but instead is <a href="Constraints,Imposedmotion.htm">completely specified</a> by a time history or external function.</p>
+        <h2><a name="FreeConstraints"></a>Free constraints</h2>
+        <p>Free constraints are conceptually very different in nature from the other types of constraint. They are created by setting the <a href="Constraints,Commondata.htm#InFrameConnection">in-frame connection data</a> to be <b>free</b>. A free constraint always has exactly six free DOFs, corresponding to the translational and rotational state of the in-frame (this is the only type of constraint in which the in-frame's DOFs are completely independent); the out-frame has no free DOFs of its own and instead remains coincident with the in-frame at all times. Free constraints are designed to be used as convenient frames of reference, where the physical properties are provided by various other model objects connected to the constraint. Historically, <a href="6Dbuoys,Otheruses.htm">negligible 6D buoys</a> were used for this purpose, but it is now conceptually cleaner to use a free constraint. An example use of a free constraint would be as a vertex in a truss structure composed of <a href="Linedata.htm#LineLengthAndEndOrientations">structural members</a> (modelled as rigid lines). Several line ends would be connected to the constraint, which would embody the free DOFs at the meeting point.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Whilst the name <b>free constraint</b> is clearly an oxymoron, it naturally conforms to the nomenclature found elsewhere in OrcaFlex. This is a consequence of constraints having evolved organically over an extended time period.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>A lot of the data on the constraint data form is not relevant for free constraints. <a href="Constraints,CalculatedDOFs.htm#ConstraintAppliedLoads">Applied loads</a> are a notable exception.</td>
+            </tr>
+        </table>
+        <h2>Compound constraints</h2>
+        <p>Whilst an individual constraint object does not normally have both calculated and imposed DOFs, it is possible to connect one constraint to another. Thus you could connect a calculated constraint to be a child of an imposed motion constraint, or vice versa. Constraints with different stiffness/damping values can be connected together to model non-isotropic behaviour. This ability to make <a href="Objectconnections.htm#ChainingConnections">chains of connections</a> affords great modelling flexibility.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

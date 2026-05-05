@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Spline starting shape</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Spline starting shape</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The spline starting shape data are required if the <b>spline</b> method is selected for <a href="Linedata,Statics.htm#LineStaticsStep1Method">step 1 statics</a>.</p>
+        <h3><a name="LineSplineOrder"></a>Order</h3>
+        <p>This controls the smoothness of the spline shape; generally, order 3 is reasonable. The higher the order, the smoother the resulting curve. The order cannot exceed the number of spline points.</p>
+        <h3><a name="LineSplineControlPoints"></a>Control points</h3>
+        <p>The line shape is defined by a number of control points. The first and last control points are constrained to be at the line ends A and B respectively; OrcaFlex generates a smooth curve between the first and last control points and passing near to the intermediate control points. These intermediate points may be adjusted to 'pull' the curve into the desired shape, either by editing the <b>X</b>, <b>Y</b> and <b>Z</b> values on the line data form or by dragging the control points <a href="Linedata,Drawing.htm#LineTrackPen">drawn</a> on a <a href="3Dviews.htm">wire frame 3D view</a>.</p>
+        <p>The line is stretched to the specified <a href="Linedata,Statics.htm#LineAsLaidTension">as-laid tension</a> and laid out along the spline curve, starting at end A and working towards end B.</p>
+        <p>For a line with a <b>free</b> end the line is laid out along the curve until end B is reached. If the length around the curve is not equal to the stretched line length then the end will either fall short of the end or lie beyond it (following the continuation of the curve in its 'final' direction).</p>
+        <p>For a line with an end connection which is <b>fixed</b> end, <b>anchored</b>, or made to some object, the curve is automatically expanded or contracted to allow the end to lie at the specified end position.</p>
+        <h3>Drawing</h3>
+        <p>The data which control the drawing, or not, of the spline and the pen used, are on the <a href="Linedata,Drawing.htm">line drawing</a> page.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

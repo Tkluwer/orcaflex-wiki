@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TFrequencyDomainProcessComponent2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TFrequencyDomainProcessComponent2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TFrequencyDomainProcessComponent2</code> structure contains the properties of a frequency domain process component. This information is returned from <code><a href="C_GetFrequencyDomainProcessComponents2.htm">C_GetFrequencyDomainProcessComponents2</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> ProcessType;</p>
+                <p><b>int</b> ProcessIndex;</p>
+                <p><b>double</b> Frequency;</p>
+                <p><b>double</b> FrequencyLowerBound;</p>
+                <p><b>double</b> FrequencyUpperBound;</p>
+                <p><b>double</b> PhaseLagWrtSimulationTime;</p>
+            </div>
+            <p>} TFrequencyDomainProcessComponent;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>ProcessType</h3>
+        <p>One of <code>iptWave</code>, <code>iptWind</code>, <code>iptWaveDrift</code> or <code>iptLFIdentifier</code>. Identifies the type of independent process in which this component is contained.</p>
+        <p>The <code>iptLFIdentifier</code> type is non-physical and is only added after a solve at <i>low-frequency, combined linearisation</i> solution frequencies when the number of physical wave frequency and low-frequency components are the same. It is used internally by the API.</p>
+        <h3>ProcessIndex</h3>
+        <p>Identifies the independent process in which this component is contained. All components with the same index are from the same independent process. The lowest index value is always zero.</p>
+        <h3>Frequency</h3>
+        <p>The frequency of the component.</p>
+        <h3>FrequencyLowerBound, FrequencyUpperBound</h3>
+        <p>For a component in spectral process, the component represents a frequency interval. The <code>FrequencyLowerBound</code> and <code>FrequencyUpperBound</code> fields define this interval. For components that are not defined by a frequency spectrum (e.g. regular wave components, user-specified wave components) then these fields are set to <code><a href="OrcinaUndefinedReal.htm">OrcinaUndefinedReal()</a></code>.</p>
+        <h3>PhaseLagWrtSimulationTime</h3>
+        <p>The phase lag of the component. This value is measured in degrees and is with respect to the simulation time origin.</p>
+        <ul>
+            <li value="1">For <code>ProcessType</code> <![CDATA[ ]]><code>iptWave</code>, it is the phase lag to the time the wave component's crest passes the global origin.</li>
+            <li value="2">For <code>ProcessType</code> <![CDATA[ ]]><code>iptWind</code>, it is the phase lag to the time of the wind component's peak velocity.</li>
+            <li value="3">For <code>ProcessType</code> <![CDATA[ ]]><code>iptWaveDrift</code>, it is a random phase lag assigned using the wave drift load component seed. Unlike the other process types it does not define the phase lag relative to some physical feature of the environmental system. However, it allows the phase of the wave drift components to be defined relative to each other.</li>
+        </ul>
+        <p>This member is only used for the synthesis of time histories.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetFrequencyDomainProcessComponents2.htm">C_GetFrequencyDomainProcessComponents2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

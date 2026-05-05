@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetModelHandle</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetModelHandle</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetModelHandle</code> to return a handle to the model which owns a particular object.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetModelHandle(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpModelHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of an object. This will have been obtained from a call to either <code><a href="C_CreateObject.htm">C_CreateObject</a></code>, <code><a href="C_EnumerateObjects.htm">C_EnumerateObjects</a></code> or <code><a href="C_ObjectCalled.htm">C_ObjectCalled</a></code>.</p>
+        <h3>lpModelHandle (OUT)</h3>
+        <p>Points to a variable in which the <a href="C_CreateModel.htm">model handle</a> will be returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateModel.htm">C_CreateModel</a></code>, <code><a href="C_CreateObject.htm">C_CreateObject</a></code>, <code><a href="C_EnumerateObjects.htm">C_EnumerateObjects</a></code>, <code><a href="C_ObjectCalled.htm">C_ObjectCalled</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

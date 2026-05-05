@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1494.000" height="207.414" viewbox="0 0 1494.000 207.414">
+  <!--Original dimensions (w,h) 1494.000 714.000
+Desired dimensions 434.000 207.414-->
+  <ns0:g transform="scale(0.290) matrix(1 0 0 1 0 -165)">
+    <ns0:rect x="2.4999" y="167.5" width="1489" height="710" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 40.1042 642)">Spring</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 225.156 642)">-</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 246.354 642)">Damper:</ns0:text>
+    <ns0:path d="M527.5 621.392 775.471 621.392 775.471 513.46 885.677 513.46 913.237 459.5 940.797 567.419 968.322 459.5 995.882 567.419 1023.44 459.5 1051 567.419 1078.56 459.5 1106.09 567.419 1133.65 513.46 1216.29 513.46 1216.29 729.311 775.471 729.311 775.471 621.392" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:rect x="886.5" y="675.5" width="193" height="109" stroke="#000000" stroke-width="4.58333" stroke-miterlimit="8" fill="#A6A6A6" />
+    <ns0:path d="M1079.5 676.5 1161.5 677.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1079.5 784.5 1161.5 785.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1216.5 621.5 1428.5 622.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M524.5 622C524.5 616.753 527.858 612.5 532 612.5 536.142 612.5 539.5 616.753 539.5 622 539.5 627.247 536.142 631.5 532 631.5 527.858 631.5 524.5 627.247 524.5 622Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill-rule="evenodd" />
+    <ns0:path d="M1422.5 622C1422.5 616.753 1425.86 612.5 1430 612.5 1434.14 612.5 1437.5 616.753 1437.5 622 1437.5 627.247 1434.14 631.5 1430 631.5 1425.86 631.5 1422.5 627.247 1422.5 622Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill-rule="evenodd" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 40.1042 315)">Tether:</ns0:text>
+    <ns0:path d="M538.5 298.389 774.303 298.389 800.588 233.5 852.89 363.272 905.369 233.5 957.671 363.272 1010.15 233.5 1062.45 363.272 1114.93 233.5 1167.23 363.272 1193.47 298.389 1429.32 298.389" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" />
+    <ns0:path d="M527.5 297C527.5 291.753 530.858 287.5 535 287.5 539.142 287.5 542.5 291.753 542.5 297 542.5 302.247 539.142 306.5 535 306.5 530.858 306.5 527.5 302.247 527.5 297Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill-rule="evenodd" />
+    <ns0:path d="M1422.5 300.5C1422.5 295.529 1425.86 291.5 1430 291.5 1434.14 291.5 1437.5 295.529 1437.5 300.5 1437.5 305.47 1434.14 309.5 1430 309.5 1425.86 309.5 1422.5 305.47 1422.5 300.5Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill-rule="evenodd" />
+  </ns0:g>
+</ns0:svg>

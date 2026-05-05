@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Vessel theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel theory: Impulse response and convolution</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel theory: Impulse response and convolution</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Ainf}{\mat{A}(\infty)}$
+            $\newcommand{\Aiinf}{\mat{A}_i(\infty)}$
+            $\newcommand{\Tc}{T_\mathbf{c}}$
+            $\DeclareMathOperator{\IRFop}{IRF}$
+            $\newcommand{\IRF}{\mat{\IRFop}}$
+        </div>
+        <p>To implement <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingFrequency">frequency-dependent added mass and damping</a> in the time domain, OrcaFlex uses a method proposed by <a href="Referencesandlinks.htm#Cummins1962">Cummins (1962)</a>, and implemented by <a href="Referencesandlinks.htm#Wichers1979">Wichers (1979)</a>. This method involves calculating the <i>impulse response function</i> (IRF) for the vessel and then applying that IRF at each time step using a convolution integral to account for the past motion of the vessel. In addition, if not specified, the infinite frequency added mass matrix, $\Ainf$, must be calculated and included in the vessel total inertia matrix.</p>
+        <p>In more detail, at each calculation time $t$ in the simulation, the total added mass and damping load (force and moment) $\vec{l}$ on the vessel (or vessels, in the case of a <a href="Vesseltypes,Multibodydata.htm">multibody group</a>) is given by the convolution integral equation
+        \begin{equation} \label{convolution}
+            \vec{l}(t) =
+            -\Ainf\ \vec{x}''(t) -\int_{\tau=0}^\infty \IRF(\tau)\ \vec{x}'(t-\tau)\,\ud\tau
+        \end{equation}
+        where</p>
+        <p class="Indented">$\vec{x}''$ and $\vec{x}'$ are the vessel acceleration and velocity, respectively, of the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">added mass and damping reference origin</a> relative to the <a href="Coordinatesystems.htm">global origin</a>, due to <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> of the vessel(s)</p>
+        <p class="Indented">$\tau$ is a time lag integration variable.</p>
+        <p>This load is applied at the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">added mass and damping reference origin</a>.</p>
+        <h2><a name="VesselTheoryIRF"></a>Impulse response function (IRF)</h2>
+        <p>OrcaFlex calculates the IRF using a Fourier integral equation
+        \begin{equation} \label{IRF}
+            \IRF(\tau) = c(\tau)\ \int_{f=0}^\infty 4\ \mat{B}(f)\ \cos(2\pi f \tau)\,\ud\! f
+        \end{equation}
+        where</p>
+        <p class="Indented">$\mat{B}(f)$ is the frequency-dependent <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeDamping">damping matrix</a>, at frequency $f$</p>
+        <p class="Indented">$c(\tau)$ is a <a href="#IRFCutoffTheory">cutoff scaling function</a>.</p>
+        <p>The damping data $\mat{B}(f)$ and the resulting $\IRF(\tau)$ are matrix-valued functions, of frequency and time lag respectively. For a single independent vessel (not in a multibody group) these matrices are $6{\times}6$ matrices; for a <a href="Vesseltypes,Multibodydata.htm">multibody group</a> they are $6N{\times}6N$ matrices, where $N$ is the number of vessels in the multibody group.</p>
+        <p>The integral in equation (\ref{IRF}) is calculated numerically using the following assumptions about the form of the damping:</p>
+        <ul>
+            <li value="1">$\mat{B}(f)$ is assumed to vary linearly with $f$ between the frequencies $\{f_i, i=1,2,\ldots,m\}$ for which data are given.</li>
+            <li value="2">For frequencies below the lowest frequency in the data, $\mat{B}(f)$ is assumed to decay linearly to zero at zero frequency.</li>
+            <li value="3">For frequencies above the highest frequency specified in the data, $\mat{B}(f)$ is assumed to decay to zero with $f^{-3}$ at infinite frequency.</li>
+        </ul>
+        <h3><a name="IRFCutoffTheory"></a>Impulse response function cutoff</h3>
+        <p>The convolution integral equation (\ref{convolution}) involves integrating all the way back to the start of the simulation, at every time step. This can cause long simulations to run increasingly slowly as the simulation time progresses. Fortunately, however, impulse response functions decay to zero as the time lag $\tau{\rightarrow}\infty$, so there comes a point beyond which the rest of the integral can safely be neglected. OrcaFlex therefore truncates the impulse response function at the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingIRFParameters">cutoff time</a>, $\Tc$</p>
+        <p>Truncating the integral improves performance significantly, but it does involve some approximation in the levels of damping and added mass applied. And simply cutting off the integral sharply at $\tau{=}\Tc$ can result in negative damping (energy feed-in) being applied at low frequencies. To avoid this, OrcaFlex instead smoothly scales down the IRF function as $\tau$ approaches $\Tc$, by applying the cutoff scaling function
+        \begin{equation}
+            c(\tau) = \exp\left[ -\left( \frac{3\tau}{\Tc} \right)^2 \right]
+        \end{equation}
+        in equation (\ref{IRF}) above.</p>
+        <p>The effect of this scaling by $c(\tau)$ is that the impulse response function is smoothly scaled down for large $\tau$, so that the IRF is virtually insignificant beyond the cutoff time, $\tau{=}\Tc$, where the integral is truncated. As a result the danger of energy feed-in is virtually eliminated, but this scaling does introduce approximation errors that can be significant for small values of $\Tc$.</p>
+        <p>For details of how to manage these errors, see <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingIRFParameters">cutoff time</a>.</p>
+        <h2><a name="VesselTheoryInfiniteFrequencyAddedMass"></a>Infinite frequency added mass</h2>
+        <p>The infinite frequency added mass matrix $\Ainf$ gives the vessel's instantaneous response to acceleration (as opposed to the IRF, which characterises the response to past motion). If this has not been specified, an estimate $\Aiinf$ for $\Ainf$ can be obtained from the IRF and the added mass matrix $\mat{A}(f_i)$ for the $i$<sup>th</sup> frequency from the equation
+        \begin{equation}
+            \Aiinf = \mat{A}(f_i) + \frac{1}{2\pi f_i} \int_{s=0}^{\Tc} \IRF(s)\ \sin(2\pi f_i s)\,\ud s
+        \end{equation}
+        where $\{\mat{A}(f_i), i=1,2,\ldots,m\}$ are the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMass">added mass matrices</a> given for the $m$ frequencies $f_i$. For a single vessel (not in a multibody group), each of the matrices $\Ainf$ and $\mat{A}(f_i)$ is a $6{\times}6$ matrix; for a <a href="Vesseltypes,Multibodydata.htm">multibody group</a> each is a $6N{\times}6N$ matrix, where $N$ is the number of vessels in the multibody group.</p>
+        <p>In theory, if the data were given for all frequencies and precise integration used to calculate the IRF and these estimates, then each estimate $\Aiinf$ would have the same value. In practice, however, the data are only specified for a finite set of frequencies and the integrations have to be done numerically, giving rise to approximation errors. To reduce these approximation effects, OrcaFlex calculates each of the m separate estimates $\Aiinf$ and takes as $\Ainf$ their mean value.</p>
+        <h2><a name="VesselTheoryConsistentAddedMassAndDamping"></a>Consistent added mass and damping</h2>
+        <p>The added mass and damping data are not independent. In fact, added mass and damping are mathematically related through the Kramers-Kronig relations (see <a href="Referencesandlinks.htm#KotikMangulis1962">Kotik and Mangulis</a>).</p>
+        <p>OrcaFlex uses the damping data to determine the IRF, and then uses the IRF in conjunction with the added mass data to estimate the infinite frequency limit of the added mass, $\Ainf$.</p>
+        <p>If the data are consistent, i.e. obey the Kramers-Kronig relations, then the graphs of added mass against frequency should appear to converge with increasing frequency to the estimated limit $\Ainf$. Convergence towards a limit other than $\Ainf$ may indicate that the data are <i>not</i> consistent. In these circumstances, the results of the calculation may not be reliable.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

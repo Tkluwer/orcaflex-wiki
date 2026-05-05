@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_AssignWireFrameFromPanelMesh</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_AssignWireFrameFromPanelMesh</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_AssignWireFrameFromPanelMesh</code> to set an object's wire frame drawing data based on an imported panel mesh. This function is only available for objects that have wire frame drawing data.</p>
+        <div class="codesection">
+            <p><b>void</b> C_AssignWireFrameFromPanelMesh(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> PanelMeshHandle,</p>
+                <p><b>int</b> Options,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TVector,TMatrix.htm">TVector</a> *lpImportOrigin,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object which owns the wire frame drawing data.</p>
+        <h3>PanelMeshHandle (IN)</h3>
+        <p>The handle of a panel mesh object created by a call to <code><a href="C_CreatePanelMesh.htm">C_CreatePanelMesh</a></code> or <code><a href="C_CreatePanelMesh2.htm">C_CreatePanelMesh2</a></code>.</p>
+        <h3>Options (IN)</h3>
+        <p>This parameter encodes two distinct options: <code>symmetry</code> and <b>wire frame type</b>.</p>
+        <p>Symmetry can be one of the following values:</p>
+        <ul>
+            <li value="1"><code>msNone</code>
+            </li>
+            <li value="2"><code>msXZ</code>
+            </li>
+            <li value="3"><code>msYZ</code>
+            </li>
+            <li value="4"><code>msXZYZ</code>
+            </li>
+        </ul>
+        <p>Wire frame type can be one of the following values:</p>
+        <ul>
+            <li value="1"><code>wftEdges</code>
+            </li>
+            <li value="2"><code>wftPanels</code>
+            </li>
+        </ul>
+        <p>These two options are combined into a single value using the <code>WireFrameFromPanelMeshOptions</code> macro. For instance to specify symmetry of <code>msXZ</code> and wire frame type of <code>wftPanels</code>, pass <code>WireFrameFromPanelMeshOptions(msXZ, wftPanels)</code>.</p>
+        <h3>lpImportOrigin (IN)</h3>
+        <p>Points to a vector specifying the import origin. The import origin defines the location of the mesh file body origin, specified relative to the object body origin.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreatePanelMesh2.htm">C_CreatePanelMesh2</a></code>, <code><a href="C_DestroyPanelMesh.htm">C_DestroyPanelMesh</a></code>, <code><a href="C_GetPanels.htm">C_GetPanels</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

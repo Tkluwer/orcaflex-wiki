@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Applied loads</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Applied loads</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Applied loads may be defined at multiple points along the line.</p>
+        <h3><a name="LineAppliedLoadPosition"></a>Position, z relative to</h3>
+        <p>The $x$, $y$ and $z$ coordinates define the point of application of the applied load. The $z$-coordinate represents the arc length at which the load is to be applied, measured relative to either end A or end B, as specified. The $x$ and $y$ coordinates are relative to node axes. The load is applied at the node whose <a href="Lineresults,Positions.htm#ReferenceArclength">reference arc length</a> is closest to the specified $z$-coordinate.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>If a line uses <a href="Modellinglinefeeding.htm">line feeding</a> or is partly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>, then the <a href="Lineresults,Positions.htm#ActualArclength">actual arc length</a> at which the applied load acts may vary as the designated node approaches a line end at which feeding occurs. A warning will be reported if this is the case.</td>
+            </tr>
+        </table>
+        <p>When <a href="Linedata.htm#IncludeTorsion">torsion is not included</a>, the $x$ and $y$ coordinates take the value zero and are not editable.</p>
+        <h3>Node arc length</h3>
+        <p>The <a href="Lineresults,Positions.htm#ReferenceArclength">reference arc length</a> of the node where the load is applied.</p>
+        <h3><a name="LineAppliedLoadLoadType"></a>Load type</h3>
+        <p>The loads are applied either with respect to <b>global</b> axes, or with respect to <b>local</b> node axes, according to the selected load type.</p>
+        <h3><a name="LineAppliedLoadComponents"></a>Applied force, applied moment</h3>
+        <p>The components of the applied loads. Each of these components may be constant, vary with <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> (via a <a href="Variabledata.htm#TabularVariableData">tabular variable data source</a> or a <a href="Pythonappliedloads.htm">Python applied load</a>) or be given by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a>.</p>
+        <p>If <a href="Linedata.htm#IncludeTorsion">torsion is not included</a>, any applied moments are ignored since the line cannot respond to them. In order to model the response to applied moments, you must <a href="Linedata.htm#IncludeTorsion">include torsion</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

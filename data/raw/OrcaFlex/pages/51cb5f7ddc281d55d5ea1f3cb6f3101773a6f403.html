@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Frequency domain models|SHEAR7">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>SHEAR7 data file</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>SHEAR7 data file</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>To use SHEAR7 from OrcaFlex, or export a SHEAR7 data file, you must first provide extra data specific to SHEAR7 which are not needed by OrcaFlex. This is done on the SHEAR7 data form which can be opened from the <a href="Modelbrowser.htm">model browser</a> or the <a href="Linedata.htm">line data form</a>. Note that your model must include at least one <a href="Lines.htm">line</a> for the SHEAR7 data form to be available.</p>
+        <p>To create a SHEAR7 data file, and any other input files, click on the <b>export input files</b> button. The model must be in <a href="Modelstates.htm">statics complete</a> state when you export the SHEAR7 input files, but you should be aware that data on the SHEAR7 data form are editable while in this state. To see the SHEAR7 input data without creating any files, click the <b>view input files</b> button.</p>
+        <p>A more convenient way to work is to use the <a href="SHEAR7.htm#SHEAR7Interface">SHEAR7 interface</a> which can automatically save the required SHEAR7 input files, run SHEAR7, extract drag amplification factors and perform a <a href="SHEAR7.htm#SHEAR7CouplingMethod">coupled static analysis</a>.</p>
+        <h3><a name="SHEAR7IncludeDataInTextDataFile"></a>Include SHEAR7 data in text data file</h3>
+        <p>By default, data specific to SHEAR7 are not included in OrcaFlex <a href="Datafiles.htm">text data files</a>. This option allows you to override that default.</p>
+        <p>If you are <a href="SHEAR7.htm#SHEAR7Interface">using the SHEAR7 interface</a>, then the SHEAR7 data are always included in text data files irrespective of this setting.</p>
+        <h2>SHEAR7 data</h2>
+        <p>The majority of the required SHEAR7 data can be derived automatically by OrcaFlex from its line data. However, there are a number of other values which SHEAR7 needs and these are documented below. Mostly, we have named these values to correspond to their SHEAR7 names. For full details on how they are used, please refer to the SHEAR7 documentation.</p>
+        <h3><a name="SHEAR7Version"></a>SHEAR7 version</h3>
+        <p>Different versions of SHEAR7 use slightly different data file formats. This value specifies which version of the data file is produced by OrcaFlex.</p>
+        <h3><a name="OutputOptions"></a>Output options</h3>
+        <p>These options instruct SHEAR7 to output (or not) anm, dmg fat, str, curv, zeta-hyst, sth, dth and cth files  (SHEAR7 version 4.5 and later; str files require version 4.7 or later; curv, zeta-hyst and sth files require version 4.11 or later; dth files require version 4.12 or later; cth files require version 4.12b or later).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For SHEAR7 4.11 and later, all file extensions are prefixed with <code>s7</code>. So <code>.anm</code> becomes <code>.s7anm</code>, <code>.dmg</code> becomes <code>.s7dmg</code>, etc.</td>
+            </tr>
+        </table>
+        <h3><a name="OutFileSelection"></a>Out file selection (SHEAR7 version 4.6 and later)</h3>
+        <p>Specifies which out files (out, out1, out2) are generated</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For SHEAR7 4.11 and later, all file extensions are prefixed with <code>s7</code>. So <code>.out</code> becomes <code>.s7out</code>, <code>.out1</code> becomes <code>.s7out1</code>, etc.</td>
+            </tr>
+        </table>
+        <h3>Line</h3>
+        <p>Selects the OrcaFlex line to be described in the SHEAR7 data file.</p>
+        <h3><a name="SHEAR7OutputSummaryLocations"></a>Output summary locations</h3>
+        <p>These data specify the locations at which a summary of the response is given in the SHEAR7 <code>.out</code> file. A value of ~ for <b>arc length range start</b> means 'end A'; likewise, ~ for <b>arc length range end</b> means 'end B'.</p>
+        <h3><a name="SHEAR7BendingStressCurvatureLoadFactor"></a>Bending stress curvature load factor (SHEAR7 version 4.7 and later)</h3>
+        <p>Corresponds to the SHEAR7 data item of the same name. If this value is set to ~ SHEAR7 will use its own internally calculated values.</p>
+        <h3><a name="SHEAR7ReducedVelocityBandwidths"></a>Reduced velocity bandwidths</h3>
+        <p>For SHEAR7 version 4.3/4.4, specify the single-mode and multi-mode reduced velocity bandwidth.</p>
+        <p>For SHEAR7 version 4.5, specify a single value for reduced velocity bandwidth.</p>
+        <p>For SHEAR7 version 4.6 and later, a value for reduced velocity bandwidth is required for each section.</p>
+        <h3><a name="SHEAR7StructuralDampingRatio"></a>Structural damping ratio</h3>
+        <p>Corresponds to the SHEAR7 data item of the same name.</p>
+        <h3><a name="SHEAR7ModeBehaviourCutOff"></a>Power ratio cutoff level</h3>
+        <p>Corresponds to the SHEAR7 data item of the same name. In SHEAR7 version 4.4 and earlier this data item was named <i>cutoff level</i>.</p>
+        <h3><a name="SHEAR7PrimaryZoneAmplitudeLimit"></a>Primary zone amplitude limit (SHEAR7 version 4.5 and later)</h3>
+        <p>Corresponds to the SHEAR7 data item of the same name.</p>
+        <h3><a name="SHEAR7NonOrthogonalDamping"></a>Non-orthogonal damping (SHEAR7 version 4.10 and later)</h3>
+        <p>Corresponds to the SHEAR7 data item of the same name. When using non-orthogonal damping the beta control number should be greater than zero.</p>
+        <h3><a name="SHEAR7BetaControlNumber"></a>Beta control number (SHEAR7 version 4.8 and later)</h3>
+        <p>Corresponds to the SHEAR7 data item of the same name.</p>
+        <h3><a name="SHEAR7FatigueCalculationRadialPos"></a>Fatigue calculation radial position (SHEAR7 version 4.8 and later)</h3>
+        <p>Specifies whether the outer or inner diameter should be used for calculating fatigue damage.</p>
+        <h3><a name="SHEAR7HigherHarmonicsData"></a>Higher harmonics factor and threshold (SHEAR7 version 4.9 and later)</h3>
+        <p>The amplification factor and RMS threshold for the higher harmonic correction. If the amplication factor is set to zero then no higher harmonic correction is applied.</p>
+        <h3><a name="SHEAR7NumberOfLiftCoefficientTables"></a>Number of lift coefficient tables (SHEAR7 version 4.3/4.4 only)</h3>
+        <p>The number of tables you want SHEAR7 to read from the common.cl file.</p>
+        <h3><a name="SHEAR7CurrentProfile"></a>Current profile</h3>
+        <p>The discretisation of the output current profile. <b>One per node</b> gives one value for each node in the line. This may give rise to numerical problems in SHEAR7, especially for finely segmented models, in which case you should discretise the current more coarsely using <b>regular spacing</b>.</p>
+        <p>You also specify the <b>probability</b> of occurrence (a number between 0 and 1) and the <b>ID</b> of the flow profile.</p>
+        <p>The current speed is exported as zero for any part of the line which uses a <a href="P-ymodels,Data.htm">P-y model</a>. This allows for hydrodynamic damping, using the still water coefficient, but excludes any excitation due to current.</p>
+        <h3><a name="SHEAR7YoungsModulus"></a>Young's modulus</h3>
+        <p>Young's modulus for the strength member. SHEAR7 uses this for computing stress and damage rate. For SHEAR7 versions 4.6 and later, this value is per section; for earlier versions, a single global value.</p>
+        <h3><a name="SHEAR7IncludeGravityForTilt"></a>Include gravity for tilt contamination estimation</h3>
+        <p>Controls whether the acceleration due to gravity will be output to the SHEAR7 data file. If unchecked, a value of zero is output. When gravity is provided, the slope values in the SHEAR7 modes file are used to include the effect of tilt in the SHEAR7 RMS acceleration results. The SHEAR7 user guide notes that this is intended only for comparison between SHEAR7 and instrumented <i>vertical</i> risers.</p>
+        <h3><a name="SHEAR7PowerRatioExponent"></a>Power ratio exponent (SHEAR7 version 4.5 and later)</h3>
+        <p>Corresponds to the SHEAR7 data item of the same name.</p>
+        <h3><a name="SHEAR7FatigueCalculationMethod"></a>Fatigue calculation method (SHEAR7 version 4.7 and later)</h3>
+        <p>Corresponds to the SHEAR7 data item of the same name.</p>
+        <h3><a name="SHEAR7Response"></a>Response (SHEAR7 version 4.7 and later)</h3>
+        <p>The type of VIV response to analyse, either transverse or inline.</p>
+        <h3><a name="SHEAR7SNCurve"></a>S-N curves</h3>
+        <p>The S-N curves to be used by SHEAR7 for its fatigue calculations. An endurance limit can be specified – this is called the "cutoff stress range" in the SHEAR7 documentation.</p>
+        <p>For SHEAR7 version 4.6 onwards, you can define multiple S-N curves, each with an endurance limit, and then select which one to use on a section by section basis. For earlier versions, you define a single S-N curve and endurance limit to apply to the entire line.</p>
+        <h3><a name="SHEAR7StressConcentrationFactors"></a>Stress concentration factors</h3>
+        <p>A global stress concentration factor for the line and, optionally, a number of local stress concentration factors.</p><a name="SHEAR7VIVDiameter"></a>
+        <h3>VIV Diameter</h3>
+        <p>The VIV diameter specifies the diameter used by the VIV model. Separate values can be specified for each section. The value specified is used for all nodes in that section. For a node at the intersection of two sections the VIV diameter of the following section is used. The VIV Diameter can be set to '~', which is taken to mean <i>same as the section <a href="Linetypes,Dragliftdata.htm#LineTypeDragLiftDiameters">normal drag diameter</a></i>.</p>
+        <h3><a name="SHEAR7StickSlipHysteresis"></a>Stick-slip hysteresis (SHEAR7 version 4.11 and later)</h3>
+        <p>Stick-slip hysteresis can be optionally included in the SHEAR7 analysis to account for structural damping in structures such as umbilicals, power cables and unbonded flexible risers. If stick-slip hysteresis is modelled then you must also specify a convergence tolerance and the bending hysteresis curves.</p>
+        <h3><a name="SHEAR7TimeHistoryOutput"></a>Time history output (SHEAR7 version 4.11 and later)</h3>
+        <p>Options to control how the time history output (if <a href="#OutputOptions">selected</a>) is generated. These options are documented in the SHEAR7 user guide for block 7 of the data file. Leave blank to use default values chosen by SHEAR7.</p>
+        <h3><a name="SHEAR7StrouhalNumber"></a>Strouhal type, Strouhal number</h3>
+        <p>The Strouhal type and number define the relationship of flow velocity and cylinder diameter to the local vortex shedding frequency. Strouhal type can be <b>rough cylinder</b> or <b>user specified</b>. Rough cylinder corresponds to the SHEAR7 Strouhal code 200. If user-specified is chosen then you must also specify a Strouhal number.</p>
+        <h3><a name="SHEAR7LiftCoefficient"></a>Lift coefficient table, lift coefficient factor</h3>
+        <p>The lift coefficient table identifies which table in the <a href="SHEAR7.htm#SHEAR7FileLocations">SHEAR7 lift file</a> is to be used.</p>
+        <p>Lift coefficient factor corresponds to SHEAR7's lift coefficient reduction factor.</p>
+        <h3><a name="SHEAR7DampingCoefficient"></a>Hydrodynamic damping coefficients</h3>
+        <p>The SHEAR7 hydrodynamic damping coefficients.</p>
+        <h2>SHEAR7 structural zones</h2>
+        <p>When OrcaFlex generates the SHEAR7 data file it assumes a one-to-one mapping between OrcaFlex <a href="Linedata,Structure.htm">line sections</a> and SHEAR7 structural zones. This has some implications for how you create your OrcaFlex model. Essentially, anywhere on your line where you need SHEAR7 structural zone data to change you must ensure that there is an OrcaFlex section boundary.</p>
+        <p>SHEAR7 structural zone data comprise</p>
+        <ul>
+            <li value="1">hydrodynamic and strength diameters</li>
+            <li value="2">added mass coefficient, lift coefficient and Strouhal number</li>
+            <li value="3">area moment of inertia, mass per unit length and tension variation</li>
+            <li value="4">hydrodynamic damping coefficients</li>
+        </ul>
+        <p>Since most of these properties are constant within an OrcaFlex section you will naturally introduce section boundaries at the locations where they change. However, there are a few exceptions.</p>
+        <p>Lift coefficient, Strouhal number and hydrodynamic damping coefficients are SHEAR7-specific data, defined by OrcaFlex on the section data page of the SHEAR7 data form. You may need to introduce OrcaFlex section boundaries which coincide with the locations where these properties change.</p>
+        <p>Area moment of inertia and tension variation are used by SHEAR7 to calculate modal frequencies. However, since OrcaFlex produces a modes file which is more accurate than the internal SHEAR7 modal calculations, these parameters are not usually used.</p>
+        <p>Mass per unit length is used by SHEAR7 to compute damping ratio. Now, for almost all situations in OrcaFlex the mass per unit length is constant along a section, so this is of no concern. An exception to this, however, is a <a href="Linedata,Contents.htm">free-flooding</a> line with a section which spans the water surface. A free-flooding line has greater mass below the water surface (because it is full of water): to represent the mass of this whole section to SHEAR7 as a single value, the mass is effectively smeared across the section. Quite often this is not of any significance, but if you wish you can avoid it by arranging that your OrcaFlex model has a section boundary at the water surface. Similar issues arise with the <a href="Linedata,Contents.htm">slug flow contents method</a>.</p>
+        <p>The other modelling choice in OrcaFlex that leads to properties varying along the length of a section is when profiled line types (e.g. stress joints) are used. Although it may be tempting to use many structural zones to represent the variation of properties the SHEAR7 manual strongly recommends not doing so. Accordingly OrcaFlex outputs a single structural zone for a profiled line type section which has the effect of smearing properties and we believe that this is the correct approach to take in the vast majority of cases.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

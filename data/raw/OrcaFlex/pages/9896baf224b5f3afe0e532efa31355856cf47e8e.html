@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Model browser">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Move selected objects wizard</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Move selected objects wizard</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This wizard allows you to move and rotate a number of objects all together. The wizard is most useful for multiple objects, a group or a number of groups, or even the entire model.</p>
+        <p>To use the wizard you must first open the <a href="Modelbrowser.htm">model browser</a> and <a href="Modelbrowser.htm#ModelBrowserSelectingObjects">select the objects</a> which you wish to move. Then click <a href="Modelbrowser.htm#ModelBrowserMoveSelectedObjects">move selected objects</a> on the browser's edit menu (also available from the popup menu).</p>
+        <h2>Selecting objects</h2>
+        <p>Before using the wizard you must select (in the model browser) the objects which you wish to move. There are a variety of ways in which you can do this. We list a few of the more useful methods below:</p>
+        <ul>
+            <li value="1">Select a single object.</li>
+            <li value="2">Select multiple objects. You can do this in the model browser using <span class="KeyPress">CTRL</span>+click to add to a selection and <span class="KeyPress">SHIFT</span>+click to extend a selection.</li>
+            <li value="3">Select an object type category. This works when the model browser is in <a href="Modelbrowserviews.htm#ModelBrowserTypesView">types view</a> mode. For example select the <b>Lines</b> category if you wish to move all the lines in a model.</li>
+            <li value="4">Select a group. This works when the model browser is in <a href="Modelbrowserviews.htm#ModelBrowserGroupsView">groups view</a> mode. This allows you to move all objects in that group.</li>
+            <li value="5">Select the entire model. This is easiest to do when the model browser is in <a href="Modelbrowserviews.htm#ModelBrowserGroupsView">groups view</a> mode. The first item listed in the model browser is named "Model". Select this item if you wish to move all objects in the model.</li>
+        </ul>
+        <p>There is no limitation to the type of selections you can make. If you wish to move 2 groups then select both of them (using <span class="KeyPress">CTRL</span>+click) and open the wizard.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If your selection includes a category which contains other objects (e.g. a group or an object type) then all objects in that category will be moved by the wizard.</td>
+            </tr>
+        </table>
+        <h2>Points</h2>
+        <p>The wizard shows a list of the points associated with each selected object. For objects like buoys, vessels and shapes a single point is shown. For objects like lines, links and winches with multiple connection points the list shows each connection point for that object. The list also gives the global coordinates of each point.</p>
+        <p>For each point you have the option of including or excluding it in the move operation. This might be useful if you wanted to move only the end A line connection points and leave the end B connection points unchanged, for example.</p>
+        <h2>Move specified by</h2>
+        <p>There are five methods of specifying how the objects are moved.</p>
+        <h3>Displacement</h3>
+        <p>Specify a position change (i.e. a displacement) which will be applied to all the points included in the move.</p>
+        <h3>Polar displacement</h3>
+        <p>Similar to the displacement method, here you specify a direction and distance which determine a position change to be applied to all the points included in the move.</p>
+        <h3>New position</h3>
+        <p>Define a reference point and its new position. The same displacement is applied to all other points included in the move.</p>
+        <h3>Horizontal rotation</h3>
+        <p>Rotates the included points in the horizontal plane through a specified angle of rotation about a specified central point.</p>
+        <h3>General rotation</h3>
+        <p>Rotates the included points through a specified angle of rotation around a specified axis. The axis is specified by defining a point, and a direction. The direction is defined by azimuth and declination angles.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>For both horizontal and general rotations, environment data (e.g. wave and current directions, seabed direction etc.) are not modified.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>For a horizontal rotation, <a href="Linedata,Statics.htm#LineLayAzimuth">line lay azimuth</a> and <a href="Linedata,Prescribedstartingshape.htm#LineTrackEndAAzimuth">end A azimuth for prescribed starting shape</a> are modified by the angle of rotation. However, for a general rotation these data are not modified.</td>
+            </tr>
+        </table>
+        <h2>Moving the objects</h2>
+        <p>Once you have decided which objects to include in the move and how the move is specified you are ready to actually move the objects. This is done by clicking the <b>move</b> button.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

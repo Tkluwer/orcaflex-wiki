@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Rope/wire">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Rope/wire: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Rope/wire: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> can create line types representing a variety of ropes and wires. The input data required consist of the following:</p>
+        <h3><a name="RopeDiameter"></a>Rope/wire nominal diameter</h3>
+        <p>The overall diameter $d$ of the rope or wire. The majority of the derived line type data are functions of this diameter.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The line type outer diameter derived by the wizard is less than this nominal diameter, in order to give the correct buoyancy. You must allow for this when setting the line type drag and added mass coefficients, since these coefficients correspond to the derived line type outer diameter, not the nominal diameter.</td>
+            </tr>
+        </table>
+        <h3><a name="RopesConstruction"></a>Construction</h3>
+        <p>Can be one of:</p>
+        <ul>
+            <li value="1">Nylon (8-strand Multiplait)</li>
+            <li value="2">Polyester (8-strand Multiplait)</li>
+            <li value="3">Polypropylene (8-strand Multiplait)</li>
+            <li value="4">6×19 wire with fibre core (8-strand Multiplait)</li>
+            <li value="5">6×19 wire with wire core (8-strand Multiplait)</li>
+        </ul>
+        <p>The construction affects both the mass per unit length and the strength of the line type.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

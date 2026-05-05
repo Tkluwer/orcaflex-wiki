@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Results: Linked statistics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Results: Linked statistics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The linked statistics report relates a group of variables for a given object. For a specified group of variables and a specified period of simulation, OrcaFlex finds the minimum and maximum of each variable and reports these extreme values, the times they occurred and the values that all the other variables took at those times. Linked statistics reports are only available for <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> analyses.</p>
+        <p>The report also includes:</p>
+        <table class="leftAlign">
+            <col style="width:3em;" />
+            <tr>
+                <td>$\mu\ $</td>
+                <td>mean</td>
+            </tr>
+            <tr>
+                <td>$\sigma\ $</td>
+                <td>standard deviation</td>
+            </tr>
+            <tr>
+                <td>RMS</td>
+                <td>root mean square</td>
+            </tr>
+            <tr>
+                <td>$T_z\ $</td>
+                <td>mean up-crossing period, estimated as the average time between successive up-crossings of the mean value $\mu$</td>
+            </tr>
+            <tr>
+                <td>$T_c\ $</td>
+                <td>mean crest period, estimated as the average time between successive local maxima</td>
+            </tr>
+            <tr>
+                <td>$m_0\ $</td>
+                <td>zeroth <a href="Environment,Dataforrandomwaves.htm#SpectralMoments">spectral moment</a>, estimated as $\sigma^2$</td>
+            </tr>
+            <tr>
+                <td>$m_2\ $</td>
+                <td>second <a href="Environment,Dataforrandomwaves.htm#SpectralMoments">spectral moment</a>, estimated as $m_0 / T_z^2$</td>
+            </tr>
+            <tr>
+                <td>$m_4\ $</td>
+                <td>fourth <a href="Environment,Dataforrandomwaves.htm#SpectralMoments">spectral moment</a> estimated as $m_2 / T_c^2$</td>
+            </tr>
+            <tr>
+                <td>$\epsilon\ $</td>
+                <td>spectral bandwidth parameter, estimated as $\left[ 1 - m_2^2/\left( m_0 m_4 \right) \right]^{1/2} = \left[ 1 - \left( T_c/T_z \right)^2 \right]^{1/2}$</td>
+            </tr>
+        </table>
+        <h3>To obtain a linked statistics report:</h3>
+        <ul>
+            <li value="1">Select the <b>linked statistics</b> <![CDATA[ ]]><a href="Results,Producingresults.htm#ResultType">result type</a>.</li>
+            <li value="2">Select the <a href="Results,Producingresults.htm#ResultsObject">object</a>.</li>
+            <li value="3">Select the <a href="Results,Producingresults.htm#ResultsPeriod">period</a>.</li>
+            <li value="4">Select the <a href="Results,Selectingresults.htm">variables</a>.</li>
+            <li value="5">Click the <b>show</b> button.</li>
+        </ul>
+        <p>The report is presented in a <a href="Spreadsheets.htm">spreadsheet</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Be careful when interpreting statistics of <a href="Lineresults,Contact.htm#LineResultsClearance">line clearance</a> and <a href="Lineresults,Contact.htm#SeabedClearance">seabed clearance</a>, since these results are already minima – the shortest distance to any other line and to any point on the seabed. For example, the maximum of line contact clearance will be the maximum value that the smallest clearance took during the period.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

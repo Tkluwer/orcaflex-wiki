@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Time domain models|Vortex tracking models">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vortex tracking models</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="VIVVortexTrackingModel"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vortex tracking models</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Overview</h2>
+        <p>Two vortex tracking models are available, which we refer to by number: <a href="Vortextracking(1)model.htm">vortex tracking (1)</a> and <a href="Vortextracking(2)model.htm">vortex tracking (2)</a>. Both are based on the underlying physical equations of boundary layer theory and the Navier-Stokes equation. As a result they introduce physical realism that is absent from the <a href="Wakeoscillatormodels.htm">wake oscillator models</a>.</p>
+        <p>Vorticity is a measure of a fluid's rotation and it is often advantageous to analyse fluid dynamics in terms of vorticity. The reason for this is that the important fluid forces on a body in the flow are intimately related to the vorticity, and the vorticity is often confined to narrow sheet-like regions. Focussing solely on these regions is far more efficient from a computational point of view.</p>
+        <p>The vortex tracking models are much more computationally demanding than the wake oscillator models. In fact they are a type of computational fluid dynamics (CFD) model, but are much less computationally demanding than 'full' CFD. Work to date shows considerable promise, and we hope they will offer a practical analysis technique which gives much of the realism of full CFD without the associated extremely long run times.</p>
+        <p>Vortex tracking models represent the entire fluid flow field. In OrcaFlex, the vortex tracking models are used to give the force acting on the line, but other results can also be obtained from them, such as fluid velocity and pressure at any point – for example, we have used them experimentally to calculate the pressure variations on the line surface due to VIV. If other results such as these interest you then please <a href="Orcina.htm">contact Orcina</a> for further details.</p>
+        <p>The vortex tracking models are based on the relative velocity of the flow past the line. They can therefore be used both for cases where the excitation is due to current or waves, and also where the excitation is due to the line moving, for example towed cases.</p>
+        <p>The models involve calculating and tracking many vortices for each node of the line. This can make the simulation file very large, but this can be controlled by limiting the <a href="Vortextrackingmodels,Dataandresults.htm#VIVMaxNumVorticesLogged">maximum number of vortices logged</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>We have carried out validation work comparing the VIV models with real measured results – see the VIV validation section on the <a href="https://www.orcina.com/resources/validation/" target="_blank">OrcaFlex validation page</a> of the Orcina website. This work showed that the vortex tracking models tend to substantially over-predict VIV amplitudes. However we believe they are useful for qualitative investigations, especially of inline VIV in low to moderate shear conditions, since the other VIV models cannot model this situation.</td>
+            </tr>
+        </table>
+        <h2><a name="VortexTrackingCommonFeatures"></a>Features common to both vortex tracking models</h2>
+        <p>Here, we describes the basic vortex tracking idea on which both models are based.</p>
+        <h3>Vortex tracking plane</h3>
+        <p>Essentially, vortex tracking is a two-dimensional fluid model associated with a particular node on the line. It operates in the 2D 'slice' through the fluid normal to the line axis, which we call the vortex tracking plane. In this 2D slice the node is a disc.</p>
+        <p>To apply this 2D model to OrcaFlex's three dimensions, we attach a separate vortex tracking plane to each node on the line where <a href="Timedomainmodels.htm#VIVEnabled">VIV is enabled</a>. Each node therefore handles its own fluid interaction, generating vortices, shedding them, and tracking them in its associated vortex tracking plane.</p>
+        <p>The drawing below shows a typical vortex plane, i.e. it is a cross section through the line, normal to the line axis. The line itself is represented by the grey disc and the fluid flow is coming from the left.</p>
+        <p class="Figure">
+            <img src="../image/drawings/vortexPlane.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Vortex tracking plane</td>
+            </tr>
+        </table>
+        <p>The model has two main elements:</p>
+        <ul>
+            <li value="1">The fluid very near to the disc circumference, where viscosity plays a dominant role, is analysed by a <a href="#VIVVTBoundaryLayer">boundary layer theory</a>. At each time step, this gives the positions of the two separation points, and a new vortex is created at each of these two points, to represent the vorticity being generated there.</li>
+            <li value="2">The rest of the fluid, where viscosity is much less important, is handled by the <a href="#VortexTracking">vortex tracking</a> itself. The created vortices are tracked downstream by solving the inviscid Navier-Stokes equations (which are approximately valid outside the boundary layer). This models the wake development, i.e. how the vorticity flows after leaving the boundary layer.</li>
+        </ul>
+        <h3><a name="VIVVTBoundaryLayer"></a>Boundary layer</h3>
+        <p>When the flow meets the disc it has to flow around the disc circumference and a boundary layer is formed. Boundary layer theory is used to model this region, where viscosity plays a crucial role. <a href="Referencesandlinks.htm#Sarpkaya1979Paper">Sarpkaya and Shoaff</a> originally used the Polhausen boundary layer method, but since then this method has been superseded by simpler and more accurate methods. OrcaFlex uses Thwaites' method (see <a href="Referencesandlinks.htm#Young1989">Young 1989</a>).</p>
+        <p>Some of the fluid flows around one side of the disc and some around the other, and the point where the flow splits is called the <i>stagnation point</i>. As the fluid flows around the disc it initially remains in contact with the disc, but it typically then reaches a point on each side where the flow separates. These are called the <i>separation points</i>, and at these points vorticity is shed from the disc.</p>
+        <p>The boundary layer theory gives the position of each separation point and the strength of vorticity shed there in one time step. A new vortex of this strength is then created at the separation point. The new vortex is placed at the separation point, but at a distance $\lambda r$ from the disc surface, where $r$ is the line radius. In our <a href="Vortextracking(2)model.htm">model 2</a>, $\lambda$ is the user-defined <a href="Vortextrackingmodels,Dataandresults.htm#VIVCreationClearance">creation clearance</a>. In <a href="Vortextracking(1)model.htm">model 1</a>, and in model 2 if the creation clearance is '~', $\lambda$ is calculated to be the value that results in the tangential velocity contribution of the new vortex just cancelling out the existing tangential velocity at the separation point.</p>
+        <p>In the drawing above (and in the OrcaFlex <a href="VIVdrawing.htm">3D view</a>) the stagnation point is shown as a small triangle, and the separation points as small blobs part way around the disc circumference. The vorticity has different directions of rotation on each side of the disc: clockwise for vorticity shed from the upper side and anti-clockwise from the lower side, as seen in the drawing. The two are distinguished by being drawn (here and on the 3D view) in different colours.</p>
+        <h3><a name="VIVVortexSheets"></a><a name="VIVVortices"></a><a name="VortexTracking"></a>Vortex tracking</h3>
+        <p>After being shed from the boundary layer, the vorticity flows downstream. In reality, the vorticity is shed continuously and it is shed along the neighbouring parts of the line at the same time, so as it flows away it forms sheets of vorticity, one on each side. In the above drawing these vortex sheets are shown as red and green lines – lines because what the drawing shows is the intersection between the sheets and the vortex plane. The colour denotes the sign of the vorticity.</p>
+        <p>For computation purposes, the continuous vorticity must be represented by discrete <i>vortex points</i>. The vortex sheet is therefore represented by a sequence of vortex points, each one of which represents the vorticity of a short length of vortex sheet.</p>
+        <p>In the 3D view these individual vortex points are <a href="VIVdrawing.htm">drawn as circles</a> with their centres joined to represent the vortex sheet line, with the colour indicating the sign of vorticity. A vortex sheet therefore appears as a linked sequence of circles flowing away from the separation point.</p>
+        <p><a href="Referencesandlinks.htm#Sarpkaya1979Paper">Sarpkaya and Shoaff</a> originally used singular vortex points, but in both of the OrcaFlex vortex tracking models we use <a href="Vortextrackingmodels,Dataandresults.htm#VIVVortexSmearFactor">smeared vortex points</a>.</p>
+        <h3>Strouhal number</h3>
+        <p>The vortex tracking models do not have any Strouhal number built in. Rather, the <a href="Timedomainmodels.htm#StrouhalPeriod">Strouhal period</a> emerges directly from the physics of the vortex dynamics and boundary layer.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxWaveScatter</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxWaveScatter</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ofxWaveScatter</code> is the MATLAB interface to the OrcaFlex wave scatter analysis. It encapsulates the following functions from the C API:</p>
+        <ul>
+            <li value="1"><code><a href="C_CreateWaveScatter.htm">C_CreateWaveScatter</a></code>
+            </li>
+            <li value="2"><code><a href="C_LoadWaveScatter.htm">C_LoadWaveScatter</a></code>
+            </li>
+            <li value="3"><code><a href="C_SaveWaveScatter.htm">C_SaveWaveScatter</a></code>
+            </li>
+            <li value="4"><code><a href="C_GetWaveScatterTable.htm">C_GetWaveScatterTable</a></code>
+            </li>
+            <li value="5"><code><a href="C_SaveWaveScatterAutomationFiles.htm">C_SaveWaveScatterAutomationFiles</a></code>
+            </li>
+            <li value="6"><code><a href="C_DestroyWaveScatter.htm">C_DestroyWaveScatter</a></code>
+            </li>
+        </ul>
+        <p>To perform a wave scatter analysis through the MATLAB interface a <code>ofxWaveScatter</code> object must first be created by calling the constructor. An existing OrcaFlex wave scatter file can be loaded, either during construction or by calling <code>Load()</code>. Likewise the data can be saved by calling <code>Save()</code>. The data items may be set or modified before using <code>scatterTable</code> to obtain the regular wave scatter table. Automation files associated with a regular wave scatter can be created by calling <code>SaveBatchScript()</code>, <code>SaveTextDataFiles()</code> or <code>SaveFatigueAnalysisFile()</code>.</p>
+        <p>The data items are set in the same way as data items are set for model objects, this is described under <a href="MATLABinterface,Objectdata.htm">MATLAB interface: Object data</a>. The data item names are obtained from the Wave Scatter Analysis data form by selecting the data item of interest and pressing F7 or opening the popup menu and selecting the 'data names' option.</p>
+        <h2>Construction</h2>
+        <div class="codesection">
+            <p>scatter = ofxWaveScatter([filename])</p>
+        </div>
+        <p>The constructor creates a new OrcaFlex wave scatter object by calling the C API function <code><a href="C_CreateWaveScatter.htm">C_CreateWaveScatter</a></code>.</p>
+        <p>If the optional <code>filename</code> parameter is specified then the constructor will open this file after creating the wave scatter object.</p>
+        <h2>Attributes and methods</h2>
+        <h3>latestFileName</h3>
+        <p>The name of file that was most recently loaded or saved.</p>
+        <p>This property can also be assigned to. This is sometimes necessary when loading memory files in order to provide a root for relative paths.</p>
+        <h3>Load</h3>
+        <div class="codesection">
+            <p>Load(filename)</p>
+        </div>
+        <p>This function loads an existing OrcaFlex wave scatter file.</p>
+        <h3>LoadMem</h3>
+        <div class="codesection">
+            <p>LoadMem(buffer[, dataFileType])</p>
+        </div>
+        <p>Load wave scatter data from <code>buffer</code> which should be an array of bytes. The <code>dataFileType</code> parameter can be either <code>ofx.dftBinary</code> or <code>ofx.dftText</code> to specify the data format. If the <code>dataFileType</code> parameter is omitted then <code>ofx.dftBinary</code> is used.</p>
+        <h3>Save</h3>
+        <div class="codesection">
+            <p>Save(filename)</p>
+        </div>
+        <p>This function saves the data to an OrcaFlex wave scatter file.</p>
+        <h3>SaveMem</h3>
+        <div class="codesection">
+            <p>result = SaveMem([dataFileType])</p>
+        </div>
+        <p>Saves wave scatter data returning it as an array of bytes. The <code>dataFileType</code> parameter can be either <code>ofx.dftBinary</code> or <code>ofx.dftText</code> to specify the data format. If the <code>dataFileType</code> parameter is omitted then <code>ofx.dftBinary</code> is used.</p>
+        <h3>scatterTable</h3>
+        <p>This property returns a structure containing the calculated regular wave scatter table. The structure has the following fields:</p>
+        <ul>
+            <li value="1"><code>Tbins</code>: a structure array describing the period bins. Each element of the array contains the same fields as the C API structure <code><a href="TWaveScatterBin.htm">TWaveScatterBin</a></code>.</li>
+            <li value="2"><code>Hbins</code>: a structure array describing the height bins. Each element of the array contains the same fields as the C API structure <code><a href="TWaveScatterBin.htm">TWaveScatterBin</a></code>.</li>
+            <li value="3"><code>Occurrences</code>: an array containing the number of occurrences for each bin. The rows correspond to the height bins, the columns to the period bins.</li>
+            <li value="4"><code>TotalProbability</code>: the total probability covered by the regular wave bins.</li>
+        </ul>
+        <h3>SaveBatchScript</h3>
+        <div class="codesection">
+            <p>SaveBatchScript(filename)</p>
+        </div>
+        <p>Saves a batch script file to the specified file name.</p>
+        <h3>SaveTextDataFiles</h3>
+        <div class="codesection">
+            <p>SaveTextDataFiles(path)</p>
+        </div>
+        <p>Saves text data files to the specified directory.</p>
+        <h3>SaveFatigueAnalysisFile</h3>
+        <div class="codesection">
+            <p>SaveFatigueAnalysisFile(filename[, loadCaseSimulationPath])</p>
+        </div>
+        <p>Saves a fatigue analysis file to the specified file name. If <code>loadCaseSimulationPath</code> is specified then it defines the directory containing the load case simulation files and is used to form relative paths when generating the fatigue analysis data.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

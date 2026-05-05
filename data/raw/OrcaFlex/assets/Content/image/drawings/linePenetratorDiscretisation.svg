@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1626.000" height="383.779" viewbox="0 0 1626.000 383.779">
+  <!--Original dimensions (w,h) 1626.000 972.000
+Desired dimensions 642.000 383.779-->
+  <ns0:g transform="scale(0.395) translate(1 1)">
+    <ns0:rect x="0.499836" y="0.499836" width="1623" height="969" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="#FFFFFF" />
+    <ns0:path d="M352.5 486C352.5 227.807 561.807 18.5001 820 18.5001 1078.19 18.5001 1287.5 227.807 1287.5 486 1287.5 744.193 1078.19 953.5 820 953.5 561.807 953.5 352.5 744.193 352.5 486Z" stroke="#000000" stroke-width="9.16667" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" />
+    <ns0:path d="M481.5 246.5C481.5 143.223 565.223 59.5 668.5 59.5 771.777 59.5 855.5 143.223 855.5 246.5 855.5 349.777 771.777 433.5 668.5 433.5 565.223 433.5 481.5 349.777 481.5 246.5Z" stroke="#4F81BD" stroke-width="9.16667" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" />
+    <ns0:path d="M913.5 484.5C913.5 381.223 997.223 297.5 1100.5 297.5 1203.78 297.5 1287.5 381.223 1287.5 484.5 1287.5 587.777 1203.78 671.5 1100.5 671.5 997.223 671.5 913.5 587.777 913.5 484.5Z" stroke="#4F81BD" stroke-width="9.16667" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" />
+    <ns0:path d="M481.5 726.5C481.5 623.223 565.447 539.5 669 539.5 772.553 539.5 856.5 623.223 856.5 726.5 856.5 829.777 772.553 913.5 669 913.5 565.447 913.5 481.5 829.777 481.5 726.5Z" stroke="#4F81BD" stroke-width="9.16667" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" />
+    <ns0:path d="M2.29167-9.8861e-06 2.292 77.699-2.29133 77.6991-2.29167 9.8861e-06ZM13.5739 51.0804 0.000360966 83.6574-13.5735 51.0805C-14.0603 49.9122-13.5078 48.5705-12.3395 48.0837-11.1712 47.5969-9.82953 48.1494-9.34274 49.3177L2.11572 76.8176-2.11505 76.8176 9.34316 49.3176C9.82995 48.1493 11.1717 47.5968 12.34 48.0836 13.5082 48.5704 14.0607 49.9121 13.5739 51.0804Z" transform="matrix(1 0 0 -1 819.5 486.157)" />
+    <ns0:path d="M2.29167-9.94638e-06 2.292 77.192-2.29133 77.192-2.29167 9.94638e-06ZM13.5739 50.5733 0.000360809 83.1503-13.5735 50.5735C-14.0603 49.4052-13.5078 48.0635-12.3395 47.5767-11.1712 47.0899-9.82953 47.6423-9.34274 48.8106L2.11572 76.3106-2.11505 76.3106 9.34316 48.8105C9.82994 47.6422 11.1717 47.0898 12.3399 47.5766 13.5082 48.0633 14.0607 49.405 13.5739 50.5733Z" transform="matrix(6.12323e-17 1 1 -6.12323e-17 819.5 486.5)" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 870.647 530)">x</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 775.194 440)">y</ns0:text>
+  </ns0:g>
+</ns0:svg>

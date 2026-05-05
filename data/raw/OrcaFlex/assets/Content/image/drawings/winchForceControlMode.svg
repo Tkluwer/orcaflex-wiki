@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns2="http://www.inkscape.org/namespaces/inkscape" xml:space="preserve" overflow="hidden" version="1.1" id="svg2417" ns1:docname="winchForceControlMode.svg" ns2:version="1.2.2 (732a01da63, 2022-12-09)" width="1652.000" height="401.088" viewbox="0 0 1652.000 401.088">
+  <!--Original dimensions (w,h) 1652.000 1179.000
+Desired dimensions 562.000 401.088-->
+  <ns0:defs id="defs2421" />
+  <ns1:namedview id="namedview2419" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" ns2:showpageshadow="2" ns2:pageopacity="0.0" ns2:pagecheckerboard="0" ns2:deskcolor="#d1d1d1" showgrid="false" ns2:zoom="0.58837772" ns2:cx="826" ns2:cy="589.7572" ns2:window-width="1080" ns2:window-height="1857" ns2:window-x="-8" ns2:window-y="32" ns2:window-maximized="1" ns2:current-layer="g2415" />
+  <ns0:g transform="scale(0.340) translate(3 -164)" id="g2415">
+    <ns0:path d="M0 0 378 0.000360892" stroke="#C0C0C0" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 745.5 674.5)" id="path2333" />
+    <ns0:path d="M126.5 891.208 1494.96 891.209 1494.96 895.792 126.5 895.792ZM1468.62 875.479 1499.51 893.5 1468.62 911.521C1467.52 912.159 1466.12 911.79 1465.48 910.697 1464.85 909.603 1465.21 908.2 1466.31 907.562L1493.81 891.521 1493.81 895.48 1466.31 879.438C1465.21 878.8 1464.85 877.397 1465.48 876.304 1466.12 875.211 1467.52 874.841 1468.62 875.479Z" id="path2335" />
+    <ns0:path d="M0 0C365.602 0 662 128.933 662 288" stroke="#000000" stroke-width="10.3125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 784 491)" id="path2337" />
+    <ns0:path d="M0 0C353.452 0 640 280.543 640 626.652 640 626.739 639.97 626.855 639.97 626.971" stroke="#000000" stroke-width="10.3125" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 784 674)" id="path2339" />
+    <ns0:path d="M0 0 0.000360892 183" stroke="#000000" stroke-width="9.16667" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 784.5 491.5)" id="path2341" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 462.344 279)" id="text2343">Drive Force f</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1134.95 969)" id="text2345">Payout Speed v</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1134.95 1026)" id="text2347">(negative = hauling in)</ns0:text>
+    <ns0:path d="M2.29168 3.48329 2.29201 87.5168-2.29132 87.5168-2.29165 3.48331ZM-17.7662 20.3077 1.70823e-07 0.00322583 17.7664 20.3075C18.5998 21.26 18.5033 22.7078 17.5508 23.5413 16.5983 24.3747 15.1505 24.2782 14.3171 23.3257L-1.72464 4.99241 1.72467 4.9924-14.3169 23.3258C-15.1504 24.2783-16.5981 24.3748-17.5506 23.5414-18.5032 22.708-18.5997 21.2602-17.7662 20.3077ZM17.7666 70.6924 0.000360859 90.9969-17.766 70.6926C-18.5995 69.7401-18.503 68.2923-17.5505 67.4588-16.598 66.6254-15.1502 66.7219-14.3167 67.6744L1.725 86.0077-1.72431 86.0077 14.3173 67.6743C15.1507 66.7218 16.5985 66.6253 17.551 67.4587 18.5035 68.2921 18.6 69.7399 17.7666 70.6924Z" transform="matrix(-1 0 0 1 314.5 491.5)" id="path2349" />
+    <ns0:path d="M2.29168 3.48315 2.29201 88.5165-2.29132 88.5165-2.29165 3.48317ZM-17.7662 20.3077 2.07123e-08 0.00322583 17.7664 20.3075C18.5998 21.26 18.5033 22.7078 17.5508 23.5413 16.5983 24.3747 15.1505 24.2782 14.3171 23.3257L-1.72464 4.99241 1.72467 4.9924-14.3169 23.3258C-15.1504 24.2783-16.5981 24.3748-17.5506 23.5414-18.5032 22.708-18.5997 21.2602-17.7662 20.3077ZM17.7666 71.6921 0.00036101 91.9965-17.766 71.6922C-18.5995 70.7397-18.503 69.292-17.5505 68.4585-16.598 67.6251-15.1502 67.7216-14.3167 68.6741L1.725 87.0074-1.72431 87.0074 14.3173 68.674C15.1507 67.7215 16.5985 67.6249 17.551 68.4584 18.5035 69.2918 18.6 70.7396 17.7666 71.6921Z" transform="matrix(-1 0 0 1 314.5 582.5)" id="path2351" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 25.2083 554)" id="text2353">Deadband, d</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 25.2083 658)" id="text2355">Deadband, d</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 802.083 962)" id="text2357">0</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 201.094 1115)" id="text2359">f(v) = f(0) </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 401.042 1115)" id="text2361">–</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 438.854 1115)" id="text2363">d + c</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="31" transform="matrix(1 0 0 1 539.115 1128)" id="text2365">i</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 545.99 1115)" id="text2367">v </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 581.511 1115)" id="text2369">-</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 609.583 1115)" id="text2371">d</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="31" transform="matrix(1 0 0 1 634.792 1128)" id="text2373">i</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 641.667 1115)" id="text2375">v</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="31" transform="matrix(1 0 0 1 664.583 1101)" id="text2377">2</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 906.354 227)" id="text2379">f(v) = f(0) + d + c</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="31" transform="matrix(1 0 0 1 1246.09 240)" id="text2381">o</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1263.28 227)" id="text2383">v + d</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="31" transform="matrix(1 0 0 1 1363.54 240)" id="text2385">o</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1380.73 227)" id="text2387">v</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="31" transform="matrix(1 0 0 1 1403.65 213)" id="text2389">2</ns0:text>
+    <ns0:rect x="1.49987" y="165.5" width="1646" height="1176" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" id="rect2391" />
+    <ns0:rect x="902.5" y="543.5" width="684" height="235" fill="#FFFFFF" id="rect2393" />
+    <ns0:path d="M875.06 586.443 804.27 587.106 804.237 583.669 875.028 583.005ZM831.051 602.664 800.843 585.42 830.722 567.612C831.537 567.127 832.592 567.394 833.078 568.209 833.564 569.024 833.297 570.079 832.482 570.565L805.133 586.864 805.106 583.895 832.755 599.678C833.579 600.149 833.866 601.199 833.395 602.023 832.925 602.847 831.875 603.134 831.051 602.664Z" id="path2395" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 901.771 588)" id="text2397">f(0) = t</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="24" transform="matrix(1 0 0 1 1035.26 598)" id="text2399">target</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 926.979 652)" id="text2401">+ s </ns0:text>
+    <ns0:text font-family="'Times New Roman', 'Times New Roman_MSFontService', sans-serif" font-weight="400" font-size="46px" id="text2403" x="990.03003" y="652">'</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1031.25 652)" id="text2405">(Payout since</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 1204.27 707)" id="text2407">simulation started)</ns0:text>
+    <ns0:path d="M0 0 378 0.000360892" stroke="#C0C0C0" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 745.5 491.5)" id="path2409" />
+    <ns0:path d="M0 0 378 0.000360892" stroke="#C0C0C0" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 745.5 582.5)" id="path2411" />
+    <ns0:path d="M2.29167-7.91431e-07 2.29203 1040.46-2.29131 1040.46-2.29167 7.91431e-07ZM18.0215 1014.12 0.000360581 1045.01-18.0208 1014.12C-18.6585 1013.02-18.2893 1011.62-17.196 1010.98-16.1028 1010.35-14.6995 1010.71-14.0618 1011.81L1.97985 1039.31-1.97913 1039.31 14.0625 1011.81C14.7002 1010.71 16.1035 1010.35 17.1967 1010.98 18.29 1011.62 18.6592 1013.02 18.0215 1014.12Z" transform="matrix(1 0 0 -1 784.5 1301.5)" id="path2413" />
+  </ns0:g>
+</ns0:svg>

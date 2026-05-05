@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|P-y models">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>P-y models: Modelling details</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>P-y models: Modelling details</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\pu}{p_\mathrm{u}}$
+        </div>
+        <h2>P-y modelling</h2>
+        <p>A P-y model is essentially a relationship between the lateral deflection $y$ of a vertical-axis cylinder which is at least partially-submerged in soil, and the corresponding soil resistance $p$ to that deflection. OrcaFlex offers a number of different <a href="P-ymodels,Data.htm#PyModelType">types of relationship</a>, or <b>model types</b>. Further, different model types (or the same model type with different data) can be defined for different depths below the soil surface.</p>
+        <h3>Overview</h3>
+        <p>You apply a P-y model in OrcaFlex by <a href="Linedata.htm#LinePyModel">associating it with a line</a> (which is <i>not</i> required to be vertical): OrcaFlex then implements that model at each sub-surface node on that line, taking into account the nominal depth of the node in choosing which specific depth range applies. At any time, the node's deflection is calculated as the difference between its instantaneous position and its initial, nominal position. Having calculated the node's lateral deflection $y$, we look up the corresponding soil resistance $p$ in the appropriate P-y data set, and apply the corresponding resistive force at the node. We now explain these steps in more detail.</p>
+        <h3>Nominal position</h3>
+        <p>Before the statics calculation, each node on a line with an associated P-y model is assigned a nominal position, $\vec{q}_0$, as follows</p>
+        <ul>
+            <li value="1">The nominal position of the node at the <a href="Linedata.htm#LineTopEnd">bottom end</a> of the line is simply its position in the <a href="Modelstates.htm#ModelStatesReset">reset state</a>.</li>
+            <li value="2">All other nodes have nominal positions on a straight line passing through the bottom node in the direction determined by the bottom node's <a href="Linedata,Endconnections.htm#LineDataEndOrientation">end orientation</a>.</li>
+            <li value="3">The nominal positions of adjacent nodes are separated by the length of the corresponding line segment.</li>
+        </ul>
+        <p class="Figure">
+            <img src="../image/drawings/PyModellingDetails.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>P-y modelling</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It is expected that the P-y curve depth data will start at the seabed, i.e. <a href="P-ymodels,Data.htm">depth from</a> will increase from zero. However, OrcaFlex does not enforce this and will not attach P-y models to any nodes that are above this initial depth, even if they are below the seabed.</td>
+            </tr>
+        </table>
+        <p>The nominal <i>depth</i> of each node, i.e. the depth at its nominal position, is used to determine which set of P-y curve data is used in each case. The nominal <i>horizontal</i> position of each is used in calculating the instantaneous lateral deflection $y$, as follows.</p>
+        <h3>Resistance</h3>
+        <p>Each node's deflection is obtained by subtracting the node's instantaneous position, $\vec{q}$, from its nominal position, $\vec{q}_0$, and projecting onto the horizontal plane; the deflection $y$ is then the magnitude of this horizontal vector. If we write $\vec{q}-\vec{q}_0 = \vec{d}$, then in component form $\vec{d} = (d_x,d_y,d_z)$ and $y = (d_x^2 + d_y^2)^{1/2}$. From the lateral deflection value $y$, the soil resistance $p$ is calculated, according to the model type, as <a href="#LoadDeflectionCurves">described below</a>. The magnitude of the resistive force is then $p d l$ where $d$ and $l$ are the node's <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a> and <a href="Linetheory,Overview.htm#NodeOverview">associated length</a>, respectively. This force is applied at the node, towards the projection of $\vec{q}_0$ in the horizontal plane. The deflection and resistance at each node are available as <a href="Lineresults,Contact.htm#PyResults">results</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <a href="Linedata,Propertiesreport.htm">line properties report</a> contains detailed information on how the P-y model data are interpreted and applied in the OrcaFlex model.</td>
+            </tr>
+        </table>
+        <h3>Other effects</h3>
+        <p>When a P-y model is active a number of modifications are made to the modelling of the line. In particular, all normal seabed reaction forces are suppressed for the line. Other lines in the model which do not use P-y models are still subject to normal seabed reaction forces. Nodes that have P-y models attached are further modified as follows:</p>
+        <ul>
+            <li value="1">Drag, lift, added mass and hydrodynamic inertia effects are suppressed.</li>
+            <li value="2">Time domain VIV loading is suppressed.</li>
+            <li value="3">Wake interference modelling (both wake creation and reaction to wakes) is suppressed.</li>
+        </ul>
+        <p>Buoyancy and pressure calculations are not affected by the presence of a P-y model. You may extend the <a href="Environment,Seadensitydata.htm">sea density profile</a> beneath the seabed if you want to vary the fluid density used to calculate these effects.</p>
+        <p>The use of P-y models also influences the interfaces to <a href="SHEAR7datafile.htm#SHEAR7CurrentProfile">SHEAR7</a> and <a href="VIVAdata.htm">VIVA</a>.</p>
+        <h2><a name="LoadDeflectionCurves"></a>Load-deflection curves</h2>
+        <h3>API RP 2A soft clay</h3>
+        <p>The load-deflection formulation is based on the ultimate unit lateral bearing capacity of the soil, $\pu$. The <a href="Referencesandlinks.htm#APIRP2AWSD2000">API code</a> provides two equations for this
+        \begin{align}
+            (6.8.2\text{-}1) \qquad \pu &amp;= 3 c + \gamma X + J\frac{cX}{D} \\
+            (6.8.2\text{-}2) \qquad \pu &amp;= 9c
+        \end{align}
+        where $c$ is the undrained shear strength, $\gamma$ is the effective unit weight of soil, $X$ is the depth below soil surface, $J$ is a dimensionless empirical constant, and $D$ is the pile diameter.</p>
+        <p>The first equation, 6.8.2-1 aims at capturing the reduced lateral bearing capacity of the soil close to the surface. The intent of the code is that $\pu$ is defined by whichever of 6.8.2-1 and 6.8.2-2 gives the smaller value. The code approaches this by defining $X_\mathrm{R}$, the depth to which the reduced resistance zone extends, and applying 6.8.2-1 for $X \lt X_\mathrm{R}$ and 6.8.2-2 for $X \ge X_\mathrm{R}$.</p>
+        <p>This approach using $X_\mathrm{R}$ breaks down when the soil properties vary with depth, so we must treat these equations slightly differently. Starting at zero depth, OrcaFlex processes each node with a soft clay P-y model in turn. The two prospective values of $\pu$ are calculated using 6.8.2-1 and 6.8.2-2. So long as 6.8.2-1 produces the smaller value, that value is used for $\pu$. Once a node is reached for which 6.8.2-1 gives a greater value of $\pu$ than 6.8.2-2, then 6.8.2-2 is used for that node and all subsequent nodes.</p>
+        <p>Once the value of $\pu$ has been determined, $p$ is calculated by linear interpolation of the following table:</p>
+        <table class="leftAlign">
+            <col style="width:4em;" />
+            <tr>
+                <th>$p/\pu$</th>
+                <th>$y/y_\mathrm{c}$</th>
+            </tr>
+            <tr>
+                <td>0.00</td>
+                <td>0.0</td>
+            </tr>
+            <tr>
+                <td>0.23</td>
+                <td>0.1</td>
+            </tr>
+            <tr>
+                <td>0.33</td>
+                <td>0.3</td>
+            </tr>
+            <tr>
+                <td>0.50</td>
+                <td>1.0</td>
+            </tr>
+            <tr>
+                <td>0.72</td>
+                <td>3.0</td>
+            </tr>
+            <tr>
+                <td>1.00</td>
+                <td>8.0</td>
+            </tr>
+            <tr>
+                <td>1.00</td>
+                <td>$\infty$</td>
+            </tr>
+        </table>
+        <p>where $y_\mathrm{c} = 2.5\ \epsilon_\mathrm{c} D$.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The table above is taken from API RP 2A supplement 3 and differs from earlier versions of the API code. OrcaFlex 9.5 used the version of the table that was presented in earlier versions of the API code. OrcaFlex 9.6 and later use the version of the table presented above.</td>
+            </tr>
+        </table>
+        <h3>API RP 2A sand</h3>
+        <p>The load-deflection formulation is based on the ultimate bearing capacity of the soil, $\pu$. The code provides two equations for this
+        \begin{align}
+            (6.8.6\text{-}1) \qquad \pu &amp;= (C_1 H + C_2 D) \gamma H \\
+            (6.8.6\text{-}2) \qquad \pu &amp;= C_3 D \gamma H
+        \end{align}
+        where H is the depth below soil surface, D is the pile diameter, and ɣ is the effective unit weight of soil.</p>
+        <p>Both equations 6.8.6-1 and 6.8.6-2 should be evaluated and $\pu$ taken to be the smaller value. The resistance $p$ is then defined to be
+        \begin{equation}
+            p = \frac{A \pu}{D}\ \tanh\left(\frac{kH}{A \pu}y\right)
+        \end{equation}
+        where $A = \max\left(0.9, 3-0.8\frac{H}{D}\right)$.</p>
+        <h3>P-y table</h3>
+        <p>The input data define a table of deflection and resistance values. The deflection values must include zero and must be given in increasing order. Linear interpolation is used within this table. For values of deflection exceeding the largest given value, the resistance corresponding to that largest deflection value is used.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

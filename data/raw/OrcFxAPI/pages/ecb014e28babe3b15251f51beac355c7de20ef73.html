@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Native external functions: Thread safety</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Native external functions: Thread safety</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex external functions should be thread safe. Behind this simple, blanket statement lie a number of complications which shall be explained below. However, if you ensure that your external function is itself thread safe then the issues described below can simply be ignored.</p>
+        <h3>External functions called from OrcaFlex</h3>
+        <p>The most common case to consider is that of an external function being called from the OrcaFlex GUI.</p>
+        <p>OrcaFlex is capable of multithreading which it can use to speed up simulations. OrcaFlex maintains a pool of threads for performing calculations. If your machine has only a single processing unit then, by default, only a single thread will be used and no multithreading is performed. If your machine has multiple processing units then, by default, OrcaFlex will perform calculations with one thread per processing unit.</p>
+        <p>Note that only the line calculations in OrcaFlex are multithreaded. Furthermore, OrcaFlex will do the calculations for a single line in the same thread. So, different lines may be calculated in different threads, but different nodes in the same line will always be calculated in the same thread. External functions for objects other than lines will not be called concurrently and thread safety issues can be ignored. However, this state of affairs is likely to change as we implement multithreading more widely in OrcaFlex. So, to protect against future incompatibilities, we recommend that you implement all external functions under the assumption that they may be called from multiple threads concurrently.</p>
+        <h3>External functions for lines</h3>
+        <p>As explained above, external functions for lines (e.g. <a href="Externallycalculatedaxialstiffness.htm">axial stiffness</a> or <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a>) can be called concurrently from different threads and so need to be thread safe.</p>
+        <p>If your external function makes calls into OrcFxAPI then this would appear to present a problem since <a href="Multithreading.htm">OrcFxAPI does not support multiple threads operating on the same model concurrently</a>. However, when OrcFxAPI is called from an external function, these calls are protected by critical sections and thus can be assumed to be thread safe.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This is a potential performance bottleneck because these calls will be processed sequentially. Because of this you should avoid calls back to OrcFxAPI where possible.</td>
+            </tr>
+        </table>
+        <h3>External functions called from OrcFxAPI</h3>
+        <p>The sections above apply equally to simulations being run through OrcFxAPI (e.g. calls to <code><a href="C_RunSimulation2.htm">C_RunSimulation2</a></code>). However, certain exemptions apply to Distributed OrcaFlex, as explained below.</p>
+        <h3>External functions called from Distributed OrcaFlex</h3>
+        <p>Thread safety issue arise when the Distributed OrcaFlex client program runs on a multi-processor machine. In this case the client program processes multiple jobs in parallel with one thread per job using OrcFxAPI to run the simulations.</p>
+        <p>If the jobs being run by Distributed OrcaFlex use external functions then the external function DLL will be loaded by the client program. On a multi-processor machine this can result in the same external function DLL being loaded by different job processing threads of the client program. When this happens the external function DLL has single code and data segments shared by each processing thread and because of this the external function must be thread safe.</p>
+        <h3>Multithreading in your external function</h3>
+        <p>It is conceivable, although unlikely, that the calculation performed in an external function is itself multithreaded. This is allowed, but with the proviso that any calls to OrcFxAPI functions must be made from the thread which called the external function.</p>
+        <h2>See also</h2>
+        <p><a href="Nativeexternalfunctions.htm">Native External Functions</a>, <a href="Externallycalculatedaxialstiffness.htm">Axial Stiffness</a>, <a href="Externallycalculatedbendstiffness.htm">Bend Stiffness</a>, <a href="Externallycalculatedtorsionalstiffness.htm">Torsional Stiffness</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetFrequencyDomainResultsProcess</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetFrequencyDomainResultsProcess</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetFrequencyDomainResultsProcess</code> to extract frequency domain results expressed as a process. The model must use the frequency domain dynamics solution method and be in the simulation complete state.</p>
+        <p>A process is specified by an array of results process components. Each results process component is a harmonic represented as a complex number <i>z<sub>i</sub></i>, where <i>i</i> is the component index. The results process components are in one-to-one correspondence with the model process components, as returned by <code><a href="C_GetFrequencyDomainProcessComponents3.htm">C_GetFrequencyDomainProcessComponents3</a></code>.</p>
+        <p>The results process component is defined as follows:</p>
+        <ul>
+            <li value="1">The frequency is the same as the corresponding model process component.</li>
+            <li value="2">The amplitude is equal to $\sqrt{2}|z_i|$.</li>
+            <li value="3">The phase lead is given by $\arg z_i$.</li>
+        </ul>
+        <p>The phase definition is dependent on the process type of the model process component that the results process component is associated with:</p>
+        <ul>
+            <li value="1">For <code>ProcessType</code> <![CDATA[ ]]><code>iptWave</code>, it is the phase lead relative to the wave component's crest at the global origin.</li>
+            <li value="2">For <code>ProcessType</code> <![CDATA[ ]]><code>iptWind</code>, it is the phase lead relative to the wind component's peak velocity.</li>
+            <li value="3">For <code>ProcessType</code> <![CDATA[ ]]><code>iptWaveDrift</code>, it does not define the phase lead relative to some physical feature of the environmental system, unlike the other process types. However, it allows the phase lead of the different result variables (or the same result variable at different model coordinates) to be defined relative to each other.</li>
+        </ul>
+        <p>In practise, knowledge of these conventions is often not required. In typical usage the process will be linearly combined with other processes and then passed to <code><a href="C_GetFrequencyDomainResultsFromProcess.htm">C_GetFrequencyDomainResultsFromProcess</a></code>, <code><a href="C_GetFrequencyDomainSpectralDensityGraphFromProcess.htm">C_GetFrequencyDomainSpectralDensityGraphFromProcess</a></code> or <code><a href="C_GetFrequencyDomainSpectralResponseGraphFromProcess.htm">C_GetFrequencyDomainSpectralResponseGraphFromProcess</a></code> for further processing. That usage pattern does not require any knowledge of the conventions outlined above.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetFrequencyDomainResultsProcess(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectExtra2.htm">TObjectExtra2</a> *lpObjectExtra,</p>
+                <p><b>int</b> VarID,</p>
+                <p><b>int</b> *lpComponentCount,</p>
+                <p><a href="TComplex.htm">TComplex</a> *lpProcess,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object for which you want frequency domain results.</p>
+        <h3>lpObjectExtra (IN)</h3>
+        <p>Points to a <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> variable which specifies additional information, e.g. where on the object results are required. Can be <code>NULL</code> if no additional information is needed.</p>
+        <h3>VarID (IN)</h3>
+        <p>Specifies the OrcaFlex variable for which the time history results are requested. Call <code><a href="C_GetVarID.htm">C_GetVarID</a></code> to obtain a <code>VarID</code> from a variable name.</p>
+        <h3>lpComponentCount (OUT)</h3>
+        <p>Points to a variable in which the number of components is returned.</p>
+        <h3>lpProcess (OUT)</h3>
+        <p>Points to an array of complex numbers in which the process will be returned.</p>
+        <p>It is the caller's responsibility to allocate (and deallocate) the memory pointed to by <code>lpProcess</code>. To find out how much memory to allocate call <code>C_GetFrequencyDomainResultsProcess</code> passing <code>NULL</code> as the <code>lpProcess</code> parameter and use the value returned in <code>lpComponentCount</code> to determine how much memory to allocate. The array must be of length <code>*lpComponentCount</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetFrequencyDomainResultsProcessW</code> and the ANSI function name is <code>C_GetFrequencyDomainResultsProcessA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code>, <code><a href="C_GetFrequencyDomainResultsFromProcess.htm">C_GetFrequencyDomainResultsFromProcess</a></code>, <code><a href="C_GetFrequencyDomainSpectralDensityGraphFromProcess.htm">C_GetFrequencyDomainSpectralDensityGraphFromProcess</a></code>, <code><a href="C_GetFrequencyDomainSpectralResponseGraphFromProcess.htm">C_GetFrequencyDomainSpectralResponseGraphFromProcess</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Shapes">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shapes: Wire frame</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shapes: Wire frame</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A <a href="Shapes.htm#ShapesWireFrame">wire frame shape</a> has no physical effect on the model, and is used solely for drawing purposes.</p>
+        <p>Wire frame shapes have the following data:</p>
+        <h3>Orientation</h3>
+        <p>This consists of three rotation angles, rotation 1, 2 and 3, defining the shape's orientation, $\Sxyz$, relative to the <a href="Objectconnections.htm#ConnectionAxes">connection axes</a>, $\Cxyz$. $\Sxyz$ is calculated by first aligning the shape with $\Cxyz$, such that $\Sxyz = \Cxyz$. Rotation 1 is applied about $\vec{S}_x (=\vec{C}_x)$, followed by rotation 2 about the new $\vec{S}_y$ direction, and finally rotation 3 about the new (and final) $\vec{S}_z$ direction.</p>
+        <h3>Wire frame</h3>
+        <p>The drawing data, represented by a set of <b>vertices</b> and either <b>edges</b> or <b>panels</b>, are used to draw the shape in both <a href="3Dviews.htm">wire frame</a> and, by default, <a href="Shadedgraphics.htm">shaded views</a> (more elaborate imported 3D models may also be used).</p>
+        <p>The <b>wire frame origin</b> is defined relative to the shape axes $\Sxyz$, and the vertices are in turn defined by giving their coordinates relative to the wire frame origin.</p>
+        <p><b>Wire frame symmetry</b> can be one of <b>none</b>, <b>xz plane</b>, <b>yz plane</b> or <b>xz and yz planes</b>. If wire frame symmetry is specified then the vertices, edges and panels are reflected in the specified symmetry plane or planes to generate additional vertices, edges and panels that are implied by the symmetry.</p>
+        <p>The <b>wire frame type</b> determines how the wire frame is specified:</p>
+        <ul>
+            <li value="1">When specified by <b>edges</b>, the edges are defined by pairs of vertices, referred to by index.</li>
+            <li value="2">When specified by <b>panels</b>, each panel is defined by four vertex indices. When the vertex indices are distinct, a quadrilateral panel is defined. Triangular panels can be defined by duplicating one of the vertex indices.</li>
+            <li value="3">When specified by <b>panels, external file</b>, the vertices and panels are defined in an external panel mesh file. Additional information must be provided to specify how to interpret the panel mesh file. This additional information is the same as is provided when <a href="Importingwireframedrawingdata.htm">importing wire frame data from panel mesh files</a>.</li>
+        </ul>
+        <p>Wire frame data can be <a href="Importingwireframedrawingdata.htm">imported from panel mesh files</a>. When this is done, the data is imported into the OrcaFlex internal model data, and the wire frame type will be either edges or panels, depending on the choice made at the point of import.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><a href="Importingwireframedrawingdata.htm">Importing wire frame data from panel mesh files</a> performs a very similar function as using an external file as the wire frame type. The key difference is where the data for the panels resides. When importing, the data is brought in to the OrcaFlex model, and saved as part of that model. The connection with the panel mesh file is only needed at the point of import. When using an external file as the wire frame type, the panel mesh is read whenever OrcaFlex loads the model.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>If the same wire frame data is used for many different model files, e.g. different load cases, then keeping the wire frame data as an external file can reduce file storage requirements. Another benefit is that there are no limits placed on the number of vertices and panels that define the wire frame. There are such limits when the data are stored internally, for reasons of file format compatibility.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>On the other hand, if the wire frame data are stored internally, model files are stand-alone and so can be copied and shared without having to also copy and share external panel mesh files.</td>
+            </tr>
+        </table>
+        <h3>Wire frame</h3>
+        <p>In the wire frame view, the <b>pen</b> data are used to draw the given set of edges or panels. When specified by edges, the <b>edge diameter</b> values are ignored in this case.</p>
+        <h3>Shaded drawing</h3>
+        <p>In shaded graphics view, only the pen colour is used. The pen thickness and style are not used.</p>
+        <p>If the wire frame is specified by panels, then these panels are drawn. Any quadrilateral panels are split into two triangular panels.</p>
+        <p>When the wire frame is specified by edges, the appearance depends on the <b>edge diameter</b>. If the edge diameter is ~ then that edge will be used to build a convex shape. If the edge diameter is given a numerical value, then that edge is drawn as a cylinder with the given diameter. Note that you can use a mixture of edge diameters (some defined, some set to '~') to combine both filled-in and framework shapes.</p>
+        <p class="Figure">
+            <img src="../image/300/ShadedWireFrame.png" width="292px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Wire frames with different edge diameter. A value of ~ is used for the wire frame on the left and a value of 1 for the wire frame on the right.</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The convex shape generated from the edge data for the shaded graphics view is sometimes a poor representation of the shape. Because of this it may be preferable to specify the wire frame data by panels.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,509 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: OrcaFlexObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: OrcaFlexObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>OrcaFlexObject</code> is the Python interface representation of an OrcaFlex model object such as a vessel, line type or buoy.</p>
+        <p>Some objects are represented by subclasses:</p>
+        <ul>
+            <li value="1">Lines are represented by <code><a href="Pythonreference,OrcaFlexLineObject.htm">OrcaFlexLineObject</a></code>.</li>
+            <li value="2">Line types and bend stiffness variable data items are represented by <code><a href="Pythonreference,OrcaFlexWizardObject.htm">OrcaFlexWizardObject</a></code>.</li>
+            <li value="3">Vessels are represented by <code><a href="Pythonreference,OrcaFlexVesselObject.htm">OrcaFlexVesselObject</a></code>.</li>
+            <li value="4">Turbines are represented by <code><a href="Pythonreference,OrcaFlexTurbineObject.htm">OrcaFlexTurbineObject</a></code>.</li>
+        </ul>
+        <h2>Construction</h2>
+        <p>A new <code>OrcaFlexObject</code> is normally created from a <code><a href="Pythonreference,Model.htm">Model</a></code> object like this:</p>
+        <div class="codesection">
+            <p>buoy = model["Buoy1"] # Existing 6D Buoy object</p>
+            <p>linetype = model.CreateObject(ObjectType.LineType, "linetype2") # Create a new line type object called "linetype2".</p>
+        </div>
+        <p>See the <code><a href="Pythonreference,Model.htm#CreateObject">CreateObject</a></code> method of <code><a href="Pythonreference,Model.htm">Model</a></code>.</p>
+        <h2>Attributes and methods</h2>
+        <h3>modelHandle</h3>
+        <p>Returns the handle of the parent model, see <code><a href="Pythonreference,Model.htm">Model</a></code>.</p>
+        <h3>handle</h3>
+        <p>Returns the handle of this object instance as returned by the C API, see <code><a href="C_CreateObject.htm">C_CreateObject</a></code>.</p>
+        <h3>type</h3>
+        <p>Returns a numeric value which identifies the OrcaFlex model object type, see <code><a href="TObjectInfo.htm">TObjectInfo</a></code>.</p>
+        <h3>typeName</h3>
+        <p>This is a property which returns the name of the object type of this model object instance. Calls <code><a href="C_GetObjectTypeName.htm">C_GetObjectTypeName</a></code>.</p>
+        <h3>groupFirstChild</h3>
+        <p>This property returns the first child of the object in the model's group structure.</p>
+        <h3>groupNextSibling</h3>
+        <p>This property returns the next sibling of the object in the model's group structure. If there is no next sibling object because this is the last object at this level, <code>None</code> is returned.</p>
+        <h3>groupPrevSibling</h3>
+        <p>This property returns the previous sibling of the object in the model's group structure. If there is no previous sibling object because this is the first object at this level, <code>None</code> is returned.</p>
+        <h3>groupParent</h3>
+        <p>This property gets and sets the parent of the object in the model's group structure.</p>
+        <h3>GroupChildren</h3>
+        <div class="codesection">GroupChildren(recurse=True)
+        </div>
+        <p>A generator that iterates over the object's children. The <b>recurse</b> parameter determines whether or not the generator recurses into the children of children.</p>
+        <h3>GroupMoveAfter</h3>
+        <div class="codesection">GroupMoveAfter(target)
+        </div>
+        <p>Moves an object in the model's group structure to be at the same level, and immediately after, the specified <code>target</code> object.</p>
+        <h3>GroupMoveBefore</h3>
+        <div class="codesection">GroupMoveBefore(target)
+        </div>
+        <p>Moves an object in the model's group structure to be at the same level, and immediately before, the specified <code>target</code> object.</p>
+        <h3>DataNameValid</h3>
+        <div class="codesection">
+            <p>DataNameValid(dataName)</p>
+        </div>
+        <p><code>dataName</code> is the name of a data item in OrcaFlex, the method returns <code>True</code> if this is valid for this model object. The method calls <code><a href="C_GetDataType.htm">C_GetDataType</a></code> to determine validity.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The name of a data item is obtained from the OrcaFlex data form by right clicking on the data item and clicking <b>data names</b>.</td>
+            </tr>
+        </table>
+        <h3>DataNameRequiresIndex</h3>
+        <div class="codesection">
+            <p>DataNameRequiresIndex(dataName)</p>
+        </div>
+        <p><code>dataName</code> is the name of a data item for this model object. The method returns <code>True</code> if this data item is indexed data.</p>
+        <h3>DataType</h3>
+        <div class="codesection">
+            <p>DataType(dataName)</p>
+        </div>
+        <p><code>dataName</code> is a valid data item name for this model object. Determines what type the data item is. The return value is one of the following: <code>DataType.Double</code>, <code>DataType.Integer</code>, <code>DataType.IntegerIndex</code>, <code>DataType.Boolean</code>, <code>DataType.String</code> or <code>DataType.Variable</code>. The method is implemented by calling <code><a href="C_GetDataType.htm">C_GetDataType</a></code>.</p>
+        <h3>VariableDataType</h3>
+        <div class="codesection">
+            <p>VariableDataType(dataName, index)</p>
+        </div>
+        <p><code>dataName</code> is a valid data item name for this model object, <code>index</code> is a zero-based index value for the data item (non-indexed data items ignore this value). Determines whether a variable data item is currently a constant value or is currently variable. This method can only be called for variable data items. The return value is <code>DataType.Double</code> to indicate a constant value or <code>DataType.String</code> to indicate a variable value. The method is implemented by calling <code><a href="C_GetVariableDataType.htm">C_GetVariableDataType</a></code>.</p>
+        <h3>GetData</h3>
+        <div class="codesection">
+            <p>GetData(dataNames, index)</p>
+        </div>
+        <p>Returns the values of the data item(s) specified by the data item name(s). <code>dataNames</code> is a valid data item name or list of data item names for this model object, <code>index</code> is a zero-based index value for the data item (non-indexed data items ignore this value). If <code>dataNames</code> contains a string, then a single value is returned; if <code>dataNames</code> contains a tuple or list of strings, then a list of values is returned.</p>
+        <p>The method first calls <code><a href="C_GetDataType.htm">C_GetDataType</a></code> and depending on the data type value returned then calls one of <code><a href="C_GetVariableDataType.htm">C_GetVariableDataType</a></code>, <code><a href="C_GetDataDouble.htm">C_GetDataDouble</a></code>, <code><a href="C_GetDataInteger.htm">C_GetDataInteger</a></code>, or <code><a href="C_GetDataString.htm">C_GetDataString</a></code>.</p>
+        <p>For a single data item, the Python interface enables an alternative, more convenient, form which uses a <code>dataNames</code> parameter as a property name and calls <code>GetData</code> in the backgound. The examples below get the End A Azimuth and the Length of the second section of a line:</p>
+        <div class="codesection">
+            <p>azimuth = line.EndAAzimuth # non-indexed data</p>
+            <p>sectionLength = line.Length[1] # indexed data, zero-based</p>
+        </div>
+        <h3>SetData</h3>
+        <div class="codesection">
+            <p>SetData(dataNames, index, values)</p>
+        </div>
+        <p>Sets the values of the data item(s) specified by the data item name(s). <code>dataNames</code> is a valid data item name or list of data item names for this model object, <code>index</code> is a zero-based index value for the data item (non-indexed data items ignore this value) and <code>values</code> is the data to be assigned to the data item(s) (a single value of the appropriate data type when assigning to a single data item; a tuple or list of the appropriate length when assigning to multiple data items). The method first calls <code><a href="C_GetDataType.htm">C_GetDataType</a></code> to determine the expected data type and based on the data type value returned then calls one of <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code>, or <code><a href="C_SetDataString.htm">C_SetDataString</a></code>.</p>
+        <p>For a single data item, the Python interface enables an alternative and more convenient way to set data, using a <code>dataNames</code> parameter as a property name. The following examples set the End B Connection of a line and the duration of simulation stage 3:</p>
+        <div class="codesection">
+            <p>line.EndBConnection = "Anchored" # non-indexed data</p>
+            <p>model.general.StageDuration[3] = 23.6 # indexed data (note Stage 0 is the Build-up)</p>
+        </div>
+        <h3>dataChange</h3>
+        <p>The <code>dataChange</code> method on an OrcaFlex object provides a Python context manager whose usage is to suppress model updates during setting of object data. This can sometimes provide improved speed of data entry into an OrcaFlex model. Our example here demonstrates the use of the context manager with a relatively small set of uniform depths entered into a seabed profile.</p>
+        <div class="codesection">
+            <p>import numpy</p>
+            <p>import OrcFxAPI</p>
+            <br />
+            <p>model = OrcFxAPI.Model()</p>
+            <p>env = model.environment</p>
+            <p>with env.dataChange():</p>
+            <div class="indent">
+                <p>env.SeabedType = "Profile"</p>
+                <p>env.SeabedProfileDistanceFromSeabedOrigin = numpy.linspace(0, 10000, 10001)</p>
+                <p>env.SeabedProfileDepth = numpy.fill(10001, 100)</p>
+            </div>
+        </div>
+        <h3>IsDefault, HasChanged, IsMarkedAsChanged, SetToDefault, SetToOriginalValue, MarkAsChanged</h3>
+        <p>These functions are used to query and modify the state of data specified by <code>dataName</code> and <code>index</code>.</p>
+        <p><code>IsDefault</code> and <code>SetToDefault</code> are available for all model types. The other functions are only available for variation model and restart analysis model types, for objects whose data changes are being tracked. In particular, newly added objects in a child model do not have data changes tracked.</p>
+        <div class="codesection">
+            <p>IsDefault(dataName, index)</p>
+        </div>
+        <p>Returns a boolean indicating whether the current value of the data is equal to the default value.</p>
+        <div class="codesection">
+            <p>HasChanged(dataName, index)</p>
+        </div>
+        <p>Returns a boolean indicating whether the current value has changed from the value in the parent model or has been explicitly marked as changed.</p>
+        <div class="codesection">
+            <p>IsMarkedAsChanged(dataName, index)</p>
+        </div>
+        <p>Returns a boolean indicating whether the current value has been explicitly marked as changed.</p>
+        <div class="codesection">
+            <p>SetToDefault(dataName, index)</p>
+        </div>
+        <p>Set the data to its default value.</p>
+        <div class="codesection">
+            <p>SetToOriginalValue(dataName, index)</p>
+        </div>
+        <p>Set the data to the value in the parent model.</p>
+        <div class="codesection">
+            <p>MarkAsChanged(dataName, index, value)</p>
+        </div>
+        <p>Determines whether or not the data is explicitly marked as changed, as specified by <b>value</b>, which should be a <code>bool</code>.</p>
+        <h3>GetDataRowCount</h3>
+        <div class="codesection">
+            <p>GetDataRowCount(indexedDataName)</p>
+        </div>
+        <p>This function returns the number of rows in the table of the indexed data item specified by <code>indexedDataName</code>. See the C API documentation for <code><a href="C_GetDataRowCount.htm">C_GetDataRowCount</a></code>. The Python interface enables an alternative form of this function call by treating the indexed data item <code>indexedDataName</code> as a Python object and calling the <code>rowCount</code> property of this object, for example:</p>
+        <div class="codesection">
+            <p>numOfRows = line.Length.rowCount</p>
+        </div>
+        <h3>SetDataRowCount</h3>
+        <div class="codesection">
+            <p>SetDataRowCount(indexedDataName, rowCount)</p>
+        </div>
+        <p>This function sets the number of rows in the table of the indexed data item specified by <code>indexedDataName</code>. See the C API documentation <code><a href="C_SetDataRowCount.htm">C_SetDataRowCount</a></code>. The Python interface enables an alternative form of this function call by treating the indexed data item <code>indexedDataName</code> as a Python object and calling the <code>rowCount</code> property of this object, for example:</p>
+        <div class="codesection">
+            <p>line.Length.rowCount = 10</p>
+        </div>
+        <h3><a name="InsertDataRow"></a>InsertDataRow</h3>
+        <div class="codesection">
+            <p>InsertDataRow(indexedDataName, index)</p>
+        </div>
+        <p>This function inserts a new data row into the table of the indexed data item specified by <code>indexedDataName</code>. The row is inserted before the row <code>index</code>. If <code>index</code> is equal to the row count for that data item then the new row is added at the end of the table. See the C API documentation for <code><a href="C_InsertDataRow.htm">C_InsertDataRow</a></code>.</p>
+        <p>The Python interface enables an alternative form of this function call by treating the indexed data item <code>indexedDataName</code> as a Python object and calling the <code>InsertRow</code> function on this object, for example inserting a new line section before section 4:</p>
+        <div class="codesection">
+            <p>line.Length.InsertRow(3) # zero-based indexing</p>
+        </div>
+        <p>In the following example the <code>rowCount</code> property of an indexed data item is used to add a row to the end of a curved plate profile table:</p>
+        <div class="codesection">
+            <p>numOfRows = curvedPlate.ProfileDiameter.rowCount</p>
+            <p>curvedPlate.ProfileDiameter.InsertRow(numOfRows)</p>
+        </div>
+        <h3><a name="DeleteDataRow"></a>DeleteDataRow</h3>
+        <div class="codesection">
+            <p>DeleteDataRow(indexedDataName, index)</p>
+        </div>
+        <p>This function deletes the row, <code>index</code>, from the table of an indexed data item, <code>indexedDataName</code>. See the C API documentation <code><a href="C_DeleteDataRow.htm">C_DeleteDataRow</a></code>. The Python interface enables an alternative form of this function call by treating the indexed data item <code>indexedDataName</code> as a Python object and calling the <code>DeleteRow</code> function on this object, for example deleting the third section from a line:</p>
+        <div class="codesection">
+            <p>line.Length.DeleteRow(2) # zero-based indexing</p>
+        </div>
+        <h3><a name="tags"></a>tags</h3>
+        <p>A mapping object (i.e. supporting the same interface as a Python <code>dict</code> object) representing the object's tags. If the object does not support tags then <code>None</code> is returned.</p>
+        <p>As well as implementing the mapping interface, tags can be accessed using attribute syntax as an extra convenience.</p>
+        <div class="codesection">
+            <p>lineType = model["Line type1"]</p>
+            <p>&#160;</p>
+            <p># mapping syntax</p>
+            <p>lineType.tags["foo"] = "bar"</p>
+            <p>assert lineType.tags["foo"] == "bar"</p>
+            <p>del lineType.tags["foo"]</p>
+            <p>assert not "foo" in lineType.tags</p>
+            <p>&#160;</p>
+            <p># attribute syntax</p>
+            <p>lineType.tags.foo = "bar"</p>
+            <p>assert lineType.tags.foo == "bar"</p>
+            <p>del lineType.tags.foo</p>
+            <p>assert not "foo" in lineType.tags</p>
+        </div>
+        <h3>AssignWireFrameFromPanelMesh</h3>
+        <div class="codesection">
+            <p>AssignWireFrameFromPanelMesh(filename, format, symmetry, importOrigin=None, wireFrameType=WireFrameType.Panels, scale=1, bodyNumber=1, importDryPanels=True)</p>
+        </div>
+        <p>Imports the panel mesh file named <code>filename</code>, and then set the object's wire frame drawing data based on the imported panel mesh.</p>
+        <p>The <b>format</b> parameter specifies the format of the panel mesh file, and can be one of the following:</p>
+        <ul>
+            <li value="1"><code>PanelMeshFileFormat.WamitGdf</code>
+            </li>
+            <li value="2"><code>PanelMeshFileFormat.WamitFdf</code>
+            </li>
+            <li value="3"><code>PanelMeshFileFormat.WamitCsf</code>
+            </li>
+            <li value="4"><code>PanelMeshFileFormat.NemohDat</code>
+            </li>
+            <li value="5"><code>PanelMeshFileFormat.HydrostarHst</code>
+            </li>
+            <li value="6"><code>PanelMeshFileFormat.AqwaDat</code>
+            </li>
+            <li value="7"><code>PanelMeshFileFormat.SesamFem</code>
+            </li>
+            <li value="8"><code>PanelMeshFileFormat.GmshMsh</code>
+            </li>
+            <li value="9"><code>PanelMeshFileFormat.WavefrontObj</code>
+            </li>
+        </ul>
+        <p>The <code>symmetry</code> parameter must be one of <code>PanelMeshSymmetry.none</code>, <code>PanelMeshSymmetry.XZ</code>, <code>PanelMeshSymmetry.YZ</code> or <code>PanelMeshSymmetry.XZYZ</code>. When symmetry is specified, the panel mesh should only contain panels on one side of the symmetry plane (<code>PanelMeshSymmetry.XZ</code>, <code>PanelMeshSymmetry.YZ</code>) or in one quadrant (<code>PanelMeshSymmetry.XZYZ</code>).</p>
+        <p>The <code>importOrigin</code> defines the location of the mesh file body origin, specified relative to the object body origin. If <code>None</code> is passed then the import origin is assumed to be zero.</p>
+        <p>The <code>wireFrameType</code> determines whether the mesh is specified by edges or panels. It must be one of <code>WireFrameType.Edges</code> or <code>WireFrameType.Panels</code>.</p>
+        <p>The <code>scale</code> parameter is used to scale the imported vertices. This is useful when you wish to convert between different length units. Pass 1 to import the mesh without scaling.</p>
+        <p>The <code>bodyNumber</code> parameter is used to specify the body to import, in the case where the mesh file contains multiple bodies.</p>
+        <p>The <code>importDryPanels</code> parameter determines whether or not all panels will be imported (that is both wet diffracting panels and dry panels), or just the panels that are specified as being wet.</p>
+        <h3>CreateClone</h3>
+        <div class="codesection">
+            <p>clone = source.CreateClone(name=None, model=None)</p>
+        </div>
+        <p>This function creates a new object that is a clone of another source object. The newly created cloned object will have identical data to the source object.</p>
+        <p>The <code>name</code> parameter is an optional text value required for a non-default object name. If the parameter is omitted then OrcaFlex creates a unique default name. The optional <code>model</code> parameter allows you to specify which model the newly created object is created in. If this parameter is omitted then the new object is created in the same model as the source object.</p>
+        <p>This function is implemented using <code><a href="C_CreateClone2.htm">C_CreateClone2</a></code>.</p>
+        <p>If you need to clone multiple objects, or browser groups, use the model function <code><a href="Pythonreference,Model.htm#CreateClones">CreateClones</a></code> which also clones any dependencies such as type objects.</p>
+        <h3>SampleTimes</h3>
+        <div class="codesection">
+            <p>SampleTimes(period=None)</p>
+        </div>
+        <p>Returns an array of the sample times falling within the specified period, where <code>period</code> is a <a href="Pythonreference,Period.htm">Period</a> object. If <code>period</code> is omitted then the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>.</p>
+        <p>If the model uses either the implicit or explicit time domain dynamics solution methods, this function returns the sample times that fall within the simulation period defined by <code>period</code>. It is implemented with calls to the C API functions <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code> and <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>.</p>
+        <p>If the model uses the frequency domain dynamics solution method, this function returns the sample times for a synthesised time history, over the specified period, with a sample interval specified by the model data <code>FrequencyDomainSampleInterval</code>. It is implemented with calls to the C API functions <code><a href="C_GetFrequencyDomainTimeHistorySampleCount.htm">C_GetFrequencyDomainTimeHistorySampleCount</a></code> and <code><a href="C_GetFrequencyDomainTimeHistorySampleTimes.htm">C_GetFrequencyDomainTimeHistorySampleTimes</a></code>.</p>
+        <h3>SampleCount</h3>
+        <div class="codesection">
+            <p>SampleCount(period=None)</p>
+        </div>
+        <p>Returns the number of samples in the specified period. The <code>period</code> argument is interpreted in the same way as by the <code>SampleTimes</code> method.</p>
+        <h3>SampleTimesCollated</h3>
+        <div class="codesection">
+            <p>SampleTimesCollated(period=None, restartModels=None)</p>
+        </div>
+        <p>Returns an array of the sample times falling within the specified period, collated for the specified restart models. If a <code><a href="Pythonreference,Model.htm#ProgressHandlers">progressHandler</a></code> has been set, it will be called during this operation.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="Pythonreference,Period.htm">specified period</a>, a value of <code><a href="Pythonreference,OrcFxAPImodule.htm#SpecialValues">OrcinaDefaultReal()</a></code> for <code>FromTime</code> or <code>ToTime</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p>The <code>restartModels</code> argument is an iterable of integer indices specifying which models are to be included. You can use <code><a href="Pythonreference,Model.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <h3>vars, varDetails</h3>
+        <div class="codesection">
+            <p><a name="vars"></a>vars(resultType=ResultType.TimeHistory, objectExtra=None)</p>
+            <p>varDetails(resultType=ResultType.TimeHistory, objectExtra=None)</p>
+        </div>
+        <p><code>vars</code> returns a list of result variable names. The <code>resultType</code> parameter is the result type required from the select results form in OrcaFlex: <code>ResultType.TimeHistory</code>, <code>ResultType.RangeGraph</code>, <code>ResultType.LinkedStatistics</code> or <code>ResultType.FrequencyDomain</code>. If omitted the default is <code>ResultType.TimeHistory</code>. <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is only required in specific cases, and is omitted  or set to <code>None</code> otherwise. See <code><a href="C_EnumerateVars2.htm">C_EnumerateVars2</a></code>.</p>
+        <p><code>varDetails</code> is very similar but instead the list contains more details for each variable. Each item in the list is an object with the following attributes:</p>
+        <ul>
+            <li value="1"><code>VarName</code>: the name of the variable, the same as returned by vars.</li>
+            <li value="2"><code>VarUnits</code>: the units of the variable, e.g. m, ft, <code>kN</code>, deg, etc.</li>
+            <li value="3"><code>FullName</code>: a string containing the object name, the name of the variable, the object extra and the units, e.g. <code>"Line1 ZZ Stress (kPa) at End A, Inner, 0.00 deg"</code>.</li>
+        </ul>
+        <h3>ObjectExtraFieldRequired</h3>
+        <div class="codesection">
+            <p>ObjectExtraFieldRequired(varName, field)</p>
+        </div>
+        <p>Returns a boolean indicating whether the specified results variable requires a particular object extra field.</p>
+        <p><code>varName</code> is the name of the results variable. <code>field</code> specifies the object extra field and can be one of the following:</p>
+        <ul>
+            <li value="1"><code>ObjectExtraField.EnvironmentPos</code>
+            </li>
+            <li value="2"><code>ObjectExtraField.LinePoint</code>
+            </li>
+            <li value="3"><code>ObjectExtraField.RadialPos</code>
+            </li>
+            <li value="4"><code>ObjectExtraField.Theta</code>
+            </li>
+            <li value="5"><code>ObjectExtraField.WingName</code>
+            </li>
+            <li value="6"><code>ObjectExtraField.ClearanceLineName</code>
+            </li>
+            <li value="7"><code>ObjectExtraField.WinchConnectionPoint</code>
+            </li>
+            <li value="8"><code>ObjectExtraField.RigidBodyPos</code>
+            </li>
+            <li value="9"><code>ObjectExtraField.ExternalResultText</code>
+            </li>
+            <li value="10"><code>ObjectExtraField.DisturbanceVesselName</code>
+            </li>
+            <li value="11"><code>ObjectExtraField.SupportIndex</code>
+            </li>
+            <li value="12"><code>ObjectExtraField.SupportedLineName</code>
+            </li>
+            <li value="13"><code>ObjectExtraField.BladeIndex</code>
+            </li>
+            <li value="14"><code>ObjectExtraField.ElementIndex</code>
+            </li>
+            <li value="15"><code>ObjectExtraField.SeaSurfaceScalingFactor</code>
+            </li>
+        </ul>
+        <h3>RequiredObjectExtraFields</h3>
+        <div class="codesection">
+            <p>RequiredObjectExtraFields(varName)</p>
+        </div>
+        <p>Returns a list of the object extra fields required for the results variable specified by <code>varName</code>.</p>
+        <h3>LineResultPoints</h3>
+        <div class="codesection">
+            <p>LineResultPoints(varName)</p>
+        </div>
+        <p>Returns a value identifying at which points results are reported along a line, a turbine blade or a Morison element.</p>
+        <p><code>varName</code> is the name of the results variable. The return value can be one of the following:</p>
+        <ul>
+            <li value="1"><code>LineResultPoints.None</code>
+            </li>
+            <li value="2"><code>LineResultPoints.WholeLine</code>
+            </li>
+            <li value="3"><code>LineResultPoints.Nodes</code>
+            </li>
+            <li value="4"><code>LineResultPoints.MidSegments</code>
+            </li>
+            <li value="5"><code>LineResultPoints.MidSegmentsAndEnds</code>
+            </li>
+            <li value="6"><code>LineResultPoints.Ends</code>
+            </li>
+        </ul>
+        <h3>UnitsConversionFactor</h3>
+        <div class="codesection">
+            <p>UnitsConversionFactor(units)</p>
+        </div>
+        <p>Returns the scaling factor required to convert between the values in the model unit system, and the SI unit system. Multiply by this conversion factor to convert a value from SI units into model units. Divide by this conversion factor to convert a value from model units into SI units.</p>
+        <p><b>units</b> is a string which defines the units of the value to be converted. The string is made up of zero or more fundamental components, separated by <code>"."</code>. The fundamental components are of the form <code>"&lt;base_unit&gt;^N"</code>, where <code>&lt;base_unit&gt;</code> denotes the physical quantity, e.g. length, mass, etc., and $N$ is the exponent. If the exponent is omitted then its value is taken to be 1.</p>
+        <p>The possible values for the base unit are:</p>
+        <ul>
+            <li value="1"><code>"LL"</code>: length</li>
+            <li value="2"><code>"MM"</code>: mass</li>
+            <li value="3"><code>"TT"</code>: time</li>
+            <li value="4"><code>"FF"</code>: force</li>
+            <li value="5"><code>"$S"</code>: stress or pressure</li>
+            <li value="6"><code>"$E"</code>: energy</li>
+            <li value="7"><code>"$P"</code>: power</li>
+        </ul>
+        <p>The following examples demonstrate how to specify some commonly used units:</p>
+        <ul>
+            <li value="1"><code>"LL^2"</code>: area</li>
+            <li value="2"><code>"FF.LL"</code>: moment</li>
+            <li value="3"><code>"MM.LL^-3"</code>: density</li>
+            <li value="4"><code>"FF.LL^-2"</code>: stress or pressure, equivalent to <code>"$S"</code></li>
+        </ul>
+        <h3><a name="TimeHistory"></a>TimeHistory</h3>
+        <div class="codesection">
+            <p>TimeHistory(varNames, period=None, objectExtra=None)</p>
+        </div>
+        <p>Returns time histories for the specified variable name(s). <code>period</code> is a Period object, if omitted or set to <code>None</code> then the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>. <code>objectExtra</code> is only required for specific results, and is otherwise omitted.</p>
+        <p>If <code>varNames</code> contains a string, then a single time history is returned. If <code>varNames</code> contains a tuple or list of strings, then a 2D numpy array is returned. The rows of the array correspond to the time axis, and each specified variable is a column in the array.</p>
+        <p>If the model uses either the implicit or explicit time domain dynamics solution methods, this function is implemented with calls to the C API functions <code><a href="C_GetVarID.htm">C_GetVarID</a></code>, <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code> and <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>. If a <code><a href="Pythonreference,Model.htm#ProgressHandlers">progressHandler</a></code> has been set, it will be called during this operation.</p>
+        <p>If the model uses the frequency domain dynamics solution method, this function returns a time history synthesised from the frequency domain process, over the specified period, with a sample interval specified by the model data <code>FrequencyDomainSampleInterval</code>. The static value is added to the time history before it is returned. The function is implemented with calls to the C API functions <code><a href="C_GetFrequencyDomainResultsProcess.htm">C_GetFrequencyDomainResultsProcess</a></code>, <code><a href="C_GetFrequencyDomainTimeHistorySampleCount.htm">C_GetFrequencyDomainTimeHistorySampleCount</a></code> and <code><a href="C_GetFrequencyDomainTimeHistoryFromProcess.htm">C_GetFrequencyDomainTimeHistoryFromProcess</a></code>.</p>
+        <h3>StaticResult</h3>
+        <div class="codesection">
+            <p>StaticResult(varNames, objectExtra=None)</p>
+        </div>
+        <p>This function is equivalent to the following:</p>
+        <div class="codesection">
+            <p>TimeHistory(varNames, Period(PeriodNum.StaticState), objectExtra)[0]</p>
+        </div>
+        <h3>TimeHistoryCollated</h3>
+        <div class="codesection">
+            <p>TimeHistoryCollated(varNames, period=None, objectExtra=None, restartModels=None)</p>
+        </div>
+        <p>Returns time histories for the specified variable name(s), that fall within the specified period, collated for the specified restart models. If a <code><a href="Pythonreference,Model.htm#ProgressHandlers">progressHandler</a></code> has been set, it will be called during this operation.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="Pythonreference,Period.htm">specified period</a>, a value of <code><a href="Pythonreference,OrcFxAPImodule.htm#SpecialValues">OrcinaDefaultReal()</a></code> for <code>FromTime</code> or <code>ToTime</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p><code>objectExtra</code> is only required for specific results, and is otherwise omitted.</p>
+        <p>The <code>restartModels</code> argument is an iterable of integer indices specifying which models are to be included. You can use <code><a href="Pythonreference,Model.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <h3><a name="SpectralDensity"></a><a name="TimeHistorySummary"></a>SpectralDensity</h3>
+        <div class="codesection">
+            <p>SpectralDensity(varName, period=None, objectExtra=None, fundamentalFrequency=None)</p>
+        </div>
+        <p>Returns the spectral density in an object with attributes <code>X</code> and <code>Y</code> containing the X axis values and Y axis values. <code>varName</code> is the result name for which the spectral density is required. <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is required for some <code>varNames</code>.</p>
+        <p>For time domain dynamics this is calculated by FFT from time history, as described in <code><a href="C_CreateTimeHistorySummary2.htm">C_CreateTimeHistorySummary2</a></code>. <code>fundamentalFrequency</code> specifies the minimum, or fundamental, frequency of the spectral density calculation. If this value is omitted, the value specified in the model (on the General data form) is used.</p>
+        <p>For frequency domain dynamics the spectral density is available as a direct output from the frequency domain solution, by calling the C API function <code><a href="C_GetFrequencyDomainSpectralDensityGraph.htm">C_GetFrequencyDomainSpectralDensityGraph</a></code>. The <code>period</code> and <code>fundamentalFrequency</code> parameters are not required for frequency domain spectral density derivation and so can be omitted.</p>
+        <h3>EmpiricalDistribution, RainflowHalfCycles, UnorderedRainflowHalfCycles, RainflowAssociatedMean</h3>
+        <p>These methods return time history summary results as described in <code><a href="C_CreateTimeHistorySummary2.htm">C_CreateTimeHistorySummary2</a></code>.</p>
+        <div class="codesection">
+            <p>EmpiricalDistribution(varName, period=None, objectExtra=None)</p>
+            <p>RainflowHalfCycles(varName, period=None, objectExtra=None)</p>
+            <p>UnorderedRainflowHalfCycles(varName, period=None, objectExtra=None)</p>
+            <p>RainflowAssociatedMean(varName, period=None, objectExtra=None)</p>
+        </div>
+        <p><code>varName</code> is the result name for which the time history summary is required. <code>period</code> is a <a href="Pythonreference,Period.htm">Period</a> object, if omitted or set to <code>None</code> the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>. <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is required for some object types and results variables.</p>
+        <p>The return value of <code>EmpiricalDistribution</code> is an object containing attributes named <code>X</code> and <code>Y</code>. These contain the result value and the associated distribution, respectively.</p>
+        <p>The value returned by <code>RainflowHalfCycles</code> and <code>UnorderedRainflowHalfCycles</code> is an array containing the rainflow half-cycle ranges. The array returned by <code>RainflowHalfCycles</code> is ordered.</p>
+        <p>The value returned by <code>RainflowAssociatedMean</code> is an object containing attributes named <code>HalfCycleRange</code>, <code>AssociatedMean</code> and <code>Rratio</code> containing the half-cycle ranges, their associated mean values and the corresponding R ratio values.</p>
+        <h3><a name="CycleHistogramBins"></a>CycleHistogramBins</h3>
+        <p>Returns a tuple containing the binned rainflow cycles for the specified time history result variable.</p>
+        <div class="codesection">
+            <p>CycleHistogramBins(varName, period=None, objectExtra=None, binSize=None)</p>
+        </div>
+        <p><code>varName</code> is the result name for which the time history summary is required. <code>period</code> is a <a href="Pythonreference,Period.htm">Period</a> object, if omitted or set to <code>None</code> the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>. <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is required for some object types and results variables. <code>binSize</code> determines the width of each bin. The first bin covers the range 0 to <code>binSize</code>, the second bin covers the range <code>binSize</code> to <code>2*binSize</code>, etc. If <code>None</code> is passed then OrcaFlex chooses a default bin size based on the range of the data and the total number of cycles.</p>
+        <p>The return value is a tuple containing the cycle bins. Each element of the tuple is an object containing attributes named <code>Value</code> and <code>Count</code>, corresponding to the fields of the C API type <code><a href="TCycleBin.htm">TCycleBin</a></code>.</p>
+        <h3><a name="SpectralResponseRAO"></a>SpectralResponseRAO</h3>
+        <div class="codesection">
+            <p>SpectralResponseRAO(varName, objectExtra=None)</p>
+        </div>
+        <p><code>varName</code> is the result name for which the spectral response is required. <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is required for some <code>varNames</code>, and is otherwise omitted. This functions calls the C API function <code><a href="C_GetSpectralResponseGraph.htm">C_GetSpectralResponseGraph</a></code> and returns an object with attributes <code>X</code> and <code>Y</code> containing the X axis values and Y axis values.</p>
+        <h3><a name="AnalyseExtrema"></a>AnalyseExtrema</h3>
+        <div class="codesection">
+            <p>AnalyseExtrema(varName, period=None, objectExtra=None)</p>
+        </div>
+        <p>This function calls the C API function <code><a href="C_AnalyseExtrema.htm">C_AnalyseExtrema</a></code>. It returns an object with the following attributes: Max, Min, <code>IndexOfMax</code>, <code>IndexOfMin</code>.
+        <code>varName</code> is the result name for which extrema are required. <code>period</code> is a <a href="Pythonreference,Period.htm">Period</a> object, if omitted or set to <code>None</code> then the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>. <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is required for some specific <code>varNames</code>, and is omitted otherwise.</p>
+        <h3><a name="ExtremeStatistics"></a>ExtremeStatistics</h3>
+        <div class="codesection">
+            <p>ExtremeStatistics(self, varName, period=None, objectExtra=None)</p>
+        </div>
+        <p>The <code>varName</code> parameter is the result name, <code>period</code> is a <a href="Pythonreference,Period.htm">Period</a> object, if omitted or set to <code>None</code> then the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>. <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is required for some <code>varNames</code>, and is omitted otherwise. This function returns an <code><a href="Pythonreference,ExtremeStatistics.htm">ExtremeStatistics</a></code> object.</p>
+        <h3><a name="LinkedStatistics"></a>LinkedStatistics</h3>
+        <div class="codesection">
+            <p>LinkedStatistics(self, varNames, period=None, objectExtra=None)</p>
+        </div>
+        <p>The <code>varNames</code> parameter is a list of result names of interest, <code>period</code> is a <a href="Pythonreference,Period.htm">Period</a> object, if omitted or set to <code>None</code> then the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>. <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is required for some <code>varNames</code>, and is omitted otherwise. This function returns a <code><a href="Pythonreference,LinkedStatistics.htm">LinkedStatistics</a></code> object.</p>
+        <h3><a name="TimeSeriesStatistics"></a>TimeSeriesStatistics</h3>
+        <div class="codesection">
+            <p>TimeSeriesStatistics(varName, period=None, objectExtra=None)</p>
+        </div>
+        <p>This function calls the C API function <code><a href="C_CalculateTimeSeriesStatistics.htm">C_CalculateTimeSeriesStatistics</a></code> and returns a <code>TimeSeriesStats</code> object. The <code>TimeSeriesStats</code> object represents the C API structure <code><a href="TTimeSeriesStatistics.htm">TTimeSeriesStatistics</a></code> and has the same attributes. The parameter <code>period</code> is a <a href="Pythonreference,Period.htm">Period</a> object, if omitted or set to <code>None</code> the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>. The parameter <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is required for some <code>varNames</code>, and is omitted otherwise.</p>
+        <h3><a name="FrequencyDomainResults"></a>FrequencyDomainResults</h3>
+        <div class="codesection">
+            <p>FrequencyDomainResults(varName, objectExtra=None)</p>
+        </div>
+        <p>Extracts frequency domain results. The model must use the frequency domain dynamics solution method and be in the simulation complete state. The function returns an object with the same attributes as the C API <code><a href="TFrequencyDomainResults.htm">TFrequencyDomainResults</a></code> structure. <code>varName</code> is the result name for which the frequency domain results are required. <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is required for some <code>varNames</code>. This function is implemented with a call to the C API function <code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code>.</p>
+        <h3><a name="FrequencyDomainMPM"></a>FrequencyDomainMPM</h3>
+        <div class="codesection">
+            <p>FrequencyDomainMPM(varName, stormDurationHours, objectExtra=None)</p>
+        </div>
+        <p>Calculates the most probable maximum for a frequency domain result. <code>stormDurationHours</code> specifies the storm duration in hours. The other parameters are the same as passed to <code>FrequencyDomainResults</code>.</p>
+        <p>The value returned is the Rayleigh extremes MPM given by σ[2ln(T/T<sub>z</sub>)]<sup>½</sup> where σ is the standard deviation, T is the storm duration and T<sub>z</sub> is the mean up-crossing period.</p>
+        <h3><a name="FrequencyDomainResultsProcess"></a>FrequencyDomainResultsProcess</h3>
+        <div class="codesection">
+            <p>FrequencyDomainResultsProcess(varName, objectExtra=None)</p>
+        </div>
+        <p>Extracts frequency domain results expressed as a process. The model must use the frequency domain dynamics solution method and be in the simulation complete state. The function returns a numpy array of complex values. This function is implemented with a call to the C API function <code><a href="C_GetFrequencyDomainResultsProcess.htm">C_GetFrequencyDomainResultsProcess</a></code>.</p>
+        <p>In typical usage the process will be linearly combined with other processes and then passed to the <code><a href="Pythonreference,Model.htm#FrequencyDomainResultsFromProcess">FrequencyDomainResultsFromProcess</a></code>, <code><a href="Pythonreference,Model.htm#FrequencyDomainSpectralDensityFromProcess">FrequencyDomainSpectralDensityFromProcess</a></code> or <code><a href="Pythonreference,Model.htm#FrequencyDomainSpectralResponseRAOFromProcess">FrequencyDomainSpectralResponseRAOFromProcess</a></code> methods of <code><a href="Pythonreference,Model.htm">Model</a></code>.</p>
+        <h3>SaveSummaryResults</h3>
+        <div class="codesection">
+            <p>SaveSummaryResults(filename, abbreviated=True)</p>
+        </div>
+        <p>Saves summary results tables for an OrcaFlex object to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <p>If <b>abbreviated</b> is <code>True</code> then the abbreviated summary results will be output. Note that abbreviated results tables are only available for certain objects, e.g. lines and turbines.</p>
+        <h3>SaveSummaryResultsMem</h3>
+        <div class="codesection">
+            <p>SaveSummaryResultsMem(spreadsheetFileType=SpreadsheetFileType.Xlsx, abbreviated=True)</p>
+        </div>
+        <p>Saves summary results tables for an OrcaFlex object, returning them as a <code>bytearray</code> object. The <code>spreadsheetFileType</code> parameter can be either <code>SpreadsheetFileType.Csv</code>, <code>SpreadsheetFileType.Tab</code> or <code>SpreadsheetFileType.Xlsx</code> to specify the spreadsheet format. This method is implemented by calling <code><a href="C_SaveSpreadsheetMem.htm">C_SaveSpreadsheetMem</a></code>.</p>
+        <p>If <b>abbreviated</b> is <code>True</code> then the abbreviated summary results will be output. Note that abbreviated results tables are only available for certain objects, e.g. lines and turbines.</p>
+        <h3>SaveAddedMassDampingData</h3>
+        <div class="codesection">
+            <p>SaveAddedMassDampingData(filename)</p>
+        </div>
+        <p>Saves added mass and damping data for a vessel type or a multibody group to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveAddedMassDampingDataMem</h3>
+        <div class="codesection">
+            <p>SaveAddedMassDampingDataMem(spreadsheetFileType=SpreadsheetFileType.Xlsx)</p>
+        </div>
+        <p>Saves added mass and damping data for a vessel type or a multibody group, returning them as a <code>bytearray</code> object. The <code>spreadsheetFileType</code> parameter can be either <code>SpreadsheetFileType.Csv</code>, <code>SpreadsheetFileType.Tab</code> or <code>SpreadsheetFileType.Xlsx</code> to specify the spreadsheet format. This method is implemented by calling <code><a href="C_SaveSpreadsheetMem.htm">C_SaveSpreadsheetMem</a></code>.</p>
+        <h3>SaveConnectionsReport</h3>
+        <div class="codesection">
+            <p>SaveConnectionsReport(filename)</p>
+        </div>
+        <p>Saves the connections report spreadsheet to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveConnectionsReportMem</h3>
+        <div class="codesection">
+            <p>SaveConnectionsReportMem(spreadsheetFileType=SpreadsheetFileType.Xlsx)</p>
+        </div>
+        <p>Saves the connections report spreadsheet, returning it as a <code>bytearray</code> object. The <code>spreadsheetFileType</code> parameter can be either <code>SpreadsheetFileType.Csv</code>, <code>SpreadsheetFileType.Tab</code> or <code>SpreadsheetFileType.Xlsx</code> to specify the spreadsheet format. This method is implemented by calling <code><a href="C_SaveSpreadsheetMem.htm">C_SaveSpreadsheetMem</a></code>.</p>
+        <h3>SaveDetailedPropertiesReport</h3>
+        <div class="codesection">
+            <p>SaveDetailedPropertiesReport(filename)</p>
+        </div>
+        <p>Saves the detailed properties of an OrcaFlex object to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveDetailedPropertiesReportMem</h3>
+        <div class="codesection">
+            <p>SaveDetailedPropertiesReportMem(spreadsheetFileType=SpreadsheetFileType.Xlsx)</p>
+        </div>
+        <p>Saves the detailed properties of an OrcaFlex object, returning them as a <code>bytearray</code> object. The <code>spreadsheetFileType</code> parameter can be either <code>SpreadsheetFileType.Csv</code>, <code>SpreadsheetFileType.Tab</code> or <code>SpreadsheetFileType.Xlsx</code> to specify the spreadsheet format. This method is implemented by calling <code><a href="C_SaveSpreadsheetMem.htm">C_SaveSpreadsheetMem</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

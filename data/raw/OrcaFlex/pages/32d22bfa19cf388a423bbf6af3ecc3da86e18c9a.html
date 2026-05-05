@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Friction theory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Friction theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Dcrit}{D_\textrm{crit}}$
+            $\newcommand{\Dcritl}{D_\textrm{crit, l}}$
+            $\newcommand{\Dcrita}{D_\textrm{crit, a}}$
+        </div>
+        <p>OrcaFlex provides a simple friction model that can give an approximate representation of contact friction. This is commonly used to model seabed friction, friction on mid-water arches, guide tube friction etc.</p>
+        <h3>Seabed friction</h3>
+        <p>In reality, seabed interaction is much more complicated than simple friction: it involves effects such as the soil being displaced by a line as it moves, accumulation of soil in front of the line, etc. Some of these effects can be captured by defining a general seabed <a href="Linedata,Seabed.htm#SeabedTangentialResistanceProfiles">tangential resistance profile</a>; however, to model seabed interaction accurately would require much more information about the soil structure and would involve modelling the soil itself, which is beyond the scope of OrcaFlex.</p>
+        <h3><a name="Overview"></a>Overview of the OrcaFlex friction model</h3>
+        <p>OrcaFlex models friction for contact with the <a href="Environment,Seabeddata.htm">seabed</a> or <a href="Shapes.htm#ShapesElasticSolids">elastic solids</a>. Hereafter we use the term <i>solids</i> to refer to either the seabed or elastic solids.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Friction for contact with elastic solids is only included during the dynamic simulation, and not in statics.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Not all OrcaFlex model objects take into account contact with solids: lines, 3D buoys and 6D buoys are the only objects which do.</td>
+            </tr>
+        </table>
+        <p>Friction is modelled as Coulomb friction in the solid plane. Most objects which are in contact with a solid keep track of a <a href="#FrictionTargetPosition">friction target position</a>, and a friction force is applied which acts <i>towards</i> this target position. The exception is lines in contact with the seabed that have opted to use the <a href="Linedata,Seabed.htm#DecoupleLateralAndAxialFriction">decoupled</a> lateral and axial friction model. This model is slightly different and will be explained <a href="#DecoupledLateralAndAxialFriction">below</a>.</p>
+        <h2>Coulomb friction model</h2>
+        <p>The standard Coulomb friction model states that a friction force of $\mu R$ is applied, where $\mu$ is the friction coefficient and $R$ is the contact reaction force. However, this model defines a <i>discontinuous</i> force / deflection relationship, which would be impossible for a program like OrcaFlex to solve. Instead we use a modified Coulomb model, as illustrated here:</p>
+        <p class="Figure">
+            <img src="../image/drawings/frictionModel1.svg"/>
+            <img src="../image/drawings/frictionModel2.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Standard Coulomb and modified Coulomb friction models</td>
+            </tr>
+        </table>
+        <p>In the modified Coulomb friction model, the transition from a friction force of $-\mu R$ to $+\mu R$ takes place as a linear variation over the deflection range $-\Dcrit$ to $+\Dcrit$. We define $\Dcrit$ as
+        \begin{equation}
+            \Dcrit = \frac{\mu R}{k\urm{s}a}
+        \end{equation}
+        where</p>
+        <p class="Indented">$k\urm{s}$ is the shear stiffness</p>
+        <p class="Indented">$a$ is the contact area.</p>
+        <p>The friction force can be thought of as being ramped from 0 to a maximum value of $\mu R$ as the deflection increases. Higher values of $k\urm{s}$ lead to the ramping taking place over a shorter distance, lower values lead to a longer ramping distance.</p>
+        <h3>Calculation of friction coefficients</h3>
+        <p>Friction coefficients are specified as follows:</p>
+        <ul>
+            <li value="1">For contact between lines and the seabed, friction coefficients are usually specified via <a href="Linetypes,Frictiondata.htm#LineTypeFriction">line type data</a>. They can also be specified by defining bespoke <a href="Linedata,Seabed.htm#SeabedSections">seabed sections</a>.</li>
+            <li value="2">For contact between 3D buoys and the seabed, friction coefficients are specified via <a href="3Dbuoys,Data.htm">3D buoy data</a>.</li>
+            <li value="3">For contact between 6D buoys and the seabed, friction coefficients are specified via <a href="6Dbuoys,Commondata.htm">6D buoy data</a>.</li>
+            <li value="4">For contact between lines, 3D buoys and 6D buoys and elastic solids, friction coefficients are specified on the <a href="Frictioncoefficientsdata.htm">friction coefficients</a> data form.</li>
+        </ul>
+        <p>For line friction, both lateral and axial coefficients can be specified. OrcaFlex can model this in two ways: <a href="#CoupledLateralAndAxialFriction">coupled friction</a> and <a href="#DecoupledLateralAndAxialFriction">decoupled friction</a>. The latter is only used for a line that is in contact with the seabed, and only if the user has chosen <a href="Linedata,Seabed.htm#DecoupleLateralAndAxialFriction">this option</a> for the line.</p>
+        <h2><a name="CoupledLateralAndAxialFriction"></a>Coupled lateral and axial Coulomb friction model</h2>
+        <p>If the lateral and axial friction coefficients differ, OrcaFlex uses a single value of $\mu$, defined at each node as
+        \begin{equation}
+            \mu = \lvert \mu_\mathrm{l} d_\mathrm{l} + \mu_\mathrm{a} d_\mathrm{a} \rvert
+        \end{equation}
+        where if $\vec{d}$ is a unit vector pointing from the node to the target position in the plane of the solid, then $d_\mathrm{l}$ and $d_\mathrm{a}$ are the vector components of $\vec{d}$ in the node's lateral and axial directions, respectively.</p>
+        <p>By defining a bespoke <a href="Linedata,Seabed.htm#SeabedSections">seabed section</a>, it is also possible to specify separate lateral and axial shear stiffnesses, $k\urm{l}$ and $k\urm{a}$. These are combined into a single value in the same way:
+        \begin{equation}
+            k = \lvert k_\mathrm{l} d_\mathrm{l} + k_\mathrm{a} d_\mathrm{a} \rvert
+        \end{equation}</p>
+        <p>As described above, the friction force always acts towards the target position and the deflection is also measured relative to this point. The computation of target position differs between statics and dynamics.</p>
+        <h3><a name="FrictionTargetPosition"></a>Target positions in statics</h3>
+        <p>Friction is only applied in statics for contact between lines and the seabed, and only if the <a href="Linedata,Statics.htm#LineStaticsSeabedFrictionPolicy">statics seabed friction policy</a> is not <b>none</b>. The <b>restart</b> statics seabed friction policy is only applicable for <a href="Restartanalyses.htm">restart analyses</a>. It means that the target positions are inherited from the <a href="Variationmodels.htm#VariationModelsParentModels">parent analysis</a>, wherever possible. The <b>as laid</b> statics seabed friction policy works as follows:</p>
+        <ul>
+            <li value="1">If the <a href="Linedata,Statics.htm#LineStaticsStep1Method">step 1 statics method</a> is <b>prescribed</b>, then the target positions are laid out along the prescribed shape.</li>
+            <li value="2">For all other step 1 statics methods the target positions are laid along the seabed in the direction specified by the <a href="Linedata,Statics.htm#LineLayAzimuth">lay azimuth</a> direction.</li>
+            <li value="3">The distance between each target position is determined by the unstretched segment length and the <a href="Linedata,Statics.htm#LineAsLaidTension">as laid tension</a>. If each node were to sit at its target position, then the effective tension throughout the line would be the <a href="Linedata,Statics.htm#LineAsLaidTension">as laid tension</a>.</li>
+        </ul>
+        <h3>Target positions in dynamics</h3>
+        <p>During the dynamic simulation, at the end of each time step, each friction target position is updated using the following rules:</p>
+        <ul>
+            <li value="1">At the start of the dynamic simulation, for lines in contact with the seabed, the target position from statics is used. Otherwise the target position is set equal to the contact position.</li>
+            <li value="2">If an object is not in contact then the target position is not defined since no friction is applied.</li>
+            <li value="3">If an object has just come into contact then the target position is set equal to the contact position.</li>
+            <li value="4">If the target position is a distance greater than $\Dcrit$ from the contact position then the target position is placed at a distance exactly $\Dcrit$ from the contact position on the vector $\vec{d}$, as shown in the following figure. This can be thought of as <i>dragging</i> the target position towards the contact position.</li>
+            <li value="5">Otherwise the target position is not modified.</li>
+        </ul>
+        <p class="Figure">
+            <img src="../image/drawings/frictionModel3.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Updating friction target positions during dynamics</td>
+            </tr>
+        </table>
+        <h2><a name="DecoupledLateralAndAxialFriction"></a>Decoupled lateral and axial Coulomb friction model</h2>
+        <p>This model does not average the lateral and axial shear stiffnesses and friction coefficients. Instead, the lateral displacement (perpendicular to the axis of the line) and axial displacement (parallel to the axis of the line) are considered independently. Accordingly, there are separate $\Dcrit$ values, $\Dcritl$ and $\Dcrita$, for each direction:
+        \begin{equation}
+            \Dcritl = \frac{\mu_\mathrm{l} R}{k\urm{l}a} \qquad \Dcrita = \frac{\mu_\mathrm{a} R}{k\urm{a}a}
+        \end{equation}
+        The lateral and axial displacements are accumulated by considering the displacement in each time step and projecting this onto the lateral and axial directions at the start of that static analysis/dynamics time step. This yields separate forces in the lateral and axial directions, $\vec{f}_l$ and $\vec{f}_a$, respectively, which are then summed vectorially to produce the total reaction force. This is the same procedure by which the lateral and axial contributions are decoupled for general <a href="Linetheory,Seabedtangentialresistance.htm">tangential resistance profiles</a> and more precise definitions can be found by referring to that help section.</p>
+        <p>As with the coupled friction model, there is the concept of a friction target position; however, rather than a single, two-dimensional, target position, there are instead two separate one-dimensional target positions, one lateral and one axial. The two one-dimensional target positions are updated in the analogous way to the their two-dimensional, coupled counterpart. Similarly, the concept of shear damping is also carried over from the two-dimensional model to the two one-dimensional models in the corresponding way.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Matters are slightly more complicated for a curved seabed. This is handled in the same way as for a general <a href="Linetheory,Seabedtangentialresistance.htm">tangential resistance profile</a>.</td>
+            </tr>
+        </table>
+        <h2>Shear damping</h2>
+        <p>Objects moving in the solid plane may also experience a damping force. Let $d$ be the distance between the contact position and the target position. If $0 \leq d \leq \Dcrit$, then a damping force $f_\mathrm{D}$ is applied in the solid plane to the object with magnitude given by
+        \begin{equation}
+            f_\mathrm{D} = \left(1-\frac{d}{\Dcrit}\right) \min\left\{ 2\lambda (mka)^{{1/2}} v_\mathrm{s},\ \mu R \right\}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\lambda$ is percentage of critical contact damping / 100</p>
+        <p class="Indented">$m$ is the mass of the object</p>
+        <p class="Indented">$k$ is the solid normal stiffness</p>
+        <p class="Indented">$a$ is the contact area</p>
+        <p class="Indented">$v_\mathrm{s}$ is the component of velocity in the solid plane.</p>
+        <h2><a name="MomentsInducedByFriction"></a>Moments induced by friction</h2>
+        <h3>Lines</h3>
+        <p>If <a href="Linedata.htm#IncludeTorsion">torsion is included</a> on the line then typically the friction force is applied at the point of contact with the solid. For lines this is at the line outer edge, as defined by the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>. In the case of seabed contact only, the <a href="Linedata,Seabed.htm#ApplyContactForcesAtCentreline">apply seabed contact forces at centreline</a> option can be selected to no longer consider this offset to the contact point.</p>
+        <p>Moments in OrcaFlex are reported at the centreline and so the moment arm effect of applying the friction force at the outer edge results in a moment being applied to the node. The applied moment is given by the vector cross-product $\vec{p}{\times}\vec{f}$, where $\vec{p}$ is the point of contact relative to the node origin and $\vec{f}$ the applied friction force.</p>
+        <p>This frictional moment effect can most easily be visualised by considering a pipe being dragged laterally across a surface with friction. It is intuitively obvious that the friction force will result in the pipe being twisted.</p>
+        <p>If torsion is <b>not</b> included or (for seabed contact only) the <a href="Linedata,Seabed.htm#ApplyContactForcesAtCentreline">apply seabed contact forces at centreline</a> option has been selected, then the contact forces are always applied at the line centreline.</p>
+        <h3>3D and 6D buoys</h3>
+        <p>Since 3D buoys do not have rotational degrees of freedom, no such moments are applied.</p>
+        <p>For 6D buoys, the friction force is applied at each vertex in contact with the solid. If the vertex if offset from the buoy origin then the appropriate moment, about the buoy origin, will be generated.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

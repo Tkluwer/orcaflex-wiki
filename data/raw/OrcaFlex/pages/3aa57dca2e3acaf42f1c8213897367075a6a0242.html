@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Structure</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Structure</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Each line can be made up of up a number of sections with different properties, the sections being defined sequentially in the end A to end B direction.</p>
+        <h3><a name="LineSectionLineType"></a>Line type</h3>
+        <p>The <a href="Linetypes,Data.htm">line type</a> holds the data for the physical properties of the section.</p>
+        <h3><a name="LineSectionWeighting"></a>Section weighting</h3>
+        <p>Only available when the <a href="Linedata.htm#LineLengthAndEndOrientations">length and end orientations are calculated from end positions</a>. In this case, the total length of the line is enforced to be equal to the distance between end A and end B, as defined by the line's <a href="Linedata,Endconnections.htm#LineDataEndPosition">end position data</a>. If the line is composed of multiple sections, then this total length is split between the individual sections according to the defined <i>section weightings</i>. For example, a section with a weighting of 2 would be twice as long as a section with a weighting as 1, but the combined length of all the sections would always add up to the direct span between the two line ends.</p>
+        <h3><a name="LineSectionLength"></a>Section length</h3>
+        <p>The unstretched length of the section. This is the unstressed length (i.e. zero wall tension) at atmospheric pressure inside and out. Length changes due to external and <a href="Linedata,Contents.htm#LineContentsPressure">internal pressure</a>, and allowing for the <a href="Linetypes,Structuredata.htm#PoissonRatio">Poisson ratio</a> effect, are calculated and allowed for by OrcaFlex.</p>
+        <p>If the line type is <a href="Linetypes,Geometry,massexpansiondata.htm#ProfiledLineTypes">profiled</a> then the section length is determined by the profile data and so cannot be edited here.</p>
+        <p>If the <a href="Linedata.htm#LineLengthAndEndOrientations">length and end orientations are calculated from end positions</a> and the line type is <a href="Linetypes,Geometry,massexpansiondata.htm#ProfiledLineTypes">profiled</a> then the section length will be determined by the end positions rather than the profile length. If the calculated length and the profile length do not match, then the profile will be interpreted as follows:</p>
+        <ul>
+            <li value="1">If the calculated length is shorter than the profile length, then the profile data will be truncated at the calculated length.</li>
+            <li value="2">If the calculated length is longer than the profile length, then the profile data will be extended using the diameter of the last entry in the profile table.</li>
+        </ul>
+        <h3><a name="LineExpansionFactor"></a>Expansion factor</h3>
+        <p>This factor is applied to the unstretched section length to represent, for example, thermal expansion or contraction. A constant value of ~ here has the same meaning as a value of 1: the unstretched length is unchanged.</p>
+        <p>As an alternative to a constant value, you can instead set up a <a href="Variabledata.htm">variable data source</a>, which defines a table of expansion factor against simulation time to represent time-varying changes in unstretched length. This varying multiplicative factor is applied to the unstretched length when calculating total mean axial strain, which in turn is used to <a href="Linetheory,Calculationstage1tensionforces.htm#LinesCalculatingTensionForces">calculate effective tension</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Expansion factor is only used in the calculation of strain. It has no effect on mass, buoyancy, drag, added mass etc.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The expansion factor mechanism is not intended to model line payout or haul in. This should instead be modelled using the <a href="Modellinglinefeeding.htm">line feeding</a> feature.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>An expansion factor cannot be used in conjunction with an <a href="Linetypes,Geometry,massexpansiondata.htm#ExpansionTable">expansion table</a> defined on the underlying line type. OrcaFlex only permits one or the other to be in use for a given line section.</td>
+            </tr>
+        </table>
+        <h3><a name="LineStructureSegmentation"></a>Target segment length, number of segments</h3>
+        <p>These determine the segmentation of the section.</p>
+        <p>If the target segment length is set to '~', then the number of segments in the section is set according to the <b>number of segments</b>.</p>
+        <p>Otherwise, the segmentation is based on the target segment length and the <b>number of segments</b> data item is not editable: it reports the actual number of segments used, which is calculated as (section length / target segment length) rounded to the nearest integer.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It is usually preferable to determine segmentation by defining the value of target segment length. This allows you to alter <i>section</i> lengths without altering their <i>segment</i> length.</td>
+            </tr>
+        </table>
+        <h3><a name="LineStructureClashCheck"></a>Clash check</h3>
+        <p>Clash modelling for this section is included when this data item checked. Otherwise the section will be ignored for clashing purposes.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Line clashing is not modelled during statics.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Clash checking is quite time consuming, so you should only include clash checking for those sections for which you need <a href="Linetheory,Clashing.htm">clashing</a> to be enabled.</td>
+            </tr>
+        </table>
+        <h3><a name="LineCumulativeStructureValues"></a>Cumulative length, cumulative segments</h3>
+        <p>These columns report the cumulative length and cumulative number of segments, counting from the first section. The values are for reporting purposes only and cannot be edited.</p>
+        <h3><a name="LineProfileGraph"></a>Profile graph</h3>
+        <p>The profile graph button shows a graph of the inner and outer radii of the line as they vary with arc length. This is especially useful to check that <a href="Modellingstressjoints.htm">stress joint</a> and <a href="Modellingbendrestrictors.htm#ModellingBendStiffeners">bend stiffener</a> data have been correctly entered.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_ExecutePostCalculationActions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_ExecutePostCalculationActions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_ExecutePostCalculationActions</code> ....</p>
+        <div class="codesection">
+            <p><b>void</b> C_ExecutePostCalculationActions(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>LPCTSTR lpFileName,</p>
+                <p><a href="StringProgressHandlerProc.htm">TStringProgressHandlerProc</a> ReportProgressProc,</p>
+                <p>int ActionType,</p>
+                <p>BOOL TreatExecutionErrorsAsWarnings,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpFileName (IN)</h3>
+        <p>The name of the simulation file associated with the model. This name will be passed to the post calculation action.</p>
+        <h3>ReportProgressProc (IN)</h3>
+        <p>A callback function to handle notifications of the progress of the actions. If you do not want to receive such notifications, pass <code>NULL</code>.</p>
+        <h3>ActionType (IN)</h3>
+        <p>Either <code>atInProcPython</code> or <code>atCmdScript</code>. These constants are defined in the C++ header file <code>OrcFxAPI.h</code>.</p>
+        <h3>TreatExecutionErrorsAsWarnings (IN)</h3>
+        <p>Pass <code>TRUE</code> if you wish errors that occur during action execution to be treated as OrcaFlex warnings. Pass <code>FALSE</code> if you want such errors to be treated as errors, with error code returned in this function's status value.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

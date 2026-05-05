@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Current data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Current data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="MultipleCurrentDataSets"></a>Multiple current data sets</h2>
+        <p>Multiple sets of current data can be defined, although only one set of current data is <i>active</i> at any one time. This capability is intended to help when you are analysing a series of load cases with differing current data. You can define the different current data sets in the base data file and, when you generate your load case simulations, you simply set the active current to be one of the pre-defined current data sets.</p>
+        <h3>Multiple sets of current data can be defined</h3>
+        <p>This must be checked if you wish to define multiple sets of current data. If it is not checked then you define just a single current data set.</p>
+        <h3>Active current</h3>
+        <p>Specifies which of the multiple current data sets is active in the model. Only available if you have enabled multiple current data sets.</p>
+        <p>To define the current data sets click on the <b>edit current data sets</b> button. This opens a separate data form where the current data sets can be defined and named.</p>
+        <h2>Data for a single current data set</h2>
+        <h3><a name="SeaCurrentModel"></a>Current model</h3>
+        <p>This setting determines how the current field is specified. The two options are <a href="Environment,Variationschemecurrentdata.htm">variation scheme</a> and <a href="Environment,Tabularcurrentdata.htm">tabular</a>. The variation scheme model makes it quick and easy to specify simple current profiles; the tabular model is far more flexible and powerful, and allows current acceleration to be specified as well as current velocity. The current acceleration is combined with the wave acceleration for purposes of computing <a href="Morison'sequation.htm">Froude-Krylov</a> and <a href="Morison'sequation.htm">added mass</a> loads. Current acceleration is always assumed to be zero in the variation scheme model.</p>
+        <h3><a name="SeaCurrentRamp"></a>Ramped</h3>
+        <p>This allows the static position to be calculated <i>without</i> the effects of current by scaling it by the <a href="Dynamicanalysis,Ramping.htm">ramp</a> factor (which defaults to zero in statics and then rises to one during the build-up period of dynamics). This allows the current to be ramped up from zero to its full value. If not selected (the default), then the full current is applied in the statics calculation and throughout the subsequent simulation.</p>
+        <p>This facility to omit current effects from the statics calculation and introduce them during the build-up is useful where the current may cause lines to come into contact.</p>
+        <p>Consider, for example, the case of a flexible line to the left of a stiff pipe, with current pushing the flexible up against the pipe. The OrcaFlex static analysis does not include the effects of contact between lines, so if current were included in the static analysis then it would find a static position with the flexible line to the right of the pipe. The simulation would then start with the flexible on the wrong side of the pipe.</p>
+        <p>By setting the current to ramp during the build-up period, and including clash checking for the two lines, we overcome this difficulty. The static position excludes the effect of current and so leaves the flexible to the left of the pipe. The build-up period will then gradually introduce the current effects but will also account for the contact between the two lines.</p>
+        <h3><a name="SeaCurrentApplyVerticalStretching"></a>Apply vertical stretching</h3>
+        <p>For simplicity, we consider a case where the vertical variation of current is independent of horizontal position (before the option to apply vertical stretching is selected).</p>
+        <p>When vertical stretching <i>is</i> applied to this case, the vertical profile at the <a href="Environment,Seabeddata.htm#NominalDepth">nominal depth</a> is <i>stretched</i> to fit the actual water depth, as defined by the <a href="Environment,Seabeddata.htm#SeabedShapeData">seabed shape</a>. Accordingly, vertical stretching only has any impact when the seabed depth is not equal to the nominal depth.</p>
+        <p>The idea behind the stretching is to arrange that the current speed and direction are constant at all points on the seabed, constant at all points at the mean water level, constant at all points half way down the water column, and so on. The <a href="Currenttheory.htm#VerticalStretching">current theory</a> topic describes how this is implemented.</p>
+        <p>Vertical stretching is always applied for the <a href="Currenttheory.htm#PowerLawCurrentMethod">power law</a> vertical variation scheme; it may be deselected in all other cases.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Vertical stretching can also be applied in the case where there is already horizontal current variation (e.g. for a tabular current profile with $(X,Y)$ dependence). In this case, the unstretched vertical profile at $(X,Y)$ is stretched in exactly the <a href="Currenttheory.htm#VerticalStretching">same way</a> as described above. This might be useful when the current data was generated under the assumption of a flat seabed.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

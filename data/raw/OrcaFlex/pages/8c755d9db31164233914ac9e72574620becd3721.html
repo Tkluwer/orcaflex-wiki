@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Modelling nonlinear homogeneous pipes</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Modelling nonlinear homogeneous pipes</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A <a href="Linetypes,Structuredata.htm#LineTypeYoungsModulus">nonlinear stress-strain relationship</a> is most commonly used to model nonlinear behaviour of elastomeric <a href="Modellingbendrestrictors.htm#ModellingBendStiffeners">bend stiffeners</a> or plastic deformation of steel pipes during installation.</p>
+        <p>This may be used in conjunction with a line type of category either <a href="Linetypes,Data.htm#LineTypeCategory">general or homogeneous pipe</a>. If the homogeneous pipe category is applicable, it offers a number of advantages over the general category:</p>
+        <ul>
+            <li value="1">The data are entered directly, without the need to use the <a href="Linetypewizard.htm">line type wizard</a> for <a href="Homogeneouspipe.htm">homogeneous pipe</a> or the <a href="Linetypes,Plasticitywizard.htm">plasticity wizard</a>, which makes data checking simpler.</li>
+            <li value="2">The effects of a diameter profile and a nonlinear material (e.g. bend stiffener) are handled automatically by OrcaFlex.</li>
+            <li value="3">The effects of direct tensile strain variation are again handled automatically (see below).</li>
+            <li value="4">Stress results are derived using the stress-strain relationship.</li>
+        </ul>
+        <p>If, on the other hand, you wish to model <a href="Linetheory,Calculationstage2bendmoments.htm#HystereticBending">hysteretic bending behaviour</a>, then you must use a line type of the <a href="Linetypes,Data.htm#LineTypeCategory">general</a> category.</p>
+        <h2><a name="Data"></a>Data</h2>
+        <p>A <a href="Linetypes,Structuredata.htm#LineTypeYoungsModulus">nonlinear stress-strain relation</a> may be set up to define nonlinear elastic material properties for homogeneous pipes.</p>
+        <h3>Stress-strain relationship</h3>
+        <p>The relationship between stress and strain can be specified by either <b>Ramberg-Osgood curve</b> or <b>Stress-strain table</b>.</p>
+        <h3>Material E, Reference Stress, K, n (Ramberg-Osgood curve only)</h3>
+        <p>These data define the relationship between stress $(\sigma)$ and strain $(\epsilon)$ in terms of a Ramberg-Osgood curve, as</p>
+        <p>\begin{equation}
+            \epsilon(\sigma) = 
+                \begin{cases}
+                    \cfrac{\sigma}{E} + K\left(\frac{\sigma}{\sigma_\mathrm{y}}\right)^n  &amp; \text{for $\sigma{\geq}0$} \\
+                    -\epsilon(-\sigma) &amp; \text{for $\sigma{\lt}0$}
+                \end{cases}
+        \end{equation}
+        </p>
+        <p>We denote the reference stress parameter by $\sigma_\mathrm{y}$ (since it is usually taken to be the yield stress).</p>
+        <p>Note that an alternative parameterisation of the Ramberg-Osgood equation exists. It is straightforward to convert between the two forms of the equation, but please take care that the data you use correspond to the parameterisation given here.</p>
+        <h3>Stress, Strain (stress-strain table only)</h3>
+        <p>This table directly defines the relationship between stress and strain. Values for positive strain must be entered; those for negative strain are determined by reflection so that $\epsilon(\sigma) = -\epsilon(-\sigma)$. The table is interpolated linearly; for values of strain outside the table linear extrapolation will be used.</p>
+        <h2>Model building</h2>
+        <p>OrcaFlex uses the stress-strain relationship to generate a table of bend moment against curvature, using the same algorithm as the <a href="Linetypes,Plasticitywizard.htm">plasticity wizard</a>. Each segment in the OrcaFlex model uses a distinct bend moment / curvature table – clearly necessary if the line type has a non-uniform <a href="Linetypes,Geometry,massexpansiondata.htm#ProfiledLineTypes">diameter profile</a>.</p>
+        <p>The use of distinct bend moment / curvature tables also allows OrcaFlex to account for the variation of direct tensile strain within a line. The bend moment / curvature relationship depends upon:</p>
+        <ul>
+            <li value="1">The stress-strain relationship (as <a href="#Data">above</a>)</li>
+            <li value="2">The line type <a href="Linetypes,Geometry,massexpansiondata.htm">inner and outer diameter</a></li>
+            <li value="3">The direct tensile strain</li>
+        </ul>
+        <p>The direct tensile strain can have a significant effect on the nonlinear bending behaviour if it is large. To see why this is so, consider a steel pipe under tension such that the direct tensile strain equals the yield strain. When the pipe is in this state, any small amount of curvature will yield the pipe outer fibres. On the other hand consider an unstressed steel pipe, where the direct tensile strain is zero. In this state the pipe can withstand significant curvature before the outer fibres yield.</p>
+        <p>In principle the bend moment / curvature relationship could be recalculated at each time step of an OrcaFlex calculation. However this would incur a significant performance cost. Instead we make the assumption that the effect of dynamic variation of direct tensile strain on the bend moment / curvature relation is small.</p>
+        <p>This allows us to use a constant value of direct tensile strain <i>for the purpose of deriving the bend moment / curvature relation</i>. Note that each segment in the model has a distinct bend moment / curvature relationship based on a distinct value of direct tensile strain. By constant, we mean here that we do not update the bend moment / curvature relationship during the dynamic simulation. Note that this discussion of direct tensile strain only applies to the generation of bend moment / curvature relationships: OrcaFlex does, of course, account for dynamic variation of direct tensile strain when calculating wall tension, effective tension etc.</p>
+        <p>This constant (for each segment) value of direct tensile strain is chosen by first performing a statics calculation assuming zero direct tensile strain. Nonlinear bend moment / curvature relationships are created for each segment under this assumption. The direct tensile strain values from this initial static solution are then used to update the nonlinear bend moment / curvature relationships. Finally, the statics calculation is repeated with these updated relations, to obtain a solution which does account for the effects of direct tensile strain.</p>
+        <h2>Stress results</h2>
+        <p>The nonlinear stress-strain relationship is also used to calculate certain stress results from strain values. Nonlinear stress-strain leads to a nonlinear elastic <i>bend</i> stiffness, but the <i>axial</i> and <i>torsional</i> stiffnesses are assumed to remain linear. This means that the only stress results affected are those that depend on bending: <a href="Lineresults,Stressstrain.htm#PipeStressResultsMaxBendingStress">max bending stress</a>, <a href="Lineresults,Stressstrain.htm#PipeStressResultsvonMisesStress">von Mises stress</a>, <a href="Lineresults,Stressstrain.htm#LineResultsMaxvonMisesStress">max von Mises stress</a> and <a href="Lineresults,Stressstrain.htm#LineStressComponentResults">zz stress</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

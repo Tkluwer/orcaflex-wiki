@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Object connections</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Object connections</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex model objects can most generally be <b>fixed</b>, <b>anchored</b>, <b>free</b> or connected to some other model object as a <i>child</i>. The model object to which a child is connected is termed the <i>parent</i>. By convention, we describe the child as being connected to the parent, but not the other way around. Each child object has one or more points at which it can be connected to a parent; each of these points is <a href="Howobjectsaredrawn.htm#ConnectionDrawing">drawn as a small blob</a> on the child object.</p>
+        <p>Connections to most parent objects are made relatively and with respect to the local axes of that object. Other parent objects permit children to be connected at a choice of frames. For instance, it is possible to connect a child to any node on a line. For <a href="Turbines.htm">turbines</a>, the default connection connects the child to the central <a href="Turbinedata,Hub.htm">hub</a>, but it is also possible to connect objects to specific <a href="Turbinedata,Blades.htm">blades</a> (more precisely, to the <a href="Turbinetheory,Blades.htm#NodeStructuralFrames">node structural frame</a> at the specified arc length along the blade).</p>
+        <p>Once a connection has been made, the child connection point will be treated as if it were rigidly attached to the chosen point on the parent object.</p>
+        <p><b>Fixed</b> and <b>anchored</b> objects remain fixed relative to the global axes at all times; <b>free</b> objects can move independently of other objects in response to wave loads, connected lines etc.; and the motion of a child object is controlled by its parent (with the loads that act on the child influencing the motion of the parent). However, not all of the connection options are available for all model objects:</p>
+        <ul>
+            <li value="1"><a href="Vessels.htm">Vessels</a>, <a href="3Dbuoys.htm">3D buoys</a>, <a href="6Dbuoys.htm">6D buoys</a> and <a href="Constraints.htm">constraints</a> each have a single connection that can be <b>free</b>, <b>fixed</b>, <b>anchored</b> or to a parent object.</li>
+            <li value="2"><a href="Shapes.htm">Shapes</a>, <a href="Turbines.htm">turbines</a> and <a href="Turbines.htm#DefiningATower">turbine tower ends</a> each have a single connection that can be <b>fixed</b>, <b>anchored</b> or to a parent, but not <b>free</b>.</li>
+            <li value="3"><a href="Links.htm">Links</a> and <a href="Winches.htm">winches</a> can be connected at each end, and winches can also have further intermediate connections. These connections can be <b>fixed</b>, <b>anchored</b> or to a parent, but cannot be <b>free</b>.</li>
+            <li value="4"><a name="LinesConnectedToLines"></a><a href="Lines.htm">Lines</a> can be connected at each <a href="Linedata,Endconnections.htm">end</a>, and may also have connections at <a href="Linedata,Mid-lineconnections.htm">mid-line nodes</a>. All of these can be <b>fixed</b>, <b>anchored</b>, or to a parent; end connections can also be <b>free</b>. Note that a child line can be connected to another parent line, but not to itself.</li>
+        </ul>
+        <p>Some objects can only be children, some can only be parents and some can be both:</p>
+        <ul>
+            <li value="1"><b>Parent objects:</b> <![CDATA[ ]]><a href="Vessels.htm">vessels</a>, <a href="3Dbuoys.htm">3D buoys</a>, <a href="6Dbuoys.htm">6D buoys</a>, <a href="Lines.htm">line nodes</a>, <a href="Constraints.htm">constraints</a>, <a href="Turbines.htm">turbines</a> and <a href="Turbinedata,Blades.htm">turbine blades</a>.</li>
+            <li value="2"><b>Child objects:</b> <![CDATA[ ]]><a href="Vessels.htm">vessels</a>, <a href="3Dbuoys.htm">3D buoys</a>, <a href="6Dbuoys.htm">6D buoys</a>, <a href="Linedata,Endconnections.htm">line ends</a>, <a href="Linedata,Mid-lineconnections.htm">mid-line nodes</a>, <a href="Constraints.htm">constraints</a>, <a href="Links.htm">links</a>, <a href="Winches.htm">winches</a>, <a href="Shapes.htm">shapes</a>, <a href="Turbines.htm">turbines</a> and <a href="Turbines.htm#DefiningATower">turbine tower ends</a>.</li>
+        </ul>
+        <p>Parent objects can have multiple children connected to them. For instance, a 6D buoy may have several child lines.</p>
+        <p>Connections are normally made by specifying initial position and orientation data, which determine where to place the child object relative to whatever it has been connected to. The initial position data take the form of $x$, $y$ and $z$ <a name="ConnectionCoordinates"></a><i>connection coordinates</i>; the form of the initial orientation data varies from object to object, but ultimately defines the child's orientation relative to some <a name="ConnectionAxes"></a><i>connection axes</i>. The meaning of the connection coordinates and the definition of the connection axes depends upon the type of connection made:</p>
+        <ul>
+            <li value="1"><b>Free</b>, <b>fixed</b>: The connection coordinates are the same as <a href="Coordinatesystems.htm">global coordinates</a> and the connection axes are the <a href="Coordinatesystems.htm">global axes</a>.</li>
+            <li value="2"><b>Anchored</b>: the child object can be thought of as connected to the <a href="Environment,Seadata.htm">seabed</a>. The $x$ and $y$ connection coordinates are then given relative to the <a href="Coordinatesystems.htm">global axes</a>, but the $z$ connection coordinate is the vertical distance above the seabed at that $x,y$ position. For example, a connection at $z{=}0$ means that the connection is exactly on the seabed, whereas $z{=}1$ means it is 1 unit above the seabed. By using <b>anchored</b> connections, one can therefore avoid the need to calculate the seabed $z$ level at the given $x,y$ position (not simple with non-horizontal seabeds). The connection axes are the <a href="Coordinatesystems.htm">global axes</a>.</li>
+            <li value="3">
+                <p><b>Connected to another object</b>: the connection coordinates are normally specified relative to the local axes of the parent. However, if the object is connected to a turbine blade or a line, then the $z$ connection coordinate represents the arc length of the connection along its length. This is relative to either end A or end B of the parent blade or line, according to <a name="ConnectionRelativeTo"></a><b>z relative to</b>.</p>
+                <p>If the parent object is a turbine blade, then the child object will be connected at the blade node that has the nearest arc length, with an offset relative to the axes of the corresponding blade <a href="Turbinetheory,Blades.htm#NodeStructuralFrames">node structural frame</a> given by $(x,y,0)$.</p>
+                <p>If the parent object is a line, then the child object will be connected at the node that has the nearest <a href="Lineresults,Positions.htm#ReferenceArclength">reference arc length</a>, with an offset relative to that node's axes given by $(x,y,0)$. $x$ and $y$ may only be non-zero if the parent line <a href="Linedata.htm#IncludeTorsion">includes torsion</a>. If the parent line uses <a href="Modellinglinefeeding.htm">line feeding</a> or is partly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>, then the connection arc length is interpreted as the arc length measured along the <a href="Modellinglinefeeding.htm">full line</a>.</p>
+            </li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>If a child object is connected to a parent line, then it is recommended that the parent line <a href="Linedata.htm#IncludeTorsion">includes torsion</a>. A warning will be issued if this is not the case. The reason for including torsion is that the child object might apply moments to the parent line. To be realistic, the motion of the parent line must be able to respond to these moments, but in the without torsion model these moments will be neglected. Similar reasoning applies if the child object is a line that is connected to the parent with a non-zero connection stiffness. Contrast this with the case in which the connection is pinned (zero connection stiffness): in this case no moment is ever applied by the child line to the parent line, so the parent line does not need to include torsion. If you wish to connect two line ends together with non-zero connection stiffness, without including torsion on either of the lines, but still wish to account for the moment transfer, then a workaround is to connect them both as children to an intermediate <a href="6Dbuoys.htm">6D buoy</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>An object with rotational degrees of freedom, such as a <a href="6Dbuoys.htm">6D buoy</a>, connected to a <a href="Lines.htm">line</a> that does not include torsion, has its angular velocity and acceleration calculated under the assumption that these quantities depend purely upon the bending properties of the parent line, with the unphysical twist contributions being ignored. Ignoring the twist is purely for reasons of performance. If the rotational properties of the child object are important, then you should model the line with torsion included.</td>
+            </tr>
+        </table>
+        <h2><a name="ChainingConnections"></a>Chaining connections</h2>
+        <p>It is possible to have chains of connections, in which one object is a child to a parent which in turn is child to another parent, and so on. Eventually, the chain will terminate at some ultimate parent with <b>free</b>, <b>fixed</b> or <b>anchored</b> degrees of freedom, from which the position of all the children back down the chain are determined. Whilst the order in which the children are connected does not affect the solution to the equations of motion, chaining the connections to mimic those in the underlying physical system can nevertheless be useful as a way of determining connection forces between the connected objects.</p>
+        <p>OrcaFlex will not allow chains of connections to contain cycles, in which one object is an indirect child of itself; an error is reported if this is attempted. However, by changing the order of connections, it is always possible to construct an equivalent system that does not contain any such cycles.</p>
+        <h2><a name="SolutionMethod"></a>Solution method</h2>
+        <p>Rigid connections between objects can be enforced in two mathematically distinct ways. For ease of terminology, we refer to these as the <b>direct</b> and <b>indirect</b> <![CDATA[ ]]><a href="Generaldata,Analysis.htm#AnalysisRigidConnectionsSolutionMethod">solution methods</a>. Historically, only the direct solution method was used by OrcaFlex. The indirect solution method was made available for <a href="Constraints,Commondata.htm#SolutionMethod">constraint</a> internal degrees of freedom in OrcaFlex 11.4, and was made available for general object connections in OrcaFlex 11.5, via an <a href="Generaldata,Analysis.htm#AnalysisRigidConnectionsSolutionMethod">option</a> on the general data form. The theory for indirect rigid connections is analogous to that for indirectly solved constraints, and we refer the interested reader to that <a href="Constraints,Solutionmethod.htm">topic</a> for full details of the methodology.</p>
+        <p>Indirect connections can lead to improved performance for models with long chains of nested connections. For chains of fully rigid connections, this benefit will not be as pronounced as for chains of constraints with additional degrees of freedom introduced at each connection. Indeed, the direct solution method may even perform better in some cases, so it is generally best to experiment on a model-by-model basis.</p>
+        <p>Technical considerations mean that not all objects can be rigid connected to their parent objects via the indirect solution method; some will continue to use the direct method, even when you have opted for indirect: </p>
+        <ul>
+            <li value="1"><b>Both direct and indirect allowed:</b> <![CDATA[ ]]><a href="Vessels.htm">vessels</a>, <a href="3Dbuoys.htm">3D buoys</a>, <a href="6Dbuoys.htm">6D buoys</a>, <a href="Linedata,Endconnections.htm">line ends</a>, <a href="Linedata,Mid-lineconnections.htm">mid-line nodes</a>, <a href="Constraints.htm">constraints</a> and <a href="Turbines.htm">turbines</a>.</li>
+            <li value="2"><b>Only direct allowed:</b> <![CDATA[ ]]><a href="Links.htm">links</a>, <a href="Winches.htm">winches</a>, <a href="Shapes.htm">shapes</a> and <a href="Turbines.htm#DefiningATower">turbine tower ends</a>.</li>
+        </ul>
+        <p>The main reason for not allowing indirect connections in all cases is that there is little benefit in doing so for objects that cannot be midway along a chain of connections (i.e. objects that cannot be connection parents). Such objects are very unlikely to be performance bottlenecks, so we adopt the policy of always connecting them to their respective parents using the direct solution method. Connecting them indirectly would require the objects in question to have characteristic scale data, which they currently lack.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

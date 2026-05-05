@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetMultipleTimeHistoriesCollated</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetMultipleTimeHistoriesCollated</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_GetMultipleTimeHistoriesCollated</code> extracts multiple collated time history results. Using this function is usually more efficient than making multiple calls to <code><a href="C_GetTimeHistoryCollated.htm">C_GetTimeHistoryCollated</a></code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetMultipleTimeHistoriesCollated(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> CollatedResultsHandle,</p>
+                <p><b>int</b> Count,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TTimeHistorySpecification.htm">TTimeHistorySpecification</a> *lpSpecification,</p>
+                <p><b>double</b> *lpValues,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>CollatedResultsHandle (IN)</h3>
+        <p>The collated results handle obtained by calling <code><a href="C_CreateCollatedResultsAdmin.htm">C_CreateCollatedResultsAdmin</a></code>.</p>
+        <h3>Count (IN)</h3>
+        <p>The number of time histories to be extracted.</p>
+        <h3>lpSpecification (IN)</h3>
+        <p>Points to an array of <code><a href="TTimeHistorySpecification.htm">TTimeHistorySpecification</a></code> structures, of length <code>Count</code>, that specify which time histories are to be extracted.</p>
+        <h3>lpValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length <code>Count * N</code>, where $N$ is the number of samples for the specified collated results, obtained by calling <code><a href="C_GetNumOfSamplesCollated.htm">C_GetNumOfSamplesCollated</a></code>. The function populates the array with the time history values.</p>
+        <p>The output array is populated as a 2D array with time as the outer dimension. In other words, the time history value for variable <code>varIndex</code> and time sample <code>sampleIndex</code> is given by:</p>
+        <div class="codesection">
+            <div class="indent">
+                <p>lpValues[varIndex + sampleIndex * Count]</p>
+            </div>
+        </div>
+        <p>where <code>0 ≤ varIndex &lt; Count</code> and <code>0 ≤ sampleIndex &lt; N</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetMultipleTimeHistoriesCollatedW</code> and the ANSI function name is <code>C_GetMultipleTimeHistoriesCollatedA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateCollatedResultsAdmin.htm">C_CreateCollatedResultsAdmin</a></code>, <code><a href="C_DestroyCollatedResultsAdmin.htm">C_DestroyCollatedResultsAdmin</a></code>, <code><a href="C_GetTimeHistoryCollated.htm">C_GetTimeHistoryCollated</a></code>, <code><a href="C_GetNumOfSamplesCollated.htm">C_GetNumOfSamplesCollated</a></code>, <code><a href="C_GetRangeGraphCollated.htm">C_GetRangeGraphCollated</a></code>, <code><a href="C_GetSampleTimesCollated.htm">C_GetSampleTimesCollated</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

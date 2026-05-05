@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TPanelMeshImportOptions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TPanelMeshImportOptions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TPanelMeshImportOptions</code> structure is used to specify import options in a call to <code><a href="C_CreatePanelMesh2.htm">C_CreatePanelMesh2</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> Format;</p>
+                <p><b>double</b> Scale;</p>
+                <p><b>int</b> BodyNumber;</p>
+                <p>BOOL IncludeDryPanels;</p>
+            </div>
+            <p>} TPanelMeshImportOptions;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TPanelMeshImportOptions)</code> before calling <code><a href="C_CreatePanelMesh2.htm">C_CreatePanelMesh2</a></code>.</p>
+        <h3>Format</h3>
+        <p>The panel mesh file format. Can be one of the following values:</p>
+        <ul>
+            <li value="1"><code>mfWamitGdf</code>
+            </li>
+            <li value="2"><code>mfWamitFdf</code>
+            </li>
+            <li value="3"><code>mfWamitCsf</code>
+            </li>
+            <li value="4"><code>mfNemohDat</code>
+            </li>
+            <li value="5"><code>mfHydrostarHst</code>
+            </li>
+            <li value="6"><code>mfAqwaDat</code>
+            </li>
+            <li value="7"><code>mfSesamFem</code>
+            </li>
+            <li value="8"><code>mfGmshMsh</code>
+            </li>
+            <li value="9"><code>mfWavefrontObj</code>
+            </li>
+        </ul>
+        <h3>Scale</h3>
+        <p>The imported vertices are scaled by this value on import. This is useful when you wish to convert between different length units. Pass 1 to import the mesh without scaling.</p>
+        <h3>BodyNumber</h3>
+        <p>For mesh files that contain multiple bodies, the number of the body to import. Pass 1 for single body mesh files.</p>
+        <h3>IncludeDryPanels</h3>
+        <p>Determines whether or not all panels will be imported (that is both wet diffracting panels and dry panels), or just the panels that are specified as being wet.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreatePanelMesh2.htm">C_CreatePanelMesh2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

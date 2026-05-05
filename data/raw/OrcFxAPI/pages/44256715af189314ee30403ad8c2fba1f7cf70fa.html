@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Native external functions: State storage</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Native external functions: State storage</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>If your external function's algorithm has state information (e.g. the integrator for a PID controller) then you can store this information in the <code><a href="TExtFnInfo.htm#TExtFnInfo.lpData">lpData</a></code> member of the <code><a href="TExtFnInfo.htm">TExtFnInfo</a></code> structure.</p>
+        <p>However, OrcaFlex has the capability of resuming partially complete simulations or even extending completed simulations. Thus your external function's state information must be stored to and restored from the OrcaFlex simulation.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If possible, external functions should store their state to the simulation to enable simulations to be resumed. However, if it is not possible to its store state, an external function should set the <code><a href="TExtFnInfo.htm#CanResumeSimulation">lpExtFnInfo-&gt;CanResumeSimulation</a></code> member to <code>FALSE</code> during the <code>eaInitialise</code> call.</td>
+            </tr>
+        </table>
+        <h3>Storing state information to an OrcaFlex simulation file</h3>
+        <p>When an OrcaFlex simulation file is saved OrcaFlex calls each external function to give them an opportunity to store state information to the simulation file. If an external function needs to store state information, then the mechanism works as follows:</p>
+        <ol>
+            <li value="1">The function is called with <code>lpExtFnInfo-&gt;Action</code> equal to <code>eaStoreStateCreate</code>. If the external function has state data which needs to be stored then it must allocate memory in the <code>lpExtFnInfo-&gt;lpStateData</code> pointer and copy the state information into this block of memory. The <code>lpExtFnInfo-&gt;LengthOfStateData</code> member must be set to the length of the block of memory allocated.</li>
+        </ol>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>As an alternative, an existing block of memory could be used here.</td>
+            </tr>
+        </table>
+        <ol>
+            <li value="2">OrcaFlex now has access to the state information and can write it to the simulation file.</li>
+            <li value="3">Having finished with the state information, OrcaFlex calls the external function once more with <code>lpExtFnInfo-&gt;Action</code> equal to <code>eaStoreStateDestroy</code>. The external function must then free any memory allocated in step 1.</li>
+        </ol>
+        <h3>Restoring state information from an OrcaFlex simulation file</h3>
+        <p>When OrcaFlex loads a simulation file containing external function state information it initialises the external function with this state information. This is done in the call to the external function with <code>lpExtFnInfo-&gt;Action</code> equal to <code>eaInitialise</code>.</p>
+        <p>When you are handling this call you should check the <code>lpExtFnInfo-&gt;lpStateData</code> pointer. If it is not <code>NULL</code> then OrcaFlex has loaded a simulation file containing external function state information. The <code>lpExtFnInfo-&gt;LengthOfStateData</code> member specifies the size of this state information. It is the responsibility of the external function to restore itself to its former state using this information.</p>
+        <p>Since OrcaFlex owns the state information, having loaded it from the simulation file, the external function must not attempt to free this memory. Also, the external function must not attempt to access this block of memory after the <code>eaInitialise</code> call has been completed.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <a href="Nativeexternalfunctions.htm">Native External Functions</a>, <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TPeriod</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TPeriod</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TPeriod</code> data structure specifies the period of an OrcaFlex simulation. The <code>TPeriod</code> data structure corresponds to the period data on the OrcaFlex results page.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> PeriodNum;</p>
+                <p><b>int</b> Unused;</p>
+                <p><b>double</b> FromTime;</p>
+                <p><b>double</b> ToTime;</p>
+            </div>
+            <p>} TPeriod;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>PeriodNum</h3>
+        <p>Can be one of:</p>
+        <ul>
+            <li value="1">A number between 0 and the number of stages in the simulation. This specifies a numbered stage in the OrcaFlex simulation. For example 0 specifies the build-up, 1 specifies the first stage etc.</li>
+            <li value="2"><code>pnSpecifiedPeriod</code>: A period specified by the <code>FromTime</code> and <code>ToTime</code> members.</li>
+            <li value="3"><code>pnLatestWave</code>: The latest wave period.</li>
+            <li value="4"><code>pnWholeSimulation</code>: The entire simulation.</li>
+            <li value="5"><code>pnStaticState</code>: Use this value when you want static state results.</li>
+            <li value="6"><a name="pnInstantaneousValue"></a><code>pnInstantaneousValue</code>: Use this value when you want a single value at the current simulation time.</li>
+        </ul>
+        <h3>Unused</h3>
+        <p>Ignored</p>
+        <h3>FromTime</h3>
+        <p>Only used when <code>PeriodNum</code> is <code>pnSpecifiedPeriod</code>. This is the start time of the period.</p>
+        <p>For <a href="C_CreateCollatedResultsAdmin.htm">collated results</a> a value of <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code> can be used to mean the first sample of the first model in the restart chain.</p>
+        <h3>ToTime</h3>
+        <p>Only used when <code>PeriodNum</code> is <code>pnSpecifiedPeriod</code>. This is the finish time of the period.</p>
+        <p>For <a href="C_CreateCollatedResultsAdmin.htm">collated results</a> a value of <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code> can be used to mean the last sample of the last model in the restart chain.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>, <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>, <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>, <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>, <code><a href="C_OpenLinkedStatistics2.htm">C_OpenLinkedStatistics2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

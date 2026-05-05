@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Variable data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Variable data</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Variable data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Most OrcaFlex data are <i>constant</i> – i.e. a value, $y$ say, is a fixed specified value. But for some numerical data items you can choose to instead specify <i>variable</i> data. Typically the data item's value $y$ is then specified as being a function of some other quantity $x$, and the actual value $y(x)$ used by OrcaFlex then depends on the value of $x$ at the time. If $x$ varies during the simulation then $y$ varies accordingly.</p>
+        <p>As an example, consider the <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">drag coefficient</a> of a line. In the real world this is not a fixed constant value – it depends on the <a href="Environment,Seadata.htm#ReynoldsNumberCalculation">Reynolds number</a>. For many applications this variation is not significant, so a constant drag coefficient is sufficient. But sometimes the Reynolds number dependency <i>is</i> important, in which case you may specify the drag coefficient to be a function of Reynolds number. Then, each time the drag coefficient is needed, OrcaFlex will first calculate the Reynolds number $x$ and then derive and use the corresponding drag coefficient $y(x)$.</p>
+        <p>Some variable data are defined in a slightly different way. For example, the <a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">axial stiffness</a> of a line type is the <i>slope</i> of the tension-strain curve, so in this case constant data specifies $\small{dy/dx}$, rather than $y$, where $y$ is tension and $x$ is axial strain. In this context <i>constant</i> means constant slope, i.e. linear, and the constant value you specify is $\small{dy/dx}$, whereas <i>variable</i> means nonlinear and you specify $y$ as a function of $x$. Special cases like this are documented in the description of each data item where they apply.</p>
+        <h2>Using variable data</h2>
+        <p>Variable data can only be used for certain data items. These are the numerical data items, indicated by a small down-arrow button to the right of the data item value. For these data items, you can give either a fixed constant numerical value in the usual way, or the name of a variable data source (which you do by typing in the name or by selecting it using the down-arrow button). The named data source must already have been defined – see the next section.</p>
+        <p>Different data items can use the same variable data source, in much the same way that, for instance, different sections of a <a href="Lines.htm">line</a> can use the same <a href="Linetypes,Data.htm">line type</a>.</p>
+        <h2><a name="EditingVariableData"></a>Setting up variable data sources</h2>
+        <p>All variable data sources are defined on the variable data form, which can be opened using the <a href="Modelbrowser.htm">model browser</a> or the popup menu on any data form.</p>
+        <p>Each table on the variable data form is given a name and the tables are grouped according to the type of data they contain: data for drag coefficients and for axial stiffness, for example, are in different groups.</p>
+        <p>This structure is indicated by the layout of the form, which is designed to be used from left to right. So first select the type of data you want, using the tree view in the left-hand section of the form.</p>
+        <p>The centre section of the form then shows how many data sources have already been defined for that selected type of data, and lists their names. To add a new source, increment the number of data sources. To edit the name of a data source, double-click the name or select it and press <span class="KeyPress">F2</span>. To delete a data source, select it and press the <span class="KeyPress">DELETE</span> key.</p>
+        <p>The right-hand section of the form is where the data for the data source are entered. The different forms these data may take are described below.</p>
+        <h2><a name="TabularVariableData"></a>Tabular data sources</h2>
+        <p>These are specified by giving a table of pairs of values $(x_1,y_1),(x_2,y_2),\ldots,(x_\mathrm{n},y_\mathrm{n})$, where the table's left-hand column is the independent variable $x$ and its right-hand column is the dependent variable $y$. The data will be automatically sorted in order of increasing $x$ when they are used or when you use the <a href="#VariableDataProfile">profile button</a>.</p>
+        <p><a name="VariableDataExtension"></a>This table defines a function $y(x)$. Intermediate values of $x$ are obtained by interpolation. For values of $x$ outside the range of the values given, OrcaFlex either extrapolates or truncates. By truncation we mean that OrcaFlex uses $y_1$ for all $x{\leq}x_1$ and $y_\mathrm{n}$ for all $x{\geq}x_\mathrm{n}$, the table already having been sorted so that $x_1{\lt}x_2{\lt}\ldots{\lt}x_\mathrm{n}$. The variable data form reports the <a href="Interpolationmethods.htm">method of interpolation</a> and whether extrapolation or truncation is used.</p>
+        <p><a name="VariableDataProfile"></a>The <b>profile</b> button displays a graph of the currently selected data. This is useful for data checking purposes. Where appropriate, log scales are used.</p>
+        <h2><a name="TimeHistoryVariableData"></a>Time history data sources</h2>
+        <p>These are a special type of tabular data source whose independent variable is simulation time. These data sources can be specified either in an <i>internal</i> table or in an <i>external</i> file.</p>
+        <p>If an external file is used you must specify the name of the file. You can give either its full path or a <a href="Relativepaths.htm">relative path</a>. The file itself must be a text file containing the data in the same layout as the internal table. The columns must appear in the same order as the data in the internal table, and can be separated by spaces or tabs. Each line of the file represents one row of data. You must ensure that the data in the file has the same units as the OrcaFlex model which uses it. The file must not contain any header or footer rows. The <i>preview</i> button on the data form can be used to check that the data is interpreted as you intend.</p>
+        <p>For very large tables it can be awkward and slow to work with the data internally, and so an external file may be more effective. Another scenario where an external file might be preferred is when the data are used in multiple different models, e.g. a chain of restarts.</p>
+        <p>The data are interpreted identically, irrespective of whether they are internal or external.</p>
+        <h2>Python variable data sources</h2>
+        <p>Some data can be specified by using a <a href="Pythonvariabledata.htm">Python variable data source</a> to input bespoke mathematical formulae. This is useful when an exact value is required (when interpolation within a <a href="#TabularVariableData">table</a> is not appropriate) or the data depends on more than one independent variable (e.g. $z(x, y)$).</p>
+        <h2><a name="HorizontalVariationFactorVariableData"></a>Horizontal variation factor data sources</h2>
+        <p>These data sources specify a variation along a user-prescribed axis. This axis is defined by the X,Y coordinates of an origin and an azimuth direction. Associated with this axis is a table of values defining the horizontal variation factor $(y(x))$ as a function of distance along the axis $(x)$. This table is specified in the same way as for <a href="#TabularVariableData">tabular data sources</a>.</p>
+        <h2>Axial static-dynamic stiffness data sources</h2>
+        <p>These data sources <a href="Linetypes,Structuredata.htm#AxialStaticDynamicStiffness">allow variability of the line type axial stiffness</a>, between the <a href="Staticanalysis.htm">static</a> and <a href="Dynamicanalysis.htm">dynamic</a> analyses. The static stiffness can be either a constant linear value, or can itself be specified through an axial stiffness variable data source. The dynamic stiffness can be defined using a coefficient approach or via a table. This table is specified in the same way as for <a href="#TabularVariableData">tabular data sources</a>, with the stiffness being given as a function of the static tension. OrcaFlex uses linear interpolation within the table and linear extrapolation for static tension values beyond those given in the table.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

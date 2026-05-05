@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Turbines|Turbine data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine data</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Txyz}{\mat{T}\urm{xyz}}$
+        </div>
+        <h3><a name="TurbineName"></a>Name</h3>
+        <p>Used to refer to the turbine.</p>
+        <h3><a name="TurbineConnection"></a>Connection</h3>
+        <p>A turbine can be <b>fixed</b>, <b>anchored</b> or <a href="Objectconnections.htm">connected to another object</a>.</p>
+        <h3><a name="TurbineInitialPosition"></a>Initial position</h3>
+        <p>Defines the position of the turbine in terms of the <a href="Objectconnections.htm#ConnectionCoordinates">connection coordinates</a> $x$, $y$ and $z$.</p>
+        <h3><a name="TurbineInitialOrientation"></a>Initial orientation</h3>
+        <p>The azimuth, declination and gamma angles, $\phi, \theta, \gamma$, that define the orientation, $\Txyz$, of the turbine frame relative to the <a href="Objectconnections.htm#ConnectionAxes">connection axes</a>, $\Cxyz$. The turbine main rotor shaft rotates about the turbine's $z$-axis. These angles specify the orientation of the turbine frame as follows:</p>
+        <ol>
+            <li value="1">rotate $\Txyz$ by an angle $\phi$ about $T\urm{z}$ ($= C\urm{z}$ at this point)</li>
+            <li value="2">rotate by an angle $\theta$ about the resulting $T\urm{y}$ direction</li>
+            <li value="3">rotate by an angle $\gamma$ about the resulting (and final) $T\urm{z}$ direction</li>
+        </ol>
+        <p><a href="Coordinatesystems.htm">As usual</a>, positive rotations are clockwise when looking in the direction of the axis of rotation.</p>
+        <p>Three-dimensional rotations are notoriously difficult to describe and visualise. When setting the orientation, it is best to check that the resulting $\Txyz$ directions are correct by <a href="Viewmenu.htm#MenuViewAxes">drawing the local axes</a> on the 3D view.</p>
+        <h3><a name="RotationSense"></a>Rotation sense</h3>
+        <p>The direction the rotor is designed to spin, when viewed from upwind. It dictates: how the <a href="Turbinedata,Bladeprofile.htm">blade profile</a> is interpreted; how the <a href="Turbinetheory,Aerodynamicload.htm#InflowDirection">inflow angles</a> are defined, the directions in which the aerodynamic lift and pitching moment act; the conventions used for <a href="Turbinedata,Generator.htm">generator</a>/<a href="Turbinedata,Blades.htm#TurbinePitchController">pitch</a> control; and some <a href="Turbineresults.htm">turbine results</a>. For a conventional wind turbine, the rotation sense is <b>clockwise</b>. Some downwind turbines use an <b>anticlockwise</b> rotation sense.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Blades are numbered moving around the rotor in the direction of the rotation sense, when viewed from upwind. This is used to identify the blades when asking for certain <a href="Turbineresults.htm#TurbineBladeResults">turbine results</a>, <a href="Objectconnections.htm">connecting objects to turbine blades</a>, or using <a href="Turbinedata,Blades.htm#TurbinePitchControlMode">individual pitch control</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="TurbineImposedMotionConsistentWithSolver"></a>Imposed motion consistent with solver</h3>
+        <p>Determines whether OrcaFlex should modify the imposed velocity and acceleration values to be <a href="Dynamicanalysis,Timedomainsolution.htm#ImplicitIntegrationAndImposedMotion">consistent with the implicit integration scheme</a>. This data is only relevant when the turbine uses the <b>specified rotation</b> <![CDATA[ ]]><a href="Turbinedata,Generator.htm">generator mode</a> or makes use of a <a href="Turbinedata,Blades.htm#TurbinePitchController">pitch controller</a>.</p>
+        <h3>Characteristic scales</h3>
+        <p>For some models it may be desirable to explicitly set a <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic length and characteristic force</a> for the turbine. These characteristic scales directly affect the convergence criteria of the iterative solvers employed in the analysis. The data does not appear on the turbine data form but can be found on the <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">all objects data form</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

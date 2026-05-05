@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Restart state</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Restart state</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A <a href="Restartanalyses.htm">restart analysis</a> can restart either from the end of the parent analysis, or from a <a href="Generaldata.htm#GeneralDataRestartFrom">specified time</a> in the parent analysis. This latter option is known as a <b>mid-simulation restart</b>. In order to perform a restart analysis, OrcaFlex must restore the entire calculation state from the parent analysis, at the point of restart. This state is known as the <b>restart state</b>.</p>
+        <p>The restart state is stored in the <a href="Simulationfiles.htm">simulation file</a>. Because the restart state is large, it is not stored automatically for each log sample. Instead, you must determine the times at which restart state will be recorded and stored.</p>
+        <p>Mid-simulation restarts are only possible at times for which the parent analysis has recorded restart state. Restarts from the end of the parent analysis do not require additional restart state to be stored because simulation files already store sufficient state to perform these restarts.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The restart recording times are listed in the <a href="Generaldata,Propertiesreport.htm">general data properties report</a> and this can be used to check that the input data gives the desired series of times.</td>
+            </tr>
+        </table>
+        <h2>Restart state recording times</h2>
+        <p>This table allows you to define a series of times at which restart state will be recorded. Each row of the table can be used to specify a number of times between <b>start</b> and <b>stop</b>, equally spaced at the specified <b>interval</b>.</p>
+        <p>If start is set to ~ this is interpreted as the start of the simulation. Likewise, if stop is set to ~ this means the end of the simulation. Because restart state is recorded at log samples, if the restart state recording interval is less than the log sample interval then the times are spaced at the log sample interval. Hence a value of 0 can be used to record restart state at every log sample.</p>
+        <h2>Periodic restart state recording</h2>
+        <p>These data can be used to record up to <b>count</b> ($N$) restart state samples at the specified <b>interval</b>. Only the most recent samples are retained, so once $N$ samples have been recorded, and a new sample is required, the earliest one is thrown away to make room for the new sample.</p>
+        <p>An example of when this functionality would be useful is to handle simulations that may become unstable. If a handful of restart states have been captured towards the end of the simulation, then you can restart the analysis from one of them, and try reducing the time step to help the dynamic analysis continue successfully.</p>
+        <h2><a name="GeneralDataRestartStateRecordingTest"></a>Restart state recording test</h2>
+        <p>The data above requires restart state recording times to be specified before the simulation begins. It can sometimes be useful to use the output of the simulation itself to determine when to record restart state. The restart state recording test allows you to do this using <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Introduction.htm" target="_blank">Python code</a>.</p>
+        <p>Your Python code must define a function named <code>EvaluateRestartStateRecordingTest</code> which is passed an instance of the <code><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,Model.htm" target="_blank">Model</a></code> class representing the current OrcaFlex model. The function must return a Python <code>dict</code> with two <code>bool</code> members named <code>"RecordState"</code> and <code>"PauseSimulation"</code>.</p>
+        <p>This function is called at every log sample time. If <code>"RecordState"</code> is <code>True</code> then restart state is recorded for this time. If <code>"PauseSimulation"</code> is <code>True</code> then the simulation will be paused at this time.</p>
+        <p>For example:</p>
+        <div class="codesection"><b>def</b> EvaluateRestartStateRecordingTest(model):<br />&#160;&#160;&#160;&#160;<b>return</b> {<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"RecordState": False,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"PauseSimulation": False,<br />&#160;&#160;&#160;&#160;}</div>
+        <p>This example demonstrates the most basic form of the function, but it does not do anything useful because it always returns <code>False</code> for each member of the <code>dict</code>. To do something useful the code needs to interrogate the model, using the <code>model</code> argument, and return values based on the simulation state. For example:</p>
+        <div class="codesection"><b>def</b> EvaluateRestartStateRecordingTest(model):<br />&#160;&#160;&#160;&#160;vessel = model["Vessel1"]<br />&#160;&#160;&#160;&#160;X = vessel.TimeHistory("X", OrcFxAPI.PeriodNum.InstantaneousValue)[0]<br />&#160;&#160;&#160;&#160;<b>return</b> {<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"RecordState": X &gt; 10,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"PauseSimulation": False,<br />&#160;&#160;&#160;&#160;}</div>
+        <p>In this example, the instantaneous value of the vessel's X position is obtained. If this value if greater than 10, then restart state will be recorded.</p>
+        <p>Setting <code>"PauseSimulation"</code> to <code>True</code> is useful when you know that the rest of the simulation is not needed. This allows you to pause a simulation being run via the batch processing form (or Distributed OrcaFlex), which means that it is saved in a partially complete state. Simulation files contain the state corresponding to the last simulation time, so it is possible to restart from a partially complete simulation file, and you don't even need to set <code>"RecordState"</code> to <code>True</code>.</p>
+        <p>The following example demonstrates this concept:</p>
+        <div class="codesection"><b>def</b> EvaluateRestartStateRecordingTest(model):<br />&#160;&#160;&#160;&#160;pauseSimulation = False<br />&#160;&#160;&#160;&#160;<b>for</b> obj <b>in</b> model.objects:<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<b>if</b> obj.name.startswith("Mooring"):<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tension = obj.TimeHistory("Effective tension", OrcFxAPI.PeriodNum.InstantaneousValue, OrcFxAPI.oeEndA)[0]<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<b>if</b> tension &gt; 90:<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pauseSimulation = True<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<b>break</b><br />&#160;&#160;&#160;&#160;<b>return</b> {<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"RecordState": False,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"PauseSimulation": pauseSimulation,<br />&#160;&#160;&#160;&#160;}</div>
+        <p>This code checks the top tension of each line whose name begins with <code>"Mooring"</code>. If the effective tension at end A for any such line exceeds 90, then the simulation will be paused. You could then perform a restart analysis, using this partially completed simulation as the parent, where the mooring line with the largest tension was removed, to simulate a mooring failure.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <code>OrcFxAPI</code> module is imported implicitly into your restart state recording test code by the host OrcaFlex process. Therefore, restart state recording test code can access the implicitly imported <code>OrcFxAPI</code> module without explicitly importing it, as is demonstrated in this example. In some cases it is permitted to explicitly import the <code>OrcFxAPI</code> module, and in some cases this is not permitted. Full details are provided in the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Installation.htm#ImportingOrcFxAPIForEmbeddedPythonCode" target="_blank">Python API documentation</a>.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,345 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofx</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofx</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none"><a href="#SaveWamitGdfPanelMesh">dummy link for benefit of anchor linked from external source</a>
+        </div>
+        <p>The ofx class is a static class to encapsulate general functions and constants for the OrcaFlex API.</p>
+        <h2>Functions</h2>
+        <h3>DLLVersion</h3>
+        <div class="codesection">
+            <p>ofx.DLLVersion</p>
+        </div>
+        <p>This function returns the version number of OrcaFlex DLL being used, as a string. This function calls the C API function <code><a href="C_GetDLLVersion.htm">C_GetDLLVersion</a></code>.</p>
+        <h3>DLLLocation</h3>
+        <div class="codesection">
+            <p>ofx.DLLLocation</p>
+        </div>
+        <p>This function returns the path of the OrcaFlex DLL being used.</p>
+        <h3>SetLibraryPolicy</h3>
+        <div class="codesection">
+            <p>ofx.SetLibraryPolicy(name[, value])</p>
+        </div>
+        <p>This function is used to specify module wide policies as listed in the C API function <code><a href="C_SetLibraryPolicy.htm">C_SetLibraryPolicy</a></code>.</p>
+        <h3>FileCreatorVersion</h3>
+        <div class="codesection">
+            <p>ofx.FileCreatorVersion(filename)</p>
+        </div>
+        <p>This function returns the version of OrcaFlex used to create the OrcaFlex data or simulation file identified by <code>filename</code>. This function calls the C API function <code><a href="C_GetFileCreatorVersion.htm">C_GetFileCreatorVersion</a></code>.</p>
+        <h3>BinaryFileType</h3>
+        <div class="codesection">
+            <p>ofx.BinaryFileType(filename)</p>
+        </div>
+        <p>This function returns the OrcaFlex file type of the OrcaFlex file <code>filename</code>. The value returned is one of the OrcFxAPI constants: <code>ofx.ftDataFile, ofx.ftStaticStateSimulationFile, ofx.ftDynamicSimulationFile</code>. <code>BinaryFileType</code> calls the C API function <code><a href="C_GetBinaryFileType.htm">C_GetBinaryFileType</a></code>.</p>
+        <h3>RestartParentFileName</h3>
+        <div class="codesection">
+            <p>ofx.RestartParentFileName(filename)</p>
+        </div>
+        <p>Returns the parent file name for the specified restart analysis file. If the specified file is not a restart file then <code>[]</code> is returned.</p>
+        <h3><a name="CreateModelParams"></a>CreateModelParams</h3>
+        <div class="codesection">
+            <p>ofx.CreateModelParams(threadCount)</p>
+        </div>
+        <p>This function returns a <code>CreateModelParams</code> structure with the <code>ThreadCount</code> field set to <code>threadCount</code>. This represents the C API structure <code><a href="TCreateModelParams.htm">TCreateModelParams</a></code> and is used when creating a model, see MATLAB reference: <code><a href="MATLABreference,ofxModel.htm">ofxModel</a></code>.</p><a name="Period"><h3>Period</h3></a>
+        <div class="codesection">
+            <p>ofx.Period</p>
+            <p>ofx.Period(n)</p>
+            <p>ofx.Period(from, to)</p>
+        </div>
+        <p>This function returns a period structure that represents the C API structure <code><a href="TPeriod.htm">TPeriod</a></code>. With no parameters, the period returned is the whole simulation. If one parameter <code>n</code> is specified this must be either an OrcaFlex constant (<code>ofx.pnBuildUp</code>, <code>ofx.pnLatestWave</code>, <code>ofx.pnStaticState</code>) or a stage number. If <code>from</code> and <code>to</code> times are specified then the period returned is a specified period.</p>
+        <h3><a name="SpecialValues"></a>OrcaFlex special values</h3>
+        <div class="codesection">
+            <p>ofx.OrcinaDefaultReal</p>
+            <p>ofx.OrcinaDittoReal</p>
+            <p>ofx.OrcinaInfinity</p>
+            <p>ofx.OrcinaUndefinedReal</p>
+            <p>ofx.OrcinaNullReal</p>
+        </div>
+        <p>These functions return <code>double</code> values that represent special data values in OrcaFlex. See the C API documentation for: <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal</a></code>, <code><a href="OrcinaDittoReal.htm">OrcinaDittoReal</a></code>, <code><a href="OrcinaInfinity.htm">OrcinaInfinity</a></code>, <code><a href="OrcinaUndefinedReal.htm">OrcinaUndefinedReal</a></code>, <code><a href="OrcinaNullReal.htm">OrcinaNullReal</a></code>.</p>
+        <div class="codesection">
+            <p>ofx.OrcinaDefaultWord</p>
+        </div>
+        <p>The integer representation of data values which are displayed as <b>~</b> in OrcaFlex. See the C API documentation for <code><a href="OrcinaDefaultWord.htm">OrcinaDefaultWord</a></code>.</p>
+        <h3>MoveObjectPoint</h3>
+        <div class="codesection">
+            <p>ofx.MoveObjectPoint(object, pointIndex)</p>
+        </div>
+        <p>This function returns a structure with the same fields as the C API structure <code><a href="TMoveObjectPoint.htm">TMoveObjectPoint</a></code>. The <code>object</code> parameter is an <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> and <code>pointIndex</code> is as described in the documentation for <code><a href="TMoveObjectPoint.htm">TMoveObjectPoint</a></code>.</p>
+        <h3>MoveObjectSpecification</h3>
+        <p>This structure is used to specify the move operation performed by <code>MoveObjects</code>. The structure contains the same fields as <code><a href="TMoveObjectSpecification.htm">TMoveObjectSpecification</a></code> and is created by a call to one of the following functions:</p>
+        <div class="codesection">
+            <p>ofx.MoveObjectDisplacementSpecification(displacement)</p>
+            <p>ofx.MoveObjectPolarDisplacementSpecification(direction, distance)</p>
+            <p>ofx.MoveObjectNewPositionSpecification(referenceObject, referencePointIndex, newPosition)</p>
+            <p>ofx.MoveObjectHorizontalRotationSpecification(angle, centre)</p>
+            <p>ofx.MoveObjectGeneralRotationSpecification(angle, centre, axisAzimuth, axisDeclination)</p>
+        </div>
+        <p>Refer to the documentation of <code><a href="TMoveObjectSpecification.htm">TMoveObjectSpecification</a></code> for more details.</p>
+        <h3>MoveObjects</h3>
+        <div class="codesection">
+            <p>ofx.MoveObjects(specification, points)</p>
+        </div>
+        <p>This function exposes the functionality of the OrcaFlex <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Moveselectedobjectswizard.htm" target="_blank">move selected objects wizard</a>. The <code>specification</code> parameter is a <code>MoveObjectSpecification</code> structure and specifies how to move the points. The <code>points</code> parameter is a cell array of <code>MoveObjectPoint</code> structures containing the points which are to be moved.</p>
+        <p><code>MoveObjects</code> calls the C API function <code><a href="C_MoveObjects.htm">C_MoveObjects</a></code>.</p>
+        <h3>CompoundProperties</h3>
+        <div class="codesection">
+            <p>CompoundProperties(objects[, referenceObject][, referencePoint])</p>
+        </div>
+        <p>Returns overall properties for a collection of objects, specified by the <code>objects</code> cell array. The return value is a structure containing fields corresponding to the fields of the C API type <code><a href="TCompoundProperties.htm">TCompoundProperties</a></code>.</p>
+        <p>Properties are reported with respect to the axes of the <code>referenceObject</code> and <code>referencePoint</code>. If these parameters are omitted then the default reference object and point are used, as described in the documentation for the C API function <code><a href="C_GetCompoundProperties.htm">C_GetCompoundProperties</a></code>.</p>
+        <p>If the <code>referenceObject</code> parameter is specified, it must be a member of <code>objects</code>. The <code>referencePoint</code> parameter is a string whose possible values are described in the documentation for the C API function <code><a href="C_GetCompoundProperties.htm">C_GetCompoundProperties</a></code>.</p>
+        <h3>ExchangeObjects</h3>
+        <div class="codesection">
+            <p>ofx.ExchangeObjects(object1, object2)</p>
+        </div>
+        <p>Changes the order in which objects appear in their containing list by exchanging them. This function can be used to implement sorting functions that can re-order objects in a model according to, for example, their names.</p>
+        <p><code>ExchangeObjects</code> calls the C API function <code><a href="C_ExchangeObjects.htm">C_ExchangeObjects</a></code>.</p>
+        <h3>CalculateMooringStiffness</h3>
+        <div class="codesection">
+            <p>ofx.CalculateMooringStiffness(vessels)</p>
+        </div>
+        <p>Calculates the mooring stiffness for the specified vessels. The <code>vessels</code> parameter must be a cell array containing one or more vessel objects. The vessel objects must all be part of the same model. The model must be in the statics completed state.</p>
+        <p>The stiffness is returned in a $6N \times 6N$ array, where $N$ is the number of vessels specified.</p>
+        <h3>ReadPanelMesh</h3>
+        <div class="codesection">
+            <p>result = ofx.ReadPanelMesh(filename, format[, scale][, bodyNumber][, importDryPanels])</p>
+        </div>
+        <p>Imports the panel mesh file named <code>filename</code>.</p>
+        <p>The <b>format</b> parameter specifies the format of the panel mesh file, and can be one of the following:</p>
+        <ul>
+            <li value="1"><code>ofx.mfWamitGdf</code>
+            </li>
+            <li value="2"><code>ofx.mfWamitFdf</code>
+            </li>
+            <li value="3"><code>ofx.mfWamitCsf</code>
+            </li>
+            <li value="4"><code>ofx.mfNemohDat</code>
+            </li>
+            <li value="5"><code>ofx.mfHydrostarHst</code>
+            </li>
+            <li value="6"><code>ofx.mfAqwaDat</code>
+            </li>
+            <li value="7"><code>ofx.mfSesamFem</code>
+            </li>
+            <li value="8"><code>ofx.mfGmshMsh</code>
+            </li>
+            <li value="9"><code>ofx.mfWavefrontObj</code>
+            </li>
+        </ul>
+        <p>The <code>scale</code> parameter is used to scale the imported vertices. This is useful when you wish to convert between different length units. Pass 1 to import the mesh without scaling. If the parameter is omitted then no scaling is performed.</p>
+        <p>The <code>bodyNumber</code> parameter is used to specify the body to import, in the case where the mesh file contains multiple bodies. If the parameter is omitted, then a value of 1 is used.</p>
+        <p>The <code>importDryPanels</code> parameter determines whether or not all panels will be imported (that is both wet diffracting panels and dry panels), or just the panels that are specified as being wet. If the parameter is omitted, then a value of <code>true</code> is used.</p>
+        <p>The return value is an object with structure with fields <code>panels</code> and <code>symmetry</code>. <code>Panels</code> is an array containing the panel vertices. <code>Symmetry</code> contains the symmetry defined in the panel mesh file and is one of <code>ofx.msNone</code>, <code>ofx.msXZ</code>, <code>ofx.msYZ</code> or <code>ofx.msXZYZ</code>. Symmetry is not defined for <code>ofx.mfWamitFdf</code>, <code>ofx.mfNemohDat</code>, <code>ofx.mfSesamFem</code>, <code>ofx.mfGmshMsh</code> and <code>ofx.mfWavefrontObj</code> format meshes and a value of <code>ofx.msNone</code> is returned in these cases.</p>
+        <h3><a name="SaveWamitGdfPanelMesh"></a>SaveWamitGdfPanelMesh</h3>
+        <div class="codesection">
+            <p>ofx.SaveWamitGdfPanelMesh(filename, panels, header, ulen, grav, isX, isY)</p>
+        </div>
+        <p>Saves a panel mesh as a WAMIT GDF file, whose name is specified by the <code>filename</code> parameter.</p>
+        <p>The <code>panels</code> are defined by an array containing the panel vertices. This has shape <code>[N 4 3]</code> where $N$ is the number of panels.</p>
+        <p>The remaining parameters define additional information to be written to the file alongside the panels, as described in the C API structure <code><a href="TWamitGdfHeader.htm">TWamitGdfHeader</a></code>.</p>
+        <h3>SaveWamitGdfPanelMeshMem</h3>
+        <div class="codesection">
+            <p>result = ofx.SaveWamitGdfPanelMeshMem(panels, header, ulen, grav, isX, isY)</p>
+        </div>
+        <p>Saves a panel mesh as a WAMIT GDF file, returning it as an array of bytes.</p>
+        <p>The remaining parameters are treated the same way as for the <code>SaveWamitGdfPanelMesh</code> method.</p>
+        <h3><a name="TimeHistorySpecification"></a>TimeHistorySpecification</h3>
+        <div class="codesection">
+            <p>TimeHistorySpecification(modelObject, varName[, objectExtra])</p>
+        </div>
+        <p>Returns a structure that describes a single time history variable. This function is used to create structure arrays to pass to <code><a href="#GetMultipleTimeHistories">GetMultipleTimeHistories</a></code>.</p>
+        <h3><a name="GetMultipleTimeHistories"></a>GetMultipleTimeHistories</h3>
+        <div class="codesection">
+            <p>GetMultipleTimeHistories(specification[, period])</p>
+        </div>
+        <p>Returns time histories for the specified results variables. The columns of the returned array correspond to the time axis, and each specified variable is a row in the array. Using this function is usually more efficient than making multiple calls to <code>TimeHistory</code>.</p>
+        <p><code>specification</code> is a structure array where each element is a time history specification obtained by calling <code><a href="#TimeHistorySpecification">TimeHistorySpecification</a></code>. <code>period</code> is a <a href="#Period">Period</a> structure, if omitted the default is used (see <a href="MATLABinterface,Results.htm">MATLAB interface: Results</a>).</p>
+        <p>For example, the following code extracts position time histories for all points on on a line object:</p>
+        <div class="codesection">
+            <p>arclengths = line.RangeGraphXaxis('X');</p>
+            <p>varNames = { 'X', 'Y', 'Z' };</p>
+            <p>index = 1;</p>
+            <p>for arclengthIndex = 1:length(arclengths)</p>
+            <div class="indent">
+                <p>for varIndex = 1:length(varNames)</p>
+                <div class="indent">
+                    <p>spec(index) = ofx.TimeHistorySpecification(line, varNames{varIndex}, ...</p>
+                    <p>ofx.oeArcLength(arclengths(arclengthIndex)));</p>
+                    <p>index = index + 1;</p>
+                </div>
+                <p>end</p>
+            </div>
+            <p>end</p>
+            <p>
+            </p>
+            <p>period = ofx.Period(0, 10800);</p>
+            <p>values = ofx.GetMultipleTimeHistories(spec, period);</p>
+        </div>
+        <h3>GetMultipleTimeHistoriesCollated</h3>
+        <div class="codesection">
+            <p>GetMultipleTimeHistoriesCollated(specification[, period][, restartModels])</p>
+        </div>
+        <p>Returns time histories for the specified results variables, that fall within the specified period, collated for the specified restart models. The columns of the returned array correspond to the time axis, and each specified variable is a row in the array. Using this function is usually more efficient than making multiple calls to <code>TimeHistoryCollated</code>.</p>
+        <p><code>specification</code> is a structure array where each element is a time history specification obtained by calling <code><a href="#TimeHistorySpecification">TimeHistorySpecification</a></code>.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="#Period">specified period</a>, a value of <code><a href="#SpecialValues">ofx.OrcinaDefaultReal</a></code> for <code>from</code> or <code>to</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p>The <code>restartModels</code> argument is an array of integer indices specifying which models are to be included. You can use <code><a href="MATLABreference,ofxModel.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <h3><a name="PanelPressureParameters"></a>PanelPressureParameters</h3>
+        <div class="codesection">
+            <p>ofx.PanelPressureParameters(IncludeHydrostaticPressure, IncludeDiffractionPressure, IncludeRadiationPressure)</p>
+        </div>
+        <p>This function returns a <code>panelPressureParameters</code> structure that represents the C API structure <code><a href="TPanelPressureParameters.htm">TPanelPressureParameters</a></code>. With no parameters, the returned <code>panelPressureParameters</code> structure includes all pressure components.</p>
+        <p>See also <code><a href="MATLABreference,ofxVesselObject.htm#PanelPressureTimeHistory">PanelPressureTimeHistory</a></code>, <code><a href="TPanelPressureParameters.htm">TPanelPressureParameters</a></code>.</p>
+        <h3><a name="Vector"></a>Vector</h3>
+        <div class="codesection">
+            <p>ofx.Vector</p>
+            <p>ofx.Vector(x, y, z)</p>
+            <p>ofx.Vector(array)</p>
+        </div>
+        <p>The Vector function returns a structure with fields X, Y, Z that represents the C API structure <code><a href="TVector,TMatrix.htm">TVector</a></code>. The parameters are three numeric values x, y and z or a scalar array. If no parameters are given then the function returns a zero vector.</p>
+        <h3><a name="ObjectExtra"></a>Object extra functions</h3>
+        <p>These functions return a structure that represents the C API structure <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>. See the documentation on this function for the values required for the object extra fields. The following functions are for OrcaFlex objects requiring position data. Here the <code>args</code> parameters are used to create a <code>Vector</code> structure (see <code><a href="#Vector">ofx.Vector</a></code>):</p>
+        <div class="codesection">
+            <p>ofx.oeEnvironment(args)</p>
+            <p>ofx.oeVessel(args)</p>
+            <p>ofx.oeBuoy(args)</p>
+            <p>ofx.oeConstraint(args)</p>
+        </div>
+        <p>Object extra functions for lines are below. To set an object extra field such as <code>Theta</code>, <code>ClearanceLineName</code> or <code>RadialPos</code> then modify the appropriate field of the structure returned by these functions:</p>
+        <div class="codesection">
+            <p>ofx.oeEndA</p>
+            <p>ofx.oeEndB</p>
+            <p>ofx.oeTouchdown</p>
+            <p>ofx.oeNodeNum(NodeNum)</p>
+            <p>ofx.oeArcLength(ArcLength)</p>
+        </div>
+        <p>Object extra functions for other OrcaFlex object types:</p>
+        <div class="codesection">
+            <p>ofx.oeWing(WingName)</p>
+            <p>ofx.oeWinch(WinchConnectionPoint)</p>
+        </div>
+        <p>For line supports results:</p>
+        <div class="codesection">
+            <p>ofx.oeSupport(SupportIndex[, SupportedLineName])</p>
+        </div>
+        <p>For turbine results:</p>
+        <div class="codesection">
+            <p>ofx.oeTurbine(BladeIndex[, ArcLength])</p>
+            <p>ofx.oeTurbineEndA(BladeIndex)</p>
+            <p>ofx.oeTurbineEndB(BladeIndex)</p>
+        </div>
+        <p>For Morison element results:</p>
+        <div class="codesection">
+            <p>ofx.oeMorisonElement(ElementIndex, ArcLength)</p>
+        </div>
+        <p>For vessel air gap results:</p>
+        <div class="codesection">
+            <p>ofx.oeAirGap(RigidBodyPos, SeaSurfaceScalingFactor)</p>
+        </div>
+        <p>An empty instance of the <code>ObjectExtra</code> structure can be created using the function:</p>
+        <div class="codesection">
+            <p>ofx.ObjectExtra</p>
+        </div>
+        <p>The fields of the <code>ObjectExtra</code> structure can then be set individually. For example, to return a range graph of line clearance, between Line1 and Line2:</p>
+        <div class="codesection">
+            <p>objectExtra = ofx.ObjectExtra</p>
+            <p>objectExtra.ClearanceLineName = 'Line2'</p>
+            <p>rangeGraph = model('Line1').RangeGraph('Line clearance', objectExtra)</p>
+        </div>
+        <h3><a name="ArclengthRange"></a>ArclengthRange functions</h3>
+        <p>These functions return an <code>ArclengthRange</code> structure that represents the C API structure <code><a href="TArclengthRange.htm">TArclengthRange</a></code>:</p>
+        <div class="codesection">
+            <p>ofx.arEntireRange</p>
+            <p>ofx.arSpecifiedArclengths(FromArclength, ToArclength)</p>
+            <p>ofx.arSpecifiedSections(FromSection, ToSection)</p>
+        </div>
+        <h3>ExtremeStatistics</h3>
+        <div class="codesection">
+            <p>ofx.ExtremeStatistics(values, sampleInterval)</p>
+        </div>
+        <p>This function returns an <code><a href="MATLABreference,ofxExtremeStatistics.htm">ofxExtremeStatistics</a></code> object, see also the C API documentation for <code><a href="C_OpenExtremeStatistics.htm">C_OpenExtremeStatistics</a></code>.</p>
+        <h3><a name="RayleighStatisticsSpecification"></a>RayleighStatisticsSpecification</h3>
+        <div class="codesection">
+            <p>ofx.RayleighStatisticsSpecification([ExtremesToAnalyse])</p>
+        </div>
+        <p>This function returns a structure which represents the C API structure <code><a href="TExtremeStatisticsSpecification.htm">TExtremeStatisticsSpecification</a></code> for a Rayleigh distribution. The <code>ExtremesToAnalyse</code> parameter should be <code>ofx.exUpperTail</code> or <code>ofx.exLowerTail</code>, if omitted then <code>ofx.exUpperTail</code> is the default.</p>
+        <h3><a name="LikelihoodStatisticsSpecification"></a>LikelihoodStatisticsSpecification</h3>
+        <div class="codesection">
+            <p>ofx.LikelihoodStatisticsSpecification(Distribution, Threshold, DeclusterPeriod[, ExtremesToAnalyse])</p>
+        </div>
+        <p>This function returns a structure which represents the C API structure <code><a href="TExtremeStatisticsSpecification.htm">TExtremeStatisticsSpecification</a></code> for a Weibull or Generalised Pareto distribution. The <code>distribution</code> field should specify <code>ofx.evdWeibull</code> or <code>ofx.evdGPD</code>. If the <code>ExtremesToAnalyse</code> parameter is omitted the default is <code>ofx.exUpperTail</code>.</p>
+        <h3><a name="RayleighStatisticsQuery"></a>RayleighStatisticsQuery</h3>
+        <div class="codesection">
+            <p>ofx.RayleighStatisticsQuery(stormDurationHours, riskFactor)</p>
+        </div>
+        <p>This function returns a structure which represents the C API structure <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code> for a Rayleigh distribution.</p>
+        <h3><a name="LikelihoodStatisticsQuery"></a>LikelihoodStatisticsQuery</h3>
+        <div class="codesection">
+            <p>ofx.LikelihoodStatisticsQuery(stormDurationHours, confidenceLevel)</p>
+        </div>
+        <p>This function returns a structure which represents the C API structure <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code> for a Weibull or Generalised Pareto distribution.</p>
+        <h3>TimeSeriesStatistics</h3>
+        <div class="codesection">
+            <p>ofx.TimeSeriesStatistics(values, sampleInterval)</p>
+        </div>
+        <p>This function returns a structure with the same fields as the C API structure <code><a href="TTimeSeriesStatistics.htm">TTimeSeriesStatistics</a></code>. The <code>values</code> parameter is an array of values, and <code>sampleInterval</code> is the time interval in seconds between the values. See the C API documentation for <code><a href="C_CalculateTimeSeriesStatistics.htm">C_CalculateTimeSeriesStatistics</a></code>.</p>
+        <h3>EmpiricalDistribution, RainflowHalfCycles, UnorderedRainflowHalfCycles, RainflowAssociatedMean, Rratio, SpectralDensity</h3>
+        <div class="codesection">
+            <p>ofx.EmpiricalDistribution(values)</p>
+            <p>ofx.RainflowHalfCycles(values)</p>
+            <p>ofx.UnorderedRainflowHalfCycles(values)</p>
+            <p>ofx.RainflowAssociatedMean(values)</p>
+            <p>ofx.Rratio(range, associatedMean)</p>
+            <p>ofx.SpectralDensity(times, values[, fundamentalFrequency])</p>
+        </div>
+        <p>These functions are called by the <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> methods with the same names to return time history summary results, but these functions can be also be called directly. You must provide a time history of values in the <code>values</code> parameter. For the <code>Rratio</code> function you provide cycle ranges and their associated mean values. For the <code>SpectralDensity</code> function the <code>times</code> parameter contains the sample times corresponding to the values provided. See <code><a href="MATLABreference,ofxObject.htm#TimeHistorySummary">EmpiricalDistribution</a></code>, <code>RainflowHalfCycles</code>, <code>UnorderedRainflowHalfCycles</code>, <code>RainflowAssociatedMean</code> and <code><a href="MATLABreference,ofxObject.htm#SpectralDensity">SpectralDensity</a></code>.</p>
+        <h3>CycleHistogramBins</h3>
+        <div class="codesection">
+            <p>ofx.CycleHistogramBins(halfCycleRanges, binSize=None)</p>
+        </div>
+        <p>This function is called by the <code><a href="MATLABreference,ofxObject.htm#CycleHistogramBins">CycleHistogramBins</a></code> method of <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> to return rainflow cycle bins, but this function can be also be called directly. You must provide a list of half cycle ranges in the <code>halfCycleRanges</code> parameter which will typically be the result of a call to <code>RainflowHalfCycles</code>. <code>binSize</code> determines the width of each bin. The first bin covers the range 0 to <code>binSize</code>, the second bin covers the range <code>binSize</code> to <code>2*binSize</code>, etc. If <code>binSize</code> is omitted then OrcaFlex chooses a default bin size based on the range of the data and the total number of cycles.</p>
+        <p>The return value is a structure array containing the cycle bins. The structure array fields are named <code>Value</code> and <code>Count</code>, corresponding to the fields of the C API type <code><a href="TCycleBin.htm">TCycleBin</a></code>.</p>
+        <h3>AnalyseExtrema</h3>
+        <div class="codesection">
+            <p>ofx.AnalyseExtrema(values)</p>
+        </div>
+        <p>This function is called by the <code><a href="MATLABreference,ofxObject.htm#AnalyseExtrema">AnalyseExtrema</a></code> method of <code>ofxObject</code>, but can be called directly, passing a list of values in the <code>values</code> parameter.</p>
+        <h3>FindLocalExtrema</h3>
+        <div class="codesection">
+            <p>ofx.FindLocalExtrema(values)</p>
+        </div>
+        <p>This function returns the indices of all local extrema in the time series <code>values</code>.</p>
+        <h3>FrequencyDomainMPM</h3>
+        <div class="codesection">
+            <p>ofx.FrequencyDomainMPM(stormDuration, StdDev, Tz)</p>
+        </div>
+        <p>Calculates the most probable maximum for a frequency domain result. This function is called by the <code><a href="MATLABreference,ofxObject.htm#FrequencyDomainMPM">FrequencyDomainMPM</a></code> method of <code>OrcaFlexObject</code>, but can be called directly, passing the storm duration, standard deviation, and mean up-crossing period. The storm duration and mean up-crossing period must be specified in the same units of time, and the value returned has the same units as the standard deviation.</p>
+        <p>The value returned is the Rayleigh extremes MPM given by σ[2ln(T/T<sub>z</sub>)]<sup>½</sup> where σ is the standard deviation and T is the storm duration.</p>
+        <h3>DisableModule</h3>
+        <div class="codesection">
+            <p>ofx.DisableModule(module)</p>
+        </div>
+        <p>Disables the OrcaFlex module identified by the module constant <code>module</code> which should be <code>ofx.moduleDynamics</code>. This function must be called before creating a model, for more details see the C API function <code><a href="C_DisableModule.htm">C_DisableModule</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

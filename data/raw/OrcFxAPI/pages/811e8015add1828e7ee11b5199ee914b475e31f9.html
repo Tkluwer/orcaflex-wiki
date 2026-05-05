@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetModeSummary</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetModeSummary</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetModeSummary</code> to obtain arrays of mode number and mode period for a modal analysis.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetModeSummary(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModesHandle,</p>
+                <p><b>int</b> *lpNumbers,</p>
+                <p><b>double</b> *lpPeriods,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModesHandle (IN)</h3>
+        <p>Handle to the modal analysis which was created by the call to <code><a href="C_CreateModes.htm">C_CreateModes</a></code>.</p>
+        <h3>lpNumbers (OUT)</h3>
+        <p>Points to an array of <code>int</code> of length <code>ModeCount</code>, where <code>ModeCount</code> is the number of modes extracted in the modal analysis, as returned by the call to <code><a href="C_CreateModes.htm">C_CreateModes</a></code>. The function populates the array with the mode numbers of the extracted modes. The fundamental mode has mode number of 1.</p>
+        <p>It is the caller's responsibility to allocate this memory block. If the mode numbers are not required then <code>NULL</code> should be passed.</p>
+        <h3>lpPeriods (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length <code>ModeCount</code>, where <code>ModeCount</code> is the number of modes extracted in the modal analysis, as returned by the call to <code><a href="C_CreateModes.htm">C_CreateModes</a></code>. The function populates the array with the periods of the extracted modes.</p>
+        <p>It is the caller's responsibility to allocate this memory block. If the periods are not required then <code>NULL</code> should be passed.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>The mode number and period arrays are indexed on the mode index rather than the mode number. For example, suppose that the call to <code><a href="C_CreateModes.htm">C_CreateModes</a></code> specifies a first mode number of 7 and a last mode number of 9. Then <code>ModeCount</code> is equal to 3, the mode number array will be [7, 8, 9] and the mode period array will be [T<sub>7</sub>, T<sub>8</sub>, T<sub>9</sub>] where T<sub>k</sub> is the period of mode number k.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateModes.htm">C_CreateModes</a></code>, <code><a href="C_DestroyModes.htm">C_DestroyModes</a></code>, <code><a href="C_GetModeDegreeOfFreedomDetails.htm">C_GetModeDegreeOfFreedomDetails</a></code>, <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

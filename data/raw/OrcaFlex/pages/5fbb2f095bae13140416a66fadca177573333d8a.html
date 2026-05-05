@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel data: Harmonic motion</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel data: Harmonic motion</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The harmonic motion data apply if the vessel's <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a> is <b>RAOs + harmonics</b>, allowing you to define a number of harmonic motions of the vessel.</p>
+        <p>These harmonic motions are in addition to any wave-generated motion resulting from the <a href="Vesseltypes,RAOs.htm">RAO data</a>, so if you only want the wave-generated motion then you should set the number of harmonic motions to zero.</p>
+        <p>Each harmonic motion is a single-period sinusoidal motion of the vessel, defined by</p>
+        <ul>
+            <li value="1">the <b>period</b> of the harmonic motion; this applies to all 6 degrees of freedom,</li>
+            <li value="2">the <b>amplitude</b> and <b>phase</b> lag of the motion for each of the 6 degrees of freedom of the vessel. If you are modelling <a href="Modellingvesselslowdrift.htm">slow drift</a>, the amplitudes for heave, roll and pitch will usually be set to zero.</li>
+        </ul>
+        <p>The harmonic motion amplitudes (unlike the <a href="Vesseltypes,RAOs.htm">RAO</a> responses of the vessel) are <b>not</b> relative to a wave amplitude – they are given directly in length units (for surge, sway and heave) or degrees (for roll, pitch and yaw). Similarly, the phases are not relative to the phase of a wave – they are the phase <b>lags</b> from the simulation time origin, $t{=}0$, until the maximum harmonic motion occurs. More precisely, the harmonic motion phase is given by
+        \begin{equation}
+            360\, [ (t_\textrm{max}/p) \bmod 1]
+        \end{equation}
+        where $p$ is the period of the harmonic motion and $t_\textrm{max}$ is the simulation time at which you want the maximum of the motion to occur.</p>
+        <p>The whole of the harmonic motion is applied at the <a href="Vesseltypes,RAOs.htm#VesselTypeRAOOrigin">displacement RAO origin</a>, subject to any <a href="Vesseldata.htm#VesselDataLength">Froude scaling</a> on vessel length.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Harmonic motions can be used to model pre-calculated vessel slow drift. If you do so, and you move the vessel's <a href="Vesseldata.htm">initial position</a> in the wave direction, or you change the data for the waves, then you will normally also have to adjust the phases of the slow drift. This is because such changes affect the simulation time at which a particular part of the wave train will reach the vessel and hence will also affect the simulation time at which maximum slow drift motion is achieved.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

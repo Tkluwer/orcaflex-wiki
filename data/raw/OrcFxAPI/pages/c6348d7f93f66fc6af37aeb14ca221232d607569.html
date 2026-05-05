@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TFrequencyDomainResults</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TFrequencyDomainResults</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TFrequencyDomainResults</code> structure is used to store results associated with a frequency domain calculation. This information is returned from <code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code> and <code><a href="C_GetFrequencyDomainResultsFromProcess.htm">C_GetFrequencyDomainResultsFromProcess</a></code>.</p>
+        <p>Some results values are not available, as described below. When a value is not available, <code><a href="OrcinaNullReal.htm">OrcinaNullReal()</a></code> is returned.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>double</b> StaticValue;</p>
+                <p><b>double</b> StdDev;</p>
+                <p><b>double</b> Amplitude;</p>
+                <p><b>double</b> PhaseLag;</p>
+                <p><b>double</b> m0;</p>
+                <p><b>double</b> m1;</p>
+                <p><b>double</b> m2;</p>
+                <p><b>double</b> m3;</p>
+                <p><b>double</b> m4;</p>
+                <p><b>double</b> Tz;</p>
+                <p><b>double</b> Tc;</p>
+                <p><b>double</b> Bandwidth;</p>
+            </div>
+            <p>} TFrequencyDomainResults;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TFrequencyDomainResults)</code> before calling <code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code> or <code><a href="C_GetFrequencyDomainResultsFromProcess.htm">C_GetFrequencyDomainResultsFromProcess</a></code>.</p>
+        <h3>StaticValue</h3>
+        <p>The value of the variable after the static calculation.</p>
+        <h3>StdDev</h3>
+        <p>The standard deviation of the dynamic process.</p>
+        <h3>Amplitude, PhaseLag</h3>
+        <p>The amplitude and phase lag of the dynamic process. The phase lag, measured from the wave elevation at the model's global origin, is reported in radians. Only available for deterministic analyses.</p>
+        <h3>m0, m1, m2, m3, m4</h3>
+        <p>The spectral moments of the dynamic process. Only available for stochastic analyses.</p>
+        <h3>Tz</h3>
+        <p>The mean up-crossing period of the dynamic process. Equal to √(m0/m2). Only available for stochastic analyses.</p>
+        <h3>Tc</h3>
+        <p>The mean crest period of the dynamic process. Equal to √(m2/m4). Only available for stochastic analyses.</p>
+        <h3>Bandwidth</h3>
+        <p>The spectral bandwidth parameter ε, calculated as ε = √(1 - Tc<sup>2</sup>/Tz<sup>2</sup>). Only available for stochastic analyses.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code>, <code><a href="C_GetFrequencyDomainResultsFromProcess.htm">C_GetFrequencyDomainResultsFromProcess</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

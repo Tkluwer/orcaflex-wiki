@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|OrcaFlex files">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Simulation files</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Simulation files</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Results from OrcaFlex calculations (statics or dynamics) are <a href="Filemenu.htm#MenuFileSave">saved</a> to simulation files (<code>.sim</code>). These are binary files containing the following sections:</p>
+        <ul>
+            <li value="1">The model data. This section is essentially a <a href="Datafiles.htm">binary data file</a>.</li>
+            <li value="2">The latest calculated state (positions, loads etc.) of the model. This section allows static state results to be retrieved and also enables partially-run dynamic simulations to be continued.</li>
+            <li value="3">Optional <a href="Generaldata,Restartstate.htm">restart state</a> to facilitate mid-simulation <a href="Restartanalyses.htm">restarts</a>.</li>
+            <li value="4">The log file which contains results for a dynamic simulation. This section is not present for static state simulation files.</li>
+        </ul>
+        <p>Simulation files can be generated in a number of different ways:</p>
+        <ul>
+            <li value="1">Interactively from the main OrcaFlex window. After a calculation (statics or dynamics) has performed then a simulation can be saved using the <a href="Filemenu.htm#MenuFileSave">File | Save</a> or <a href="Filemenu.htm#MenuFileSaveAs">File | Save as</a> menu items.</li>
+            <li value="2">From the <a href="Automation,Batchprocessing.htm">batch processing</a> form</li>
+            <li value="3">From <a href="DistributedOrcaFlex.htm">Distributed OrcaFlex</a></li>
+            <li value="4">From the <a href="Automation,Introduction.htm#OrcFxAPI">OrcaFlex programming interface</a> (OrcFxAPI)</li>
+        </ul>
+        <p>Similarly, results can be post-processed from simulation files in a number of different ways:</p>
+        <ul>
+            <li value="1">Interactively from the <a href="Results,Producingresults.htm">results form</a></li>
+            <li value="2">From the <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a></li>
+            <li value="3">From the <a href="Automation,Introduction.htm#OrcFxAPI">OrcaFlex programming interface</a></li>
+            <li value="4">Using <a href="Generaldata,Postcalculationactions.htm">post calculation actions</a></li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

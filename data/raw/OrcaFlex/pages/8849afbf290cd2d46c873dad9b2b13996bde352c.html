@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel data: Inertia compensation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel data: Inertia compensation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex models may contain floating bodies that carry a relatively large superstructure. By this general description we mean that the superstructure represents a significant proportion of the total mass and inertia of the floater. Detailed modelling of the superstructure may be a further requirement of the analysis, such as when analysing transport or installation of heavy topsides, or floating wind turbine systems.</p>
+        <p>To represent the floating body, a diffraction analysis is carried out to provide input for definition of an OrcaFlex vessel type. A typical diffraction analysis would require the total mass and inertia of both the hull and the superstructure as input.</p>
+        <p>When the diffraction analysis output is used in the OrcaFlex analysis, we see the possibility for double-counting of the superstructure inertia. The inertia is counted as part of the floater in the OrcaFlex vessel type, and that same inertia can also be explicitly represented by the OrcaFlex objects used for the detailed superstructure model.</p>
+        <p>Explicit modelling of the superstructure in OrcaFlex would then require that the mass and inertia of the superstructure are subtracted from the vessel type that represents the floating body. This should result in the vessel type representing only the hull of the floater. The data on this page are provided for input of the superstructure mass and inertia, in order to have OrcaFlex make the <a href="Vesseltheory,Inertiacompensation.htm">necessary subtractions</a>.</p>
+        <p>A convenient method for obtaining superstructure mass and inertia values might be to make use of the OrcaFlex <a href="Compoundobjectpropertiesreport.htm">compound properties</a> report. You cannot include vessels in the collection of objects that report their overall properties. However, the vessel object will still be available for use as the reporting reference origin. This arrangement is precisely what we believe is required - reporting the overall inertia of the explicit superstructure modelling objects relative to the vessel axes.</p>
+        <h3>Compensating mass and moment of inertia tensor</h3>
+        <p>The compensating mass and moment of inertia tensor with respect to axes through the centre of compensating mass in the vessel x, y and z directions.</p>
+        <h3>Centre of compensating mass</h3>
+        <p>The coordinates of the centre of compensating mass, relative to <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

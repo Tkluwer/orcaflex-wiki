@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line types: Friction data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line types: Friction data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="LineTypeFriction"></a>Seabed friction coefficients</h2>
+        <p>OrcaFlex applies <a href="Frictiontheory.htm">Coulomb friction</a> between the line and the seabed. The friction force applied never exceeds $\mu R$, where $\mu$ is the friction coefficient and $R$ the seabed reaction force.</p>
+        <p>Lines lying on the seabed often move axially more readily than they move laterally. This is represented by having different friction coefficients for motion in the lateral and axial directions. For intermediate directions, OrcaFlex interpolates between these two values. The axial friction coefficient may be set to '~', meaning that the lateral friction coefficient is used for all directions of motion.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>These friction coefficients apply to seabed contact only. The friction coefficient for contact with elastic solids is specified on the <a href="Frictioncoefficientsdata.htm">friction coefficients</a> data form.</td>
+            </tr>
+        </table>
+        <h3>Typical values</h3>
+        <p>Published data are sparse. Some information is given in <a href="Referencesandlinks.htm#PuechA">Puech</a> (1984) and <a href="Referencesandlinks.htm#TaylorRandValentP">Taylor and Valent</a>(1984), both of which distinguish between <i>starting</i> friction and <i>sliding</i> friction: starting friction is greater, to represent the "breakout" force. OrcaFlex does not, however, support this distinction. Instead, in most cases, the sliding friction coefficient should be used; this will usually be conservative. The context of both of these references is the contribution of chains and cables to anchor holding power, so we assume the friction values given are axial. Transverse values will be greater, perhaps by 50% to 100%.</p>
+        <p>The values given below are recommendations from <a href="Referencesandlinks.htm#TaylorRandValentP">Taylor and Valent</a>.</p>
+        <table class="leftAlign">
+            <col style="width:6em;" />
+            <col style="width:9em;" />
+            <col style="width:9em;" />
+            <tr>
+                <th>Line type</th>
+                <th>Seabed type</th>
+                <th>Starting friction<br />coefficient</th>
+                <th>Sliding friction<br />coefficient</th>
+            </tr>
+            <tr>
+                <th>Chain</th>
+                <td>Sand</td>
+                <td>0.98</td>
+                <td>0.74</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Mud with sand</td>
+                <td>0.92</td>
+                <td>0.69</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Mud/clay</td>
+                <td>0.90</td>
+                <td>0.56</td>
+            </tr>
+            <tr>
+                <th>Wire rope</th>
+                <td>Sand</td>
+                <td>0.98</td>
+                <td>0.25</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Mud with sand</td>
+                <td>0.69</td>
+                <td>0.23</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Mud/clay</td>
+                <td>0.45</td>
+                <td>0.18</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

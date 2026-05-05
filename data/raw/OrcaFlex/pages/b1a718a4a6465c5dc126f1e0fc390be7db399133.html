@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: Positions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: Positions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>X, Y and Z</h3>
+        <p>Available at nodes. The global coordinates of the selected node.</p>
+        <h3>Dynamic x, dynamic y and dynamic z</h3>
+        <p>Available at nodes. The position of the node, relative to the static position of the node, and with respect to the static orientation of the node. By static position and static orientation we mean the position and orientation in the model's static state. So, if $\vec{p}_\textrm{inst}$ is the instantaneous position, and $\vec{p}_\textrm{static}$ is the static position, then these results report the components of $\vec{p}_\textrm{inst} - \vec{p}_\textrm{static}$ with respect to the node's static axis directions.</p>
+        <h3><a name="Layback"></a>Layback</h3>
+        <p>Available at nodes. The horizontal component of distance between the selected node and the <a href="Lineresults.htm#LineResultsSpecifyingPosition">touchdown point</a>.</p>
+        <p>Layback is not defined (N/A) if there is no touchdown point, that is if there are no nodes on the seabed. Likewise, if the selected node is beyond the touchdown point, then layback is not defined.</p>
+        <h3><a name="LineResultsTransverseVIVOffset"></a>Transverse VIV offset</h3>
+        <p>Available only at nodes that use one of the <a href="Timedomainmodels.htm">time domain VIV models</a>. This is the node's offset from the <a href="Timedomainmodels.htm#VIVFilterPeriod">non-VIV node position</a>, in the <a href="Timedomainmodels.htm#VIVDirections">transverse VIV direction</a>.</p>
+        <h3><a name="LineResultsTransverseAoverD"></a>Estimated transverse A/D</h3>
+        <p>Available only at nodes that use one of the <a href="Timedomainmodels.htm">time domain VIV models</a>. The amplitude of the oscillation in the <a href="Timedomainmodels.htm#VIVDirections">transverse VIV direction</a> divided by the node's <a href="Timedomainmodels.htm#TimeDomainModelsVIVDiameter">VIV diameter</a>.</p>
+        <h3><a name="Arclength"></a>Arc length</h3>
+        <p>Available at nodes. The arc length from end A to the selected point. This is generally only useful for the <a href="Lineresults.htm#LineResultsSpecifyingPosition">touchdown point</a>, since for other points it is constant. For the touchdown point it gives the arc length from end A to the first node on the seabed, or N/A (not available) if there is no touchdown.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>This result is not available for lines that use <a href="Modellinglinefeeding.htm">line feeding</a> or are partly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>. For such lines, it is superseded by a set of more specific <a href="#LineFeedingResults">line feeding</a> results.</td>
+            </tr>
+        </table>
+        <h3><a name="ExpansionFactor"></a>Expansion factor</h3>
+        <p>Available at mid-segments. The <a href="Linedata,Structure.htm#LineExpansionFactor">expansion factor</a> of the selected segment.</p>
+        <h2><a name="LineFeedingResults"></a>Line feeding results</h2>
+        <p>These result are only available for lines that use <a href="Modellinglinefeeding.htm">line feeding</a> or are partly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>.</p>
+        <h3>Segment unstretched length</h3>
+        <p>The instantaneous length of the line segment. Most segments have an unstretched length that is equal to their <a href="Modellinglinefeeding.htm#NodeArcLengths">reference unstretched length</a>, but segments near a feeding line end may be smaller (or occasionally slightly larger) than their reference lengths as line is paid out or hauled in.</p>
+        <h3><a name="ReferenceArclength"></a>Reference arc length</h3>
+        <p>The reference arc length of the node as defined on the <a href="Linedata,Structure.htm">structure</a> page of the line data form. This value remains constant for all nodes whilst they are active, and merely serves as a label for purposes of referencing points on a line in a discretisation-independent manner (e.g. when requesting results).</p>
+        <h3><a name="ActualArclength"></a>Actual arc length</h3>
+        <p>The instantaneous arc length of the node reported relative to end A of the full line defined on the <a href="Linedata,Structure.htm">structure</a> page. This reflects how the line grows and shrinks as line is paid out or hauled in. For a node that is at end A or end B of the <a href="Modellinglinefeeding.htm">active line</a> at the start of the simulation, this result will take a value equal to the corresponding user-specified <a href="Linedata,Feeding.htm#InitialArclength">initial arc length</a> value defined on the <a href="Linedata,Feeding.htm">feeding</a> page of the line data form. The actual arc length is used to keep track of where the active line nodes sit relative to the full limiting line.</p>
+        <h3><a name="ActiveArclength"></a>Active arc length</h3>
+        <p>The instantaneous arc length of the node relative to end A of the active line. This result only depends upon the portion of the line that is active – and therefore visible in the <a href="3Dviews.htm">3D view</a> – at the given instant. It will always be equal to zero at end A of the active line.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The <a href="#ReferenceArclength">reference arc length</a>, <a href="#ActualArclength">actual arc length</a> and <a href="#ActiveArclength">active arc length</a> are all equivalent to the standard concept of <a href="#ActualArclength">arc length</a> for lines that do not use <a href="Modellinglinefeeding.htm">line feeding</a> and are not partly or wholly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

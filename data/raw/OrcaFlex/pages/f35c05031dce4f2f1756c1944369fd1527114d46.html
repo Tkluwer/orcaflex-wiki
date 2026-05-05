@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Shapes">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shapes: Labels</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shapes: Labels</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A <a href="Shapes.htm#ShapesLabels">label shape</a> has no physical effect on the model, and no geometric shape. It is used solely to draw text labels on the <a href="3Dviews.htm">3D view</a>. The size of the text can be controlled by the <a href="Preferences.htm#PreferencesLabelScale">label scale preference</a>.</p>
+        <p>Label shapes have the following data:</p>
+        <h3><a name="ShapeDataLabelOrientation"></a>Orientation</h3>
+        <p>This consists of three rotation angles, rotation 1, 2 and 3, defining the shape's orientation, $\Sxyz$, relative to the <a href="Objectconnections.htm#ConnectionAxes">connection axes</a>, $\Cxyz$. $\Sxyz$ is calculated by first aligning the shape with $\Cxyz$, such that $\Sxyz = \Cxyz$. Rotation 1 is applied about $\vec{S}_x (=\vec{C}_x)$, followed by rotation 2 about the new $\vec{S}_y$ direction, and finally rotation 3 about the new (and final) $\vec{S}_z$ direction.</p>
+        <h2><a name="ShapeDataLabel"></a>Labels</h2>
+        <p>Multiple text labels can be defined for each shape. Each text label is specified by the following data:</p>
+        <h3>Position</h3>
+        <p>The position of the label, with respect to the shape's local axes.</p>
+        <h3>Text</h3>
+        <p>The label's text.</p>
+        <p>Line breaks can be inserted in the text using the escape sequence <code>\n</code>. The backslash character can be escaped itself using <code>\\</code>.</p>
+        <h3>Colour</h3>
+        <p>The colour in which the label is drawn.</p>
+        <h3>Alignment</h3>
+        <p>The horizontal and vertical alignment of the text. The horizontal alignment can be left justified, right justified or centred. Vertically, the text can be top aligned, bottom aligned or centred.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

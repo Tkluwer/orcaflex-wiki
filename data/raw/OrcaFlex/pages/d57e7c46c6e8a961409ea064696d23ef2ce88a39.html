@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>VIV analysis</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>VIV analysis</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex offers a variety of modelling options for the analysis of vortex induced vibration (VIV) of <a href="Lines.htm">lines</a>, including both frequency domain and time domain approaches. The VIV modelling features have been developed in co-operation with academics in the UK and USA.</p>
+        <p>A separate user guide for the time domain VIV models is available (<a href="https://www.orcina.com/wp-content/uploads/Time-Domain-VIV-Models.pdf" target="_blank">time domain VIV models.pdf</a>).</p>
+        <h2><a name="VIVTypesOfModel"></a>Available VIV models</h2>
+        <p>OrcaFlex provides facilities for using the following different VIV models:</p>
+        <ul>
+            <li value="1"><a href="SHEAR7.htm">SHEAR7</a>. OrcaFlex provides facilities for exporting SHEAR7 data and modes files based on an OrcaFlex model. SHEAR7 can be run separately using these files as input, or called directly from OrcaFlex.</li>
+            <li value="2"><a href="VIVA.htm">VIVA</a>. OrcaFlex can create VIVA data and modes files based on an OrcaFlex model. Again, VIVA can be run separately with these files as input, or executed directly from OrcaFlex.</li>
+            <li value="3">Two <a href="Wakeoscillatormodels.htm">wake oscillator models</a>: the <a href="Milanwakeoscillatormodel.htm">Milan model</a> and the <a href="IwanandBlevinswakeoscillatormodel.htm">Iwan and Blevins model</a>.</li>
+            <li value="4">Two <a href="Vortextrackingmodels.htm">vortex tracking models</a>.</li>
+        </ul>
+        <p>Of all these models, <a href="SHEAR7.htm">SHEAR7</a> and <a href="VIVA.htm">VIVA</a> are the two main programs in current use in the industry. Neither is an Orcina program: they are completely independent, written and distributed by other companies, so to use them you must purchase and install them on your machine. They are both frequency domain models, so they only analyse steady state conditions.</p>
+        <p>The other models are built into OrcaFlex so no further software is needed. They are all time domain models, and so are not limited to steady state conditions.</p>
+        <h2>Using VIV models</h2>
+        <p>You choose which VIV model to use (if any) on the VIV page on the <a href="Linedata.htm">line data form</a>. <a name="StaticsVIVType"></a><a name="DynamicsVIVType"></a>There are separate choices for the static and dynamic analyses: the frequency domain models are only applicable to statics, and the time domain models only to dynamics.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Introduction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Typical use</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Typical use</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The development of OrcFxAPI has been motivated by two different applications: post-processing results of simulations, and real-time monitoring. The selection of functions available reflects these two motivations. However, this does not mean that these are the only possible uses – feel free to use your imagination to devise different applications! Should you find that OrcFxAPI does not provide the function that you need then please contact Orcina.</p>
+        <h3>Post-processing results of simulations</h3>
+        <p>This was the original motivation for the development of OrcFxAPI. The idea is to automate the processing of results from pre-run OrcaFlex simulations. The normal sequence of calls for this mode of use is:</p>
+        <ul>
+            <li value="1"><code><a href="C_CreateModel.htm">C_CreateModel</a></code> to create a model into which to load and examine simulations.</li>
+            <li value="2"><code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code> to load a simulation file into the model.</li>
+            <li value="3"><code><a href="C_EnumerateObjects.htm">C_EnumerateObjects</a></code> to build a list of objects in the model.</li>
+            <li value="4"><code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code> to get the time values that apply to the time histories.</li>
+            <li value="5"><code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code> called repeatedly, once for each variable for which you want to extract time history results.</li>
+            <li value="6">If you wish to extract results from other simulations then <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code> can be called again and the above process repeated. Note that it is not necessary to create a second model for a second simulation file – you can simply re-use the original model you created.</li>
+            <li value="7">Other types of results can be extracted using <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code> or <code><a href="C_OpenLinkedStatistics2.htm">C_OpenLinkedStatistics2</a></code>.</li>
+            <li value="8"><code><a href="C_DestroyModel.htm">C_DestroyModel</a></code> to destroy the model and free all the memory used by it.</li>
+        </ul>
+        <h3>Real-time monitoring</h3>
+        <p>More recently OrcFxAPI has been used for real-time monitoring on offshore vessels. The typical application is in monitoring a line – i.e. a pipe, mooring or cable – that hangs between the vessel and the seabed. Real time sensors are used to monitor some values, e.g. the positions of the top and bottom ends of the line. The OrcaFlex statics calculation is then used to calculate the configuration of the whole line from this limited real time sensor data. This enables a wide range of results – e.g. line shape, tension, bend moment, stress, etc. – to be estimated from the limited real time sensor data. Note that because this uses a static analysis it is not suitable if inertial effects are significant.</p>
+        <p>A typical sequence of calls is:</p>
+        <ul>
+            <li value="1"><code><a href="C_CreateModel.htm">C_CreateModel</a></code> to create an OrcaFlex model.</li>
+            <li value="2"><code><a href="C_LoadData.htm">C_LoadData</a></code> to load a previously prepared OrcaFlex data file. This file should contain the base data for the system being analysed.</li>
+            <li value="3"><code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code>, <code><a href="C_SetDataString.htm">C_SetDataString</a></code> to apply the readings from the real-time monitoring to the OrcaFlex model.</li>
+            <li value="4"><code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code> to perform the OrcaFlex statics calculation.</li>
+            <li value="5"><code><a href="C_GetVarID.htm">C_GetVarlD</a></code>, <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code> to extract results for the line.</li>
+            <li value="6"><code><a href="C_DestroyModel.htm">C_DestroyModel</a></code> to destroy the model and free all the memory used by it.</li>
+        </ul>
+        <p>Note that in some applications you may need to call <code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code> repeatedly. For example you may not be able to monitor the bottom end position but you are instead monitoring some other variable, say the line position 10m below the top. In this situation you could give OrcaFlex an estimated bottom end position and then call <code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code> repeatedly, adjusting the estimated bottom end position until the OrcaFlex static solution matches the observed position of the pipe at the 10m point. The <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code> function is provided to help in such cases.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

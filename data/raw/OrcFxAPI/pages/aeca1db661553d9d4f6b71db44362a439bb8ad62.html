@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetRangeGraph4</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetRangeGraph4</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetRangeGraph4</code> to extract range graph results.</p>
+        <p>In many circumstances you will not wish to use all the parameters of this procedure. For instance you may be interested only in knowing the maximum value of a variable over the length of a line. In this case you can pass <code>NULL</code> for the parameters you wish to ignore. For example the function might be called as such:</p>
+        <div class="codesection">
+            <p>C_GetRangeGraph4(ObjectHandle, NULL, &amp;Period, NULL, VarID, NULL, NULL, MaxValues, NULL, NULL, NULL, NULL, &amp;Status);</p>
+        </div>
+        <p>Note that for some variables not all the parameters are meaningful. For instance a clearance range graph only has one curve, the minimum. In this case, if you use the other parameters, then the blocks of memory will be filled with zeros.</p>
+        <p>If the model uses the frequency domain dynamics solution method, and the period is <code>pnSpecifiedPeriod</code>, then the output is based on synthesised time histories.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetRangeGraph4(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectExtra2.htm">TObjectExtra2</a> *lpObjectExtra,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TPeriod.htm">TPeriod</a> *lpPeriod,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TArclengthRange.htm">TArclengthRange</a> *lpArclengthRange,</p>
+                <p><b>int</b> VarID,</p>
+                <p><b>double</b> *lpXValues,</p>
+                <p><b>double</b> *lpMinValues,</p>
+                <p><b>double</b> *lpMaxValues,</p>
+                <p><b>double</b> *lpMeanValues,</p>
+                <p><b>double</b> *lpStdDevValues,</p>
+                <p><b>double</b> *lpUpperValues,</p>
+                <p><b>double</b> *lpLowerValues,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3><a name="ObjectHandle"></a>ObjectHandle (IN)</h3>
+        <p>The handle of the object for which you want range graph results. This must be the handle of a line or turbine.</p>
+        <h3><a name="lpObjectExtra"></a>lpObjectExtra (IN)</h3>
+        <p>Points to a <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> variable. This is only needed if:</p>
+        <ul>
+            <li value="1">You want clearance results to be reported as clearances from a specified line.</li>
+            <li value="2">You are asking for component stress results e.g. for results variables like <code>"von Mises Stress"</code>, <code>"ZZ Stress"</code>, <code>"RC Stress"</code> etc.</li>
+            <li value="3">The object is a turbine.</li>
+        </ul>
+        <p>If none of the above conditions hold, then you should pass <code>NULL</code>.</p>
+        <p>If you do want clearance results to be reported as clearances from a specified line then you must set the <code><a href="TObjectExtra2.htm#TObjectExtra2.ClearanceLineName">ClearanceLineName</a></code> member of <code>lpObjectExtra</code>. Note that the other members which specify a particular point on the line or turbine blade are ignored and do not need to be set. This is because a range graph gives results for all points on the line or turbine blade.</p>
+        <p>If you are asking for component stress results then you need to specify the <code><a href="TObjectExtra2.htm#TObjectExtra2.RadialPos">RadialPos</a></code> and <code><a href="TObjectExtra2.htm#TObjectExtra2.Theta">Theta</a></code> members of <code>lpObjectExtra</code>. Note that the other members which specify a particular point on the line or turbine blade are ignored and do not need to be set. This is because a range graph gives results for all points on the line or turbine blade.</p>
+        <p>If the object is a turbine, then you need to specify the <code><a href="TObjectExtra2.htm#TObjectExtra2.BladeIndex">BladeIndex</a></code> member of <code>lpObjectExtra</code>. Note that the other members which specify a particular point on the blade are ignored and do not need to be set. This is because a range graph gives results for all points on the blade.</p>
+        <h3><a name="lpPeriod"></a>lpPeriod (IN)</h3>
+        <p>Points to a <code><a href="TPeriod.htm">TPeriod</a></code> variable which specifies the period of the simulation over which results are to be extracted.</p>
+        <h3>lpArclengthRange (IN)</h3>
+        <p>Points to a <code><a href="TArclengthRange.htm">TArclengthRange</a></code> variable which specifies the arclength ranges for which results are to be extracted. If <code>NULL</code> is passed then results will be extracted for the entire line or turbine blade.</p>
+        <h3><a name="VarID"></a>VarID (IN)</h3>
+        <p>Specifies the OrcaFlex variable for which the range graph results are requested. Call <code><a href="C_GetVarID.htm">C_GetVarID</a></code> to obtain a <code>VarID</code> from a variable name.</p>
+        <h3><a name="lpXValues"></a>lpXValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $N$, where $N$ is the number of points in the range graph – obtained by calling <code><a href="C_GetRangeGraphNumOfPoints3.htm">C_GetRangeGraphNumOfPoints3</a></code>. The function populates the array with the arclength values for the range graph.</p>
+        <h3><a name="lpMinValues"></a>lpMinValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $N$. The function populates the array with the values of the minimum curve of the range graph.</p>
+        <h3><a name="lpMaxValues"></a>lpMaxValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $N$. The function populates the array with the values of the maximum curve of the range graph.</p>
+        <h3><a name="lpMeanValues"></a>lpMeanValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $N$. The function populates the array with the values of the mean curve of the range graph.</p>
+        <h3><a name="lpStdDevValues"></a>lpStdDevValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $N$. The function populates the array with the values of the standard deviation curve of the range graph.</p>
+        <h3><a name="lpUpperValues"></a>lpUpperValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $N$. The function populates the array with the values of the upper bound curve of the range graph.</p>
+        <h3><a name="lpLowerValues"></a>lpLowerValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $N$. The function populates the array with the values of the lower bound curve of the range graph.</p>
+        <h3><a name="lpStatus"></a>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The Unicode function name is <code>C_GetRangeGraph4W</code> and the ANSI function name is <code>C_GetRangeGraph4A</code>, see <a href="Unicode.htm">Unicode</a>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetRangeGraphNumOfPoints3.htm">C_GetRangeGraphNumOfPoints3</a></code>, <code><a href="C_GetRangeGraphCurveNames.htm">C_GetRangeGraphCurveNames</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

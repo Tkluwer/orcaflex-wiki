@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetFrequencyDomainMPM</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetFrequencyDomainMPM</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetFrequencyDomainMPM</code> to calculate the most probable maximum (MPM) for a frequency domain result.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetFrequencyDomainMPM(</p>
+            <div class="indent">
+                <p><b>const double</b> StormDuration,</p>
+                <p><b>const double</b> StdDev,</p>
+                <p><b>const double</b> Tz,</p>
+                <p><b>double</b> *lpValue,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>StormDuration (IN)</h3>
+        <p>The storm duration, or return period.</p>
+        <h3>StdDev (IN)</h3>
+        <p>The standard deviation of the frequency domain result. Typically this is obtained by a call to <code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code>.</p>
+        <h3>Tz (IN)</h3>
+        <p>The mean up-crossing period of the frequency domain result, measured in the same time units as <code>StormDuration</code>. Typically this is obtained by a call to <code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code>.</p>
+        <h3>lpValue (OUT)</h3>
+        <p>Points to a variable in which the MPM will be returned. The value returned is the Rayleigh extremes MPM given by $\sigma \sqrt{2 \ln (T/T_z)}$ where $\sigma$ is the standard deviation and $T$ is the storm duration. This value has the same units as <code>StdDev</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="TFrequencyDomainResults.htm">TFrequencyDomainResults</a></code>, <code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

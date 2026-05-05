@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Commands</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Commands</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="FatigueFileMenu"></a>File menu</h2>
+        <h3>
+            <img src="../image/175/New.png" width="22px" /> New</h3>
+        <p>Clears previously entered data and resets all values to their defaults.</p>
+        <h3>
+            <img src="../image/175/Open.png" width="22px" /> Open</h3>
+        <p>Opens a fatigue analysis file. These files can be either binary (<code>.ftg</code>) or text (<code>.yml</code>).</p>
+        <ul>
+            <li value="1">The <code>.ftg</code> extension is used for binary format files. These may contain both data and results: if the file does contain results, they are available without having to perform the calculation all again.</li>
+            <li value="2">The <code>.yml</code> extension is used for the text file format. These are <a href="Textdatafiles.htm">YAML files</a> and are intended to be used for <a href="Fatigueanalysis,Automation.htm">automation purposes</a>. They may contain only data, and not any results.</li>
+        </ul>
+        <p>Just as is the case for <a href="Datafiles.htm">OrcaFlex data files</a>, the binary file has strong version compatibility features: when an early version of OrcaFlex attempts to open a binary <code>.ftg</code> file written by a later version, for instance, it is able to report informative compatibility warnings. It is not able to be as helpful and informative when working with text data files across program versions. Whilst we strive to achieve as much compatibility as possible for text data files across program versions, we cannot achieve the same level of compatibility as that for binary data files. The <a href="Datafiles.htm#ConvertTextDataFiles">convert text data files</a> tool can be used to resolve issues with text data file compatibility.</p>
+        <h3>
+            <img src="../image/175/Save.png" width="22px" /> Save</h3>
+        <p>Saves the data to the currently selected file name (shown in the title bar of the window).</p>
+        <ul>
+            <li value="1">If results have been calculated then these are also saved to the file. This allows you to view results at a later date without having to perform the calculation again. Note that results can only be saved to the binary format file (<code>.ftg</code>).</li>
+            <li value="2">If results have not been calculated then the file will contain input data only.</li>
+        </ul>
+        <h3>
+            <img src="../image/175/SaveAs.png" width="22px" /> Save as</h3>
+        <p>This is the same as save, but allows you to specify the file name to save to.</p>
+        <h3>Open data</h3>
+        <p>If the <code>.ftg</code> file contains results for a large number of load cases, then it can take a long time to load. If you want to work with just the input data and don't need the results, use this command: loading the input data without the results is much quicker than loading the whole file in such cases.</p>
+        <h3>Open containing folder</h3>
+        <p>Opens a file explorer window and selects the current file.</p>
+        <h3>Copy to clipboard</h3>
+        <p>Opens a sub-menu the allows you to copy the following text to the clipboard:</p>
+        <ul>
+            <li value="1"><b>File name</b>: the name of the current file, excluding any drive and directory components</li>
+            <li value="2"><b>Full path</b>: the full path of the current file</li>
+            <li value="3"><b>Directory</b>: the directory which contains the current file</li>
+        </ul>
+        <h3>Properties</h3>
+        <p>Displays the system file properties dialog for the current file. This is mainly intended to make it easier to find the full path for files with long names.</p>
+        <h3>Most recent files list</h3>
+        <p>A list of the most recently used files. Selecting an item on the list causes the file to be loaded.</p>
+        <h2><a name="FatigueAnalysisMenu"></a><a name="EstimateFatigueAnalysisTime"></a><a name="FatigueAnalysisCalculate"></a><a name="FatigueAnalysisCheck"></a>Analysis menu</h2>
+        <h3>Estimate calculation time</h3>
+        <p>Gives an estimate of how long it will take to carry out the fatigue analysis and present the results. This can be particularly useful for long analyses, e.g. rainflow analyses involving a lot of cases or long simulations.</p>
+        <h3>
+            <img src="../image/175/Check.png" width="22px" /> Check</h3>
+        <p>The check command performs a preliminary check of the fatigue analysis data. For example, it will confirm that all the specified load case simulation files exist and that, for each load case, the named line and the specified arc length intervals exist.</p>
+        <p>Checking is generally much quicker that the fatigue analysis itself, so we recommend that you do a check before you run a fatigue analysis. The check can often detect data errors that would otherwise only be found part way through what may be quite a long fatigue analysis. It is particularly important to check any new fatigue analysis, or when significant changes have been made to existing data.</p>
+        <h3>
+            <img src="../image/175/Calculate.png" width="22px" /> Calculate</h3>
+        <p>The calculate command starts the fatigue analysis. When the calculation is complete the results are displayed. Different results presentation are offered for <a href="Fatigueanalysis,Resultsfordamagebasedmethods.htm">damage based methods</a> and <a href="Fatigueanalysis,Resultsforhistogramcollation.htm">histogram collation</a>. If you have loaded a <code>.ftg</code> file containing results, and not changed any of the analysis data afterwards, the results will be loaded directly without being recalculated unnecessarily.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

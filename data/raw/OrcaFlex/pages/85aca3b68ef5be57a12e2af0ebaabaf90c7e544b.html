@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Winches">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Winches: Control</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Winches: Control</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="ControlMode"></a>Control mode</h2>
+        <p>Broadly speaking, there are two classes of control available for winches: <i>length</i> control and <i>tension</i> control. Within each class there are a number of modes, by which either the length or the tension of the winch can be specified, either directly or indirectly through its rate of change. For length-controlled winches, we can (knowing the length of the winch wire) calculate the tension in the winch wire at any time; conversely, for tension-controlled winches we can determine the corresponding length.</p>
+        <h3><a name="Length"></a>Length control</h3>
+        <p>The length-control modes are:</p>
+        <ul>
+            <li value="1"><b>Specified length</b>: the winch drive is locked, and the associated value is that of the unstretched length of winch wire out. Only available for <a href="#Statics">statics</a>.</li>
+            <li value="2"><b>Specified payout</b>: the value is the unstretched <i>length</i> of winch wire to be paid out (positive) or hauled in (negative), at a constant rate. A value of zero will keep the length constant.</li>
+            <li value="3"><a name="SpecifiedPayoutRate"></a><b>Specified payout rate</b>: the value gives the <i>rate</i> at which the winch wire is to be paid out (positive) or hauled in (negative).</li>
+            <li value="4"><a name="SpecifiedPayoutRateChange"></a><b>Specified payout rate change</b>: value gives the <i>change in the payout rate</i>. This typically results in smoother responses than specified payout or specified payout rate.</li>
+            <li value="5"><a name="LengthAtStageEnd"></a><b>Length at stage end</b>: value is the length of the winch <i>at the end of the given stage</i>.</li>
+        </ul>
+        <h3><a name="Tension"></a>Tension control</h3>
+        <p>The different tension-control modes are:</p>
+        <ul>
+            <li value="1"><a name="SpecifiedTension"></a><b>Specified tension</b>: the <i>actual</i> tension for <b>simple</b> winches; the <i>target</i> tension for <b>detailed</b> winches, for which the <a href="Winchtheory.htm#TensionControlled">drive-force algorithm</a> models the characteristics of real-world winches that are nominally constant tension.</li>
+            <li value="2"><a name="SpecifiedTensionChange"></a><b>Specified tension change</b>: the change in tension (target tension for detailed winches) over the <a href="#ControlType">stage or simulation</a>. To keep a constant (nominal) tension, set this value to zero.</li>
+            <li value="3"><a name="SpecifiedTensionRateOfChange"></a><b>Specified tension rate of change</b>: the rate of change in tension (target tension for detailed winches) for the <a href="#ControlType">stage or simulation</a>.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Tension-control changes are applied instantly at the start of each stage. This can apply a shock load which may, if it is large, affect the stability of the simulation.</td>
+            </tr>
+        </table>
+        <h2><a name="ControlType"></a>Control type</h2>
+        <p>During a simulation, winch <a href="#ControlMode">control mode</a> may be set in one of two ways: by <b>whole simulation</b> or by individual <b>stage</b>. Not all control modes are available to all control types, however, as described below.</p>
+        <h3><a name="WholeSimulation"></a>Whole simulation</h3>
+        <p>The only control modes available to the whole simulation control type are specified payout rate and specified tension. The payout rate or tension can be constant, may be chosen to <a href="Variabledata.htm">vary with simulation time</a> or be given by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a>.</p>
+        <h3><a name="ByStage"></a>By stage</h3>
+        <p>When the winch is controlled on a stage-by-stage basis, for each <a href="Generaldata,Analysis.htm#AnalysisStages">stage</a> of the simulation you choose from the winch <a href="#ControlMode">control modes</a> listed above. This control type enables you to switch between different control modes during a simulation: for example, you might choose to specify the winch wire length at the end of the first stage, and then zero tension change thereafter.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The control mode remains fixed for the duration of each stage. Because there is a limit on the number of stages in an OrcaFlex simulation this can be restrictive.</td>
+            </tr>
+        </table>
+        <h3><a name="Statics"></a>Statics</h3>
+        <p>Statics is a special case, for which non-zero rates of change of length or tension are not permissible. Consequently, the only control modes available in statics are specified length and specified tension.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

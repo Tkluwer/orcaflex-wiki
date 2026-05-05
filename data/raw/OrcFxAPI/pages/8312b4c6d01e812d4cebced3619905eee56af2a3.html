@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TDiffractionWaveComponent</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TDiffractionWaveComponent</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TDiffractionWaveComponent</code> structure is used to store information about a single wave component. This information is returned from <code><a href="C_GetDiffractionWaveComponents.htm">C_GetDiffractionWaveComponents</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>double</b> Frequency;</p>
+                <p><b>double</b> FrequencyLowerBound;</p>
+                <p><b>double</b> FrequencyUpperBound;</p>
+                <p><b>double</b> Amplitude;</p>
+                <p><b>double</b> WaveNumber;</p>
+                <p><b>double</b> Direction;</p>
+            </div>
+            <p>} TDiffractionWaveComponent;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Frequency</h3>
+        <p>The frequency of the wave component.</p>
+        <h3>FrequencyLowerBound, FrequencyUpperBound</h3>
+        <p>For a random wave, the component represents a frequency interval. The <code>FrequencyLowerBound</code> and <code>FrequencyUpperBound</code> fields define this interval. Otherwise (i.e. in the case of user-specified components) then these fields are set to <code><a href="OrcinaUndefinedReal.htm">OrcinaUndefinedReal()</a></code>.</p>
+        <h3>Amplitude</h3>
+        <p>The amplitude of the wave component.</p>
+        <h3>WaveNumber</h3>
+        <p>The wave number of the wave component. This is defined as $2 \pi / L$ where $L$ is the wave length for this component.</p>
+        <h3>Direction</h3>
+        <p>The direction of the wave component measured in degrees, relative to the sea state direction during an OrcaWave drag linearisation calculation.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetDiffractionWaveComponents.htm">C_GetDiffractionWaveComponents</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

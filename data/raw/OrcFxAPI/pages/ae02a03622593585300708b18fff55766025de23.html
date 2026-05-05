@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: ObjectExtra</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: ObjectExtra</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ObjectExtra</code> represents the C API structure <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>. See the documentation on this function for the values required for the <code>ObjectExtra</code> attributes.</p>
+        <h2>Construction</h2>
+        <p>The Python interface provides the following functions to return instances of <code>ObjectExtra</code>.</p>
+        <p>The following functions are for objects requiring position data. Here <code>pos</code> is three numeric values (e.g. <code>oeBuoy(0.0, 1.0, 1.3)</code>) or an iterable of three values (e.g. <code>oeBuoy([0.0, 1.0, 1.3])</code>):</p>
+        <div class="codesection">
+            <p>oeEnvironment(pos)</p>
+            <p>oeVessel(pos)</p>
+            <p>oeBuoy(pos)</p>
+            <p>oeConstraint(pos)</p>
+        </div>
+        <p>Object extra functions for lines are below. Use the <code>oeLine()</code> function if the attribute you need to set is not covered by one of the more specific line object extra functions. Set the attributes you require by name, e.g. <code>oeLine(Theta=45.0, ArcLength=56.0)</code>. Attributes not set take the default values shown below:</p>
+        <div class="codesection">
+            <p>oeEndA</p>
+            <p>oeEndB</p>
+            <p>oeTouchdown</p>
+            <p>oeNodeNum(NodeNum)</p>
+            <p>oeArcLength(ArcLength)</p>
+            <p>oeLine(</p>
+            <div class="indent">
+                <p>LinePoint=LinePoint.ArcLength,</p>
+                <p>NodeNum=0,</p>
+                <p>ArcLength=0.0,</p>
+                <p>RadialPos=RadialPos.Inner,</p>
+                <p>Theta=0.0,</p>
+                <p>ClearanceLineName=None,</p>
+                <p>ExternalResultText=None</p>
+            </div>
+            <p>)</p>
+        </div>
+        <p>Object extra functions for other OrcaFlex object types:</p>
+        <div class="codesection">
+            <p>oeWing(WingName)</p>
+            <p>oeWinch(WinchConnectionPoint)</p>
+        </div>
+        <p>For line supports results:</p>
+        <div class="codesection">
+            <p>oeSupport(SupportIndex, SupportedLineName=None)</p>
+        </div>
+        <p>For turbine results:</p>
+        <div class="codesection">
+            <p>oeTurbine(BladeIndex, ArcLength=0.0, ClearanceLineName=None)</p>
+            <p>oeTurbineEndA(BladeIndex, ClearanceLineName=None)</p>
+            <p>oeTurbineEndB(BladeIndex, ClearanceLineName=None)</p>
+        </div>
+        <p>For Morison element results:</p>
+        <div class="codesection">
+            <p>oeMorisonElement(ElementIndex, ArcLength)</p>
+        </div>
+        <p>For vessel air gap results:</p>
+        <div class="codesection">
+            <p>oeAirGap(RigidBodyPos, SeaSurfaceScalingFactor)</p>
+        </div>
+        <h2 class="codesection">Attributes</h2>
+        <p>The attributes are the same as in <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> and take the same values.</p>
+        <ul>
+            <li value="1"><code>EnvironmentPos</code>
+            </li>
+            <li value="2"><code>LinePoint</code>
+            </li>
+            <li value="3"><code>NodeNum</code>
+            </li>
+            <li value="4"><code>ArcLength</code>
+            </li>
+            <li value="5"><code>RadialPos</code>
+            </li>
+            <li value="6"><code>Theta</code>
+            </li>
+            <li value="7"><code>WingName</code>
+            </li>
+            <li value="8"><code>ClearanceLineName</code>
+            </li>
+            <li value="9"><code>WinchConnectionPoint</code>
+            </li>
+            <li value="10"><code>RigidBodyPos</code>
+            </li>
+            <li value="11"><code>ExternalResultText</code>
+            </li>
+            <li value="12"><code>DisturbanceVesselName</code>
+            </li>
+            <li value="13"><code>SupportIndex</code>
+            </li>
+            <li value="14"><code>SupportedLineName</code>
+            </li>
+            <li value="15"><code>BladeIndex</code>
+            </li>
+            <li value="16"><code>ElementIndex</code>
+            </li>
+            <li value="17"><code>SeaSurfaceScalingFactor</code>
+            </li>
+            <li value="18"><code>FrequencyDomainSolveType</code>
+            </li>
+        </ul>
+        <p>Sometimes you need to specify a combination of these attributes for which none of the functions above suffices. In that case, use the function above that most closely matches your needs, and then set the additional attributes. For example:</p>
+        <div class="codesection">
+            <p># position and disturbance vessel for environment results</p>
+            <p>objectExtra = OrcFxAPI.oeEnvironment(x, y, z)</p>
+            <p>objectExtra.DisturbanceVesselName = vessel.Name</p>
+            <p>&#160;</p>
+            <p># external results text</p>
+            <p>objectExtra = OrcFxAPI.oeArcLength(z)</p>
+            <p>objectExtra.ExternalResultText = someText</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Properties report</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Properties report</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The general data properties report is available from the popup menu on the <a href="Dataforms.htm#DataFormProperties">data form</a>. It reports the following:</p>
+        <h3>Simulation duration</h3>
+        <p>The total duration of the simulation, i.e. the sum of all the <a href="Generaldata,Analysis.htm#AnalysisStages">stage durations</a>.</p>
+        <h3>Target log sample interval, actual log sample interval</h3>
+        <p>Target log sample interval is the value given on the data form. Actual sample interval is that achieved by OrcaFlex, and is the nearest whole multiple of the <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">inner time step</a> to the target sample interval.</p>
+        <h3>Log start time</h3>
+        <p>The simulation time at which <a href="Generaldata,Logging.htm#GeneralDataLogStartTime">logging begins</a>.</p>
+        <h3>Total number of log samples</h3>
+        <p>The total number of log samples over the whole simulation, i.e. simulation duration / actual log sample interval.</p>
+        <h3>Number of log samples recorded</h3>
+        <p>The actual number of log samples recorded by OrcaFlex, from the log start time to the end of the simulation. Only reported if the log start time differs from the simulation start time.</p>
+        <h3>Log sample frequency</h3>
+        <p>Calculated as 1 / actual log sample interval.</p>
+        <h3>Log samples per wave cycle</h3>
+        <p>This is only available for a single regular <a href="Environment,Wavedata.htm">wave train</a>, in which case the value is wave period / actual log sample interval.</p>
+        <h3>Estimated simulation file size</h3>
+        <p>An estimate of the file size when the completed simulation is saved. This may be inaccurate for models using <a href="Vortextrackingmodels.htm">vortex tracking</a> and which <a href="Vortextrackingmodels,Dataandresults.htm#VIVMaxNumVorticesLogged">log vortices</a>, because the number of vortices is variable and depends upon the evolution of the simulation.</p>
+        <h3>Log file location(s)</h3>
+        <p>This reports the location of any <a href="Generaldata,Logging.htm">log files</a> used by an OrcaFlex simulation. Small log files are stored in memory to improve performance and larger files are stored in the Windows Temp folder.</p>
+        <h3>Simulation CPU time, simulation wall clock time</h3>
+        <p>The time taken to perform the simulation. The CPU time is the sum of CPU times over all CPUs used and the wall clock time is the real time that elapsed whilst simulating – the time which would have been indicated to have elapsed by a clock on the wall. These values can also be <a href="Generaldata,Results.htm#SimulationCalculationTimeResults">obtained using the API</a>.</p>
+        <h3>Target restart recording times, actual restart recording times</h3>
+        <p>The times at which <a href="Generaldata,Restartstate.htm">restart state is recorded</a>. The actual values may differ from the target values, because restart state is recorded at log sample times. If a target restart recording time does not land exactly on a log sample time, then the restart state will be recorded at the nearest log sample time.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_PerformDataAction</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_PerformDataAction</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_PerformDataAction</code> is used to query and modify the state of data. It can be used to perform the following tasks, as specified by the <code>Action</code> parameter:</p>
+        <ul>
+            <li value="1"><code>daIsDefault</code>: check if the current value is equal to the default value.</li>
+            <li value="2"><code>daHasChanged</code>: check if the current value has changed from the value in the parent model or has been explicitly marked as changed.</li>
+            <li value="3"><code>daIsMarkedAsChanged</code>: check if the current value has been explicitly marked as changed.</li>
+            <li value="4"><code>daSetToDefault</code>: set the data to its default value.</li>
+            <li value="5"><code>daSetToOriginalValue</code>: set the data to the value in the parent model.</li>
+            <li value="6"><code>daMarkAsChanged</code>: explicitly mark the data as being changed.</li>
+        </ul>
+        <p>The <code>daIsDefault</code> and <code>daSetToDefault</code> actions are available for all model types. The other actions are only available for variation model and restart analysis model types, for objects whose data changes are being tracked. In particular, newly added objects in a child model do not have data changes tracked.</p>
+        <div class="codesection">
+            <p><b>void</b> C_PerformDataAction(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p>LPCTSTR lpDataName,</p>
+                <p><b>int</b> Index,</p>
+                <p><b>int</b> Action,</p>
+                <p><b>void</b> *lpValue,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object which owns the data.</p>
+        <h3>lpDataName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the data item. This is the same name as used in OrcaFlex script files. To find what the name is for a particular data item you should select the data item on the OrcaFlex data form and press F7. For more information see the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Batchprocessing,Introduction.htm" target="_blank">batch processing section of the OrcaFlex documentation</a>.</p>
+        <h3>Index (IN)</h3>
+        <p>If the data item is part of a table then this is the row number of the table. The first row in the table is <b>always</b> 1. If the data item is not part of a table then this parameter is ignored. You can use <code><a href="C_DataRequiresIndex.htm">C_DataRequiresIndex</a></code> to determine whether or not an index is required.</p>
+        <h3>Action (IN)</h3>
+        <p>One of the following constants which are defined in <code>OrcFxAPI.h</code>:</p>
+        <ul>
+            <li value="1"><code>daIsDefault</code>
+            </li>
+            <li value="2"><code>daHasChanged</code>
+            </li>
+            <li value="3"><code>daIsMarkedAsChanged</code>
+            </li>
+            <li value="4"><code>daSetToDefault</code>
+            </li>
+            <li value="5"><code>daSetToOriginalValue</code>
+            </li>
+            <li value="6"><code>daMarkAsChanged</code>
+            </li>
+        </ul>
+        <h3>lpValue (IN/OUT)</h3>
+        <p>For <code>daIsDefault</code>, <code>daHasChanged</code> and <code>daIsMarkedAsChanged</code> pass a pointer to a <code>BOOL</code> variable in which the requested value will be returned.</p>
+        <p>For <code>daSetToDefault</code> and <code>daSetToOriginalValue</code> this parameter is ignored.</p>
+        <p>For <code>daMarkAsChanged</code> pass a pointer to a <code>BOOL</code> variable. A true value explicitly marks the data as having been changed. A false value removes that marking.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_PerformDataActionW</code> and the ANSI function name is <code>C_PerformDataActionA</code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,253 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Turbines">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Turbines blades are relatively stiff; if blade internal load results are of interest, <a href="Generaldata,Logging.htm">double precision logging</a> should be enabled.</td>
+            </tr>
+        </table>
+        <p>For general information on selecting and producing results, see the <a href="Results,Producingresults.htm">producing results</a> topic.</p>
+        <h2>Turbine results</h2>
+        <h3>X, Y, Z</h3>
+        <p>The position, relative to <a href="Coordinatesystems.htm">global axes</a>, of a user-specified point $\vec{p}$ on the turbine. The point $\vec{p}$ is given in turbine <a href="Coordinatesystems.htm">local coordinates</a>; if $\vec{p}=(0,0,0)$ then the position and orientation reported are those of the turbine origin.</p>
+        <h3>Dynamic x, dynamic y and dynamic z</h3>
+        <p>The position of the user-specified point $\vec{p}$ on the turbine, relative to the static position of $\vec{p}$, and with respect to the static orientation of the turbine. By static position and static orientation we mean the position and orientation in the model's static state. So, if $\vec{p}_\textrm{inst}$ is the instantaneous position, and $\vec{p}_\textrm{static}$ is the static position, then these results report $\vec{p}_\textrm{inst} - \vec{p}_\textrm{static}$ with respect to the turbine's static axis directions.</p>
+        <h3>Azimuth, declination, gamma</h3>
+        <p><a href="Directionconventions.htm#DirectionConventionsAzmDec">These angles</a> define the orientation of the turbine axes relative to global axes, with gamma defined as for <a href="Linetheory,Lineendorientation.htm">line ends</a>. Declination is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to the azimuth and gamma angles, so values outside the range -360° to +360° might be reported.</p>
+        <h3>Dynamic Rx, dynamic Ry and dynamic Rz</h3>
+        <p>The orientation of the turbine relative to its static orientation. Considered as a vector, $\vec{R} = (Rx, Ry, Rz)$ defines the rotation from the static orientation to the instantaneous orientation. The rotation is about the direction of the vector $\vec{R}$, and has magnitude $\lvert\vec{R}\rvert$.</p>
+        <h3>Velocity, GX velocity, GY velocity, GZ velocity,<br />Acceleration, GX acceleration, GY acceleration, GZ acceleration</h3>
+        <p>The magnitude and components of the velocity and acceleration of the turbine, relative to earth and with respect to the global axes, at the user-specified point $\vec{p}$ on the turbine.</p>
+        <h3>x velocity, y velocity, z velocity,<br />x acceleration, y acceleration, z acceleration</h3>
+        <p>The components of the velocity and acceleration of the turbine, relative to earth and with respect to the turbine axes, at the user-specified point $\vec{p}$ on the turbine.</p>
+        <h3>Angular velocity, x angular velocity, y angular velocity, z angular velocity,<br />Angular acceleration, x angular acceleration, y angular acceleration, z angular acceleration</h3>
+        <p>The magnitude and components of the angular velocity and acceleration of the turbine, relative to earth and with respect to the turbine axes.</p>
+        <h3>Connection force</h3>
+        <p>The magnitude of the total force applied to the turbine by the object to which it is connected, including structural inertia loads</p>
+        <h3>Connection GX force, connection GY force, connection GZ force</h3>
+        <p>The components, in the <a href="Coordinatesystems.htm">global axes directions</a>, of the total force applied to the turbine by the object to which it is connected, including structural inertia loads.</p>
+        <h3>Connection Lx force, connection Ly force, connection Lz force</h3>
+        <p>The components, in the <a href="Coordinatesystems.htm">local turbine axes directions</a>, of the total force applied to the turbine by the object to which it is connected, including structural inertia loads.</p>
+        <h3>Connection moment</h3>
+        <p>The magnitude of the total moment applied to the turbine by the object to which it is connected, including structural inertia loads.</p>
+        <h3>Connection GX moment, connection GY moment, connection GZ moment</h3>
+        <p>The components, in the global axes directions, of the total moment applied to the turbine by the object to which it is connected, including structural inertia loads.</p>
+        <h3>Connection Lx moment, connection Ly moment, connection Lz moment</h3>
+        <p>The components, in the local turbine axes directions, of the total moment applied to the turbine by the object to which it is connected, including structural inertia loads.</p>
+        <h3>Generator angular velocity</h3>
+        <p>The angular velocity, about the turbine's $z$-axis, in the direction of the <a href="Turbinedata.htm#RotationSense">rotation sense</a>, of the generator shaft relative to the turbine.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this does not obey the <a href="Coordinatesystems.htm">usual OrcaFlex right-handed convention</a>.</td>
+            </tr>
+        </table>
+        <h3>Generator torque</h3>
+        <p>The torque, i.e. the moment about the turbine's $z$-axis, in the direction of the <a href="Turbinedata.htm#RotationSense">rotation sense</a>, applied to the generator shaft by the generator.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this does not obey the <a href="Coordinatesystems.htm">usual OrcaFlex right-handed convention</a>.</td>
+            </tr>
+        </table>
+        <h3>Generator power</h3>
+        <p>The power, calculated as $-1 \times \text{generator angular velocity} \times \text{generator torque}$.</p>
+        <h3>High speed shaft torque</h3>
+        <p>The torque, i.e. the moment about the turbine's $z$-axis, in the direction of the <a href="Turbinedata.htm#RotationSense">rotation sense</a>, on the high speed shaft. This differs from the generator torque by the <a href="Turbinedata,Generator.htm#TurbineGeneratorInertia">generator's inertial load</a>. The torque is defined to be that applied from the generator side to the rotor side.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this does not obey the <a href="Coordinatesystems.htm">usual OrcaFlex right-handed convention</a>.</td>
+            </tr>
+        </table>
+        <h3>Main shaft angular velocity</h3>
+        <p>The angular velocity, about the turbine's $z$-axis, in the direction of the <a href="Turbinedata.htm#RotationSense">rotation sense</a>, of the rotor relative to the turbine.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this does not obey the <a href="Coordinatesystems.htm">usual OrcaFlex right-handed convention</a>.</td>
+            </tr>
+        </table>
+        <h3>Main shaft torque</h3>
+        <p>The torque, i.e. the moment about the turbine's $z$-axis, in the direction of the <a href="Turbinedata.htm#RotationSense">rotation sense</a>, on the main shaft. This differs from the high speed shaft torque due to the <a href="Turbinedata,Generator.htm#TurbineGeneratorGearRatio">generator's gear ratio</a>. The torque is defined to be that applied from the generator side to the rotor side.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this does not obey the <a href="Coordinatesystems.htm">usual OrcaFlex right-handed convention</a>.</td>
+            </tr>
+        </table>
+        <h3>Rotor angle</h3>
+        <p>The angle of the blade 1 root $z$-axis, in the direction of the <a href="Turbinedata.htm#RotationSense">rotation sense</a>, projected onto the turbine $xy$-plane, relative to the turbine $x$-axis and about the turbine $z$-axis. Reported in the range 0° to 360°.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this does not obey the <a href="Coordinatesystems.htm">usual OrcaFlex right-handed convention</a>.</td>
+            </tr>
+        </table>
+        <h3>Disc x relative velocity, disc y relative velocity, disc z relative velocity</h3>
+        <p>The components, in the local turbine axes directions, of the mean <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">disturbed wind velocity</a>, evaluated over all blade segments.</p>
+        <h3>Skew angle</h3>
+        <p>The <a href="Turbinetheory,Aerodynamicload.htm#SkewedWakeCorrection">skew angle</a>, $\chi_0$, calculated as the angle between the mean <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">disturbed wind velocity</a> direction, evaluated over all blade segments, and the turbine's $z$-axis.</p>
+        <h3>Induction weight</h3>
+        <p>Weighting used to <a href="Turbinetheory,Aerodynamicload.htm#TurbineInductionScaling">scale the induction factors</a>.</p>
+        <h3>Rotor aero Lx force, rotor aero Ly force, rotor aero Lz force,<br />Rotor aero Lx moment, rotor aero Ly moment, rotor aero Lz moment</h3>
+        <p>The components, in the local turbine axes directions, of the net <a href="Turbinetheory,Aerodynamicload.htm">aerodynamic load</a> relative to the turbine frame.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>To calculated the net load acting at the turbine frame, as a result of the aerodynamic loading distributed over the blade segments, it is necessary to assume the rotor is instantaneously a rigid body.</td>
+            </tr>
+        </table>
+        <h3>Rotor aero power</h3>
+        <p>The aerodynamic power, calculated as $\text{main shaft angular velocity} \times \text{rotor aero Lz moment}$.</p>
+        <h3>Rotor swept area</h3>
+        <p>The instantaneous swept area, calculated as $\pi \times r\urm{x}^2$, where $r\urm{x}$ is the largest nodal displacement from the turbine origin (when projected onto the <a href="Turbines.htm#DefiningATurbine">turbine $xy$-plane</a>), evaluated over all nodes.</p>
+        <h3>Rotor aero Ct</h3>
+        <p>The aerodynamic thrust coefficient, calculated as
+        \begin{equation}
+            \frac{\text{rotor aero Lz force}}{\frac{1}{2} \rho \times  \text{rotor swept area} \times (\text{disc z relative velocity})^2}
+        \end{equation}
+        </p>
+        <h3>Rotor aero Cp</h3>
+        <p>The aerodynamic power coefficient, calculated as
+        \begin{equation}
+            \frac{\text{rotor aero power}}{\frac{1}{2} \rho \times  \text{rotor swept area} \times (\text{disc z relative velocity})^3}
+        \end{equation}
+        </p>
+        <h3><a name="HubRelativeVelocity"></a>Hub relative velocity</h3>
+        <p>The magnitude of the wind velocity, measured at the hub (i.e. the turbine frame origin), and relative to the hub.</p>
+        <h3>GX hub relative velocity, GY hub relative velocity, GZ hub relative velocity</h3>
+        <p>The components, in the global axes directions, of the wind velocity, measured at the hub (i.e. the turbine frame origin), and relative to the hub.</p>
+        <h3>x hub relative velocity, y hub relative velocity, z hub relative velocity</h3>
+        <p>The components, in the local turbine axes directions, of the wind velocity, measured at the hub (i.e. the turbine frame origin), and relative to the hub.</p>
+        <h2><a name="TurbineBladeResults"></a>Blade results</h2>
+        <p>For a blade result you must specify, on the results form, the <b>blade</b> number and, for some results, the <b>position</b> on the blade at which you want the result reported. The position may be at one <a href="Turbines.htm#TurbineBladeEnds">end of the blade</a>, either end A (the root) or end B (the tip); or it may be in between and defined by <b>arc length</b> along the blade, measured from zero at end A.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The actual arc length at which blade results are reported might not correspond precisely to the specified value. OrcaFlex reports results for the nearest appropriate result position.</td>
+            </tr>
+        </table>
+        <h3>Blade pitch</h3>
+        <p>The angle between the blade's <a href="Turbines.htm#DefiningATurbine">fitting frame</a>, which is fixed relative to the hub, and its <a href="Turbinetheory,Blades.htm#TurbineBladeRootFrame">root frame</a>, which can be offset by an <a href="Turbinedata,Blades.htm#TurbineInitialPitch">initial pitch</a> and subject to pitch control in dynamics.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a conventional turbine, with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this does not obey the <a href="Coordinatesystems.htm">usual OrcaFlex right-handed convention</a>.</td>
+            </tr>
+        </table>
+        <h3>Root connection force</h3>
+        <p>The magnitude of the total force applied to the blade root by the hub, including structural inertia loads.</p>
+        <h3>Root connection GX force, root connection GY force, root connection GZ force</h3>
+        <p>The components, in the global axes directions, of the total force applied to the blade root by the hub, including structural inertia loads.</p>
+        <h3>Root connection Ex force, root connection Ey force, root connection Ez force</h3>
+        <p>The components, in the local blade <a href="Turbines.htm#DefiningATurbine">fitting frame</a> axes directions, of the total force applied to the blade root by the hub, including structural inertia loads.</p>
+        <h3>Root connection moment</h3>
+        <p>The magnitude of the total moment applied to the blade root by the hub, including structural inertia loads.</p>
+        <h3>Root connection GX moment, root connection GY moment, root connection GZ moment</h3>
+        <p>The components, in the global axes directions, of the total moment applied to the blade root by the hub, including structural inertia loads.</p>
+        <h3>Root connection Ex moment, root connection Ey moment, root connection Ez moment</h3>
+        <p>The components, in the local blade fitting frame axes directions, of the total moment applied to the blade root by the hub, including structural inertia loads.</p>
+        <h3>Node X, node Y and node Z</h3>
+        <p>Available at blade nodes. The <a href="Coordinatesystems.htm">global</a> coordinates of the selected node.</p>
+        <h3>Node azimuth, node declination, node gamma</h3>
+        <p>Available at blade nodes. <a href="Directionconventions.htm#DirectionConventionsAzmDec">These angles</a> report the local orientation of the <a href="Turbinetheory,Blades.htm#NodeStructuralFrames">node structural frame</a> relative to global axes. The gamma angle is defined as for <a href="Linetheory,Lineendorientation.htm">line ends</a>.</p>
+        <p>Declination is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to azimuth and gamma, so it is possible for values outside the range -360° to +360° to be reported.</p>
+        <h3>Node velocity, Node GX velocity, Node GY velocity, Node GZ velocity,<br />Node acceleration, Node GX acceleration, Node GY acceleration, Node GZ acceleration</h3>
+        <p>Available at blade nodes. The magnitude and components (in the global axes directions) of the velocity and acceleration of the node, relative to earth.</p>
+        <h3>Node x velocity, Node y velocity, Node z velocity,<br />Node x acceleration, Node y acceleration, Node z acceleration</h3>
+        <p>Available at blade nodes. The components (in the <a href="Turbinetheory,Blades.htm#NodeStructuralFrames">node structural frame</a>) of the velocity and acceleration of the node, relative to earth.</p>
+        <h3>Node angular velocity, Node x angular velocity, Node y angular velocity, Node z angular velocity,<br />Node angular acceleration, Node x angular acceleration, Node y angular acceleration, Node z angular acceleration</h3>
+        <p>Available at blade nodes. The magnitude and components of the angular velocity and acceleration of the node, with respect to the <a href="Turbinetheory,Blades.htm#NodeStructuralFrames">node structural frame</a>.</p>
+        <h3>Tension</h3>
+        <p>Available if the <a href="Turbinedata,Blades.htm#TurbineBladeDOFs">blade DOFs</a> are <b>free</b>, at mid-segment points and ends. The structural force along the blade's neutral axis. Positive values denote tension, negative values compression.</p>
+        <h3>Shear force, x shear force, y shear force</h3>
+        <p>Available if blade DOFs are free, at mid-segment points and ends. The magnitude of the structural force normal to the blade axis and its local components. At end A, components are reported in the <a href="Turbinetheory,Blades.htm#NodeStructuralFrames">root node structural frame</a> axes directions. At end B, i.e. the tip, the shear is always zero. At mid-segment, components are reported in the <a href="Turbinetheory,Blades.htm">mid-segment frame</a> axes directions.</p>
+        <h3>Bend moment, x bend moment, y bend moment</h3>
+        <p>Available if blade DOFs are free, at mid-segment points and ends. The magnitude of bend moment and its local components. At end A, components are reported in the <a href="Turbinetheory,Blades.htm#NodeStructuralFrames">root node structural frame</a> axes directions. At end B, i.e. the tip, the moment is always zero. At mid-segment, components are reported in the <a href="Turbinetheory,Blades.htm">mid-segment frame</a> axes directions.</p>
+        <h3>Curvature, x curvature, y curvature</h3>
+        <p>Available if blade DOFs are free, at mid-segment points and ends. The magnitude of curvature and its local components. At end A, components are reported in the <a href="Turbinetheory,Blades.htm#NodeStructuralFrames">root node structural frame</a> axes directions. At end B, i.e. the tip, the curvature is always zero. At mid-segment, components are reported in the <a href="Turbinetheory,Blades.htm">mid-segment frame</a> axes directions.</p>
+        <h3>Twist</h3>
+        <p>Available if blade DOFs are free, at mid-segment points. The twist per unit length experienced by the <i>segment</i>, i.e. the additional twisting, due to the presence of torque, beyond the user-specified <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileStructuralTwist">structural twist</a>.</p>
+        <h3>Torque</h3>
+        <p>Available if blade DOFs are free, at mid-segment points and ends. The component of structural moment about the blade axis.</p>
+        <h3>Axial induction factor, tangential induction factor</h3>
+        <p>Available at mid-segment points. The <a href="Turbinetheory,Aerodynamicload.htm#InductionFactors">axial and tangential induction factors</a>. These factors could have been subject to <a href="Turbinetheory,Aerodynamicload.htm#TurbineInductionScaling">induction scaling</a>.</p>
+        <h3>Skewed axial induction factor</h3>
+        <p>Available at mid-segment points. The axial induction factor <a href="Turbinetheory,Aerodynamicload.htm#SkewedWakeCorrection">corrected for wake skew</a>. This factor could have been subject to <a href="Turbinetheory,Aerodynamicload.htm#TurbineInductionScaling">induction scaling</a>.</p>
+        <h3>Undisturbed x relative velocity, undisturbed y relative velocity</h3>
+        <p>Available at mid-segment points. The components of the undisturbed flow velocity, relative to the <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileAerodynamicCentre">aerodynamic centre</a>. Components are reported in the <a href="Turbinetheory,Aerodynamicload.htm#NominalRotorPlane">nominal rotor plane</a> frame axes directions.</p>
+        <h3>Disturbed x relative velocity, disturbed y relative velocity</h3>
+        <p>Available at mid-segment points. The components of the <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">disturbed wind velocity</a>, relative to the <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileAerodynamicCentre">aerodynamic centre</a>. Components are reported in the <a href="Turbinetheory,Aerodynamicload.htm#NominalRotorPlane">nominal rotor plane</a> frame axes directions.</p>
+        <h3>Cl, Cd, Cm</h3>
+        <p>Available at mid-segment points. The lift, drag, and moment coefficients respectively. If a <a href="Turbinedata,BEMandUA.htm#UAModel">UA model</a> is selected, the modified <a href="Turbinetheory,Aerodynamicload.htm#UA">unsteady coefficients</a> are reported.</p>
+        <h3>Lift per unit length, drag per unit length, pitching moment per unit length</h3>
+        <p>Available at mid-segment points. The <a href="Turbinetheory,Aerodynamicload.htm#AerodynamicLoading">lift force, drag force and pitching moment</a>, per unit length, acting at the <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileAerodynamicCentre">aerodynamic centre</a>.</p>
+        <h3>Phi</h3>
+        <p>Available at mid-segment points. The <a href="Turbinetheory,Aerodynamicload.htm#CalculatingTheInductionFactors">local inflow angle</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this does not obey the <a href="Coordinatesystems.htm">usual OrcaFlex right-handed convention</a>.</td>
+            </tr>
+        </table>
+        <h3>Alpha</h3>
+        <p>Available at mid-segment points. The <a href="Turbinetheory,Aerodynamicload.htm#TurbineWingTypeIncidenceAngle">incidence angle</a> or angle of attack.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this does not obey the <a href="Coordinatesystems.htm">usual OrcaFlex right-handed convention</a>.</td>
+            </tr>
+        </table>
+        <h3>Tower clearance</h3>
+        <p>Available if the <a href="Turbinedata,Tower.htm">tower influence</a> is not <b>none</b>, at mid-segment points. Calculated as the distance between the blade segment's aerodynamic centre and its point of closest approach on the <a href="Turbines.htm#DefiningATower">tower's</a> axis, minus the tower's radius at the point of closest approach.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The tower clearance result does <b>not</b> account for the cross-sectional extent of the blade itself.</td>
+            </tr>
+        </table>
+        <h3>Line clearance</h3>
+        <p>Available if the model includes lines, at mid-segment points and ends. The shortest distances between the blade segment, or end, and the segments of lines in the model. The distance is the shortest distance between the blade segment's <i>axis</i>, or end node, and the outer edges of the line segments. The results selection form lets you choose how to report clearances:</p>
+        <ul>
+            <li value="1">from the blade to all other lines</li>
+            <li value="2">from the blade to a specified line.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The line clearance result does <b>not</b> account for the cross-sectional extent of the blade itself.</td>
+            </tr>
+        </table>
+        <h3>In plane deflection and out of plane deflection</h3>
+        <p>Available if blade DOFs are free, at blade nodes. The <i>deflection</i> is defined to be the node's position relative to its unstressed position. Its component in the turbine's $z$-axis direction, is reported as the <i>out of plane deflection</i>. Its component normal to both the turbine's $z$-axis direction and the blade's pitch axis, is reported as the <i>in plane deflection</i>.</p>
+        <h3>UA weight</h3>
+        <p>Available at mid-segment points. For large angles of attack, or low inflow velocities, the UA models might become invalid. In such cases, the steady and unsteady aerofoil coefficients are <a href="Turbinetheory,Aerodynamicload.htm#UA">blended using this weighting</a>. If the UA weight is 1, the unsteady coefficients are used unblended. If the UA weight is 0, the steady coefficients are used unblended.</p>
+        <h3>Mach number</h3>
+        <p>Available at mid-segment points. The local <a href="Turbinetheory,Aerodynamicload.htm#MachNumber">Mach number</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Curvilinear coordinates</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Curvilinear coordinates</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Curvilinear constraints allow a wide class of generalised constraint problems to be modelled in OrcaFlex, such as restricting the motion of the out-frame to lie on an arbitrary curve or surface, mixed calculated and imposed motion, and dynamic release of the out-frame based upon user-specified criteria.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It is necessary to have both Python and the Python <a href="http://www.sympy.org/en/index.html" target="_blank">SymPy</a> module installed in order to use curvilinear constraints. See <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Installation.htm" target="_blank">Python Interface: Installation</a> for more information on installing Python, and on the embedded Python distribution that can be automatically installed as part of the OrcaFlex installation process.</td>
+            </tr>
+        </table>
+        <p>The utility of curvilinear constraints comes from the ability to define a bespoke set of coordinates in which to model the motion of the out-frame relative to the in-frame. The number of user-specified coordinates corresponds to the number of degrees of freedom in which motion of the out-frame is possible: one user-specified coordinate corresponds to motion along a curve, two to motion on a surface, etc. We will illustrate this shortly with an example, but for now let us recall the six basic degrees of freedom of the constraint: $x$, $y$, $z$, $Rx$, $Ry$ and $Rz$. These are defined in the same way as for a simple <a href="Constraints,CalculatedDOFs.htm">Cartesian constraint</a>: $x$, $y$ and $z$ are the translational coordinates of the out-frame origin relative and with respect to the axes of the in-frame; $Rx$, $Ry$ and $Rz$ are the components of a rotation vector, again expressed relative and with respect to the axes of the in-frame. The magnitude of this rotation vector is the angle of rotation necessary to rotate the in-frame to the out-frame; its direction gives the axis of rotation.</p>
+        <p>As an example, consider constraining the motion of the out-frame to lie on the straight line $X{=}Z$, where $X$ and $Z$ are the usual coordinates with repect to <i>global axes</i>. This is straightforward to achieve via a <a href="Constraints,CalculatedDOFs.htm">Cartesian constraint</a>: simply place the constraint at the global origin, set the <a href="Constraints,Commondata.htm#InFrameInitialAttitude">declination</a> of the in-frame to $45$° and the $z$ DOF to be free. Using a curvilinear constraint, we could instead define a single <a href="#ConstraintFreeCoordinates">free coordinate</a>, $q$ say, and then define the <a href="#ConstraintMapping">mappings</a> $x=q$ and $z=q$, which are <a href="https://en.wikipedia.org/wiki/Parametric_equation" target="_blank">parametric equations</a> of a straight line. How such mappings are set up will be described below, but for now the aim is to present the general concept. Similarly, the constraint $z=5x$ can be implemented by specifying $x=q$, $z=5q$. In fact, we can do better than this, and simply define $x$ itself as a free coordinate, so that we merely need to specify $z=5x$. It may seem trivial, but try doing this with a Cartesian constraint!</p>
+        <p class="Figure">
+            <img src="../image/175/ConstraintsCurvilinear5x.png" width="700px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>$\boldsymbol{z=5x}$</td>
+            </tr>
+        </table>
+        <p>So far, $q$ (or $x$), is our only free coordinate, so the motion of the out-frame relative to the in-frame will be one-dimensional. A straight line is a relatively uninteresting constraint though, so let us consider the curve $z=x^2$: a <i>parabola</i>. To implement this, we define $x$ as our free coordinate and then specify $z=x^2$.</p>
+        <p class="Figure">
+            <img src="../image/175/ConstraintsCurvilinearx2.png" width="700px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>$\boldsymbol{z=x^2}$</td>
+            </tr>
+        </table>
+        <p>A two-dimensional surface can be defined in an analogous fashion: consider two coordinates $r$ and $\phi$, together with the mappings $x=r \cos \phi$, $y=r \sin \phi$ and $z=r^2$. These mappings define a <i>parabolic well</i> in polar coordinates, with $r$ the horizontal distance between the out-frame and the in-frame (i.e. in the $x$-$y$ plane) and $\phi$ the azimuth angle measured from the $x$-axis.</p>
+        <p class="Figure">
+            <img src="../image/175/ConstraintsCurvilinearParabolicWell.png" width="700px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>$\boldsymbol{x=r \cos \phi, \quad y=r \sin \phi, \quad z=r^2}$</td>
+            </tr>
+        </table>
+        <p>Mappings, and free coordinates, are defined on the <b>coordinates</b> page of the constraint data form.</p>
+        <h3><a name="ConstraintFreeCoordinates"></a>Free coordinates</h3>
+        <p>Free coordinates are defined, one per row, in this table. The following data are associated with each free coordinate:</p>
+        <ul>
+            <li value="1"><a name="ConstraintCoordinateName"></a><b>Name</b> is used to refer to the coordinate in mappings or when viewing results. It may be a new coordinate, or one of the basic DOFs, $x$, $y$, $z$, $Rx$, $Ry$ and $Rz$. Some reserved names may not be used, such as $t$ which is reserved for simulation time.</li>
+            <li value="2"><a name="ConstraintCoordinateInitialValue"></a><b>Initial value</b> is the value of the coordinate when the model is in <a href="Modelstates.htm#ModelStatesReset">reset state</a>. It is used to determine the position of the out-frame at the start of the first iteration of the static analysis. Often, this can be left at the default of zero, but there are situations where static convergence can only be achieved if the initial value is specified appropriately. The <a href="Modelmenu.htm#StaticsDataUseCalculatedPositions">use calculated positions</a> menu item can be used to capture this value after a successful statics analysis. If the constraint has a <a href="Constraints,Solutionmethod.htm#DoubleSidedConnections">double-sided connection</a>, then the out-frame's reset position is instead determined by its initial <a href="Constraints,Commondata.htm#OutFrameInitialPosition">position</a> and <a href="Constraints,Commondata.htm#OutFrameInitialAttitude">orientation</a> data. In this case, the initial value is only used to influence convergence.</li>
+            <li value="3"><a name="ConstraintCoordinateCharacteristicValue"></a><a name="ConstraintCoordinateCharacteristicLoad"></a><b>Characteristic value</b> and <b>characteristic load</b> are used analogously to a model object's <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic scales</a>, as a measure of convergence during a solve. A value of ~ instructs OrcaFlex to determine, if possible, the characteristic value/load associated with that coordinate from the properties of any other objects that are coupled to the constraint during the analysis.</li>
+        </ul>
+        <h3><a name="ReleaseStage"></a>Out-frame release stage</h3>
+        <p>In the <a href="Constraints,CalculatedDOFs.htm#ConstraintOutFrameRelease">same way as for Cartesian constraints</a>, the out-frame can be released from the in-frame at the start of any stage of the simulation, such that all of its six DOFs become free.</p>
+        <h3><a name="ConstraintMapping"></a>Mapping</h3>
+        <p>The mapping between the <a href="#ConstraintFreeCoordinates">free coordinates</a> and the six basic DOFs ($x$, $y$, $z$, $Rx$, $Ry$ and $Rz$) is defined via a series of Python commands entered as free-form text. It is essential that all six basic DOFs are defined on the coordinates page, either as free coordinates or as a mapping. For instance, the default mapping is</p>
+        <div class="codesection">
+            <p>x = 0</p>
+            <p>y = 0</p>
+            <p>z = 0</p>
+            <p>Rx = 0</p>
+            <p>Ry = 0</p>
+            <p>Rz = 0</p>
+        </div>
+        <p>which means that no DOFs are free: the in-frame and the out-frame are rigidly connected and, since all the values are zero, coincident. The earlier example of $z=5x$ can be implemented in one of two ways: you can either define a free coordinate $q$ and the mapping</p>
+        <div class="codesection">
+            <p>x = q</p>
+            <p>y = 0</p>
+            <p>z = 5*q</p>
+            <p>Rx = 0</p>
+            <p>Ry = 0</p>
+            <p>Rz = 0</p>
+        </div>
+        <p>or define $x$ itself to be a free coordinate and define the mapping</p>
+        <div class="codesection">
+            <p>y = 0</p>
+            <p>z = 5*x</p>
+            <p>Rx = 0</p>
+            <p>Ry = 0</p>
+            <p>Rz = 0</p>
+        </div>
+        <p>Similarly, the following mapping defines the earlier parabolic well example with $r$ and $\phi$ (phi) as free coordinates:</p>
+        <div class="codesection">
+            <p>x = r*cos(phi)</p>
+            <p>y = r*sin(phi)</p>
+            <p>z = r**2</p>
+            <p>Rx = 0</p>
+            <p>Ry = 0</p>
+            <p>Rz = 0</p>
+        </div>
+        <p>In all cases, all six DOFs are defined, with the definitions being shared between the <b>free coordinates</b> and <b>mappings</b>.</p>
+        <p>As you edit the mappings, OrcaFlex will try to evaluate them dynamically. Text in the bottom-left corner of the coordinates page indicates whether or not the current mapping text is valid and, if it is not, will provide details of any problems.</p>
+        <p>The preceding example has one free translational DOF and is fixed in rotation. To have the same translational mapping but with free rotational motion in all directions, define $Rx$, $Ry$ and $Rz$ as additional free coordinates, and specify the remaining DOF, $y$, as a mapping along with $z$:</p>
+        <p class="Figure">
+            <img src="../image/175/ConstraintsCurvilinear4FreeDOFs.png" width="623px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Free DOFs $\boldsymbol{x}$, $\boldsymbol{Rx}$, $\boldsymbol{Ry}$ and $\boldsymbol{Rz}$</td>
+            </tr>
+        </table>
+        <p>Many common mathematical functions are available to mappings, including $\sin$, $\cos$, $\tan$ and $\exp$. It is important to note that these functions are defined within <a href="http://www.sympy.org/en/index.html" target="_blank">SymPy</a> and act <i>symbolically</i>, rather than numerically. Some common constants, such as <code>pi</code>, are also pre-defined. A (non-comprehensive) <a href="http://docs.sympy.org/latest/modules/functions/index.html" target="_blank">list of functions</a> available via SymPy is available on the <a href="http://docs.sympy.org/latest/index.html" target="_blank">SymPy help pages</a>.</p>
+        <p><a name="ReservedSymbols"></a>OrcaFlex also has certain reserved symbols available for use in mappings. These are</p>
+        <ul>
+            <li value="1"><code>t</code>, the current simulation time.</li>
+            <li value="2"><code>t0</code>, the simulation time at the start of the simulation.</li>
+            <li value="3"><code>rampStartTime</code>, the simulation time at which the ramp becomes non-zero.</li>
+            <li value="4"><code>rampFinishTime</code>, the simulation time at which the ramp becomes equal to one.</li>
+            <li value="5"><code>ramp</code>, the current value of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+            <li value="6"><code>rampDot</code>, the first time derivative of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+            <li value="7"><code>rampDotDot</code>, the second time derivative of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+            <li value="8"><code>intRamp</code>, the time integral of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+        </ul>
+        <p>Further examples of mappings, illustrating the use of mathematical functions and time-varying quantities, can be found on the <a href="Constraints,Curvilinearexamples.htm">curvilinear constraints examples page</a>.</p>
+        <h3><a name="ConstraintOutFrameReleaseCondition"></a>Out-frame release condition</h3>
+        <p>As well as the ability to release the out-frame from the in-frame based on the <a href="#ReleaseStage">simulation stage</a>, you can also arrange that the out-frame is released if a user-defined condition is satisfied. Once again, this condition is specified using a free-form Python script, which this time sets a Python boolean variable named <code>releaseCondition</code>. For example,</p>
+        <div class="codesection">releaseCondition = x &gt; 10
+        </div>
+        <p>will release the out-frame if and when the $x$ coordinate becomes greater than 10. Unlike mappings, the release condition is evaluated numerically, <i>not</i> symbolically, so it is necessary to import modules such as <a href="http://www.numpy.org/" target="_blank">NumPy</a> to gain access to common mathematical operators. Several pre-defined variables can be accessed in the release condition script:</p>
+        <ul>
+            <li value="1"><code>q</code>, the current value of the <code>q</code> coordinate (either a user-defined coordinate or of one of the six basic DOFs).</li>
+            <li value="2"><code>qDot</code>, the current value of the rate of change of the <code>q</code> coordinate (the <code>q</code> velocity). This variable is not available when using the <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect</a> solution method.</li>
+            <li value="3"><code>qDotDot</code>, the current value of the rate of change of the <code>q</code> velocity (the <code>q</code> acceleration). This variable is not available when using the <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect</a> solution method.</li>
+            <li value="4"><code>qHatT</code>, a unit-vector (tuple), expressed with respect to the axes of the in-frame, representing the direction in which the out-frame will translate if the <code>q</code> coordinate is <i>increased</i> by an infinitesimal amount. If a change in <code>q</code> does not translate the out-frame, then this vector is zero.</li>
+            <li value="5"><code>qHatR</code>, a unit-vector (tuple), expressed with respect to the axes of the in-frame, representing the direction about which the out-frame will rotate if the <code>q</code> coordinate is <i>increased</i> infinitesimally. If a change in <code>q</code> does not produce a rotation of the out-frame, then this vector is zero.</li>
+            <li value="6"><code>F</code>, the <i>connection force</i>, a vector (tuple) expressed with respect to the axes of the in-frame. This is the force that the in-frame must provide to the out-frame in order to maintain the constraint</li>
+            <li value="7"><code>M</code>, the <i>connection moment</i>, a vector (tuple) expressed with respect to the axes of the in-frame. The moment that the in-frame must provide to the out-frame in order to maintain the constraint.</li>
+        </ul>
+        <p><code>t</code>, <code>t0</code> and <code>ramp</code>, as <a href="#ReservedSymbols">available to mappings</a>, are also available to the release condition. As an example, consider the case in which the out-frame is rigidly attached to the in-frame via the default mapping, and define the following release condition:</p>
+        <div class="codesection">
+            <p>from numpy.linalg import norm</p>
+            <p>releaseCondition = norm(F) &gt; 1000</p>
+        </div>
+        <p>This release condition means that the out-frame will be released once the magnitude of the connection force becomes greater than $1000$ <a href="Generaldata.htm#GeneralDataUnits">force units</a> (the units used in the Python script must be consistent with those prevailing in the OrcaFlex model). This may be useful for modelling the failure of a rigid connection when some maximum tension (or compression) has been exceeded.</p>
+        <p>Further examples of release conditions are given on the <a href="Constraints,Curvilinearexamples.htm#ReleaseConditions">curvilinear constraints examples page</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

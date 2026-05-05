@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Menus">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Edit menu</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="MenuEdit"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Edit menu</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="MenuEditUndoRedo"></a>
+            <img src="../image/175/Undo.png" width="22px" /> <![CDATA[ ]]><img src="../image/175/Redo.png" width="22px" /> Undo / redo</h3>
+        <p>Undo or redo actions that modify the model data.</p>
+        <h3><a name="MenuEditCut"></a>
+            <img src="../image/175/Cut.png" width="22px" /> Cut</h3>
+        <p>Copy the current selection to the clipboard and then delete it.</p>
+        <h3><a name="MenuEditCopy"></a>
+            <img src="../image/175/Copy.png" width="22px" /> Copy</h3>
+        <p>If there is a currently <a href="Selectingobjects.htm">selected object</a>, then that object is copied to the clipboard. You can then use <a href="#MenuEditPaste">Edit | Paste</a> to create duplicate copies of the object. The data for the object is copied to the clipboard in text form, from where it can be pasted into a word processor document.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>After pasting into a word processor, you will probably need to put the text into a fixed space font since most of the data are in tables.</td>
+            </tr>
+        </table>
+        <p>If there is no currently selected object then the currently selected 3D view, text window, graph or spreadsheet is copied to the clipboard.</p>
+        <h3><a name="MenuEditPaste"></a>
+            <img src="../image/175/Paste.png" width="22px" /> Paste</h3>
+        <p>Insert object from clipboard. This can be used to duplicate an object several times within the model. After selecting paste, the object is inserted at the next mouse click position in a 3D view.</p>
+        <p>If the current window is a <a href="Spreadsheets.htm">spreadsheet</a> then the contents of the clipboard are pasted into the spreadsheet.</p>
+        <h3><a name="MenuEditDelete"></a>
+            <img src="../image/175/Delete.png" width="22px" /> Delete</h3>
+        <p>If the active window is a <a href="3Dviews.htm">3D view</a> then the currently selected object is deleted. Before the object is deleted, any connected objects are disconnected, and any graphs associated with the object are closed.</p>
+        <p>If the active window is a <a href="Spreadsheets.htm">spreadsheet</a> then the selected cells are cleared.</p>
+        <h3><a name="MenuEditSelectAll"></a>Select all</h3>
+        <p>Select all the cells in a <a href="Spreadsheets.htm">spreadsheet</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Batch script">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Batch script: Handling script errors</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Batch script: Handling script errors</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Support for batch script is maintained solely for historical reasons. The preferred way to specify variations on a base data file is to use <a href="Textdatafiles.htm">text data files</a>, specifically <a href="Variationmodels.htm">variation models</a>. The <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a> offers a <a href="Textdatafiles,Automatinggeneration.htm">facility to generate these text data files</a>.</td>
+            </tr>
+        </table>
+        <p>As with other computer programs, OrcaFlex batch script files can easily contain errors. It is therefore wise to check your script file for errors before running it as a batch job. To check for errors in your scripts, use the <b>check files</b> button on the OrcaFlex batch form. This will read and obey all the commands in the script files except those that perform calculations or write files. It will then report any errors it finds, including the line number on which the error occurs. You can then correct the problem before running the script.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>If you misspell a data name in an assignment statement then <b>check files</b> will report an error. But if you incorrectly specify a data name which is nevertheless valid then OrcaFlex cannot detect the error. So you need to be very careful that you use the correct data names for the data items that you want to change.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

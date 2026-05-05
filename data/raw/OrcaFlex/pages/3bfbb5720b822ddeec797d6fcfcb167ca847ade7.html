@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel data: Applied loads</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel data: Applied loads</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>You can <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">choose to include</a> external applied loads on a vessel in two different forms.</p>
+        <p>You can apply to the vessel <b>global loads</b> that do not rotate if the vessel rotates. These are given in terms of components of <b>applied force</b> and <b>applied moment</b> with respect to global axes. These components can be constant, vary with <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> (via a <a href="Variabledata.htm#TabularVariableData">tabular variable data source</a> or a <a href="Pythonappliedloads.htm">Python applied load</a>) or be given by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a>. If the vessel rotates then the loads do not rotate with it.</p>
+        <p>In addition, you can specify external <b>local loads</b> that <i>do</i> rotate with the vessel. These are given by the components of <b>applied force</b> and <b>applied moment</b> with respect to local <i>vessel</i> axes. Again these components can be constant, vary with <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> or be given by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a>. In this case, if the vessel rotates then the loads <i>do</i> rotate with it. This form is suitable for modelling thrusters, for example.</p>
+        <p>In both cases the <b>point of application</b> of the load is specified by giving its $x,y,z$ coordinates relative to the <i>vessel</i> origin and with respect to <i>vessel</i> axes.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Applied loads, in each degree of freedom, will only affect vessel static position if that degree of freedom is <a href="Vesseldata,Calculationdata.htm#VesselIncludedInStatics">included in the static analysis</a>, and will only affect the motion if the <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> is set to one of the calculated options which includes that degree of freedom.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

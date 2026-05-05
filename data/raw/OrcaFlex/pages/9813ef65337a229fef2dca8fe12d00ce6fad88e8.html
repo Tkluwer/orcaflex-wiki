@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Vessel theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel theory: Frames of reference</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel theory: Frames of reference</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Vessels make use of a greater number of frames of reference than any other OrcaFlex object. The loads available for application to an OrcaFlex vessel are defined by several different modelling approaches. In order to correctly combine vessel loads, new frames of reference are required in addition to the typical instantaneous frame. However, we begin by considering the familiar instantaneous frame below.</p>
+        <h2><a name="V"></a>Vessel frame of reference</h2>
+        <p>The <b>vessel frame</b> is defined relative to a right-handed system of local vessel axes $\Vxyz$ illustrated below, where:</p>
+        <ul>
+            <li value="1">$V$ is the vessel origin for this vessel type. This is effectively chosen when the vessel type is set up. The origin is never defined explicitly: it is simply the point on the vessel to which all the vessel type data (or their reference origins) refer. It is entirely arbitrary and may, for instance, be at the bow on the keel, at the centre of mass, etc. However note that if you <a href="Vesseltypes,Conventions.htm#VesselTypeSymmetryConventions">specify that the vessel type has symmetry</a> then the vessel origin <i>must</i> be placed on the plane(s) of symmetry or at the centre of circular symmetry.</li>
+            <li value="2">$V\urm{x}$, $V\urm{y}$, and $V\urm{z}$ are the axes of surge, sway and heave, respectively, for this vessel type. Diffraction analysis <a href="Vesseltypes,RAOs.htm">RAO data</a> used in OrcaFlex must therefore define surge, for instance, to be positive or negative along the $V\urm{x}$ axis.</li>
+        </ul>
+        <p class="Figure">
+            <img src="../image/drawings/vesselModel.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Vessel model</td>
+            </tr>
+        </table>
+        <p>Points on the vessel, for example where cables or risers are connected, are then defined relative to these vessel axes. These points then move with those axes as the vessel moves and rotates relative to the global axes, and OrcaFlex calculates these motions automatically.</p>
+        <h2><a name="P"></a>Primary frame</h2>
+        <p>The <b>primary frame</b> is an instantaneous frame whose motion is defined using only vessel <a href="Vesselmodellingoverview.htm">primary motion</a>. Superimposed motion is applied using the motion of the primary frame as a starting point, as its name would suggest.</p>
+        <h2><a name="D"></a>Diffraction frame</h2>
+        <p>Vessel data obtained from <a href="Useofdiffractionanalysisdata.htm">diffraction analysis</a> must be applied, in OrcaFlex, in a frame of reference that best represents the original diffraction model. Specifically, diffraction analysis involves solving the potential theory problem for a vessel hull whose position is defined relative to the still water surface. This is represented in OrcaFlex by the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">reference origin datum position</a> for vessel type <a href="Vesseltypes,Stiffness,addedmassanddamping.htm">stiffness, added mass and damping</a>. Displacement of this reference origin relative to its datum position generates a <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessLoad">buoyancy (stiffness) load</a> on the vessel, the size of which is determined by the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">hydrostatic stiffness matrix</a>; the changing buoyancy loads due to applied waves are, on the other hand, accounted for within the <a href="Vesseltheory,RAOsandphases.htm#VesselTypeWaveLoadRAOs">load RAO data</a>.</p>
+        <p>OrcaFlex therefore defines the <b>diffraction frame</b> as having a constant rotational offset from the primary frame, whereby the <i>diffraction</i> frame $z$-axis is perpendicular to the still water surface when the vessel <i>primary</i> frame is in the datum orientation. So the constant rotation between these two frames corresponds to the vessel datum heel and trim. When vessel datum heel and trim angles are both zero, the diffraction frame and primary frames coincide.</p>
+        <h2><a name="HeadingFrames"></a>Heading frames</h2>
+        <p>At times a vessel frame of reference is required which is aligned to the still water surface - i.e. a frame with horizontal $x$-$y$ plane. Such frames can still change heading, rotating about the global vertical axis, so in OrcaFlex we name them <b>heading frames</b>.</p>
+        <h2><a name="PLFH"></a>Filtered frames</h2>
+        <p>In order to combine different vessel loads or motions with proper consideration of the models underlying the corresponding different data sources involved, OrcaFlex <a href="Timedomainfiltering.htm">filters</a> the vessel primary motion.</p>
+        <p>The <b>primary low frequency frame</b> has motion defined by the <a href="Vesselmodellingoverview.htm#IncludedEffectsMotionDependence">low frequency part</a> of the filtered primary motion. It is affected by the choices made under the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">primary motion is treated as</a> data item.</p>
+        <p>Yet another frame, the <b>primary low frequency heading frame</b> is also required at this point. This frame has translation and yaw rotation defined by the low frequency part of the filtered primary motion, but roll and pitch rotations are suppressed. The $z$-axis of the primary low frequency heading frame is thus always vertically upwards.</p>
+        <h2><a name="LoadFrameOfReference"></a>Load frame of reference</h2>
+        <p>When a load is applied to a vessel, some frame of reference must be chosen for that load. A good example is buoyancy force, which can be expressed most simply as a single-component vector using any frame that has one axis aligned with the global vertical direction. Changing the frame of reference used to interpret a load can introduce nonlinear effects into a time domain simulation, or additional linear dynamic contributions from mean loads in the frequency domain.</p>
+        <p>The loads obtained from diffraction analysis are also sensitive to the frequency of any motions made by their interpreting frame, because the original potential theory solution is separated into parts using frequency content information. Therefore, OrcaFlex must then take the same care when applying these diffraction effects in our further analysis.</p>
+        <p>Because the effect of choosing a frame of reference can be significant, vessels offer users a choice in the <a href="Vesseldata,Calculationdata.htm#VesselCalculationMode">calculation mode</a> data item, labelled using the most important consequences for time domain analysis.</p>
+        <ul>
+            <li value="1">If calculation mode is set to filtering, then diffraction loads are applied using heading frames, and filtered heading frames are used when appropriate.</li>
+            <li value="2">If calculation mode is set to QTF modification, then diffraction loads are generally applied using unfiltered frames which may rotate away from horizontal. A heading frame is still used for hydrostatic stiffness.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

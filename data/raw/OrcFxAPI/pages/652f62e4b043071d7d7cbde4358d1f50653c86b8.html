@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TExtFnInfo</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TExtFnInfo</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>TExtFnInfo</code> is the data structure passed to an <a href="Externalfunctions.htm">OrcaFlex External Function</a>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>const int</b> Size;</p>
+                <p><b>const int</b> Action;</p>
+                <p><b>const double</b> SimulationTime;</p>
+                <p><b>double</b> Value;</p>
+                <p><b>const</b> BOOL Successful;</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle;</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectExtra2.htm">TObjectExtra2</a> * <b>const</b> lpObjectExtra;</p>
+                <p><b>const</b> TCHAR * <b>const</b> lpObjectParameters;</p>
+                <p><b>const void</b> * <b>const</b> lpWorkingDataHandle;</p>
+                <p><b>void</b> *lpData;</p>
+                <p><b>const</b> TCHAR * <b>const</b> lpDataSourceName;</p>
+                <p><b>void</b> *lpStateData;</p>
+                <p><b>int</b> LengthOfStateData;</p>
+                <p><b>const</b> TCHAR * <b>const</b> lpDataName;</p>
+                <p><b>const void</b> * <b>const</b>  lpInstantaneousCalculationData;</p>
+                <p><b>const</b> TCHAR * <b>const</b> lpModelDirectory;</p>
+                <p>BOOL UpdateDuringStatics;</p>
+                <p><b>void</b> *lpLogData;</p>
+                <p><b>int</b> LengthOfLogData;</p>
+                <p><b>const int</b> ResultID;</p>
+                <p><b>const</b> BOOL NewTimeStep;</p>
+                <p><b>void</b> *lpStructValue;</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle;</p>
+                <p><b>const</b> TCHAR * <b>const</b> lpModelFileName;</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> DataObjectHandle;</p>
+                <p>BOOL CanResumeSimulation;</p>
+            </div>
+            <p>} TExtFnInfo;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. This member is set by OrcaFlex before it calls the external function.</p>
+        <p>This member must not be altered.</p>
+        <h3><a name="TExtFnInfo.Action"></a>Action</h3>
+        <p>This member specifies what action the external function is to perform:</p>
+        <ul>
+            <li value="1">At the start of the OrcaFlex simulation, or when a complete simulation file is loaded, each external function is called once with this member set to <code>eaRegisterResults</code> which allows the external function to register any external result information with OrcaFlex by calling <code><a href="C_RegisterExternalFunctionResult.htm">C_RegisterExternalFunctionResult</a></code>.</li>
+            <li value="2">Before the statics calculation starts each external function is called with this member set to <code>eaInitialise</code>. The purpose of this call is to give the external function a chance to initialise any data structures that it will need during the simulation.</li>
+            <li value="3">During the simulation each external function is called repeatedly with this member set to <code>eaCalculate</code>. The external function should calculate the updated value and update the Value or <code>lpStructValue</code> members accordingly.</li>
+            <li value="4">At each OrcaFlex logging interval an external function is given the opportunity to log its own results by responding to <code>eaLogResultCreate</code> and then <code>eaLogResultDestroy</code>. For details see <a href="Nativeexternalfunctions,Results.htm">External Function Results</a>.</li>
+            <li value="5">If the external function has registered an external result, then when this result is requested the external function is called with this member set to <code>eaDeriveResults</code>, the function can then access data logged by the <code>eaLogResultCreate</code> action and calculate the result.</li>
+            <li value="6">When the simulation is reset each external function is called with this member set to <code>eaFinalise</code>. Any memory allocated during the <code>eaInitialise</code> call should be deallocated.</li>
+            <li value="7">When OrcaFlex saves a simulation file the external function is called with this member set to <code>eaStoreStateCreate</code> and then once again with it set to <code>eaStoreStateDestroy</code>. For details see the <a href="Nativeexternalfunctions,Statestorage.htm">State Storage</a> topic.</li>
+            <li value="8">External functions which are used by OrcaFlex line types to provide stiffness data are also called with this member set to <code>eaCalculateNominalValue</code>. For details see the <a href="Externallycalculatedaxialstiffness.htm">axial stiffness</a>, <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a> or <a href="Externallycalculatedtorsionalstiffness.htm">torsional stiffness</a> topic, as appropriate.</li>
+            <li value="9">Tracking external functions are only available as part of a line type stiffness variable data source and are called with actions <code>eaInitialise</code>, <code>eaTrackCalculation</code> and <code>eaFinalise</code>. Action <code>eaTrackCalculation</code> is called at each OrcaFlex logging time step instead of <code>eaCalculate</code>, allowing the user, for example, to log specialised results to a file.</li>
+        </ul>
+        <p>This member must not be altered.</p>
+        <h3><a name="TExtFnInfo.SimulationTime"></a>SimulationTime</h3>
+        <p>The current simulation time in the OrcaFlex model.</p>
+        <p>This member is valid for all actions.</p>
+        <p>This member must not be altered.</p>
+        <h3><a name="TExtFnInfo.Value"></a>Value</h3>
+        <p>The value of the variable data item. It is the job of the external function to update this member each time it is called with the Action member equal to <code>eaCalculate</code>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Some external function return more than a single value and do so using the <code><a href="#TExtFnInfo.lpStructValue">lpStructValue</a></code> member rather than the Value member.</td>
+            </tr>
+        </table>
+        <p>When OrcaFlex first calls the external function with the Action member equal to <code>eaInitialise</code> the <code>Value</code> member is set to the <b>initial value</b> as specified on the OrcaFlex variable data form. If you wish to use a different starting value then can change the Value member.</p>
+        <p>During the simulation OrcaFlex repeatedly calls the external function with the Action member equal to <code>eaCalculate</code>. On entry to the external function the Value member is the value returned by the previous call to the external function. The external function should calculate a new value and update this member accordingly.</p>
+        <p>For <a href="Externallycalculatedaxialstiffness.htm">axial stiffness</a> or <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a> external functions the nominal stiffness must be returned in this member when the external function is called with the Action member equal to <code>eaCalculateNominalValue</code>.</p>
+        <p>When the external function is called with the Action member set to <code>eaDeriveResult</code> the requested result must be returned in this member. If the external function supports more than one results, then <code><a href="#TExtFnInfo.ResultID">ResultID</a></code> and <code><a href="#lpDataName">lpDataName</a></code> can be used to determine which one is required.</p>
+        <h3>Successful</h3>
+        <p>This member is private and must not be altered.</p>
+        <p>If the external function is unable to calculate Value then you should call <code><a href="C_RecordExternalFunctionError.htm">C_RecordExternalFunctionError</a></code>.</p>
+        <h3>ObjectHandle</h3>
+        <p>The handle of the OrcaFlex object which is requesting variable data values. The <code>ObjectHandle</code> and Object Extra members can be passed to the results function <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code> to find out the instantaneous state of the object. For example suppose that the external function calculates wing orientation values based on the wing's Z position. You would call <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code> specifying <code>Period.PeriodNum</code> = <code><a href="TPeriod.htm#pnInstantaneousValue">pnInstantaneousValue</a></code> and using the <code>VarID</code> corresponding to <code>"Wing Z"</code>.</p>
+        <p>This member is valid for all actions.</p>
+        <p>This member must not be altered.</p>
+        <h3>lpObjectExtra</h3>
+        <p>Extra information about the object which is requesting variable data values. For example if the values are requested by a Wing attached to a 6D buoy then the wing name will be specified in <code>lpObjectExtra</code>. If no extra information is required then this member will be <code>NULL</code>.</p>
+        <p>This member is valid for all actions, subject to the above rules.</p>
+        <p>This member must not be altered.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Your external function may call <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code> to find out instantaneous results values. You may pass this member as the <code><a href="C_GetTimeHistory2.htm#C_GetTimeHistory2_ObjectExtra">lpObjectExtra</a></code> parameter of <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</td>
+            </tr>
+        </table>
+        <h3>lpObjectParameters</h3>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It is usually more convenient to use <a href="C_GetTag.htm">object tags</a> rather than the <code>lpObjectParameters</code> attribute to pass object specific data to an external function.</td>
+            </tr>
+        </table>
+        <p>A null-terminated string containing the value of the <code>ExternalFunctionParameters</code> tag as specified on the OrcaFlex data form.</p>
+        <p>For most external functions this is the tag for the object specified by the <code>ObjectHandle</code> member. However, externally calculated <a href="Externallycalculatedaxialstiffness.htm">axial stiffness</a> and <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a> functions are handled slightly differently. The data for the external function is specified for <b>line type</b> objects, but the external function is called for nodes on OrcaFlex <b>line</b> objects. For such functions this member contains the value of the <code>ExternalFunctionParameters</code> tag as specified by line type object used to define the line properties.</p>
+        <p>This member is valid for all actions.</p>
+        <p>This member must not be altered.</p>
+        <h3>lpWorkingDataHandle</h3>
+        <p>This member is private and must not be altered.</p>
+        <h3><a name="TExtFnInfo.lpData"></a>lpData</h3>
+        <p>This member can be used for storing information private to the external function. OrcaFlex makes no use of this member. A typical use would be as follows:</p>
+        <ol>
+            <li value="1">When the external function is called with the Action member equal to <code>eaInitialise</code> the external function allocates some memory to store persistent calculation information. A pointer to this memory is then stored in the Data member.</li>
+            <li value="2">Each subsequent call to the external function with the Action member equal to <code>eaCalculate</code> can now access the persistent calculation information through the Data member.</li>
+            <li value="3">Finally, when the external function is called with the Action member equal to <code>eaFinalise</code> the memory pointed to by Data is deallocated.</li>
+        </ol>
+        <h3><a name="lpDataSourceName"></a>lpDataSourceName</h3>
+        <p>The name of the variable data source which is being used to define the external function. This name can be found on the variable data form in OrcaFlex.</p>
+        <p>This member is valid for all actions.</p>
+        <p>This member must not be altered.</p>
+        <h3>lpStateData</h3>
+        <p>This member is used for storing state information to the OrcaFlex simulation file. See <a href="Nativeexternalfunctions,Statestorage.htm">External Function State Storage</a> for details.</p>
+        <p>This member should only be used during Actions <code>eaInitialise</code>, <code>eaStoreStateCreate</code> and <code>eaStoreStateDelete</code>.</p>
+        <h3>LengthOfStateData</h3>
+        <p>This member is used for storing state information to the OrcaFlex simulation file. See <a href="Nativeexternalfunctions,Statestorage.htm">External Function State Storage</a> for details.</p>
+        <p>This member should only be used during Actions <code>eaInitialise</code>, <code>eaStoreStateCreate</code> and <code>eaStoreStateDelete</code>.</p>
+        <h3><a name="lpDataName"></a>lpDataName</h3>
+        <p>The name of the value determined by this external function. This name will be the value of one of the constants prefixed with <code>vdn</code> in <code>OrcFxAPI.h</code>.</p>
+        <p>This member allows you to control related variable data items (e.g. applied load for X, Y and Z) with a single external function. This single external function would determine which value to return based on the value of this member.</p>
+        <p>This member is valid for all actions.</p>
+        <p>This member must not be altered.</p>
+        <h3><a name="TExtFnInfo.lpInstantaneousCalculationData"></a>lpInstantaneousCalculationData</h3>
+        <p>Points to a block of memory containing information about the OrcaFlex object's instantaneous state (e.g. position, orientation, velocity etc.) Some external functions do not provide any such information and set this member to <code>NULL</code>. The information provided is different for each type of OrcaFlex object – see <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a> for details.</p>
+        <p>Note that for all values of Action other than <code>eaCalculate</code> and <code>eaTrackCalculation</code> this member is undefined.</p>
+        <p>This member must not be altered.</p>
+        <h3><a name="lpModelDirectory"></a>lpModelDirectory</h3>
+        <p>The directory containing the latest OrcaFlex file (<code>.dat</code>, <code>.yml</code> or <code>.sim</code>) that you have opened or saved. This allows your external function to use relative paths to access any support files which are stored in the same directory tree as the OrcaFlex file. If the model has not yet been saved, then this member is the empty string.</p>
+        <p>This member is valid for all actions.</p>
+        <p>This member must not be altered.</p>
+        <h3><a name="TExtFnInfo.UpdateDuringStatics"></a>UpdateDuringStatics</h3>
+        <p>If <code>TRUE</code> then the external function will be updated during each iteration of the OrcaFlex statics calculation. Otherwise the value returned in the Value member after the <code>eaInitialise</code> call is used throughout statics.</p>
+        <ul>
+            <li value="1"><a href="Externallycalculatedaxialstiffness.htm">Axial stiffness</a> and <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a> external functions for lines are always updated during statics. This member is always set to <code>TRUE</code> and must never be modified.</li>
+            <li value="2">External functions for vessels, 6D buoys, wings and line applied loads are optionally updated during statics. This member is set to FALSE before the <code>eaInitialise</code> call. If the external function wants the opportunity to update its value during statics then this member should be changed to <code>TRUE</code>. Note that the member should only be modified during the <code>eaInitialise</code> call.</li>
+            <li value="3">External functions for turbines are not called during statics so this member is ignored.</li>
+            <li value="4">All other external functions are not updated during statics. This member is always set to FALSE and must never be modified.</li>
+        </ul>
+        <h3><a name="lpLogData"></a>lpLogData</h3>
+        <p>This member is used for storing data in the OrcaFlex simulation file allowing later derivation of results. See <a href="Nativeexternalfunctions,Results.htm">Native external functions: Results</a> for details.</p>
+        <p>This member is only valid for <code>eaDeriveResult</code>, <code>eaLogResultCreate</code> and <code>eaLogResultDestroy</code> Actions.</p>
+        <h3>LengthOfLogData</h3>
+        <p>This member is used for storing data in the OrcaFlex simulation file allowing later derivation of results. See <a href="Nativeexternalfunctions,Results.htm">Native external functions: Results</a> for details.</p>
+        <p>This member is only valid for <code>eaDeriveResult</code>, <code>eaLogResultCreate</code> and <code>eaLogResultDestroy</code> Actions.</p>
+        <h3>ResultID<a name="TExtFnInfo.ResultID"></a></h3>
+        <p>This member is used when deriving externally calculated results from previously stored data. See <a href="Nativeexternalfunctions,Results.htm">Native external functions: Results</a> for details.</p>
+        <p>This member is only valid for the <code>eaDeriveResult</code> Action.</p>
+        <p>This member must not be altered.</p>
+        <h3><a name="TExtFnInfo.NewTimeStep"></a>NewTimeStep</h3>
+        <p>This flag is used to indicate that a new time step has commenced.</p>
+        <ul>
+            <li value="1">This flag is most relevant to <a href="Nativeexternalfunctions,Capabilities.htm">implicit integration</a> because, in that scenario, the external function will be called repeatedly for each iteration of a time step. This is in contrast with explicit integration for which only a single update per time step is requested of the external function.</li>
+            <li value="2">The flag is only used for the <code>eaCalculate</code> action. For all other actions its value is undefined.</li>
+            <li value="3">If your external function performs time integration, then this integration must not be performed on every iteration of a time step. Rather, the time integration should be performed only when <code>NewTimeStep</code> is <code>TRUE</code>.</li>
+            <li value="4">Be warned that if a variable time step scheme is in use then the simulation time may decrease during an iteration. This occurs when the variable time step integration scheme switches to use a shorter time step than was used on the initial iterations of the time step.</li>
+        </ul>
+        <p>The <b>PIDController</b> example external function demonstrates how this member is intended to be used.</p>
+        <p>This member must not be altered.</p>
+        <h3><a name="TExtFnInfo.lpStructValue"></a>lpStructValue</h3>
+        <p>Some external functions return more than a single value and do so using this member instead of the <a href="#TExtFnInfo.Value">Value</a> member.</p>
+        <p>The types of external function that use this member are:</p>
+        <ul>
+            <li value="1">Vessel primary motion and constraint imposed motion. For such external functions, a pointer to <code><a href="TExternallyCalculatedImposedMotionStructValue.htm">TExternallyCalculatedImposedMotionStructValue</a></code> is passed in <code>lpStructValue</code>.</li>
+            <li value="2">Turbine generator motion. For such external functions, a pointer to <code><a href="TScalarStructValue.htm">TScalarStructValue</a></code> is passed in <code>lpStructValue</code>.</li>
+            <li value="3">Turbine blade pitch motion. If common pitch control mode is active, a pointer to <code><a href="TScalarStructValue.htm">TScalarStructValue</a></code> is passed in <code>lpStructValue</code>. If individual pitch control mode is active, a pointer to an array of <code><a href="TScalarStructValue.htm">TScalarStructValue</a></code> is passed in <code>lpStructValue</code>. This array contains one item per turbine blade.</li>
+        </ul>
+        <p>The external function must fill out the values of these structs for each <code>eaCalculate</code> call.</p>
+        <h3>ModelHandle</h3>
+        <p>The handle of the OrcaFlex model.</p>
+        <p>This member is valid for all actions.</p>
+        <p>This member must not be altered.</p>
+        <h3><a name="lpModelFileName"></a>lpModelFileName</h3>
+        <p>The name of the latest OrcaFlex file (<code>.dat</code>, <code>.yml</code> or <code>.sim</code>) that was opened or saved. If the model has not yet been saved, then this member is the empty string.</p>
+        <p>This member is valid for all actions.</p>
+        <p>This member must not be altered.</p>
+        <h3>DataObjectHandle</h3>
+        <p>This member is usually equal to <code>ObjectHandle</code>. However, externally calculated <a href="Externallycalculatedaxialstiffness.htm">axial stiffness</a>, <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a> and <a href="Externallycalculatedtorsionalstiffness.htm">torsional stiffness</a> functions are handled slightly differently. The data for the external function is specified for <b>line type</b> objects, but the external function is called for nodes on OrcaFlex <b>line</b> objects. For such functions this member contains the handle of the line type object used to define the line properties.</p>
+        <p>This member is valid for all actions.</p>
+        <p>This member must not be altered.</p>
+        <h3><a name="CanResumeSimulation"></a>CanResumeSimulation</h3>
+        <p>This member is <code>TRUE</code> by default. If the external function does not support resuming partially run simulation files, then is should set the value to FALSE during the <code>eaInitialise</code> call.</p>
+        <p>If possible, external functions should be coded to support resuming partially run simulation files. Typically this will involve implementing code to <a href="Nativeexternalfunctions,Statestorage.htm">store external function state</a> to the simulation file. However, this is not always possible, for example when the state is held by an external DLL that does not provide access to it.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> structure name is <code>TExtFnInfoW</code> and the ANSI structure name is <code>TExtFnInfoA</code>.</p>
+        <h2>See also</h2>
+        <p><a href="Externalfunctions.htm">External Functions</a>, <a href="Nativeexternalfunctions,Statestorage.htm">State Storage</a>, <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a>, <code><a href="C_RecordExternalFunctionError.htm">C_RecordExternalFunctionError</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

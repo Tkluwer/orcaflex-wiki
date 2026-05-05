@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Waves preview</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Waves preview</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>When using a random wave or a time history wave, OrcaFlex provides two preview facilities to help you to select a suitable wave, namely <a href="#WaveListEvents">list events</a> and <a href="#WaveViewProfile">view profile</a>. These are provided on the waves preview page on the environment data form. They enable you to search through a period of simulation time looking for an interesting wave event. You can then set the <a href="Dynamicanalysis.htm#TimeOrigins">time origins</a> so that the simulation covers that event.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If you are using multiple <a href="Environment,Wavedata.htm#NumberOfWaveTrains">wave trains</a> then these commands report the combined sea state from all of the wave trains.</td>
+            </tr>
+        </table>
+        <p>Typically, the wave preview facilities might be used as follows. First, with the <a href="#WaveListEvents">list events</a> function, scan over a long period of simulation time (e.g. 10000 seconds or more), looking for waves sufficiently large to be of interest. For each one, use <b>view profile</b> to examine that section in more detail. Having decided which part of the wave train to use, set the <a href="Environment,Wavedata.htm#WaveTrainTimeOrigin">wave time origin</a> to just before the period of interest, so that the simulation covers that period. See also <a href="Environment,Settinguparandomsea.htm#FindingASuitableDesignWave">finding a suitable design wave</a>, for a more detailed description of the use of the wave preview tools.</p>
+        <h3><a name="WaveSelectedPoint"></a>Position</h3>
+        <p>The $(X,Y)$ point to which the <a href="#WaveListEvents">list events</a>,  <a href="#WaveHorizontalVelocity">horizontal velocity</a> and <a href="#WaveViewProfile">view profile</a> commands apply. Since wave trains vary in space as well as time you should normally set this point to be close to a system point of interest, such as a riser top end position.</p>
+        <h3>Period</h3>
+        <p>The simulation time period, given by starting time and duration, over which the <a href="#WaveViewProfile">view profile</a>, <a href="#WaveViewAutocorrelation">view autocorrelation</a>, and <a href="#WaveListEvents">list events</a> commands apply.</p>
+        <h3><a name="WaveViewProfile"></a>View profile</h3>
+        <p>Plots a time history of wave elevation at the given position, over the given simulation time period.</p>
+        <h3><a name="WaveViewAutocorrelation"></a>View autocorrelation</h3>
+        <p>Plots the <a href="Wavetheory.htm#WaveAutocorrelation">autocorrelation coefficient function</a> of the discretised total wave process, i.e. the process of all wave components across all wave trains.</p>
+        <p>This is available for both regular and irregular waves, but is only really useful for irregular waves. The autocorrelation of a regular wave does not decay – it repeats at wave period, which is just a reminder that a repeating wave process is being modelled.</p>
+        <p>The autocorrelation of irregular waves is a way of judging whether a particular discretisation will give reasonable statistical modelling of the continuous-spectrum process it aims to represent. The real-world continuous-spectrum process autocorrelation will decay to very small values after only a few peak wave periods. The <i>discretised</i> process will also decay initially, but then show more significant correlation for longer time lags, due to the discretisation into a finite number of wave components. You should use a number of wave components that is sufficiently large enough that the autocorrelation function decays to a reasonably small value and stays small throughout the simulation period, otherwise the simulations will contain unrealistic correlation and not be statistically representative of the real-world continuous-spectrum process.</p>
+        <h3><a name="WaveListEvents"></a>List events</h3>
+        <p>This command searches for individual waves within a random sea which satisfy a given set of criteria. All the matching wave events in the specified simulation time interval, at the given <a href="#WaveSelectedPoint">position</a>, are reported.</p>
+        <p>The criteria may be defined in one of two ways, according to the wave search method:</p>
+        <ul>
+            <li value="1"><b>Height or steepness</b> searches for rises <i>or</i> falls that exceed either the given height H, or (providing the sea state is uni-directional) for which the wave steepness exceeds the given value S. The steepness criterion is only applied to uni-directional sea states: steepness is measured in the wave direction, so is only meaningful if all wave components are in the same direction.</li>
+            <li value="2"><b>Height and period</b> searches for wave events matching, subject to the given tolerance, both the specified wave height H <i>and</i> the specified wave period T.</li>
+        </ul>
+        <p>For each event, the height (total rise or fall) is given. An equivalent period is derived from the time interval between the peak and trough,and from these and the <a href="Environment,Seabeddata.htm#NominalDepth">nominal depth</a> we calculate a corresponding Airy wave of the same height and period and report its properties.</p>
+        <p>If there is only one wave train then, for comparison purposes, a reference wave is reported at the top of the table. This is the Airy wave whose height and period match the $\Hs$ and $\Tz$ of the random wave train.</p>
+        <p>Finally, various wave elevation statistics are reported for the position and period of time specified. These include the largest rise and fall, the highest crest and lowest trough, the number of up and down zero-crossings and the sample's estimated $\Hs$ and $\Tz$ values. These statistics enable you to judge how typical this wave elevation sample is, compared to the whole spectrum.</p>
+        <h3><a name="WaveHorizontalVelocity"></a>Horizontal velocity</h3>
+        <p>Plots the wave horizontal velocity variation with depth, at the specified <a href="#WaveSelectedPoint">(X, Y) position</a> at the given simulation time.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

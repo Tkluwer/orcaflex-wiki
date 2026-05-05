@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: Analytic catenary</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: Analytic catenary</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For lines that use the <a href="Lines,Analyticcatenary.htm">analytic catenary</a> representation, only a subset of the usual <a href="Lineresults.htm">line results</a> are available, as well as a few special results that are unique to analytic catenary lines.</p>
+        <p>Unlike lines that use the <a href="Linetheory,Overview.htm">finite element</a> representation, lines that use the analytic catenary representation are not discretised into nodes and segments during the calculation. However, these notions of nodes and segments are still useful when defining results and – in this context only – the data on the line <a href="Linedata,Structure.htm">structure page</a> has relevance for analytic catenary lines. In particular, requesting a result at a given node will return values at the arc length at which that node is defined. However, unlike in the finite element representation, the analytic catenary results for a line are defined at all arc lengths, not just those pertaining to a particular node or segment. It is therefore possible to interrogate the line for its results along a continuum of arc lengths.</p>
+        <h2>Positions</h2>
+        <h3>X, Y and Z</h3>
+        <p>The global coordinates of the point on the line at the selected arc length.</p>
+        <h3>Layback</h3>
+        <p>The horizontal component of distance between the point on the line at the selected arc length and the <a href="Lineresults.htm#LineResultsSpecifyingPosition">touchdown point</a>.</p>
+        <h3>Arc length</h3>
+        <p>The arc length from end A to the selected point. This is generally only useful for the <a href="Lineresults.htm#LineResultsSpecifyingPosition">touchdown point</a>, since for other points it is constant. For the touchdown point it gives the arc length from end A to the first point on the seabed, or zero if there is no touchdown.</p>
+        <h3>Fairlead vertical offset</h3>
+        <p>The vertical displacement of the fairlead from its position in reset state. This quantity is defined analogously to the <a href="Linedata,Analyticcatenary.htm#FairleadVerticalOffsetSteps">fairlead vertical offset steps</a> that are used to specify the analytic catenary <a href="Lines,Analyticcatenary.htm#SolutionGrid">solution grid</a> and can provide a useful cross-check of the solutions.</p>
+        <h2>Angles</h2>
+        <h3>Declination</h3>
+        <p>The angle that the axis of the line makes to the vertical at the given arc length, reported in degrees.</p>
+        <h2>Forces</h2>
+        <h3>Effective tension</h3>
+        <p>The tension in the line at the given arc length.</p>
+        <h3>Horizontal tension at first suspended point</h3>
+        <p>The horizontal component of the tension at the nearest point to the bottom end of the line that does not lie on the seabed. This quantity is defined analogously to the <a href="Linedata,Analyticcatenary.htm#HorizontalTensionSteps">horizontal tension steps</a> that are used to specify the analytic catenary <a href="Lines,Analyticcatenary.htm#SolutionGrid">solution grid</a> and can provide a useful cross-check of the solutions.</p>
+        <h3>Vertical component of tension</h3>
+        <p>The vertical component of tension at the given arc length.</p>
+        <h3>Horizontal component of tension</h3>
+        <p>The horizontal component of tension at the given arc length.</p>
+        <h2>End loads</h2>
+        <h3>End force,<br />End GX force, end GY force and end GZ force,<br />End Lx force, end Ly force and end Lz force,<br />End Ex force, end Ey force and end Ez force</h3>
+        <p>These results report the magnitude of the end force and its components in the following directions:</p>
+        <ul>
+            <li value="1">The directions of the <a href="Coordinatesystems.htm">global axes</a> $\GXYZ$.</li>
+            <li value="2">The directions of the local axes $\Lxyz$ of the parent object to which the line end is connected. For example, if the line end is connected to a vessel, the $\Lxyz$ axes are the directions of the <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a>.</li>
+            <li value="3">The directions of the <a href="Linetheory,Lineendorientation.htm">line end axes</a> $\Exyz$.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

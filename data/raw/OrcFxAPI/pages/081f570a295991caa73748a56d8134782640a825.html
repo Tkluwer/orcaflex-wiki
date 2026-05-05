@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TExtremeStatisticsOutput</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TExtremeStatisticsOutput</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>TExtremeStatisticsOutput</code> contains the results from a call to <code><a href="C_QueryExtremeStatistics.htm">C_QueryExtremeStatistics</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>double</b> MostProbableExtremeValue;</p>
+                <p><b>double</b> ExtremeValueWithRiskFactor;</p>
+                <p><b>double</b> ReturnLevel;</p>
+                <p><a href="TInterval.htm">TInterval</a> ConfidenceInterval;</p>
+                <p><b>double</b> Sigma;</p>
+                <p><b>double</b> SigmaStdError;</p>
+                <p><b>double</b> Xi;</p>
+                <p><b>double</b> XiStdError;</p>
+            </div>
+            <p>} TExtremeStatisticsOutput;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TExtremeStatisticsOutput)</code> before calling a function with <code>TExtremeStatisticsOutput</code> as a parameter.</p>
+        <h3>MostProbableExtremeValue</h3>
+        <p>The most probable extreme value associated with the <code>StormDurationHours</code> member of <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code>. Commonly known as the MPM.</p>
+        <p>Only used for the <code>evdRayleigh</code> distribution.</p>
+        <h3>ExtremeValueWithRiskFactor</h3>
+        <p>The extreme value associated with the <code>StormDurationHours</code> member of <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code>, with probability of occurrence specified by the <code>RiskFactor</code> member of <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code>.</p>
+        <p>Only used for the <code>evdRayleigh</code> distribution.</p>
+        <h3>ReturnLevel</h3>
+        <p>The point estimate for return level associated with the <code>StormDurationHours</code> member of <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code>.</p>
+        <p>Only used for the <code>evdWeibull</code> and <code>evdGPD</code> distributions.</p>
+        <h3>ConfidenceInterval</h3>
+        <p>The confidence interval associated with the point estimate of return level. The confidence level is specified by the <code>ConfidenceLevel</code> member of <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code>.</p>
+        <p>Only used for the <code>evdWeibull</code> and <code>evdGPD</code> distributions.</p>
+        <h3>Sigma</h3>
+        <p>The estimated scale parameter of the distribution.</p>
+        <p>Only used for the <code>evdWeibull</code> and <code>evdGPD</code> distributions.</p>
+        <h3>SigmaStdError</h3>
+        <p>The standard error of the scale parameter estimate.</p>
+        <p>Only used for the <code>evdWeibull</code> and <code>evdGPD</code> distributions.</p>
+        <h3>Xi</h3>
+        <p>The estimated shape parameter of the distribution.</p>
+        <p>Only used for the <code>evdWeibull</code> and <code>evdGPD</code> distributions.</p>
+        <h3>XiStdError</h3>
+        <p>The standard error of the shape parameter estimate.</p>
+        <p>Only used for the <code>evdWeibull</code> and <code>evdGPD</code> distributions.</p>
+        <h2>Remarks</h2>
+        <p>If calculation of these values fails then the value is set to <code><a href="OrcinaNullReal.htm">OrcinaNullReal</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code>, <code><a href="C_QueryExtremeStatistics.htm">C_QueryExtremeStatistics</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

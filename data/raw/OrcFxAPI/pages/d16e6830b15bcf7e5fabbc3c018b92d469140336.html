@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TFatigueHomogeneousPipeOutputPointDetails</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TFatigueHomogeneousPipeOutputPointDetails</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><code>TFatigueHomogeneousPipeOutputPointDetails</code> has been superseded by <code><a href="TFatigueHomogeneousPipeOutputPointDetails2.htm">TFatigueHomogeneousPipeOutputPointDetails2</a></code>. We recommend that any new code you write uses <code>TFatigueHomogeneousPipeOutputPointDetails2</code>.</td>
+            </tr>
+        </table>
+        <p>The <code>TFatigueHomogeneousPipeOutputPointDetails</code> structure contains output point details for homogeneous pipe fatigue analysis.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>double</b> Arclength;</p>
+                <p><b>int</b> SNCurveIndex;</p>
+                <p><b>int</b> RadialPos;</p>
+                <p><b>double</b> SCF;</p>
+                <p><b>double</b> ThicknessCorrectionFactor;</p>
+            </div>
+            <p>} TFatigueHomogeneousPipeOutputPointDetails;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Arclength</h3>
+        <p>The line arc length of the output point.</p>
+        <h3>SNCurveIndex</h3>
+        <p>The index of the SN curve used for this output point.</p>
+        <h3>RadialPos</h3>
+        <p>The radial position of the output point, one of <code>rpInner</code>, <code>rpOuter</code> or <code>rpMid</code>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <code>rpSpecified</code> value for <code>RadialPos</code> is not supported by this structure. You should uses <code><a href="TFatigueHomogeneousPipeOutputPointDetails2.htm">TFatigueHomogeneousPipeOutputPointDetails2</a></code> instead.</td>
+            </tr>
+        </table>
+        <h3>SCF</h3>
+        <p>The stress concentration factor of the output point.</p>
+        <h3>ThicknessCorrectionFactor</h3>
+        <p>The thickness correction factor of the output point.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetFatigueOutput.htm">C_GetFatigueOutput</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

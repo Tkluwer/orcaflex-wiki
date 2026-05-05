@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: Fluid loads</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: Fluid loads</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the line experiences <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbedObjects">sea state disturbance</a>, this will be accounted for in the fluid load results.</td>
+            </tr>
+        </table>
+        <h3>Sea surface Z</h3>
+        <p>Available at nodes. The global $Z$ coordinate of the sea surface directly above the instantaneous position of the node.</p>
+        <h3>Depth</h3>
+        <p>Available at nodes. The depth of the node beneath the sea surface $(= \text{surface }Z - \text{node }Z)$.</p>
+        <h3><a name="LineSeaSurfaceClearance"></a>Sea surface clearance</h3>
+        <p>Available at nodes. The vertical clearance from node centre to the instantaneous sea surface. A negative value indicates that the node is submerged.</p>
+        <h3><a name="ProportionWet"></a>Proportion wet</h3>
+        <p>Available at nodes. The proportion of the part of the line that the node represents, that is <a href="Linetheory,Interactionwiththeseasurface.htm">submerged in the sea</a>. The value is in the range 0 to 1, a value of 0 meaning no submersion and 1 meaning completely submerged.</p>
+        <h3><a name="LineSeaVelAccelResults"></a>Sea velocity, sea X velocity, sea Y velocity, sea Z velocity,<br />Sea acceleration, sea X acceleration, sea Y acceleration, sea Z acceleration</h3>
+        <p>The magnitude and global $X$, $Y$ and $Z$ components of the water particle velocity (due to current and waves) and acceleration (due to waves) at the node position. If the node is above the water surface then the value at the water surface is reported.</p>
+        <h3><a name="LineRelVel"></a>Relative velocity, normal relative velocity, x relative velocity, y relative velocity, z relative velocity</h3>
+        <p>Available at nodes. Relative velocity is that of the fluid relative to the node, i.e. $\vec{v}_\textrm{fluid}-\vec{v}_\textrm{node}$. The results reported are the magnitude of the relative velocity and its components relative to node axes.</p>
+        <p>The fluid velocity used is that of the <i>principal fluid</i> affecting the node. The principal fluid is defined as follows:</p>
+        <ol>
+            <li value="1">If <a href="Linetheory,Interactionwiththeseasurface.htm">proportion dry</a> $\gt$ 0.5 and <a href="Environment,Winddata.htm#WindLoadsIncluded">include wind loads on lines</a> is true, then the principal fluid is the air.</li>
+            <li value="2">Otherwise the principal fluid is the sea.</li>
+        </ol>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the principal fluid is the sea and in the case of a node that is above the water surface, the relative velocity is based on the fluid velocity at the surface point vertically below the node.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warnings:</td>
+                <td>The relative velocity results are derived using the node velocity results, so the <a href="Lineresults,Motions.htm">velocity results accuracy warning</a> applies here.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The relative velocity results are reported without taking into account possible <a href="Linecontact,Modelling.htm#LineContactContainmentScaling">containment scaling</a> arising from participation in line contact.</td>
+            </tr>
+        </table>
+        <h3><a name="LineStrouhalFrequency"></a>Strouhal frequency</h3>
+        <p>Available at nodes. The Strouhal frequency is defined to be $St\,v_\mathrm{n}/d_\mathrm{n}$ where $St=0.2$ is Strouhal number, $v_\mathrm{n}$ is the normal component of relative velocity and $d_\mathrm{n}$ is the normal drag diameter.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Strouhal frequency is reported without taking into account possible <a href="Linecontact,Modelling.htm#LineContactContainmentScaling">containment scaling</a> arising from participation in line contact.</td>
+            </tr>
+        </table>
+        <h3><a name="LineReynoldsNumber"></a>Reynolds number</h3>
+        <p>Available at nodes. The Reynolds number is a measure of the flow regime. OrcaFlex offers a number of different options for <a href="Environment,Seadata.htm#ReynoldsNumberCalculation">the calculation of Reynolds number</a>.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warnings:</td>
+                <td>Reynolds number is derived using the node velocity results, so the <a href="Lineresults,Motions.htm">velocity results accuracy warning</a> applies here.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Reynolds number is reported without taking into account possible <a href="Linecontact,Modelling.htm#LineContactContainmentScaling">containment scaling</a> arising from participation in line contact.</td>
+            </tr>
+        </table>
+        <h3><a name="LineResultsDragLiftCoefficients"></a>x drag coefficient, y drag coefficient, z drag coefficient, lift coefficient</h3>
+        <p>Available at nodes. These are the <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">drag</a> and <a href="Linetypes,Dragliftdata.htm#LineTypeLift">lift</a> coefficients used in the corresponding <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryDrag">drag</a> and <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryLift">lift</a> calculations.</p>
+        <p>For constant coefficients then these results report the values given by the user's data (except for a node at the junction between two <a href="Lines.htm">sections</a> with different coefficients, where an effective average value is used). For coefficients which vary with Reynolds number or with height above seabed, these results report the computed value which was used.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>For coefficients which vary with Reynolds number, the drag coefficient is derived using the node velocity results, so the <a href="Lineresults,Motions.htm">velocity results accuracy warning</a> applies here.</td>
+            </tr>
+        </table>
+        <p>If the line uses a wake oscillator VIV model with <a href="Timedomainmodels.htm#InlineDragAmplificationFactor">inline drag amplification</a> then the amplification factor is included in these results. The <a href="Lineresults,Forces.htm#LineResultsInlineDragAmplificationFactor">inline drag amplification factor</a> is itself available as a separate result.</p>
+        <h3><a name="LineResultsDragLiftForces"></a>Drag force, normal drag force, x drag force, y drag force, z drag force, lift force</h3>
+        <p>Available at nodes. These are the <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">drag</a> and <a href="Linetypes,Dragliftdata.htm#LineTypeLift">lift</a> forces used in the corresponding <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryDrag">drag</a> and <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryLift">lift</a> calculations. These forces are reported per unit length. Drag force components are with respect to node axes.</p>
+        <p>These results are not reported if:</p>
+        <ul>
+            <li value="1">the node uses a <a href="Timedomainmodels.htm">time domain VIV model</a>, or</li>
+            <li value="2">the node is a <a href="Linedata,Fluidloads.htm#LineWakeInterferenceData">downstream cylinder of a wake interference model</a>, or</li>
+            <li value="3">the node is owned by the <a href="Linecontact,Data.htm#LineContactContainmentEnabled">inner line of a line contact relationship with containment enabled</a>.</li>
+        </ul>
+        <h3><a name="LineResultsFluidInertiaForces"></a>Fluid inertia force, x fluid inertia force, y fluid inertia force, z fluid inertia force</h3>
+        <p>Available at nodes. The fluid inertia force is the inertia term of <a href="Morison'sequation.htm">Morison's equation</a>. These forces are reported per unit length. Components are with respect to node axes.</p>
+        <p>The fluid inertia force results are not reported if the node is owned by the <a href="Linecontact,Data.htm#LineContactContainmentEnabled">inner line of a line contact relationship with containment enabled</a>.</p>
+        <h3><a name="LineResultsMorisonForces"></a>Morison force, normal Morison force, x Morison force, y Morison force, z Morison force</h3>
+        <p>Available at nodes. The Morison force is the sum of the drag force and the fluid inertia force, that is the total force defined by <a href="Morison'sequation.htm">Morison's equation</a>. These forces are reported per unit length. Components are with respect to node axes.</p>
+        <p>These results are not reported if:</p>
+        <ul>
+            <li value="1">the node uses a <a href="Timedomainmodels.htm">time domain VIV model</a>, or</li>
+            <li value="2">the node is a <a href="Linedata,Fluidloads.htm#LineWakeInterferenceData">downstream cylinder of a wake interference model</a>, or</li>
+            <li value="3">the node is owned by the <a href="Linecontact,Data.htm#LineContactContainmentEnabled">inner line of a line contact relationship with containment enabled</a>.</li>
+        </ul>
+        <h3><a name="WakeInterferenceResults"></a>Wake velocity reduction factor, wake Cd, wake Cl</h3>
+        <p>Available only at nodes, for lines which have sections which <a href="Linedata,Fluidloads.htm#LineWakeInterferenceData">react to wake effects</a>.</p>
+        <p>Wake velocity reduction factor is applied to the velocity at the node as a result of upstream wake effects. Wake Cd and wake Cl are the drag and lift coefficients respectively, used to calculate the hydrodynamic forces at the node as a result of any upstream wake effects.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Wake cl is positive when the lift force is applied in the $y$-direction of the upstream wake's <a href="Linedata,Fluidloads.htm#WakeFrameOfReference">frame of reference</a> and negative when the lift force is applied in the $-y$-direction.</td>
+            </tr>
+        </table>
+        <h3><a name="LineResultsSlamForce"></a>Slam force, slam GX force, slam GY force, slam GZ force</h3>
+        <p>Available at nodes, for lines which have any sections with non-zero <a href="Linetypes,Addedmass,inertia,slamdata.htm#LineTypeSlamData">slam data</a>. Slam force is the magnitude of the total <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheorySlamming">slam force</a> per unit length, due to the line half-segments on either side of the node entering the water or approaching the surface from below. Slam GX force, slam GY force and slam GZ force are the components of that total slam force per unit length in the global $X$, $Y$, and $Z$ axis directions.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

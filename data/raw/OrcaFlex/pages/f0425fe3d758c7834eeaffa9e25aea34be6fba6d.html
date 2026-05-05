@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Variable data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Python variable data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python variable data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Python variable data sources allow you to define certain data items in terms of bespoke mathematical formulae. Each of these data items is labelled by a particular mathematical symbol (e.g. <code>R_c</code> for <a href="Covertypes.htm#ResistanceScale">cover type resistance scale</a>) and you must specify an equation for this quantity in terms of a particular set of <i>input symbols</i> (e.g. <code>H</code> for cover height and <code>D</code> for line diameter). The available input symbols are contingent upon the particular data item being set. For example, one valid formula for <code>R_c</code> is:</p>
+        <div class="codesection">R_c = gammaPrime*(D*H + (1/2 - pi/8)*D**2 + f*(H + D/2)**2)
+        </div>
+        <p>where <code>gammaPrime</code> and <code>f</code> are <a href="#Constants">constants</a>. Generically, if the inputs are labelled as $x_1, x_2, \ldots$, the constants as $c_1, c_2, \ldots$, and the outputs as $y_1, y_2, \ldots$, then Python variable data sources allow equations to be specified in the form $y_1 = f_1(x_1, x_2, \ldots; c_1, c_2, \ldots), y_2 = f_2(x_1, x_2, \ldots; c_1, c_2, \ldots), \ldots$, where $f_1, f_2, \ldots$ are user-specified functions.</p>
+        <p>There are two main advantages of Python variable data sources over <a href="Variabledata.htm#TabularVariableData">tabular</a> ones. Firstly, tabular variable data sources can only have one independent variable, whereas Python variable data can have multiple independent variables. Secondly, entering an exact formula obviates the need for interpolation and may therefore be more accurate. Python variable data sources require less overhead than an <a href="Externalfunctions.htm">external function</a> and (if using <a href="#EquationType">SymPy</a>) can automatically compute any derivatives that OrcaFlex might require.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It is necessary to have Python installed in order to use Python variable data sources. See <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Installation.htm" target="_blank">Python Interface: Installation</a> for more information on installing Python, and on the embedded Python distribution that can be automatically installed as part of the OrcaFlex installation process.</td>
+            </tr>
+        </table>
+        <h3><a name="EquationType"></a>Equation type</h3>
+        <p>This determines whether the output variables defined in the equation script should be interpreted as SymPy expressions or as ordinary Python. The SymPy approach is usually faster and can be automatically differentiated by OrcaFlex if needed (e.g. for computing any Jacobians needed to optimise convergence); the Python approach is faster and more intuitive when there is conditional branching within the equation script (i.e. when different formulae are used in different circumstances).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The Python <a href="http://www.sympy.org/en/index.html" target="_blank">SymPy</a> module must be installed in order to use the SymPy equation type.</td>
+            </tr>
+        </table>
+        <h3>Evaluate derivatives</h3>
+        <p>This data item specifies whether OrcaFlex should differentiate the formulae in your <a href="#EquationScript">equation script</a> when required (e.g. for model convergence purposes). This choice is only available when using the SymPy <a href="#EquationType">equation type</a>; derivatives are never computed when using the Python equation type. Turning off the computation of derivatives can lead to improved performance in some cases. Conversely, not computing the derivatives could lead to poor convergence.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The computation of derivatives is always recommended for <a href="Generaldata,Frequencydomain.htm">frequency domain</a> analyses, since Jacobians directly influence frequency domain load results.</td>
+            </tr>
+        </table>
+        <h3><a name="EquationScript"></a>Equation script</h3>
+        <p>This is where you define your bespoke formulae. You must provide an expression for each of the required output symbols as a function of the allowable input symbols, plus any <a href="#Constants">constants</a> that you have defined. The expected output and allowable input symbols can be found by reading the documentation for the data items associated with the variable data in question. The output symbols can also be seen in the default equation script, which generally sets all the outputs to zero; the input symbols can be seen in the default <a href="#TestInput">test input</a> script. It may be that some of the outputs are optional and can be omitted. If this is the case, then it will be made clear in the specific documentation for the feature being modelled.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>A selection of common mathematical operations (e.g. <code>sin</code>, <code>cos</code>, <code>sqrt</code>) have been pre-imported and can be used within your equation script. You can import other functions in the usual way (e.g. <code>from numpy import sum</code>).</td>
+            </tr>
+        </table>
+        <p>Here's another example, in which we define cover height, <code>H</code>, to be a Gaussian function of arc length, <code>s</code>:</p>
+        <div class="codesection">H = H_0*exp(-((s - sPeak)/wPeak)**2)
+        </div>
+        <p>where <code>H_0</code>, <code>sPeak</code> and <code>wPeak</code> are constants.</p>
+        <h3><a name="TestInput"></a>Test input/output</h3>
+        <p>This functionality allows you to test that your equation script is working by performing a test evaluation. You achieve this by setting the input symbols to specific values within the test input script. For example, the script to test evaluate the expression for <code>R_c</code> given above might be:</p>
+        <div class="codesection">
+            <p>H = 2  #cover height</p>
+            <p>D = 1  #line diameter</p>
+        </div>
+        <p>The results of the test evaluation will appear in the test output box when you press the <i>Test</i> button. This box also display any error messages in the event that your equation script could not be evaluated. If your equation script contains any context-sensitive <a href="#Constants">constants</a> (whose value depends on the identity of the model object which is using this variable data source), then you can specify the context to be used for the test evaluation by setting a special <code>context</code> variable. For example:</p>
+        <div class="codesection">
+            <p>context = "Sandy cover type"</p>
+            <p>H = 2  #cover height</p>
+            <p>D = 1  #line diameter</p>
+        </div>
+        <p>would use the constants associated with <i>'Sandy cover type'</i>. You can also use the test input script to plot graphs of your equation script, by setting a <code>testCurve</code> parameter with the following syntax:</p>
+        <div class="codesection">
+            <p>context = "Sandy cover type"</p>
+            <p>H = 2  #cover height</p>
+            <p>D = 1  #line diameter</p>
+            <p>testCurve = {
+                'from': 0,
+                'to': 4.,
+                'step': 0.1,
+                'input': 'H',
+                'output': 'R_c'
+            }</p>
+        </div>
+        <p>This will plot a graph of <code>R_c</code> versus <code>H</code> for <code>D = 1</code>. The <code>H</code>-axis will have data points at <code>H = 0, 0.1, 0.2, ..., 3.8, 3.9, 4</code>. If any of the inputs or outputs are vector quantities, then you can specify which component indices will be plotted by adding the entries <code>inputComp</code> and <code>outputComp</code> to the <code>testCurve</code> dictionary (<code>inputComp</code> and <code>outputComp</code> are 0-based indices). For instance, if your equation script were:</p>
+        <div class="codesection">
+            <p>from numpy import sum, array</p>
+            <p>x = array(x) #convert to numpy array to permit whole vector manipulations</p>
+            <p>y = tuple(sqrt(sum(x**2))*x) #must convert back to tuple or list before passing to OrcaFlex</p>
+        </div>
+        <p>and your test input were:</p>
+        <div class="codesection">
+            <p>x = (1, 2, 3)</p>
+            <p>testCurve = {
+                'from': 1,
+                'to': 2,
+                'step': 0.2,
+                'input': 'x',
+                'inputComp': 1,
+                'output': 'y',
+                'outputComp': 0
+            }</p>
+        </div>
+        <p>Then this would plot the first component of $\vec{y} = |\vec{x}| \vec{x}$ versus the second component of $\vec{x}$, varying over the values $1, 1.2, 1.4, 1.6, 1.8, 2$, and with the first and third components of $\vec{x}$ fixed at $1$ and $3$, respectively.</p>
+        <h2><a name="Constants"></a>Constants</h2>
+        <p>Some equation scripts may contain constants representing the physical properties of the system being modelled. For instance, a model of soil resistance may include a constant to represent the density of the soil. Every soil type will use the same equation for the soil resistance but each will have a different value for the soil density. You can define a list of constants for your Python variable data source, accessed by pressing the <i>edit constants</i> button (universal, non-dimensional constants could just as well be defined inline within the equation script). There are two main advantages to separating the constants from the equation script itself: firstly, the dimensions of the of the constant can be specified, which means that the units can be adjusted automatically if the <a href="Generaldata.htm#GeneralDataUnits">units system</a> of the model is altered; secondly, constants can be given different values, depending on which model object is using the variable data. This means that the underlying equations can be shared between model objects with different properties, without having to specify separate equations for each. Each constant is associated with the following data:</p>
+        <h3>Name</h3>
+        <p>The symbolic name of constant. This is the name by which the constant will be referenced in the equation script.</p>
+        <h3><a name="ConstantContext"></a>Context</h3>
+        <p>The model object for which this constant applies. <b>All</b> means that the same value applies to all the objects that use this Python variable data source. For example, the gravitational acceleration, $g \approx 9.80665$ m s<sup>-2</sup>, can effectively be considered a universal constant, being the same (for all intents and purposes) for every object in a model, whereas the shear strength, $s$, of soil may take a different value for each <a href="Covertypes.htm">cover type</a> in the model.</p>
+        <h3>Value</h3>
+        <p>The value of the constant.</p>
+        <h3>Dimensions</h3>
+        <p>A string which defines the dimensions of the constant. The string is made up of zero or more fundamental components, separated by <code>"."</code> or <code>"/"</code>. The fundamental components are of the form <code>"&lt;base_dimension&gt;^N"</code>, where <code>&lt;base_dimension&gt;</code> denotes the physical quantity, e.g. length, mass, etc., and <code>N</code> is the exponent. If the exponent is omitted, then its value is taken to be 1.</p>
+        <p>The possible values for the base dimension are:</p>
+        <ul>
+            <li value="1"><code>"LL"</code>: length</li>
+            <li value="2"><code>"MM"</code>: mass</li>
+            <li value="3"><code>"TT"</code>: time</li>
+            <li value="4"><code>"FF"</code>: force</li>
+            <li value="5"><code>"$S"</code>: stress or pressure</li>
+            <li value="6"><code>"$E"</code>: energy</li>
+            <li value="7"><code>"$P"</code>: power</li>
+        </ul>
+        <p>The following examples demonstrate how to specify some commonly used dimensions:</p>
+        <ul>
+            <li value="1"><code>"LL^2"</code>: area</li>
+            <li value="2"><code>"FF.LL"</code>: moment</li>
+            <li value="3"><code>"LL.TT^-1"</code>: velocity</li>
+            <li value="4"><code>"MM/LL^3"</code>: density</li>
+            <li value="5"><code>"FF/LL^2"</code>: stress or pressure, equivalent to <code>"$S"</code></li>
+        </ul>
+        <h3>Units</h3>
+        <p>This is a read-only data item that tells you the units of the constant, given the <a href="Generaldata.htm#GeneralDataUnits">units system</a> of the model and the constant's user-specified dimensions. For example, a constant whose dimensions are <code>"LL.TT^-1"</code> would have units of m s<sup>-1</sup> when working in the SI units system.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

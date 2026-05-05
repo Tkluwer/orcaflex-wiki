@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetCompoundProperties</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetCompoundProperties</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_GetCompoundProperties</code> reports overall properties for a collection of objects.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetCompoundProperties(</p>
+            <div class="indent">
+                <p><b>int</b> ObjectCount,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpObjects,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ReferenceObject,</p>
+                <p>LPCTSTR lpReferencePoint,</p>
+                <p><a href="TCompoundProperties.htm">TCompoundProperties</a> *lpProperties,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectCount (IN)</h3>
+        <p>The length of the <code>lpObjects</code> array.</p>
+        <h3>lpObjects (IN)</h3>
+        <p>Pointer to an array of object handles that specifies the collection of objects whose properties are to be returned.</p>
+        <h3>ReferenceObject (IN)</h3>
+        <p>Properties are reported with respect to this object's axes. If no reference object is specified (i.e. <code>NULL</code> is passed), then the default reference object and point are used.</p>
+        <p>The default reference object is an object at the root of one of the connection trees. The connection trees are determined by the connections between the specified objects. If object A is connected to object B, then object B is the parent object. A root object is one with no parent. If there are multiple root objects in the array of specified objects, then the choice of default object is made arbitrarily. Consequently, you should only use the default reference object when there is a single root object.</p>
+        <h3>lpReferencePoint (IN)</h3>
+        <p>Some objects have multiple axis systems, for instance line end A and end B. Pass the name of the point to specify which of the axis systems is used. For example:</p>
+        <ul>
+            <li value="1">For lines, the reference points for the ends are named <code>"end A"</code>, <code>"end B"</code>. If the line has mid-line connections, then these have names like <code>"connection at node 2"</code>.</li>
+            <li value="2">For links, the reference points for the ends are named <code>"end A"</code>, <code>"end B"</code>.</li>
+            <li value="3">For winches, the reference points for the connections are named <code>"connection 1"</code>, <code>"connection 2"</code>, etc.</li>
+            <li value="4">All other objects have a single axis system and you should pass <code>NULL</code>.</li>
+        </ul>
+        <p>The reference point is only used if a reference object is specified. If no reference object is specified, the default reference point is used. This is <code>"end A"</code> for lines and links, and <code>"connection 1"</code> for winches.</p>
+        <h3>lpProperties (IN)</h3>
+        <p>Points to a structure in which the properties will be returned.</p>
+        <p>Before calling <code>C_GetCompoundProperties</code>, set the <code>Size</code> member of the <code><a href="TCompoundProperties.htm">TCompoundProperties</a></code> structure to <code>sizeof(TCompoundProperties)</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetCompoundPropertiesW</code> and the ANSI function name is <code>C_GetCompoundPropertiesA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TCompoundProperties.htm">TCompoundProperties</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

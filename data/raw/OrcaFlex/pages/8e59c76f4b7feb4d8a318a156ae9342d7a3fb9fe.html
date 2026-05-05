@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line contact">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line contact: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line contact: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Line contact data for all lines in the model are given on a single data form with two pages: <b>Relationships</b> and <b>penetrator locations</b>.</p>
+        <h2><a name="LineContactRelationships"></a>Relationships</h2>
+        <h3>Enabled</h3>
+        <p>This option allows for individual relationships to be disabled and made inactive. A disabled relationship is ignored and has no impact on any calculations.</p>
+        <h3><a name="PenetratingAndSplinedLines"></a>Penetrating line, penetrating line is, splined line</h3>
+        <p>These three choices select two lines from those present in the model, and specify the contact and containment relationship between them.</p>
+        <p>The splined line will present a curved cylindrical contact surface to the penetrators attached to the penetrating line, and the curved cylinder axis will follow a smooth spline curve that follows and passes through the nodes of the splined line.</p>
+        <p>Penetrators on the penetrating line, as specified by the <b>penetrator locations</b> data, will then come into contact with this surface if they meet it, and experience reaction and friction forces that are calculated based on the <b>normal stiffness</b> and <b>shear stiffness</b>. The splined line contact surface will be either the external or internal surface of its curved cylinder, depending on whether the penetrating line is <b>inside</b>, <b>outside</b> or <b>around</b> the splined line. For more detail on how this interaction is modelled, see the <a href="Linecontact,Modelling.htm">modelling page</a>.</p>
+        <h3><a name="PenetratorLocations"></a>Penetrator locations</h3>
+        <p>Penetrators are attached to some or all of the nodes of the penetrating line. The default behaviour is to attach a penetrator at every node on the penetrating line, at the node centre. Alternatively, the distribution and position of penetrators on the penetrating line can be defined in detail, by defining a named data set of penetrator locations on the <b>penetrator locations</b> page of the data form, and then selecting that name set on the <b>relationships</b> page.</p>
+        <h3><a name="LineContactContainmentEnabled"></a>Containment enabled</h3>
+        <p>Defines whether or not fluid loads and elastic solid contact on the inner line in this relationship should <a href="Linecontact,Modelling.htm#LineContactInnerLineFluidLoadsContainment">take account of its containment within the outer line</a>.</p>
+        <h3><a name="PenetratorDiscretisationCountAndScale"></a>Penetrator discretisation count and scale</h3>
+        <p><b>Count</b> specifies the number of penetrators used to represent the contact at each node or, if <b>penetrator locations</b> have been specified, at each row of the penetrator locations data set.</p>
+        <p>If the count is greater than one, the <a href="Linecontact,Modelling.htm#PenetratorDiscretisation">penetrators are discretised</a> and the <b>scale</b> is used to calculate the effective contact radius and effective contact area of the penetrators.</p>
+        <h3><a name="LineContactStiffness"></a>Normal and shear stiffness</h3>
+        <p><b>Normal stiffness</b> can be either linear or nonlinear. A linear stiffness is given by a single stiffness value representing the reaction force that the contact generates per unit depth of penetration per unit area of contact. For nonlinear stiffness, use <a href="Variabledata.htm">variable data</a> to specify a table of reaction force per unit area of contact against depth of penetration.</p>
+        <p><b>Shear stiffness</b> is used by the <a href="Frictiontheory.htm">friction calculation</a>. A value of 0 disables friction. A value of ~ results in the normal stiffness being used, in which case if the normal stiffness is nonlinear, the normal stiffness corresponding to a penetration of zero is used.</p>
+        <p>If both stiffness values are zero no contact forces will be applied, but fluid loads will still be affected by any containment that the relationship defines.</p>
+        <h3>Friction coefficients</h3>
+        <p>Normal and axial <a href="Frictiontheory.htm">friction</a> coefficients. If the axial coefficient is set to '~', then the normal friction coefficient is used for all directions of motion.</p>
+        <h2><a name="LineContactPenetratorLocations"></a>Penetrator locations</h2>
+        <h3>Number of data sets, name</h3>
+        <p>A set of penetrator locations represents a specific distribution of line contact penetrators along the penetrating line. Each data set is named, rather than being associated with a particular relationship. These locations can therefore be used by more than one relationship if desired.</p>
+        <h3>Position, z relative to</h3>
+        <p>The penetrator locations are specified by giving their $x$, $y$ and $z$ position relative to the penetrating line. The $z$ value is the arc length along the penetrating line, starting from zero at either end A or end B according to <b>z relative to</b>; OrcaFlex will attach a penetrator to the line node nearest to the arc length required. The $x$ and $y$ values give the radial offset from the penetrating line axis, in line axes directions.</p>
+        <h3><a name="LineContactDiameterAreaLength"></a>Contact diameter, contact area, contact length</h3>
+        <p>The contact properties of the penetrators. The contact length specifies the length considered for <a href="Linecontact,Modelling.htm#LineContactContainmentScaling">scaling</a>. A value of ~ for the contact length indicates that it is to be calculated as contact area divided by contact diameter.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

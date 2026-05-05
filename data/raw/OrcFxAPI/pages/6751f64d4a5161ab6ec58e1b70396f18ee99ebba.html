@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_UseCalculatedPositionsForStatics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_UseCalculatedPositionsForStatics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Calling <code>C_UseCalculatedPositionsForStatics</code> is equivalent to either the <b>Model | Use specified starting shape for lines</b> menu item in OrcaFlex or the <b>Model | Use calculated positions</b> menu item in OrcaFlex.</p>
+        <p>For more details see the OrcaFlex documentation.</p>
+        <div class="codesection">
+            <p><b>void</b> C_UseCalculatedPositionsForStatics(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TUseCalculatedPositionsForStaticsParameters.htm">TUseCalculatedPositionsForStaticsParameters</a> *lpUseCalculatedPositionsForStaticsParameters,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpUseCalculatedPositionsForStaticsParameters (IN)</h3>
+        <p>Points to a structure containing parameters.to control the functionality of <code>C_UseCalculatedPositionsForStatics</code>. See <code><a href="TUseCalculatedPositionsForStaticsParameters.htm">TUseCalculatedPositionsForStaticsParameters</a></code> for details.</p>
+        <p>Before calling <code>C_UseCalculatedPositionsForStatics</code>, set the <code>Size</code> member of the <code><a href="TUseCalculatedPositionsForStaticsParameters.htm">TUseCalculatedPositionsForStaticsParameters</a></code> structure to <code>sizeof(TUseCalculatedPositionsForStaticsParameters)</code>.</p>
+        <p>If this parameter is passed as <code>NULL</code> then default parameters are used. These default parameters are the same as those returned by <code><a href="C_GetDefaultUseCalculatedPositionsForStaticsParameters.htm">C_GetDefaultUseCalculatedPositionsForStaticsParameters</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See Also</h2>
+        <p><code><a href="TUseCalculatedPositionsForStaticsParameters.htm">TUseCalculatedPositionsForStaticsParameters</a></code>, <code><a href="C_GetDefaultUseCalculatedPositionsForStaticsParameters.htm">C_GetDefaultUseCalculatedPositionsForStaticsParameters</a></code>, <code><a href="C_SetLineUserSpecifiedStartingShape.htm">C_SetLineUserSpecifiedStartingShape</a></code>, <code><a href="C_UseStaticLineEndOrientations.htm">C_UseStaticLineEndOrientations</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

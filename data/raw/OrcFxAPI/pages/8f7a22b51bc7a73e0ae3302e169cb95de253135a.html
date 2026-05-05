@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SaveData</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SaveData</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SaveData</code> to save the data of an OrcaFlex model to file. Binary or text data files can be saved.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SaveData(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>LPCTSTR lpDataFileName,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpDataFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the file to be saved.</p>
+        <p>If the file extension is '.yml' then a text data file will be saved; otherwise a binary data file will be saved.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_SaveDataW</code> and the ANSI function name is <code>C_SaveDataA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_LoadData.htm">C_LoadData</a></code>, <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code>, <code><a href="C_RunSimulation.htm">C_RunSimulation</a></code>, <code><a href="C_RunSimulation2.htm">C_RunSimulation2</a></code>, <code><a href="C_SaveDataMem.htm">C_SaveDataMem</a></code>, <code><a href="C_SaveSimulation.htm">C_SaveSimulation</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

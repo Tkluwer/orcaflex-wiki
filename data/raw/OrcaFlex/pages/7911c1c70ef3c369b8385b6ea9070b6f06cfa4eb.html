@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Turbines|Turbine data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine data: Blade profile</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine data: Blade profile</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The geometric and structural properties of a blade are represented by the blade profile data. These profiles are defined at a number of discrete arc lengths along the blade length and are completely independent of the way the length is divided into <a href="Turbinedata,Blades.htm#TurbineBladeSections">sections and segments</a>. There is a large number of properties to be defined in this way, so they are split into separate tables of <a href="#TurbineBladeProfileGeometry">geometry</a>, <a href="#TurbineBladeProfileInertia">inertia</a> and <a href="#TurbineBladeProfileStructure">structure</a> data, with the arc lengths at which the profiles are defined being specified in the geometry table.</p>
+        <p>The figures below shows the relationships between the frames of reference for each of the tables. The $z$-axis direction is the same for all these frames and is perpendicular to the plane of the profile: we refer to this as the <i>blade $z$-axis direction</i> at that arc length.</p>
+        <p>You should give data for a complete range of arc lengths, covering the full length of the blade and at a resolution sufficiently fine to capture the variation of these properties along the length. The OrcaFlex calculation requires the values of these properties for each <a href="Turbinedata,Blades.htm#TurbineBladeSectionSegmentation">segment</a>: these are obtained at the mid-segment arc length by linear interpolation, on arc length, of the profile data.</p>
+        <p class="Figure"><a name="TurbineBladeProfileFramesOfReference"></a>
+            <img src="../image/drawings/bladeSectionR.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Blade profile frames of reference for clockwise rotation sense</td>
+            </tr>
+        </table>
+        <p>Most conventional turbines have a clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a> and the above figure applies. If the turbine has an anticlockwise rotation sense, then the blade profile date is interpreted as shown in the below figure.</p>
+        <p class="Figure">
+            <img src="../image/drawings/bladeSectionL.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Blade profile frames of reference for anticlockwise rotation sense</td>
+            </tr>
+        </table>
+        <h3><a name="GeometryFrame"></a>Geometry frame</h3>
+        <p>Blade profile data centres (e.g. shear centre, aerodynamic centre, neutral axis) are specified relative and with respect to the <b>geometry frame</b>. The geometry frame is located at the leading edge. Its $x$-axis points towards the suction side of the blade. Its $y$-axis points from the leading edge to the trailing edge. As such, if the turbine has <a href="Turbinedata.htm#RotationSense">anticlockwise rotation sense</a> it forms a left-handed coordinate system, contrary to the <a href="Coordinatesystems.htm">usual OrcaFlex convention</a>. The geometry frame is also used in the <a href="Turbinetheory,Aerodynamicload.htm">aerodynamic calculation</a> to determine the angle of attack.</p>
+        <h2><a name="TurbineBladeProfileGeometry"></a>Geometry</h2>
+        <p>The blade profile geometry data are required by OrcaFlex in all cases. They characterise the physical extent of the profile and, together with the <a href="Turbinedata,Blades.htm#TurbineWingType">section wing type</a>, parametrise the aerodynamic calculation.</p>
+        <h3>Aerodynamic twist</h3>
+        <p>The cumulative twist of the <a href="#GeometryFrame">geometry frame</a> relative to the <a href="Turbinetheory,Blades.htm#TurbineBladeRootFrame">blade root</a> (i.e. excluding any <a href="Turbinedata,Blades.htm#TurbineInitialPitch">blade pitch</a>).</p>
+        <p>For a conventional turbine, with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, positive twist rotates the geometry frame <i>anticlockwise</i>, looking from root to tip, about the blade $z$-axis. For a turbine with anticlockwise rotation sense, positive twist rotates the geometry frame <i>clockwise</i>, looking from root to tip, about the blade $z$-axis.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, the sign convention for aerodynamic twist, for which a positive value defines an <i>anticlockwise</i> rotation about the blade $z$-axis, looking from root to tip, is contrary to the <a href="Coordinatesystems.htm">usual OrcaFlex convention</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="TurbineBladeChord"></a>Chord</h3>
+        <p>The chord length of the profile, as shown in the figure above. This value is used as a reference scale for other geometric data.</p>
+        <h3>Thickness</h3>
+        <p>The maximum thickness of the profile, as a percentage of the chord.</p>
+        <h3><a name="TurbineBladeProfileAerodynamicCentre"></a>Aerodynamic centre</h3>
+        <p>The offset of the aerodynamic centre from the leading edge of the aerofoil. This is the point at which the relative velocity is calculated and at which the resulting wing lift force, drag force and pitching moment are applied. The $x$ and $y$ components are given, with respect to the <a href="#GeometryFrame">geometry frame</a>, as a percentage of the chord.</p>
+        <h2><a name="TurbineBladeProfileInertia"></a>Inertia</h2>
+        <h3>Mass per unit length</h3>
+        <p>The linear mass density of the blade.</p>
+        <h3>Rz</h3>
+        <p>The radius of gyration about the blade $z$-axis through the centre of mass, as a percentage of the chord.</p>
+        <h3>Ry/Rx</h3>
+        <p>The ratio of the profile's radii of gyration about the inertia frame $y$ and $x$ axis directions. If the material density is constant over the cross section, then this ratio can be calculated
+        \begin{equation}
+            \sqrt \frac{I\urm{A,y}}{I\urm{A,x}} = \sqrt \frac{ \int \! \int x^2 \,\ud\! x \ud\! y }{ \int \! \int y^2 \,\ud\! x \ud\! y }
+        \end{equation}
+        If the material density varies over the cross section, then it should be included in the integrals
+        \begin{equation}
+            \sqrt \frac{ \int \! \int \rho(x,y) x^2 \,\ud\! x \ud\! y }{ \int \! \int \rho(x,y) y^2 \,\ud\! x \ud\! y }
+        \end{equation}
+        If ~ is given, then it is approximated as the ratio of thickness to chord length.</p>
+        <h3>COM offset</h3>
+        <p>The offset of the centre of mass relative to the leading edge of the aerofoil. This is the point at which the weight and inertia act. The $x$ and $y$ components are given, with respect to the <a href="#GeometryFrame">geometry frame</a>, as a percentage of the chord.</p>
+        <h3>Inertia twist</h3>
+        <p>The cumulative twist of the inertia frame relative to the blade root. The inertia frame defines the directions of the principal axes of the inertia tensor.If it is '~', the inertia twist is assumed to be equal to the aerodynamic twist.</p>
+        <p>For a conventional turbine, with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, positive twist rotates the inertia frame <i>anticlockwise</i>, looking from root to tip, about the blade $z$-axis. For a turbine with anticlockwise rotation sense, positive twist rotates the inertia frame <i>clockwise</i>, looking from root to tip, about the blade $z$-axis.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, the sign convention for inertia twist, for which a positive value defines an <i>anticlockwise</i> rotation about the blade $z$-axis, looking from root to tip, is contrary to the <a href="Coordinatesystems.htm">usual OrcaFlex convention</a>.</td>
+            </tr>
+        </table>
+        <h2><a name="TurbineBladeProfileStructure"></a>Structure</h2>
+        <h3>EI</h3>
+        <p>The bend stiffness of the blade, relating bend moment to curvature. The components of EI are defined with respect to the <a href="Turbinetheory,Blades.htm#SegmentFrames">structural frame</a>. Only used if the <a href="Turbinedata,Blades.htm#TurbineBladeDOFs">blade has free degrees of freedom</a>.</p>
+        <h3>EA</h3>
+        <p>The axial stiffness of the blade, i.e. the constant that relates tension to strain. Only used if the <a href="Turbinedata,Blades.htm#TurbineBladeDOFs">blade has free degrees of freedom</a>.</p>
+        <h3>GJ</h3>
+        <p>The torsional stiffness of the blade, i.e. the constant that relates torque to twist per unit length. Only used if the <a href="Turbinedata,Blades.htm#TurbineBladeDOFs">blade has free degrees of freedom</a>.</p>
+        <h3>Pre-bend curvature</h3>
+        <p>Pre-bend is provided for modelling blades which are not straight in their unstressed state. To specify the pre-bend, you give the local curvature components, in radians per unit length. For a conventional turbine, with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, this is with respect to a frame equivalent to the structural frame but <i>excluding</i> any structural twist. For a rotor with anticlockwise rotation sense, the curvature is with respect to the same frame, but the $x$-component is applied using an anticlockwise rotation. For example, for a blade without pitch at the root, to pre-bend out of the rotor plane and away from the tower, irrespective of any blade twist, one would specify a negative value for the curvature about the $y$-axis. To pre-bend the blade, such that the tip moves in the nominal direction of rotation, one would specify a positive value for the curvature about the $x$-axis. This applies irrespective of rotation sense.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>When pre-bend is used, <a href="Turbineresults.htm#TurbineBladeResults">curvature results</a> are reported relative to the pre-bent curvature.</td>
+            </tr>
+        </table>
+        <h3>Neutral axis offset</h3>
+        <p>The offset of the neutral axis from the leading edge of the aerofoil. The $x$ and $y$ components are given, with respect to the <a href="#GeometryFrame">geometry frame</a>, as a percentage of the chord.</p>
+        <h3>Shear centre offset</h3>
+        <p>The offset of the shear centre from the leading edge of the aerofoil. The $x$ and $y$ components are given, with respect to the <a href="#GeometryFrame">geometry frame</a>, as a percentage of the chord. It is the axis the <a href="Turbinetheory,Blades.htm#SegmentFrames">structural frames</a> are placed along, i.e. this axis passes through the segments and nodes of the finite element model. If it is '~', the shear centre component is assumed to be equal to the corresponding neutral axis component, i.e. if both components are '~', the shear centre is located on the neutral axis. If the shear centre is offset from the neutral axis, then a coupling is introduced that allows axial strain to induce bending moment, and allows curvature to induce tension.</p>
+        <h3><a name="TurbineBladeProfileStructuralTwist"></a>Structural twist</h3>
+        <p>The cumulative twist of the structural frame relative to the blade root. The stiffness data are defined with respect to the structural frame. If it is '~', the structural twist is assumed to be equal to the aerodynamic twist.</p>
+        <p>For a conventional turbine, with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, positive twist rotates the structural frame <i>anticlockwise</i>, looking from root to tip, about the blade $z$-axis. For a turbine with anticlockwise rotation sense, positive twist rotates the structural frame <i>clockwise</i>, looking from root to tip, about the blade $z$-axis.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, the sign convention for structural twist, for which a positive value defines an <i>anticlockwise</i> rotation about the blade $z$-axis, looking from root to tip, is contrary to the <a href="Coordinatesystems.htm">usual OrcaFlex convention</a>.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

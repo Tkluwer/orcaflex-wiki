@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Treatment of compression</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Treatment of compression</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A segment is said to experience compression if the <i>effective</i> tension is negative. OrcaFlex has two modes for handling this, depending on the setting of the <a href="Linetypes,Limitsdata.htm#LineTypeLimitCompression">compression is limited</a> data item on the line types form.</p>
+        <h3>Compression is limited: No</h3>
+        <p>The segment is treated as a strut which can support unlimited elastic compression. This is the preferred model if the bend stiffness is significant.</p>
+        <h3>Compression is limited: Yes</h3>
+        <p>The segment is treated as an elastic Euler strut; the compression is limited to the segment Euler load value for the segment $\pi^2 EI / l_0^2$, where $EI$ is the bending stiffness of the segment and $l_0$ the unstretched length. This correctly models a chain or very flexible rope, which can support little or no compression. In the case of a chain, the bending stiffness is set to zero, and the segment Euler load limit is also zero.</p>
+        <p>The segment Euler load provides a check on the ability of the model to represent compressive loads and the deformations which result. Compression causes the line to deform laterally, the deformation being controlled by bending. Given adequate segmentation, OrcaFlex will correctly represent this deformation. If compression exceeds the segment Euler load of an individual segment, this indicates that the wavelength of deformation is shorter than can be represented by the chosen segmentation and the results may be unreliable. The model should be re-run with shorter segments in the affected area. The segment Euler load is shown on effective tension range graphs and infringement warnings are given on the results form and in the statistics tables.</p>
+        <p>For more details see <a href="Modellingcompressioninflexibles.htm">modelling compression in flexibles</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

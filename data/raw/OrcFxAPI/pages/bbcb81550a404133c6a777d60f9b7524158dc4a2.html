@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external functions: InstantaneousCalculationData</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external functions: InstantaneousCalculationData</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Some model objects using external functions provide additional state data (such as position, velocity etc.) through the <code>InstantaneousCalculationData</code> attribute of <code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code>. This attribute will contain a Python object, created by OrcaFlex. The type and attributes will depend on the type of model object using the external function. The attributes should not be modified.</p>
+        <h3>6D buoy instantaneous data attributes</h3>
+        <div class="codesection">
+            <p>Position</p>
+            <p>Velocity</p>
+            <p>AngularVelocity</p>
+            <p>Orientation</p>
+            <p>ProportionWet</p>
+            <p>WettedCentroidPosition</p>
+            <p>FluidVelocity</p>
+            <p>FluidDensity</p>
+        </div>
+        <p>The <code>Orientation</code> attribute is a matrix which is represented in Python as a tuple containing 3 tuple vectors, the first tuple element being the vector for the first row of the matrix. <code>ProportionWet</code> and <code>FluidDensity</code> are Python <code>float</code> types and all the other attributes are vectors represented as Python tuples with three elements. See the documentation for the C external function type <code><a href="TBuoyInstantaneousCalculationData.htm">TBuoyInstantaneousCalculationData</a></code> for information on the meaning of these attributes.</p>
+        <h3>Vessel instantaneous data attributes</h3>
+        <div class="codesection">
+            <p>Position</p>
+            <p>Velocity</p>
+            <p>AngularVelocity</p>
+            <p>Orientation</p>
+            <p>LFPosition</p>
+            <p>LFOrientation</p>
+            <p>LFVelocity</p>
+            <p>LFAngularVelocity</p>
+            <p>WFPosition</p>
+            <p>WFOrientation</p>
+            <p>WFVelocity</p>
+            <p>WFAngularVelocity</p>
+        </div>
+        <p>Attributes <code>Position</code>, <code>Velocity</code>, <code>AngularVelocity</code> are vectors that are represented as Python tuples with three elements. The <code>Orientation</code> attribute is a matrix which is represented in Python as a tuple containing 3 tuple vectors, the first tuple element being the vector for the first row of the matrix. The <code>LF</code> prefix on an attribute indicates that it pertains to only the low frequency part of the motion; the <code>WF</code> prefix indicates that it pertains to only the wave frequency part. See the documentation for the C external function type <code><a href="TVesselInstantaneousCalculationData.htm">TVesselInstantaneousCalculationData</a></code> for information on the meaning of these attributes.</p>
+        <h3>Wing instantaneous data attributes</h3>
+        <div class="codesection">
+            <p>Position</p>
+            <p>Velocity</p>
+            <p>AngularVelocity</p>
+            <p>Orientation</p>
+        </div>
+        <p>Attributes <code>Position</code>, <code>Velocity</code>, <code>AngularVelocity</code> are vectors that are represented as Python tuples with three elements. The <code>Orientation</code> attribute is a matrix which is represented in Python as a tuple containing 3 tuple vectors, the first tuple element being the vector for the first row of the matrix. See the documentation for the C external function type <code><a href="TWingInstantaneousCalculationData.htm">TWingInstantaneousCalculationData</a></code> for information on the meaning of these attributes.</p>
+        <h3><a name="NodeInstantaneousData">Line (node) instantaneous data attributes</a>
+        </h3>
+        <div class="codesection">
+            <p>Position</p>
+            <p>NodeOrientation</p>
+            <p>OrientationIn</p>
+            <p>OrientationOut</p>
+            <p>Velocity</p>
+            <p>AngularVelocity</p>
+            <p>AlphaIn</p>
+            <p>AlphaOut</p>
+            <p>CurvatureIn</p>
+            <p>CurvatureOut</p>
+            <p>NodeArcLength</p>
+            <p>MidSegArcLengthIn</p>
+            <p>MidSegArcLengthOut</p>
+            <p>SegmentStrain</p>
+            <p>SegmentTwist</p>
+        </div>
+        <p>Attributes <code>AlphaIn</code>, <code>AlphaOut</code>, <code>NodeArcLength</code>, <code>MidSegArcLengthIn</code>, <code>MidSegArcLengthOut</code> and <code>SegmentStrain</code> are Python <code>float</code> values. Attributes <code>CurvatureIn</code> and <code>CurvatureOut</code> are two element vectors represented as Python tuples. Attributes <code>Position</code>, <code>Velocity</code> and <code>AngularVelocity</code> are vectors represented as Python tuples with three elements. Attributes <code>NodeOrientation</code>, <code>OrientationIn</code> and <code>OrientationOut</code> are matrices represented in Python as a tuple containing 3 tuple vectors, the first tuple element being the vector for the first row of the matrix. See the documentation for the <code><a href="TNodeInstantaneousCalculationData.htm">TNodeInstantaneousCalculationData</a></code> for information on the meaning of these attributes.</p>
+        <h3>Constraint instantaneous data attributes</h3>
+        <div class="codesection">
+            <p>InFramePosition</p>
+            <p>InFrameOrientation</p>
+            <p>InFrameVelocity</p>
+            <p>InFrameAngularVelocity</p>
+            <p>OutFramePosition</p>
+            <p>OutFrameOrientation</p>
+            <p>OutFrameVelocity</p>
+            <p>OutFrameAngularVelocity</p>
+        </div>
+        <p>The <code>Position</code>, <code>Velocity</code> and <code>AngularVelocity</code> attributes are vectors that are represented as Python tuples with three elements. The <code>Orientation</code> attributes are matrices represented in Python as a tuple containing 3 tuple vectors, the first tuple element being the vector for the first row of the matrix. See the documentation for the C external function type <code><a href="TConstraintInstantaneousCalculationData.htm">TConstraintInstantaneousCalculationData</a></code> for information on the meaning of these attributes.</p>
+        <h3>Turbine instantaneous data attributes</h3>
+        <div class="codesection">
+            <p>GeneratorAngVel</p>
+            <p>MainShaftAngVel</p>
+            <p>BladeCount</p>
+            <p>BladePitchAngle</p>
+            <p>RotorAngle</p>
+            <p>HorizontalHubWindSpeed</p>
+            <p>HubRelativeWindVelocity</p>
+            <p>TurbinePosition</p>
+            <p>TurbineOrientation</p>
+            <p>TurbineVelocity</p>
+            <p>TurbineAngularVelocity</p>
+            <p>TurbineAcceleration</p>
+            <p>TurbineAngularAcceleration</p>
+        </div>
+        <p>The <code>GeneratorAngVel</code>, <code>MainShaftAngVel</code>, <code>BladePitchAngle</code>, <code>RotorAngle</code> and <code>HorizontalHubWindSpeed</code> attributes are Python <code>float</code> values. Attributes <code>HubRelativeWindVelocity</code>, <code>TurbinePosition</code>, <code>TurbineVelocity</code>, <code>TurbineAngularVelocity</code>, <code>TurbineAcceleration</code> and <code>TurbineAngularAcceleration</code> are vectors that are represented as Python tuples with three elements. The <code>TurbineOrientation</code> attribute is a matrix which is represented in Python as a tuple containing 3 tuple vectors. See the documentation for the C external function type <code><a href="TTurbineInstantaneousCalculationData.htm">TTurbineInstantaneousCalculationData</a></code> for information on the meaning of these attributes.</p>
+        <h2>See also</h2>
+        <p><code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code>, <code><a href="TBuoyInstantaneousCalculationData.htm">TBuoyInstantaneousCalculationData</a></code>, <code><a href="TConstraintInstantaneousCalculationData.htm">TConstraintInstantaneousCalculationData</a></code>, <code><a href="TNodeInstantaneousCalculationData.htm">TNodeInstantaneousCalculationData</a></code>, <code><a href="TTurbineInstantaneousCalculationData.htm">TTurbineInstantaneousCalculationData</a></code>, <code><a href="TVesselInstantaneousCalculationData.htm">TVesselInstantaneousCalculationData</a></code>, <code><a href="TWingInstantaneousCalculationData.htm">TWingInstantaneousCalculationData</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

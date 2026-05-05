@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Introduction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Model states</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Model states</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex builds a <a href="Modellingintroduction.htm">mathematical model of the system being analysed</a>, the model being built up from a series of interconnected objects, such as lines, vessels and buoys.</p>
+        <p>OrcaFlex works on the model by moving through a sequence of states, the current state being shown on the <a href="Statusbar.htm">status bar</a>. The following diagram shows the sequence of states used and the actions, results etc. available in each state.</p>
+        <p class="Figure">
+            <img src="../image/drawings/ModelStates.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Model states</td>
+            </tr>
+        </table>
+        <p>The model states are as follows:</p>
+        <h3><a name="ModelStatesReset"></a>Reset</h3>
+        <p>The state in which OrcaFlex starts. In reset state you can freely change the model and edit the data. No results are available.</p>
+        <h3>Calculating statics</h3>
+        <p>OrcaFlex is performing the <a href="Staticanalysis.htm">static analysis</a> of the model. You can abort the calculation by clicking the <a href="Calculationmenu.htm#MenuCalculationReset">reset</a> button.</p>
+        <h3>Statics complete</h3>
+        <p>The statics calculation is complete and the static position results are available. You are allowed to make changes to the model when in this state but if you do so (other than very minor changes, such as pen colour) the model will be automatically reset and the statics results will be lost.</p>
+        <h3>Calculating dynamics</h3>
+        <p>The <a href="Dynamicanalysis.htm">dynamic analysis</a> is in progress. The results of the simulation so far are available and you can examine the model data, but only make minor changes (e.g. pen colours). You cannot save the simulation to a file while calculating – you must <a href="Calculationmenu.htm#MenuCalculationPauseSimulation">pause</a> the calculation first.</p>
+        <h3>Dynamics paused</h3>
+        <p>The dynamic analysis has begun, but it is paused. The results so far are available and you can examine, but not significantly change, the model data. You can also <a href="Simulationfiles.htm">save the part-run simulation to a file</a>.</p>
+        <h3>Dynamics complete</h3>
+        <p>The simulation is complete. The simulation results are available and you can store the results to a <a href="Simulationfiles.htm">simulation file</a> for later examination. You must <a href="Calculationmenu.htm#MenuCalculationReset">reset the model</a> before significant changes to the model can be made.</p>
+        <p>You can use the <a href="Calculationmenu.htm#MenuExtendSimulation">extend dynamic simulation</a> facility if you wish to simulate for a further period of time.</p>
+        <h3><a name="ModelStatesSimulationUnstable"></a>Dynamics aborted</h3>
+        <p>The calculation has become unstable, or otherwise failed. The simulation results are available and you can store the results to a simulation file for later examination. This allows you to examine the results up to the point at which the simulation was aborted, to try to understand the reasons why. However, please treat these results with caution – the simulation going unstable indicates that the dynamic calculation may not have converged successfully at earlier simulation times.</p>
+        <p>You must <a href="Calculationmenu.htm#MenuCalculationReset">reset the model</a> before significant changes to the model can be made.</p>
+        <h3>Typical model state flow</h3>
+        <p>To illustrate how model states work, here is a typical working pattern:</p>
+        <ol>
+            <li value="1">In <b>reset</b> state, open a new model from a data file or use the current model as the starting point for a new model.</li>
+            <li value="2">In <b>reset</b> state, add or remove objects and edit their data as required for the new model. It is generally better to use a very simple model in the early stages of design, only adding more features when the simple model is satisfactory.</li>
+            <li value="3">Run a static analysis (to get to <b>statics complete</b> state) and examine the static position results. Make any corrections to the model that are needed – this will automatically reset the model. Repeat steps (2) and (3) as required.</li>
+            <li value="4">Run a simulation and monitor the results during the calculation (in <b>calculating dynamics</b> state).</li>
+            <li value="5">If further changes are needed then <b>reset</b> the model, edit the data accordingly, and repeat steps (2) to (5) as required.</li>
+            <li value="6">Finalise the model, perhaps improving the discretisation (by, for example, reducing the time step sizes or increasing the number of line segments). Run a final complete simulation (to reach <b>dynamics complete</b> state) and generate reports using the results.</li>
+        </ol>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

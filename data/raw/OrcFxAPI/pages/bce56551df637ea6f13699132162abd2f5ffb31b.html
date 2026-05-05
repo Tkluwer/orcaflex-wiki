@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external functions: ExternallyCalculatedImposedMotion</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external functions: ExternallyCalculatedImposedMotion</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This class is a Python equivalent of the C external function type <code><a href="TExternallyCalculatedImposedMotionStructValue.htm">TExternallyCalculatedImposedMotionStructValue</a></code>. OrcaFlex itself creates this type in the Python namespace and passes an instance of this class as an attribute of the <code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code> parameter to the Python external function methods if the external function is being used to calculate vessel primary motion or constraint imposed motion. The Python external function can modify the values of the instance attributes to return motion data to OrcaFlex.</p>
+        <h2>Construction</h2>
+        <p>Instances of this class are created by OrcaFlex.</p>
+        <h2>Attributes and methods</h2>
+        <p>See the documentation for the C external function type <code><a href="TExternallyCalculatedImposedMotionStructValue.htm">TExternallyCalculatedImposedMotionStructValue</a></code> for a description of each field.</p>
+        <h3>Position, Velocity, AngularVelocity, Acceleration, AngularAcceleration</h3>
+        <p>These vector attributes are Python lists with 3 numeric elements.</p>
+        <h3>Orientation</h3>
+        <p>This attribute is a 3 by 3 matrix whose rows are unit vectors in <a href="TExternallyCalculatedImposedMotionStructValue.htm">the axes directions of the child-frame, expressed as components with respect to the parent-frame</a>. It is in the form of a Python list with 3 items, one for each row in the matrix, each of which is itself a Python list containing the 3 components of the unit vector for that row. Expressed in Python this is:</p>
+        <div class="codesection">
+            <p>info.StructValue.Orientation = [</p>
+            <div class="indent">
+                <p>[x<sub>X</sub>, x<sub>Y</sub>, x<sub>Z</sub>], # parent X,Y,Z components of child x-axis direction</p>
+                <p>[y<sub>X</sub>, y<sub>Y</sub>, y<sub>Z</sub>], # parent X,Y,Z components of child y-axis direction</p>
+                <p>[z<sub>X</sub>, z<sub>Y</sub>, z<sub>Z</sub>], # parent X,Y,Z components of child z-axis direction</p>
+            </div>
+            <p>]</p>
+        </div>
+        <p>The rows of <b>Orientation</b> must therefore all be unit vectors and must be orthogonal to each other.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExternallyCalculatedImposedMotionStructValue.htm">TExternallyCalculatedImposedMotionStructValue</a></code>, <code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

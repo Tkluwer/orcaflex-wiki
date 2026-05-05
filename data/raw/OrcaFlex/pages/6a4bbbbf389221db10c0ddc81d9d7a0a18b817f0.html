@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Jacobians</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Jacobians</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Internally, OrcaFlex evaluates <i>Jacobian</i> matrices, which encode how the forces in the model change due to infinitesimal changes of the coordinates of the model objects. These are used for several main purposes</p>
+        <ol>
+            <li value="1">To calculate <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain</a> loads.</li>
+            <li value="2">To improve the convergence of <a href="Staticanalysis.htm">static</a> and <a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">implicit time domain</a> dynamic analyses.</li>
+            <li value="3">To compute <a href="Modalanalysis,Dataandresults.htm">modal analyses</a>.</li>
+        </ol>
+        <p>The settings on this page can be used to adjust how OrcaFlex evaluates its Jacobian matrices.</p>
+        <h3><a name="JacobianBufferingPolicy"></a>Jacobian buffering policy</h3>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>This is an advanced setting which might be useful (in certain, specific scenarios) as a way of improving computational performance. The optimum policy may not be intuitive, so we recommend that you do not adjust this data from its default value without good reason.</td>
+            </tr>
+        </table>
+        <p>This data determines how OrcaFlex marshals <i>Jacobian</i> contributions for <a href="Objectconnections.htm#ChainingConnections">chains of connected objects</a>. In some circumstances, when the chains of connections are deep (e.g. parent -&gt; child -&gt; grandchild -&gt; great-grandchild -&gt; ...), it can greatly improve performance to gather up (buffer) contributions from a particular child object before passing them down to its parent object; conversely, in models having a large number of single depth parent -&gt; child connections, buffering can itself lead to poorer performance.</p>
+        <p>The Jacobian buffering policy is specified by a string of <b>0</b>s and <b>1</b>s, optionally terminated by a <b>*</b> character. The first character in the sequence corresponds to the first child object in a chain (parent -&gt; child -&gt; grandchild -&gt; ...); the second character corresponds to the second child object (grandchild); the third character to the great-grandchild, etc. If the character at a given point in the sequence is <b>1</b>, then it means to buffer all objects that are connected in a chain at the corresponding depth; if the character is <b>0</b>, then it means not to buffer at that depth. If any connection chains are longer than the stated buffering policy, then we adopt one of two approaches: if the stated policy does not terminate with a <b>*</b> character, then we repeat the entire policy afresh from the start; if the stated policy does terminate with a <b>*</b> character, then we simply repeat the final <b>0</b> or <b>1</b> character in the policy <i>ad infinitum</i>.</p>
+        <p>This is best illustrated by some examples:</p>
+        <ul>
+            <li value="1"><b>0</b> means no buffering.</li>
+            <li value="2"><b>1</b> means buffer everything.</li>
+            <li value="3"><b>10</b> means to buffer alternate depths in a chain; so, children, great-grandchildren, great-great-great-grandchildren, etc.</li>
+            <li value="4"><b>01</b> also means to buffer alternate depths in a chain, but in the opposite sense; so, grandchildren, great-great-grandchildren, etc.</li>
+            <li value="5"><b>10*</b> means to buffer the first child in a chain only and, thereafter, not to buffer.</li>
+            <li value="6"><b>0*</b> means the same as <b>0</b>.</li>
+            <li value="7"><b>101</b> means to buffer the first and third children, then the fourth and sixth, then the seventh and ninth, etc.</li>
+        </ul>
+        <p>The default buffering policy is <b>01</b>. In our experience, this gives the best overall performance for the widest variety of models.</p>
+        <p>In which circumstances should you consider changing the buffering policy? There are two extreme cases:</p>
+        <ol>
+            <li value="1">The model contains a large number of single depth, parent -&gt; child, connections. In this case it is often more efficient to turn off buffering altogther. You may wish to experiment with a buffering policy of <b>0</b>.</li>
+            <li value="2">The model contains a long chain of connected objects, e.g. parent -&gt; child -&gt; grandchild -&gt; great-grandchild -&gt; ... In this case it may be more efficient to enable buffering at all depths and use a policy of <b>1</b>. Note that turning off buffering altogether for such cases can lead to a marked reduction in performance, often deteriorating exponentially as more depth is added to the chains of connections. The presence of constraints in such chains can be especially deterimental if buffering is disabled.</li>
+        </ol>
+        <p>This is only general guidance. In reality, the best buffering policy may not be obvious and might require some trial and error to determine.</p>
+        <h3><a name="JacobianPerturbationFactor"></a>Jacobian perturbation factor</h3>
+        <p>Sometimes a model will fail to converge because it has a singular Jacobian matrix. This can indicate that there is a problem with the model, but often it just means that some of its coordinates (or some combination of its coordinates) just do not matter. Technically, such models are known as <i>indeterminate</i>. Consider, for instance, the case of a perfectly cylindrical buoy. All other things being equal, this buoy can be rotated by an arbitrary amount about its axis of symmetry without affecting the forces it experiences. Such a system has multiple equilibria and the angle of rotation of the buoy about its axis is effectively redundant. Mathematically, this can cause problems because OrcaFlex's solver is not aware of this redundancy. Such a scenario results in a singular Jacobian matrix because changes to the redundant coordinate have no bearing on the physical forces acting on the model. This is an issue because the various solvers within OrcaFlex often need to invert the Jacobian matrix to find a solution. A singular matrix has no inverse, by definition.</p>
+        <p>Thankfully, indeterminate models are comparatively rare because most physical systems are sufficiently complex to break any such symmetries, so that the resultant Jacobian matrices are not singular. Nevertheless, such models do arise from time to time, and more so with the advent of <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect constraints</a>, the use of which can lead to <a href="Constraints,Solutionmethod.htm#ConnectionLoads">indeterminate connection loads</a> when two objects or subsystems are connected together by more than one constraint.</p>
+        <p>If an indeterminate model is encountered, then it can often be made to run by setting the Jacobian perturbation factor to a small non-zero value. This factor is a non-dimensional number that adds in a small additional contribution to the diagonal of the Jacobian matrix, each additional diagonal entry being weighted by the characteristic scales of the model, so as to keep the Jacobian dimensionally consistent. Even a tiny perturbation (e.g. $10^{-18}$) can be sufficient to resolve the singular Jacobian issue and permit the analysis to proceed. In fact, the smaller the perturbation, the better: the larger the perturbation, the less closely the Jacobian matrix resembles the physical system it is meant to represent. The implications of this discrepancy depend on the type of analysis being performed:</p>
+        <ul>
+            <li value="1"><b>Statics and implicit time-domain dynamics:</b> the solver only uses the Jacobian matrix as a guide to improve convergence in these analyses. The results will still be accurate up to the user-specified tolerance, provided that convergence is ultimately achieved. If the magnitude of the Jacobian perturbation factor is too large, then the model may not converge when run.</li>
+            <li value="2"><b>Explicit time-domain dynamics:</b> the Jacobian perturbation factor has no direct effect on these analyses. However, it can alter the calculation of OrcaFlex's <a href="Generaldata,Explicitintegration.htm#AlwaysUseRecommendedTimeSteps">recommended time step</a>, which can affect the model if it is used in the subsequent analysis.</li>
+            <li value="3"><b>Frequency domain and modal analyses</b>: the results from these analyses are directly dependent on the Jacobian matrix. This means that even a small perturbation will change the outcome of the analysis and extreme caution is required. It is recommended to keep the perturbation as small as possible, perhaps by conducting a sensitivity analysis.</li>
+        </ul>
+        <p>Ideally, the Jacobian perturbation factor should be set to the smallest possible value that allows the indeterminate model to run.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warnings:</td>
+                <td>If your model contains <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect constraints</a> and you need to set a non-zero Jacobian perturbation factor to get it to run, it may be a sign that the connection loads are <a href="Constraints,Solutionmethod.htm#ConnectionLoads">indeterminate</a>. Extreme care should be taken when interpreting connection load results. It may be that only certain linear combinations of these connection loads are physically meaningful.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Jacobian matrices that are very close to being singular are poorly conditioned by their very nature, so tiny changes to the perturbation factor could potentially affect the results in a significant way. However, if the system is truly indeterminate, then one would expect the physically relevant quantities to be insensitive in the limit that the perturbation becomes vanishingly small.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Owing to various technical considerations, it is not always possible for OrcaFlex to compute a perfectly accurate Jacobian matrix for a given force model. Some contributions are known to be missing. This is worth bearing in mind when choosing a value for the Jacobian perturbation factor.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>The effect of the Jacobian perturbation factor on an <a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">implicit time domain</a> analysis can be time step dependent. In particular, models using <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect constraints</a> in conjunction with a non-zero perturbation factor can occasionally lose accuracy as the time step is reduced. This issue can usually be alleviated by reducing the size of the perturbation factor.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

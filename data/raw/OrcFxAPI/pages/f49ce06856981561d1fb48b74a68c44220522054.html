@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreateClone3</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreateClone3</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_CreateClone3</code> to create new objects that are clones of an existing collections of objects. The newly created cloned objects will have identical data to the source objects. Any dependencies, such as type objects, which are not present in the destination model, will also be cloned.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreateClone3(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> SourceModelHandle,</p>
+                <p><b>int</b> SourceObjectCount,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpSourceObjectHandles,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> DestModelHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>SourceModelHandle (IN)</h3>
+        <p>The handle to the model which contains the objects to be cloned.</p>
+        <h3>SourceObjectCount (IN)</h3>
+        <p>The number of objects to be cloned.</p>
+        <h3>lpSourceObjectHandles (IN)</h3>
+        <p>A pointer to an array of length <code>SourceObjectCount</code> which contains the handles of the objects to be cloned.</p>
+        <h3>DestModelHandle (IN)</h3>
+        <p>The handle to the model in which the newly cloned object is created. If <code>NULL</code> is passed then the new object will be created in the same model as the source objects.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>If you are maintaining a list of objects associated with this model handle, you must update it to include the new objects created by this procedure.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateClone.htm">C_CreateClone</a></code>, <code><a href="C_CreateClone2.htm">C_CreateClone2</a></code>, <code><a href="C_CreateObject.htm">C_CreateObject</a></code>, <code><a href="C_DestroyObject.htm">C_DestroyObject</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

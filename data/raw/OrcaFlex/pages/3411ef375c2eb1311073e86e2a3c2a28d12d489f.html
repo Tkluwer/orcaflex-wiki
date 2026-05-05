@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Turbine theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine theory: Blades</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine theory: Blades</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Blade structural model</h3>
+        <p>Blades are represented by a structural model similar in outline to <a href="Linetheory,Overview.htm">that used by lines</a>, with massless segments connecting nodes at which inertia is lumped, ordered from end A to end B.</p>
+        <p><a name="TurbineBladeRootFrame"></a>The blade extends from the root at end A to the tip at end B. The <b>root frame</b> of reference of the blade is coincident with that of its associated <a href="Turbines.htm#DefiningATurbine">fitting frame</a>, except that it may be rotated about its $z$-axis by the <a href="Turbinedata,Blades.htm#TurbineInitialPitch">blade pitch angle</a>.</p>
+        <p>Unlike lines, the <a href="Turbinedata,Blades.htm#TurbineBladeDOFs">blade DOFs</a> can be fixed, in which case the nodes are rigidly constrained to each other and the blade forms a rigid body system (the blade can still be pitched relative to its fitting frame in this mode of operation).</p>
+        <p>If the blade has free DOFs, the nodes can rotate and translate relative to each other, allowing blade flexibility to be modelled and aeroelastic coupling effects to be captured. The structural model here is analogous to a line with torsion included: each node has six calculated degrees of freedom (three translational and three rotational), bending stiffness is represented by linear elastic rotational springs between the node $z$-axis and the segment $z$-axis, and axial and torsional stiffness by linear elastic springs at the mid-segment.</p>
+        <h3>A and B frames</h3>
+        <p>Each blade segment is split, at the mid-segment arc length, into two half-segments which we call the A-half and the B-half. The A-half is the half-segment nearest the blade root (end A), the B-half that nearest the blade tip (end B). Each half-segment is connected, at its outer end, to a frame carried by its adjacent node; the A-half is connected to an A-frame carried by its root-side node and the B-half is connected to a B-frame carried by its tip-side node. The other ends of the pair half-segments are connected together, to form the whole segment, by the mid-segment frame – we will come to this below.</p>
+        <p>Thus a node, which (other than an end node) connects two segments, carries two frames; the segment on the node's root-side connects to the B-frame and the segment on the node's tip-side connects to the A-frame. At the node, these two frames are rigidly constrained together and share a common origin (the node's position) and common $z$-axis direction (the blade's axial direction at this arc length). However, their respective $x$-axes and $y$-axes are allowed to be rotated away from each other, by a constant angle, about their shared $z$-axis. This angle is the difference in the user-specified <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileStructuralTwist">structural twist</a> of the two adjacent segments at their mid-segment arc lengths.</p>
+        <p>At the ends of the blade, the B-frame carried by the first node is coincident with the blade root frame and the A-frame carried by the last node is coincident with the tip frame.</p>
+        <h3><a name="SegmentFrames"></a>Segment frames</h3>
+        <p>As is the case for a <a href="Linetheory,Calculationstage2bendmoments.htm">line segment</a>, each blade half-segment carries a frame of reference. The orientation of the segment A-half frame is obtained by rotating the A-frame carried by its root-side node such that its $z$-axis is parallel to the segment $z$-axis. Similarly, the orientation of the segment B-half frame is obtained by rotating the B-frame carried by its tip-side node such that its $z$-axis is parallel to the segment's $z$-axis. If the <a href="Turbinedata,Blades.htm#TurbineBladeDOFs">blade DOFs are free</a>, the half-segment frames can twist away from each other, about the segment's $z$-axis, at the mid-segment arc length. The rotational stiffness between the half-segment frames is determined by the user-specified <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileStructure">torsional stiffness GJ</a>. The blade segment also carries the <b>mid-segment frame</b>, positioned at the mid-segment arc length and connecting together the two half-segments on either side. The mid-segment frame and half-segment frames all have a common $z$-axis direction, while the mid-segment frame's $x$-axis and $y$-axis are oriented to be half way between those of the two half-segments, i.e. it is oriented to have the average segment twist. These segment frames, and the A and B frames carried by the nodes, are collectively known as the blade <b>structural frames</b>. If the blade DOFs are <a href="Turbinedata,Blades.htm#TurbineBladeDOFs">fixed</a>, then all the structural frames associated with a segment, from the A-frame carried by its root-side node through to the B-frame carried by its tip-side node, have identical orientation.</p>
+        <p>Structural frames are the frames of reference of the finite element model. They define the axes with respect to which structural data is defined. For example, the non-isotropic <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileStructure">bend stiffness components EI</a> define the stiffness of rotational springs between the $x$ and $y$ axes of half-segment frames and those carried by the nodes. The <a href="Turbinedata,Bladeprofile.htm">blade profile</a> specifies the relationship between these frames and the data frames, with respect to which other data is defined.</p>
+        <p>For lines, external loading is <i>always</i> applied to the nodes. For blades, however, external <a href="Turbinetheory,Aerodynamicload.htm">aerodynamic loading</a> is applied to the mid-segment frame at the <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileAerodynamicCentre">aerodynamic centre</a>.</p>
+        <h3><a name="NodeStructuralFrames"></a>Node structural frames</h3>
+        <p>Used for drawing and reporting, each node also carries a <b>node structural frame</b>. This frame accounts for the user-specified <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileStructuralTwist">structural twist</a> at the node arc length. In the finite element model, it is found by rotating the node's B-frame by the structural twist at the node arc length relative to that of the previous mid-segment arc length. At the end A node, it's known as the <b>root node structural frame</b> and is simply found by rotating the node's B-frame (i.e. the root frame) by the structural twist at zero arc length.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The sign convention for blade pitch and twist, for which positive values define <i>anticlockwise</i> rotations about the blade $z$-axis, looking from root to tip, is defined contrary to the <a href="Coordinatesystems.htm">usual OrcaFlex convention</a>. For a turbine with an anticlockwise rotation sense, the sign convention for blade pitch is consistent with the usual OrcaFlex convention.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

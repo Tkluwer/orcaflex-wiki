@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetRecommendedTimeSteps</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetRecommendedTimeSteps</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_GetRecommendedTimeSteps</code> gets the recommended simulation time steps for a model. This function must be called immediately following a successful call to <code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetRecommendedTimeSteps(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><a href="TTimeSteps.htm">TTimeSteps</a> *lpTimeSteps,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpTimeSteps (OUT)</h3>
+        <p>Points to a structure in which the recommended time steps will be returned.</p>
+        <p>Before calling the <code>C_GetRecommendedTimeSteps</code> function, set the <code>Size</code> member of the <code><a href="TTimeSteps.htm">TTimeSteps</a></code> structure to <code>sizeof(TTimeSteps)</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>If the call to <code>C_GetRecommendedTimeSteps</code> is successful then you can call <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code> to set the time steps to the recommended values and then start the simulation. For example:</p>
+        <div class="codesection">
+            <p>TTimeSteps TimeSteps;</p>
+            <p>TimeSteps.Size = sizeof(TTimeSteps);</p>
+            <p>C_GetRecommendedTimeSteps(ModelHandle, &amp;TimeSteps, &amp;Status);</p>
+            <p>CheckStatus(Status);</p>
+            <br />
+            <p>C_SetDataDouble(GeneralHandle, "InnerTimeStep", 0, TimeSteps.InnerTimeStep, &amp;Status);</p>
+            <p>CheckStatus(Status);</p>
+            <br />
+            <p>C_SetDataDouble(GeneralHandle, "OuterTimeStep", 0, TimeSteps.OuterTimeStep, &amp;Status);</p>
+            <p>CheckStatus(Status);</p>
+            <br />
+            <p>C_RunSimulation2(ModelHandle, NULL, NULL, &amp;Status);</p>
+            <p>CheckStatus(Status);</p>
+        </div>
+        <h2>See also</h2>
+        <p><code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code>, <code><a href="C_RunSimulation2.htm">C_RunSimulation2</a></code>, <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="TTimeSteps.htm">TTimeSteps</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

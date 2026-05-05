@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Time domain models">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>VIV drawing</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>VIV drawing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>When using the <a href="VIVanalysis.htm#VIVTypesOfModel">time domain VIV models</a>, you can control how various aspects of VIV are drawn on the <a href="3Dviews.htm">3D view</a> through the VIV drawing data on the line data form.</p>
+        <h3><a name="VIVDrawingArcLengthIntervals"></a>Arc length intervals</h3>
+        <p>You can control which nodes have VIV detail drawn, by specifying one or more <b>arc length intervals</b>. An arc length interval specifies a contiguous length of line <b>from</b> one arc length <b>to</b> another. The VIV details (see below) are drawn for all nodes whose arc lengths fall in the specified intervals. For convenience, ~ in the <b>from</b> column denotes <a href="Lines.htm">end A</a> of the line, and ~ in the <b>to</b> column <a href="Lines.htm">end B</a>.</p>
+        <p>For example, to view the detail for one node only, give one arc length interval with <b>from</b> and <b>to</b> values equal to the arc length of that node. Or to view the detail for the whole line again give just one arc length interval, this time with <b>from</b> and <b>to</b> values both '~'.</p>
+        <h3><a name="VIVDrawingWhatisDrawn"></a>What is drawn</h3>
+        <p>The following VIV details are drawn for all nodes in the specified <a href="#VIVDrawingArcLengthIntervals">arc length intervals</a>.</p>
+        <p>For all the <a href="Timedomainmodels.htm">time domain VIV models</a>, the <a href="Lineresults,Forces.htm#VIVVortexForce">vortex force</a> is drawn as a line radiating from the disc centre in the direction of the vortex force. The line length is scaled so that a vortex force equal to the standard <a href="Morison'sequation.htm">Morison drag force</a> with $\CD{=}1$ in a relative velocity of 1m/s, is represented by a line 1 disc radius long (i.e. just reaching the edge of the disc).</p>
+        <p>For the <a href="Vortextrackingmodels.htm">vortex tracking models</a> only, and only if the <a href="Vortextrackingmodels,Dataandresults.htm#VIVMaxNumVorticesLogged">maximum number of vortices logged</a> is greater than zero, then the following extra details are drawn.</p>
+        <ul>
+            <li value="1">The node is drawn as a disc (even if you have not selected <a href="Linedata,Drawing.htm">nodes drawn as discs</a>) and the stagnation and separation points are drawn on the edge of the disc.</li>
+            <li value="2">The positive and negative <a href="Vortextrackingmodels.htm#VIVVortices">vortices</a> are drawn as circles whose areas are proportional to the vortex strengths. The constant of proportionality can be controlled by setting <b>area per unit strength</b>.</li>
+            <li value="3">The centrelines of the positive and negative <a href="Vortextrackingmodels.htm#VIVVortexSheets">vortex sheets</a>, and the <a href="Vortextracking(1)model.htm#hcVIVWakeLine">wake line</a>, are drawn.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The vortices and sheet centrelines drawn are limited by the <a href="Vortextrackingmodels,Dataandresults.htm#VIVMaxNumVorticesLogged">maximum number of vortices logged</a>.</td>
+            </tr>
+        </table>
+        <p>For all these items you can control the <a href="Howobjectsaredrawn.htm">pen</a> used for drawing. With the vortex tracking models, for example, this allows you to suppress (by setting the <a href="Howobjectsaredrawn.htm">pen style</a> to clear) or downplay (by choosing a suitable colour) individual aspects of the detail.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TWingInstantaneousCalculationData</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TWingInstantaneousCalculationData</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TWingInstantaneousCalculationData</code> contains information about the <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">instantaneous state</a> of a wing. This information is available for wing angle <a href="Externalfunctions.htm">external functions</a>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Position;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> Orientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Velocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> AngularVelocity;</p>
+            </div>
+            <p>} TWingInstantaneousCalculationData;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure.</p>
+        <h3>Position</h3>
+        <p>The <b>global axes</b> X,Y,Z coordinates of the position of the wing origin relative to the global origin.</p>
+        <h3>Orientation</h3>
+        <p>A matrix containing the orientation of the wing, relative to <b>global axes</b>. The matrix is in row-major order, so the first 3 elements are the first row, the next 3 the second row and the last 3 the third row. These rows contain the global axes components of the unit vectors in the wing local x-, y- and z-axes directions: the first 3 elements of the matrix (first row) are the global axes components of the wing local x-direction, the next 3 elements (second row) are the global axes components of the wing local y-direction, and the last 3 (third row) are the global axes components of the wing local z-direction.</p>
+        <h3>Velocity</h3>
+        <p>The X,Y,Z components in the <b>global axes</b> directions, of the velocity of the wing origin relative to global.</p>
+        <h3>AngularVelocity</h3>
+        <p>The x,y,z components in the <b>wing axes</b> directions, of the angular velocity of the wing relative to global.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This vector is given in <b>wing axes</b> components, <b>not global axes</b> components.</td>
+            </tr>
+        </table>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: LinkedStatistics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: LinkedStatistics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>LinkedStatistics</code> encapsulates the following functions from the C API:</p>
+        <ul>
+            <li value="1"><code><a href="C_OpenLinkedStatistics2.htm">C_OpenLinkedStatistics2</a></code>
+            </li>
+            <li value="2"><code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code>
+            </li>
+            <li value="3"><code><a href="C_CalculateLinkedStatisticsTimeSeriesStatistics.htm">C_CalculateLinkedStatisticsTimeSeriesStatistics</a></code>
+            </li>
+            <li value="4"><code><a href="C_CloseLinkedStatistics.htm">C_CloseLinkedStatistics</a></code>
+            </li>
+        </ul>
+        <h2>Construction</h2>
+        <p>This class is not created directly but is returned by a call to the <code>OrcaFlexObject</code> function <code><a href="Pythonreference,OrcaFlexObject.htm#LinkedStatistics">LinkedStatistics</a></code>, for example:</p>
+        <div class="codesection">
+            <p>linkedstats = line.LinkedStatistics(["Effective Tension", "Bend Moment"], objectExtra=oeArcLength(32.5))</p>
+        </div>
+        <h2>Methods</h2>
+        <h3>Query</h3>
+        <div class="codesection">
+            <p>query_stats = linkedstats.Query(varName, linkedVarName)</p>
+        </div>
+        <p>The parameters <code>varName</code> and <code>linkedVarName</code> are result names that must have been included in the list of varnames passed to the <code><a href="Pythonreference,OrcaFlexObject.htm#LinkedStatistics">LinkedStatistics</a></code> function.
+        This function calls the C API function <code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code>. The <code>StatisticsQuery</code> object returned by this function represents the C API structure <code><a href="TStatisticsQuery.htm">TStatisticsQuery</a></code> and has the same attributes.</p>
+        <h3>TimeSeriesStatistics</h3>
+        <div class="codesection">
+            <p>timeseries_stats = linkedstats.TimeSeriesStatistics(varName)</p>
+        </div>
+        <p>The <code>varName</code> must be one of the result names included in the list of varnames passed to the <code><a href="Pythonreference,OrcaFlexObject.htm#LinkedStatistics">LinkedStatistics</a></code> function.
+        This function calls the C API function <code><a href="C_CalculateLinkedStatisticsTimeSeriesStatistics.htm">C_CalculateLinkedStatisticsTimeSeriesStatistics</a></code> function and returns a <code>TimeSeriesStats</code> object which represents the C API structure <code><a href="TTimeSeriesStatistics.htm">TTimeSeriesStatistics</a></code> and has the same attributes.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Data for user defined wave spectrum</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="UserDefinedWaveSpectrum"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Data for user defined wave spectrum</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A user-defined wave spectrum is given by a table of pairs of values of <b>frequency</b> $f$ and <b>S</b>, the spectral energy $S(f)$.</p>
+        <p>The given values of $f$ do not need to be equally-spaced. For intermediate values of $f$, OrcaFlex will obtain $S(f)$ by linear interpolation. S(f) is taken as zero for values of $f$ outside the range of the table. Your table should therefore include enough points to adequately define the shape of $S(f)$ (particularly where $S(f)$ has a wide range or high curvature) and should cover the full frequency range over which the spectrum has significant energy.</p>
+        <p>OrcaFlex reports on the data form the values $\Hs\text{ and }\Tz$ for the given spectrum. These are calculated using the standard formulae
+        \begin{align}
+            \Hs &amp;= 4 m_0^{1/2} \\
+            \Tz &amp;= (m_0/m_2)^{1/2}
+        \end{align}
+        where $m_0$ and $m_2$ are the zeroth and second <a href="Environment,Dataforrandomwaves.htm#SpectralMoments">spectral moments</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

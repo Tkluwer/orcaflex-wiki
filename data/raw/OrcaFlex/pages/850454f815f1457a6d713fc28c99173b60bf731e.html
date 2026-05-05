@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Attachments">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Attachments: Stiffeners</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Attachments: Stiffeners</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Stiffeners are <a href="Linedata,Attachments.htm">attachments</a> to a line intended for use in <a href="Modellingbendrestrictors.htm#ModellingBendStiffeners">modelling bend stiffeners</a>. Each stiffener has properties determined by a named stiffener type. The stiffener types are defined on the <a href="Attachmenttypes.htm">attachment types</a> form and have the following data:</p>
+        <h3>Name</h3>
+        <p>Used to refer to the stiffener type.</p>
+        <h3><a name="StiffenerLineType"></a>Line type</h3>
+        <p>The physical properties of the stiffener are those of the nominated line type. Usually this will be a <a href="Linetypes,Geometry,massexpansiondata.htm#ProfiledLineTypes">profiled</a> <![CDATA[ ]]><a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe</a>.</p>
+        <p>Because the stiffener properties are included in addition to the protected line properties, this line type should specify only the properties of the stiffener.</p>
+        <h3><a name="StiffenerLength"></a>Length</h3>
+        <p>Defines the length of the stiffener. If the line type is <a href="Linetypes,Geometry,massexpansiondata.htm#ProfiledLineTypes">profiled</a> then the length is determined by the profile data and so cannot be edited here.</p>
+        <h3><a name="StiffenerConnectionArclength"></a>Connection arc length, relative to</h3>
+        <p>Defines the point on the stiffener which corresponds to the <a href="Linedata,Attachments.htm#LineAttachmentsPosition">protected line attachment position</a>. This correspondence is illustrated here for a stiffener length of 10:</p>
+        <table class="leftAlign" style="width:30em;">
+            <tr>
+                <th>Protected line<br />attachment<br />arc length</th>
+                <th>Stiffener<br />connection<br />arc length</th>
+                <th>Protected line<br />protected arc length<br />range</th>
+            </tr>
+            <tr>
+                <td>0</td>
+                <td>0</td>
+                <td>0-10</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>0</td>
+                <td>5-15</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>5</td>
+                <td>5-15</td>
+            </tr>
+            <tr>
+                <td>50</td>
+                <td>10</td>
+                <td>40-50</td>
+            </tr>
+        </table>
+        <p>For a bend stiffener at end A of a line the connection arc length would set to 0 relative to end A. Similarly for a bend stiffener at end B of a line the connection arc length would set to 0 relative to end B.</p>
+        <h3><a name="StiffenerAxialLoadInertiaTransfer"></a>Axial load/inertia transfer</h3>
+        <p>Defines the way in which the axial loads and axial inertia are transferred from the stiffener to the protected line.</p>
+        <ul>
+            <li value="1"><b>at connection point</b> means that the axial loads and axial inertia for the entire stiffener line are transferred to the protected line at the connection point, appropriate when you wish to neglect the axial effects of friction due to contact between protected line and stiffener.</li>
+            <li value="2"><b>over full length</b> means that the axial loads and axial inertia are transferred and shared along the full length of the stiffener. If the contact friction means that the protected line effectively carries the axial loads and inertia of the stiffener then this mechanism is the most suitable.</li>
+        </ul>
+        <p>For a stiffener which is connected to the protected line by means of a full length friction grip, e.g. a Cumberland Grip, then you should use the <b>over full length</b> option for axial load/inertia transfer.</p>
+        <p>More technical details of axial load/inertia transfer are given in the topic <a href="Modellingbendrestrictors.htm#BendStiffenerModellingDetails">modelling bend stiffeners</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

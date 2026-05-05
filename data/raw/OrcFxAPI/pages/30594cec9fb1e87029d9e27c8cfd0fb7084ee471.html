@@ -1,0 +1,498 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB interface: Object data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB interface: Object data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The MATLAB interface class <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> has functions <code>GetData</code> and <code>SetData</code> which correspond to the C API functions <code><a href="C_GetDataDouble.htm">C_GetDataDouble</a></code>, <code><a href="C_GetDataInteger.htm">C_GetDataInteger</a></code>, <code><a href="C_GetDataString.htm">C_GetDataString</a></code> and <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code> and <code><a href="C_SetDataString.htm">C_SetDataString</a></code> respectively. The MATLAB interface determines which of the C API functions to call according to the data type. So for example to get and set the <code>EndAX</code> position of a line the MATLAB code is:</p>
+        <div class="codesection">
+            <p>model = ofxModel('MyFile.dat');</p>
+            <p>line = model('MyLine');</p>
+            <p>lineEndAX = line.GetData('EndAX');</p>
+            <p>line.SetData('EndAX', lineEndAX+5.2);</p>
+        </div>
+        <p>However, the MATLAB interface offers an even more convenient way to get and set an object's data – the data name itself can be used as an object property name. For example the above code can be written as:</p>
+        <div class="codesection">
+            <p>lineEndAX = line.EndAX;</p>
+            <p>line.EndAX = lineEndAX + 5.2;</p>
+        </div>
+        <p>And for integer and text values:</p>
+        <div class="codesection">
+            <p>line.NumberOfSections = 4;</p>
+            <p>vessel.VesselType = 'Vessel type2';</p>
+        </div>
+        <p>The data name is obtained from the object's data form in OrcaFlex by pressing the <span class="KeyPress">F7</span> key in the data field of interest.</p>
+        <p>The previous example specifies the vessel type name as <a href="https://uk.mathworks.com/help/matlab/ref/char.html" target="_blank">MATLAB character array</a>. You can also specify text values using <a href="https://uk.mathworks.com/help/matlab/ref/string.html" target="_blank">MATLAB string arrays</a>:</p>
+        <div class="codesection">
+            <p>vessel.VesselType = "Vessel type2";</p>
+        </div>
+        <h3>Boolean data items</h3>
+        <p>Historically, boolean data was always treated as text data with possible values <code>'Yes'</code> and <code>'No'</code>. It is possible for this data to be treated as true MATLAB <code>bool</code> data, but for reasons of backwards compatibility this functionality is not enabled by default. To enable this functionality you must activate the <code>EnableBooleanDataType</code> policy.</p>
+        <p>Without activating this policy, code that works with boolean data looks like this:</p>
+        <div class="codesection">
+            <p>if strcmp(vessel.IncludeCurrentLoad, 'Yes')</p>
+            <div class="indent">
+                <p>vessel.IncludeAppliedLoads = 'No'</p>
+            </div>
+            <p>end</p>
+        </div>
+        <p>This is somewhat inconvenient and so we would recommend activating the policy in new code.</p>
+        <div class="codesection">
+            <p>ofx.SetLibraryPolicy('EnableBooleanDataType')</p>
+            <p>if vessel.IncludeCurrentLoad</p>
+            <div class="indent">
+                <p>vessel.IncludeAppliedLoads = false</p>
+            </div>
+            <p>end</p>
+        </div>
+        <p>All the examples below assume that this policy is enabled.</p>
+        <h3>Indexed data items</h3>
+        <p> Indexed data can be handled just as conveniently, for example to set the lengths of a line's sections:</p>
+        <div class="codesection">
+            <p>line.NumberOfSections = 3;</p>
+            <p>line.Length(1) = 12.5;</p>
+            <p>line.Length(2) = 32.0;</p>
+            <p>line.Length(3) = 257.0;</p>
+            <p>line.Length % line.Length returns an array of section length values...</p>
+            <br />
+            <p>ans =</p>
+            <br />
+            <div class="indent">
+                <p>12.5&#160;&#160;32.0&#160;&#160;257.0</p>
+            </div>
+        </div>
+        <p>Alternatively, an indexed data item can be assigned to in one operation using an array. This sets the row count of the data item to the length of the array. For data items with text data the array can be a cell array or a string array:</p>
+        <div class="codesection">
+            <p>line.Length = [ 12.5 32.0 257.0 ];</p>
+            <p>line.Length</p>
+            <br />
+            <p>ans =</p>
+            <br />
+            <div class="indent">
+                <p>12.5&#160;&#160;32.0&#160;&#160;257.0</p>
+            </div>
+            <br />
+            <p>line.LineType = { 'LT 1', 'LT 2', 'LT 3' }; % cell array of character arrays</p>
+            <p>line.LineType</p>
+            <br />
+            <p>ans =</p>
+            <br />
+            <div class="indent">
+                <p>1×3 cell array</p>
+                <br />
+                <div class="indent">
+                    <p>{'LT 1'}&#160;&#160;{'LT 2'}&#160;&#160;{'LT 3'}</p>
+                </div>
+            </div>
+            <br />
+            <p>line.LineType = [ "LT 4" "LT 5" "LT 6" ]; % string array</p>
+            <p>line.LineType</p>
+            <br />
+            <p>ans =</p>
+            <br />
+            <div class="indent">
+                <p>1×3 cell array</p>
+                <br />
+                <div class="indent">
+                    <p>{'LT 4'}&#160;&#160;{'LT 5'}&#160;&#160;{'LT 6'}</p>
+                </div>
+            </div>
+        </div>
+        <p>Indexed data items also offer two functions, <code>InsertRow</code> and <code>DeleteRow</code>, and a property <code>rowCount</code> that are convenient ways of manipulating indexed data. <code>InsertRow</code> and <code>DeleteRow</code> insert or delete a row in the table for an indexed data item, see the documentation for the <code>OrcaFlexObject</code> functions <code><a href="MATLABreference,ofxObject.htm#InsertDataRow">InsertDataRow</a></code> and <code><a href="MATLABreference,ofxObject.htm#DeleteDataRow">DeleteDataRow</a></code>. <code>rowCount</code> is a property of an indexed data item that gets or sets the number of rows in its table. The following example sets the number of sections for a line then inserts and deletes specific rows, (different indexed data names are used but they are all in the same line section table):</p>
+        <div class="codesection">
+            <p>line.Length.rowCount = 5; % Set line to have 5 sections</p>
+            <p>line.LineType.InsertRow(4); % Insert new section before section 4</p>
+            <p>line.Length.DeleteRow(1); % Delete the first section</p>
+            <p>count = line.LineType.rowCount</p>
+            <br />
+            <p>count =</p>
+            <br />
+            <div class="indent">
+                <p>5</p>
+            </div>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The MATLAB language, like OrcaFlex, uses 1-based indices. The Python interface uses 0-based indices.</td>
+            </tr>
+        </table>
+        <h3>Data found on the general and environment data forms</h3>
+        <p>These data are owned by the objects named <code>'General'</code> and <code>'Environment'</code>. So they can be accessed using <code>model('General')</code> and <code>model('Environment')</code>. However, for convenience they can also be accessed using dedicated attributes <code>model.general</code> and <code>model.environment</code>.</p>
+        <p>Data can therefore be accessed like this:</p>
+        <div class="codesection">
+            <p>model.general.ImplicitConstantTimeStep = 0.1;</p>
+            <br />
+            <p>model.environment.SeaBedStiffness = 3000;</p>
+            <p>model.environment.WaterDepth = 80;</p>
+        </div>
+        <h3>Show/hide objects</h3>
+        <p>Objects can be <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Modelbrowser.htm#ModelBrowserShowHide" target="_blank">shown and hidden</a> using a boolean data item named <code>Hidden</code>.</p>
+        <div class="codesection">
+            <p>line1.Hidden = true;</p>
+            <p>line2.Hidden = false;</p>
+        </div>
+        <p>For the environment, to show and hide the sea, seabed, sky and wind, use boolean data items named <code>SeaHidden</code>, <code>SeabedHidden</code>, <code>SkyHidden</code> and <code>WindHidden</code>, respectively.</p>
+        <div class="codesection">
+            <p>environment = model.environment;</p>
+            <br />
+            <p>environment.SeaHidden = true;</p>
+            <p>environment.SeabedHidden = true;</p>
+            <p>environment.SkyHidden = true;</p>
+            <p>environment.WindHidden = true;</p>
+        </div>
+        <h3>Lock/unlock objects</h3>
+        <p>Objects can be <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Modelbrowser.htm#LockUnlock" target="_blank">locked and unlocked</a> using a boolean data item named <code>Locked</code>.</p>
+        <div class="codesection">
+            <p>line1.Locked = True;</p>
+            <p>line2.Locked = False;</p>
+        </div>
+        <h3>Expand/collapse browser groups</h3>
+        <p><a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Modelbrowserviews.htm#ModelBrowserGroupsView" target="_blank">Browser groups</a> can be expanded and collapsed using a boolean data item named <code>Expanded</code>.</p>
+        <div class="codesection">
+            <p>group1.Expanded = True;</p>
+            <p>group2.Expanded = False;</p>
+        </div>
+        <h3>Wave train data</h3>
+        <p>Wave train data belongs to the environment object. However, for data specific to a particular wave train, and because there may be multiple wave trains, you must first select the wave train:</p>
+        <div class="codesection">
+            <p>environment = model.environment;</p>
+            <br />
+            <p>environment.SelectedWave = 'Swell from SW';</p>
+            <p>environment.WaveDirection = 135;</p>
+            <p>environment.WaveType = 'Dean stream';</p>
+            <p>environment.WaveHeight = 2.5;</p>
+            <p>environment.WavePeriod = 18;</p>
+            <br />
+            <p>environment.SelectedWave = 'Local wind sea';</p>
+            <p>environment.WaveDirection = 40;</p>
+            <p>environment.WaveType = 'JONSWAP';</p>
+            <p>environment.WaveHs = 5.7;</p>
+            <p>environment.WaveTz = 9;</p>
+        </div>
+        <p>The above code selects by name, but as an alternative you may select by index. For instance, if the wave train named 'Swell from SW' is the first in the list and 'Local wind sea' is the second, then the following would have exactly the same effect as the previous example:</p>
+        <div class="codesection">
+            <p>environment.SelectedWaveIndex = 1;</p>
+            <p>environment.WaveDirection = 135;</p>
+            <p>environment.WaveType = 'Dean stream';</p>
+            <p>environment.WaveHeight = 2.5;</p>
+            <p>environment.WavePeriod = 18;</p>
+            <br />
+            <p>environment.SelectedWaveIndex = 2;</p>
+            <p>environment.WaveDirection = 40;</p>
+            <p>environment.WaveType = 'JONSWAP';</p>
+            <p>environment.WaveHs = 5.7;</p>
+            <p>environment.WaveTz = 9;</p>
+        </div>
+        <p>Note that this index, as other indices in MATLAB is 1-based.</p>
+        <h3>Data for post calculation actions</h3>
+        <p>Post calculation actions are owned by the general object. To modify existing <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Postcalculationactions.htm" target="_blank">post calculation actions</a> they must first be selected, by name. The example below shows how to modify the script file name for the post calculation action named <i>Action3</i>:</p>
+        <div class="codesection">
+            <p>general = model.general;</p>
+            <p>general.SelectedPostCalculationAction = 'Action3';</p>
+            <p>general.PostCalculationActionScriptFileName = 'PostCalculationAction.py';</p>
+        </div>
+        <h3>Data for user defined results</h3>
+        <p><a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Userdefinedresults.htm" target="_blank">User defined results</a> are accessed in the same way as post calculation actions. The example below shows how to modify the script file name for the user defined result named <i>Result3</i>:</p>
+        <div class="codesection">
+            <p>general = model.general;</p>
+            <p>general.SelectedUserDefinedResult = 'Result3';</p>
+            <p>general.UserDefinedResultScriptFileName = 'UserDefinedResult.py';</p>
+        </div>
+        <h3>Data for current data sets</h3>
+        <p><a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Environment,Currentdata.htm#MultipleCurrentDataSets" target="_blank">Current data sets</a> are owned by the environment object. Because there can be multiple current data sets, selection is again required. Selection can be by name or index, as shown below:</p>
+        <div class="codesection">
+            <p>environment = model.environment;</p>
+            <p>environment.MultipleCurrentDataCanBeDefined = true;</p>
+            <p>environment.CurrentName = {'120deg', '150deg'};</p>
+            <p>environment.SelectedCurrent = '120deg';</p>
+            <p>environment.RefCurrentDirection = 120;</p>
+            <p>environment.SelectedCurrentIndex = 2;</p>
+            <p>environment.RefCurrentDirection = 150;</p>
+            <p>environment.ActiveCurrent = '150deg';</p>
+        </div>
+        <h3>Vessel type data</h3>
+        <p>Some vessel type data are set in a straightforward manner as follows:</p>
+        <div class="codesection">
+            <p>vesselType = model('Vessel type1');</p>
+            <p>vesselType.Length = 120;</p>
+            <p>vesselType.PenWidth = 3;</p>
+            <p>vesselType.Symmetry = 'xz plane';</p>
+        </div>
+        <p>However, the majority of vessel type data require that you also specify to which draught the data apply:</p>
+        <div class="codesection">
+            <p>vesselType.SelectedDraught = 'Transit draught';</p>
+            <p>vesselType.CurrentCoeffSurgeArea = 1200;</p>
+            <p>vesselType.CurrentCoeffSwayArea = 1100;</p>
+            <p>vesselType.CurrentCoeffYawAreaMoment = 120e3;</p>
+        </div>
+        <p>To set data for displacement RAOs, wave load RAOs, wave drift QTFs and sum frequency QTFs you must also specify to which type of RAO the data apply. For example:</p>
+        <div class="codesection">
+            <p>vesselType.SelectedDraught = 'Survival draught';</p>
+            <br />
+            <p>vesselType.SelectedRAOs = 'Displacement';</p>
+            <p>vesselType.RAOOriginX = 10;</p>
+            <p>vesselType.RAOOriginY = 0;</p>
+            <p>vesselType.RAOOriginZ = 2;</p>
+            <br />
+            <p>vesselType.SelectedRAOs = 'WaveLoad';</p>
+            <p>vesselType.RAOOriginX = 0;</p>
+            <p>vesselType.RAOOriginY = 0;</p>
+            <p>vesselType.RAOOriginZ = 0;</p>
+            <br />
+            <p>vesselType.SelectedRAOs = 'WaveDrift';</p>
+            <p>vesselType.RAOOriginX = -3;</p>
+            <p>vesselType.RAOOriginY = 0;</p>
+            <p>vesselType.RAOOriginZ = 4;</p>
+            <br />
+            <p>vesselType.SelectedRAOs = 'SumFrequencyQTF';</p>
+            <p>vesselType.RAOOriginX = -3;</p>
+            <p>vesselType.RAOOriginY = 0;</p>
+            <p>vesselType.RAOOriginZ = 4;</p>
+        </div>
+        <p>Note that the data names RAOOriginX etc are the same in each case, but different data are set depending on which type of RAOs has been selected.</p>
+        <p>In addition, when setting RAO table data (for displacement RAOs, wave load RAOs and wave drift QTFs) you must specify to which direction the data apply. You may specify either the index of the direction in the list of all directions for that type, or the value of the direction. For example:</p>
+        <div class="codesection">
+            <p>vesselType.SelectedDraught = 'Survival draught';</p>
+            <p>vesselType.SelectedRAOs = 'Displacement';</p>
+            <p>vesselType.SelectedRAODirectionIndex = 3;</p>
+            <p>vesselType.RAOYawAmplitude(3) = 0.13;</p>
+            <p>vesselType.SelectedRAODirectionValue = 135;</p>
+            <p>vesselType.RAOYawAmplitude(3) = 0.18;</p>
+        </div>
+        <p>However, it is worth pointing out that situations where you would wish to specify RAO table data in MATLAB code are rare. It is much more likely that you would import these data into OrcaFlex from some external source and then save it as part of the base case data file.</p>
+        <h3>Multibody group data</h3>
+        <p>Some multibody group data are set in a straightforward manner as follows:</p>
+        <div class="codesection">
+            <p>group = model('Multibody group1');</p>
+            <p>group.BodyName = {'Body1', 'Body2'};</p>
+            <p>group.VesselType = {'Vessel type1', 'Vessel type2'};</p>
+        </div>
+        <p>To set the stiffness data you must first select the body:</p>
+        <div class="codesection">
+            <p>group.SelectedStiffnessBody = 'Body2';</p>
+            <p>group.DisplacedVolume = 85e3;</p>
+        </div>
+        <p>To set the added mass and damping data you must select the period or frequency (by either index or value) and the row/column body:</p>
+        <div class="codesection">
+            <p>group.NumberOfAMDPeriodsOrFrequencies = 2;</p>
+            <p>group.AMDPeriodOrFrequency(1) = 11.0;</p>
+            <p>group.AMDPeriodOrFrequency(2) = 13.0;</p>
+            <p>group.SelectedAMDPeriodOrFrequencyValue = 11.0;</p>
+            <p>group.SelectedAMDRowBody = 'Body1';</p>
+            <p>group.SelectedAMDColumnBody = 'Body2';</p>
+            <p>group.AddedMassX(1) = 42.0;</p>
+            <p>group.DampingX(1) = 35.0;</p>
+        </div>
+        <p>The fact that it is possible to set these data in MATLAB code does not necessarily make it a good idea to do so! These data are exceedingly unwieldy to manipulate in MATLAB code. Should you find yourself doing so, it might be prudent to look for a more elegant solution to your problem.</p>
+        <h3>P-y model data</h3>
+        <p>Setting <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?P-ymodels,Data.htm" target="_blank">P-y model</a> data is complicated because each depth must be selected before the model data can be accessed. As with other data selection, you can select depth by value, using <code>SelectedDepthBelowSeabedFrom</code> or select the depth by index in the list of depths using <code>SelectedDepthBelowSeabedIndex</code>.</p>
+        <div class="codesection">
+            <p>pyModel = model('P-y model1');</p>
+            <p>pyModel.DepthBelowSeabedFrom = [0.0 10.0 20.0];</p>
+            <br />
+            <p>pyModel.SelectedDepthBelowSeabedIndex = 1;</p>
+            <p>pyModel.ModelType = 'API RP 2A soft clay';</p>
+            <p>pyModel.EffectiveUnitSoilDensity = 1.6;</p>
+            <p>pyModel.UndrainedShearStrength = 6.0;</p>
+            <p>pyModel.J = 0.5;</p>
+            <p>pyModel.Epsilonc = 4.0;</p>
+            <br />
+            <p>pyModel.SelectedDepthBelowSeabedFrom = 10.0;</p>
+            <p>pyModel.ModelType = 'API RP 2A sand';</p>
+            <p>pyModel.EffectiveUnitSoilDensity = 1.3;</p>
+            <p>pyModel.C1 = 1.1;</p>
+            <p>pyModel.C2 = 2.0;</p>
+            <p>pyModel.C3 = 15.0;</p>
+            <p>pyModel.k = 42.0;</p>
+            <br />
+            <p>pyModel.SelectedDepthBelowSeabedFrom = 20.0;</p>
+            <p>pyModel.ModelType = 'P-y table';</p>
+            <p>pyModel.NumberOfEntries = 2;</p>
+            <p>pyModel.Deflection = [0.0 0.2];</p>
+            <p>pyModel.Resistance = [0.0 11.0];</p>
+        </div>
+        <h3>SHEAR7 data</h3>
+        <p>SHEAR7 data ownership is divided between the SHEAR7 object and line objects. The SHEAR7 version, output file options and S-N curve data are owned by the SHEAR7 object:</p>
+        <div class="codesection">
+            <p>shear7 = model('SHEAR7 data');</p>
+            <p>shear7.SHEAR7Version = '4.6';</p>
+            <p>shear7.SHEAR7OutputDmg = true;</p>
+        </div>
+        <p>To access the S-N curve table requires that the curve is selected first, either by name or by index:</p>
+        <div class="codesection">
+            <p>shear7.SelectedSHEAR7SNCurve = 'Curve2';</p>
+            <p>shear7.SHEAR7SNCurveNumberOfPoints = 3;</p>
+            <p>shear7.SHEAR7SNCurveS(3) = 10e5;</p>
+            <p>shear7.SHEAR7SNCurveN(3) = 10e4;</p>
+            <p>shear7.SHEAR7SNCurveEnduranceLimit = 750.7;</p>
+            <br />
+            <p>shear7.SelectedSHEAR7SNCurveIndex = 1;</p>
+            <p>shear7.SHEAR7SNCurveEnduranceLimit = 531.0;</p>
+        </div>
+        <p>SHEAR7 whole line data and stress concentration factors are accessed through a line object:</p>
+        <div class="codesection">
+            <p>line = model('Line1');</p>
+            <p>line.SHEAR7CurrentProfileDiscretisation = 'Regular spacing';</p>
+            <p>line.SHEAR7CurrentProfileTargetSpacing = 10;</p>
+            <p>line.SHEAR7LocalSCFArcLength(1) = 32.0;</p>
+            <p>line.SHEAR7LocalSCF(1) = 1.15;</p>
+        </div>
+        <p>The SHEAR7 hydrodynamic and structural section data apply to a line section, so the index of the section is required:</p>
+        <div class="codesection">
+            <p>line.SHEAR7StrouhalType(1) = 'Rough cylinder';</p>
+            <p>line.SHEAR7LiftFactor(1) = 0.9;</p>
+            <p>line.SHEAR7SectionSNCurve(2) = 'Curve1';</p>
+        </div>
+        <h3>Line contact data</h3>
+        <p>To edit penetrator data, the penetrator locations data set must first be selected either by name or by index:</p>
+        <div class="codesection">
+            <p>lineContact = model('Line contact data');</p>
+            <br />
+            <p>lineContact.SelectedPenetratorLocationsDataSetIndex = 1;</p>
+            <p>lineContact.Penetratorx(2) = 13.6;</p>
+            <p>lineContact.Penetratory(2) = -2.5;</p>
+            <p>lineContact.PenetratorContactArea(2) = 0.85;</p>
+            <br />
+            <p>lineContact.SelectedPenetratorLocationsDataSet = 'Locations2';</p>
+            <p>lineContact.Penetratorx(2) = 10.9;</p>
+            <p>lineContact.Penetratory(2) = 3.0;</p>
+            <p>lineContact.PenetratorContactArea(2) = 0.25;</p>
+        </div>
+        <h3>Code checks data</h3>
+        <p>Code checks data ownership is divided between the code checks object and line type objects. Model-wide data items are owned by the code checks object:</p>
+        <div class="codesection">
+            <p>codeChecks = model('Code checks');</p>
+            <p>codeChecks.APIRP2RDDesignCaseFactor = 1;</p>
+        </div>
+        <p>The per line type code check data are just like any other line type data:</p>
+        <div class="codesection">
+            <p>lineType = model('Line type1');</p>
+            <p>lineType.APIRP2RDTcorr = 0.001;</p>
+            <p>lineType.APIRP2RDSMYS = 380e3;</p>
+        </div>
+        <h3>Variable data sources</h3>
+        <p>The procedure for accessing data for <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Variabledata.htm" target="_blank">variable data sources</a> is illustrated below:</p>
+        <div class="codesection">
+            <p>dataSource = model('Stiffness1');</p>
+            <p>dataSource.IndependentValue = [0.0 0.2 0.4];</p>
+            <p>dataSource.DependentValue = [0.0 1000.0 5000.0];</p>
+        </div>
+        <p>Note that <code>IndependentValue</code> and <code>DependentValue</code> are the data names for the X and Y columns of the variable data source. If, for example, you are setting data for a bending stiffness data source, then <code>IndependentValue</code> denotes curvature and <code>DependentValue</code> denotes bend moment.</p>
+        <h3>Line type wizard</h3>
+        <p>The <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Linetypewizard.htm" target="_blank">line type wizard</a> can be used from MATLAB. You must first set the data for the line type. Once this is complete the wizard is invoked by calling the <code>InvokeWizard</code> method:</p>
+        <div class="codesection">
+            <p>lineType = model('Line type1');</p>
+            <p>lineType.WizardCalculation = 'Rope/wire';</p>
+            <p>lineType.RopeNominalDiameter = 0.03;</p>
+            <p>lineType.RopeConstruction = '6x19 wire with fibre core';</p>
+            <p>lineType.InvokeWizard();</p>
+        </div>
+        <h3>Plasticity wizard</h3>
+        <p>The <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Linetypes,Plasticitywizard.htm" target="_blank">plasticity wizard</a> can be used from MATLAB. You must first set the data for the bend stiffness variable data source. Once this is complete the wizard is invoked by calling the <code>InvokeWizard</code> method:</p>
+        <div class="codesection">
+            <p>stiffness = model('Stiffness1');</p>
+            <p>stiffness.StressOD = 0.30;</p>
+            <p>stiffness.StressID = 0.27;</p>
+            <p>stiffness.CurveType = 'Stress-strain table';</p>
+            <p>stiffness.Strain = [0 1 5];</p>
+            <p>stiffness.Stress = [0 380000 400000];</p>
+            <p>stiffness.InvokeWizard();</p>
+            <p>stiffness.Hysteretic = false;</p>
+        </div>
+        <h3>Line setup wizard</h3>
+        <p>The <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Linesetupwizard.htm" target="_blank">line setup wizard</a> can be used from MATLAB. The input data for the wizard should first be set using data assignment commands. These data are owned by a variety of different objects. The model wide data (e.g. calculation mode and convergence parameters) are owned by the general object. The line specific data are owned by each individual line. The following code illustrates this:</p>
+        <div class="codesection">
+            <p>model.general.LineSetupCalculationMode = 'Calculate line lengths';</p>
+            <p>model.general.LineSetupMaxDamping = 20;</p>
+            <p>model('Line1').LineSetupTargetVariable = 'Effective tension';</p>
+            <p>model('Line1').LineSetupLineEnd = 'End A';</p>
+            <p>model('Line1').LineSetupTargetValue = 830.0;</p>
+            <p>model('Line2').LineSetupIncluded = false;</p>
+            <p>model.InvokeLineSetupWizard();</p>
+        </div>
+        <h3>Polar coordinates data on the all objects form</h3>
+        <p>The <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Allobjectsdataform.htm" target="_blank">all objects</a> data form allows connection data to be specified as <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Allobjectsdataform.htm#AllObjectsPolarCoordinates" target="_blank">polar coordinates</a>. The data appear in a table containing all connections in the model. However, the data still belong to each individual object and the appearance of a table of data is purely presentational. This means that to set the data you must first select the individual object and then set the data, as illustrated below:</p>
+        <div class="codesection">
+            <p>obj = model('6D buoy1');</p>
+            <p>obj.PolarR = 10.0;</p>
+            <p>obj.PolarTheta = 30.0;</p>
+            <br />
+            <p>obj = model('Line1');</p>
+            <p>obj.PolarR(1) = 20.0;</p>
+            <p>obj.PolarTheta(1) = 45.0;</p>
+            <p>obj.PolarR(2) = 340.0;</p>
+            <p>obj.PolarTheta(2) = 45.0;</p>
+            <br />
+            <p>obj = model('Line2');</p>
+            <p>obj.PolarR(1) = 20.0;</p>
+            <p>obj.PolarTheta(1) = 90.0;</p>
+            <p>obj.PolarR(2) = 340.0;</p>
+            <p>obj.PolarTheta(2) = 90.0;</p>
+            <br />
+            <p>obj = model('Winch1');</p>
+            <p>obj.PolarR(3) = 10.0;</p>
+            <p>obj.PolarTheta(3) = 90.0;</p>
+            <p>obj.PolarR(4) = 10.0;</p>
+            <p>obj.PolarTheta(4) = 90.0;</p>
+        </div>
+        <p>For objects with multiple connections, an index must be specified to identify the connection. For lines and links an index of 1 means end A and an index of 2 means end B. For winches the index identifies the winch connection point. For turbines, index 1 means the turbine connection, index 2 means the end A tower connection, and index 3 means the end B tower connection.</p>
+        <h3>Object tags</h3>
+        <p>For any object that supports <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Objecttags.htm" target="_blank">object tags</a>, the <code><a href="MATLABreference,ofxObject.htm#tags">GetTag, SetTag</a></code> methods provide access.</p>
+        <h3>Colour data</h3>
+        <p>Drawing colour data items are defined using RGB values:</p>
+        <div class="codesection">
+            <p>model('Line type1').PenColour = 255;</p>
+            <p>model('Line type2').PenColour = 65280;</p>
+        </div>
+        <p>Instead of using decimal values for RGB it is more practical to specify colour using hexadecimal:</p>
+        <div class="codesection">
+            <p>model('Line type1').PenColour = 0x0000ff; % red</p>
+            <p>model('Line type2').PenColour = 0x00ff00; % green</p>
+            <p>model('Line type3').PenColour = 0xff0000; % blue</p>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The integer for red is the final pair of these hexadecimal values, and the blue contribution is first, which could be denoted <code>0xBBGGRR</code>. It is very common elsewhere to see hexadecimal colours in the opposite order, red-first and blue-last, as <code>0xRRGGBB</code>. Your expected input might therefore need to be reversed to match the OrcaFlex convention.</td>
+            </tr>
+        </table>
+        <h3>Fatigue analysis data</h3>
+        <p>Fatigue analysis data are set in a very similar way to OrcaFlex data. The most complex data are S-N and T-N curves which must be selected before assigning their data. As usual, you may select them either by their name or their index.</p>
+        <div class="codesection">
+            <p>fatigue = ofxFatigueAnalysis();</p>
+            <p>fatigue.DamageCalculation = 'Homogeneous pipe stress';</p>
+            <p>fatigue.AnalysisType = 'Rainflow';</p>
+            <p>fatigue.ArclengthIntervalsCount = 1;</p>
+            <p>fatigue.FromArclength(1) = 0.0;</p>
+            <p>fatigue.ToArclength(1) = 30.0;</p>
+            <p>fatigue.SCF(1) = 1.5;</p>
+            <p>fatigue.SNcurveCount = 2;</p>
+            <p>fatigue.SelectedSNcurveIndex = 1;</p>
+            <p>fatigue.SNcurveEnduranceLimit = 15.0;</p>
+            <p>fatigue.SNcurveName(2) = 'ProjectSteel';</p>
+            <p>fatigue.SelectedSNcurve = 'ProjectSteel';</p>
+            <p>fatigue.SNcurveEnduranceLimit = 0.0;</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

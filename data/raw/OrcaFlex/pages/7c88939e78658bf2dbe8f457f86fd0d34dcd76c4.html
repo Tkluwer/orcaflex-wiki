@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Replays">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Replay control</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Replay control</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Replays.htm">replay</a> can be controlled from the <a href="Replaymenu.htm">replay menu</a>, by using <a href="Toolbar.htm">toolbar buttons</a> or with <a href="Mouseandkeyboardactions.htm">shortcut keys</a>. In addition, some replay settings can only be modified on the <a href="Replayparameters.htm">replay parameters</a> form.</p>
+        <p>The toolbar has a section dedicated to replay control:</p>
+        <p class="Figure">
+            <img src="../image/175/ReplayToolbar.png" width="242px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Replay toolbar controls</td>
+            </tr>
+        </table>
+        <p>The replay control buttons, menu items are listed in the table below:</p>
+        <table class="bottomAlign">
+            <col style="width:7.5em;" />
+            <col style="width:18em;" />
+            <col style="width:7em;" />
+            <tr class="leftAlign">
+                <th>Button</th>
+                <th>Menu item</th>
+                <th>Shortcut</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td><a href="Replaymenu.htm#MenuReplayStartStopReplay"><img src="../image/175/Replay Start.png" width="22px" /></a>
+                </td>
+                <td><a href="Replaymenu.htm#MenuReplayStartStopReplay">Replay | Start replay</a>
+                </td>
+                <td><span class="KeyPress">CTRL+R</span>
+                </td>
+                <td>Start replay</td>
+            </tr>
+            <tr>
+                <td><a href="Replaymenu.htm#MenuReplayStartStopReplay"><img src="../image/175/Replay Stop.png" width="22px" /></a>
+                </td>
+                <td><a href="Replaymenu.htm#MenuReplayStartStopReplay">Replay | Stop replay</a>
+                </td>
+                <td><span class="KeyPress">CTRL+R</span>
+                </td>
+                <td>Stop replay</td>
+            </tr>
+            <tr>
+                <td><a href="Replaymenu.htm#MenuReplayStepReplay"><img src="../image/175/Replay Step.png" width="22px" /></a>
+                </td>
+                <td><a href="Replaymenu.htm#MenuReplayStepReplay">Replay | Step replay forwards</a>
+                </td>
+                <td><span class="KeyPress">CTRL+A</span>
+                </td>
+                <td>Step to next frame and pause</td>
+            </tr>
+            <tr>
+                <td><a href="Replaymenu.htm#MenuReplayStepReplay"><img src="../image/175/Replay Step.png" width="22px" /></a><span class="KeyPress"> + SHIFT</span>
+                </td>
+                <td><a href="Replaymenu.htm#MenuReplayStepReplay">Replay | Step replay backwards</a>
+                </td>
+                <td><span class="KeyPress">CTRL+B</span>
+                </td>
+                <td>Step to previous frame and pause</td>
+            </tr>
+            <tr>
+                <td />
+                <td><a href="Replaymenu.htm#MenuReplayFasterSlower">Replay | Replay faster</a>
+                </td>
+                <td><span class="KeyPress">CTRL+F</span>
+                </td>
+                <td>Speed up replay</td>
+            </tr>
+            <tr>
+                <td />
+                <td><a href="Replaymenu.htm#MenuReplayFasterSlower">Replay | Replay slower</a>
+                </td>
+                <td><span class="KeyPress">CTRL+SHIFT+F</span>
+                </td>
+                <td>Slow down replay</td>
+            </tr>
+            <tr>
+                <td><a href="Replaymenu.htm#MenuReplayEditReplayParameters"><img src="../image/175/Edit Replay Parameters.png" width="22px" /></a>
+                </td>
+                <td><a href="Replaymenu.htm#MenuReplayEditReplayParameters">Replay | Edit replay parameters</a>
+                </td>
+                <td><span class="KeyPress">CTRL+D</span>
+                </td>
+                <td>Edit replay parameters</td>
+            </tr>
+        </table>
+        <h3><a name="ReplayTimeControl"></a>Replay time control</h3>
+        <p>
+            <img src="../image/175/ReplayTimeControl.png" width="141px" />
+        </p>
+        <p>Next to the <b>step replay</b> button is a drop-down button which allows you to enter directly a replay time. This can be used for precise control of the replay time. This can be particularly useful for long simulations for which the slider control does not provide sufficient resolution.</p>
+        <h3><a name="ReplaySliderControl"></a>Replay slider control</h3>
+        <p>
+            <img src="../image/175/REPLAYSLIDER.png" width="121px" />
+        </p>
+        <p>The final part of the replay toolbar is the replay slider. This allows direct control of the replay time. Drag the slider to the left to move to an earlier part of the replay and to the right to move to a later part. For fine grained adjustment of replay time you can use the <a href="Replaymenu.htm#MenuReplayStepReplay">Replay | Step replay forwards</a> and <a href="Replaymenu.htm#MenuReplayStepReplay">Replay | Step replay backwards</a> actions or alternatively their shortcuts, <span class="KeyPress">CTRL+A</span> and <span class="KeyPress">CTRL+B</span>. The replay time is displayed on and can be controlled from <a href="Graphs.htm#GraphReplayTimeIndicator">time history</a> graphs.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

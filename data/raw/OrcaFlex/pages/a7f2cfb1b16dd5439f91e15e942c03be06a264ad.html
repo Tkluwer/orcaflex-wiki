@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Reset</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Reset</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="LineResetRepresentation"></a>Line reset representation</h2>
+        <p>Specifies how OrcaFlex draws line objects when the model is in its <a href="Modelstates.htm#ModelStatesReset">reset state</a>. This determines how lines appear on the 3D view before the model has been run. These are the available settings:</p>
+        <ul>
+            <li value="1"><b>Analytic catenary</b> invokes the <a href="Lines,Analyticcatenary.htm">analytic catenary</a> solver to determine the shape of each line, allowing you to include effects such as seabed contact or buoyancy that are not accounted for by the <b>quick</b> method. If no analytic catenary solution can be found, then the <b>quick</b> method will be used instead. <b>Quick</b> statics will also be used for any lines with features that are incompatible with the analytic catenary solver, such as <a href="Linedata,Mid-lineconnections.htm">mid-line connections</a> and <a href="Modellinglinefeeding.htm#Inactive">inactive line</a>.</li>
+            <li value="2"><b>Quick</b> applies the <a href="Linestatics,Quick.htm">quick statics</a> method to calculate the shape of the line. This will result in a crude approximation that does not account for effects such as seabed contact or buoyancy.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The choice you make here does not affect the OrcaFlex simulation in any way. It simply governs the way in which lines are drawn before the calculation starts.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Supports">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Supports: Modelling</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Supports: Modelling</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The supports facility enables you to model contact between lines and sets of rigid cylinders, called <i>supports</i>, fixed to vessels or 6D buoys (the supports <i>owner</i>). In the main, the supports feature has been designed to facilitate the efficient modelling of pipe lay stingers, but it is also useful in many other applications where contact is important.</p>
+        <h2>Supports contact model</h2><a name="SupportsContactModel"></a>
+        <h3><a name="SupportsAndSupportCylinders"></a>Supports and support cylinders</h3>
+        <p>A single support is composed of one or more support cylinders. The number, geometry and physical properties of the support cylinders comprising a particular support are defined by the <a href="Supports,Supporttypedata.htm">support type</a>. The cylinder axis of each support cylinder lies on the support cylinder $z$-axis and in the support axes $zy$-plane; the support cylinder $z$-axis orientation within this plane is defined by the support type. The support cylinder $x$-axis is always parallel to the support's $x$-axis. The whole support cylinder geometry is symmetric about the support's $z$-axis.</p>
+        <p><a name="OffEnd"></a>Support cylinders are drawn with their support type's finite length, but for the purpose of contact they are treated as being of infinite extent in the cylinder's axial dimension. The <a href="Vesselresults.htm#SupportResults">support results</a> <![CDATA[ ]]><b>support off-end contact distance</b> and <b>max support off-end contact distance</b> can be used to check that there is no contact beyond the support type length. This infinite contact length, in conjunction with the <a href="#DesiredSide">desired-side property</a>, makes the convergence of the model to the desired equilibrium very robust and efficient. The figure below illustrates a support whose support type has <a href="Supports,Supporttypedata.htm#SupportTypeGeometry">V-shaped geometry</a>.</p>
+        <p class="Figure"><a name="VSupport"></a>
+            <img src="../image/drawings/VSupport.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>An example of a V-shaped support.</td>
+            </tr>
+        </table>
+        <h3><a name="DesiredSide"></a><a name="ClosestApproach"></a>Support cylinder desired side</h3>
+        <p>For the purposes of calculating contact penetration, the support cylinders are treated as more than simple cylinders: each has a <i>desired side</i> associated with it. The desired side is defined, with respect to support cylinder axes, as the region of space above the $xz$-plane in the positive $y$-axis direction. To calculate the contact penetration between a <a href="Supports,Data.htm#SupportedLines">supported line</a> and a support cylinder, a spline is associated with the supported line, in the same way that splines are used in <a href="Linecontact,Modelling.htm#LineContactInteractionModel">modelling line contact</a>. OrcaFlex calculates the closest approach between the supported line spline and the support cylinder axis. If the point of closest approach on the spline is on the support cylinder's desired side then the contact is handled just as if the support cylinder was a simple cylinder, as shown in the below figure:</p>
+        <p class="Figure">
+            <img src="../image/drawings/desiredSideAbove.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Supported line contact, closest approach on the desired side</td>
+            </tr>
+        </table>
+        <p>However, if the point of closest approach on the spline is <i>not</i> on the support cylinder's desired side then the supported line is assumed to have penetrated to its position <i>through</i> the support cylinder, as shown in the below figure:</p>
+        <p class="Figure">
+            <img src="../image/drawings/desiredSideBelow.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Supported line contact, closest approach <i>not</i> on the desired side</td>
+            </tr>
+        </table>
+        <p>If, then, the point of closest approach on the spline is not on the support cylinder's desired side, and the <a href="Supports,Supporttypedata.htm#SupportTypeNormalStiffness">contact stiffness</a> is not zero, the supported line will feel a reaction force along the line of penetration, even though it appears that the line is not actually in contact with the support cylinder. Such a case is depicted in the above figure.</p>
+        <p>The support cylinder's desired side is a very useful property. It defines the side of the support cylinder on which the supported line should rest, and so directs static convergence towards your desired equilibrium position. The supports and support cylinders should therefore be arranged such that the support cylinder $y$-axes point in the direction of the expected reaction forces between the supported line and the support cylinders.</p>
+        <h3>Calculating contact force</h3>
+        <p>For each support cylinder and supported line pair, OrcaFlex will calculate only a <i>single</i> point of closest approach. This means that a <a href="Supports,Data.htm#SupportedLines">supported line</a> can contact each support cylinder only once: the supported line cannot be doubled back and laid over a support cylinder multiple times.</p>
+        <p><a name="OffEndContact"></a>Beyond the ends of the supported line, the spline is extrapolated as a straight line in the end nodes' $z$-axis directions. If the point of closest approach on the spline is within the length of the supported line, the line will feel a reaction force equal to the penetration depth multiplied by the <a href="Supports,Supporttypedata.htm#SupportTypeNormalStiffness">contact stiffness</a>. If however the point of closest approach on the spline is <i>outwith</i> the supported line, then the support cylinder and supported line are <i>not</i> in contact and there is no reaction force.</p>
+        <p>(To be completely precise, the support cylinder and supported line are deemed to be not in contact if the point of closest approach is beyond either end of the line by a distance of <i>more than one support cylinder radius</i>. If this point is outside the supported line length by <i>less than one support cylinder radius</i>, then the contact force is linearly scaled from zero up to the full value over this distance.)</p>
+        <p>The supports contact model shares many similarities with the <a href="Linecontact,Modelling.htm#LineContactInteractionModel">line contact</a> model. The major difference is that the supports contact model applies to contact between rigid support cylinders and supported lines, rather than contact between pairs of lines.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The line contact documentation presents details of a situation in which <a href="Linecontact,Modelling.htm#LineContactSplineLoadDistribution">spline contact load distribution</a> may sometimes cause difficult simulation convergence. The same situation can affect supported lines, so we refer the reader to the line contact modelling page for more information.</td>
+            </tr>
+        </table>
+        <h2><a name="DefiningSupportGeometry"></a>Defining support geometry</h2>
+        <p>The support cylinder geometry is defined, with respect to the support, by the <a href="Supports,Supporttypedata.htm">support type</a>. The position of the supports is defined using the <a href="Supports,Data.htm">supports data</a> on the owner's (vessel or 6D buoy) data form, using either the <a href="Supports,Data.htm#SimpleData">simple</a> or <a href="Supports,Data.htm#ExplicitData">explicit</a> geometry specification method.</p>
+        <h3><a name="UsingTheSimpleGeometrySpecification"></a>Using simple geometry</h3>
+        <p>The simple geometry specification is a quick way to set up a basic stinger model, with the supports positioned along a user-defined support path. The support arrangements that can be modelled using the simple method are limited, because individual support orientations cannot be independently specified and the support positions are restricted to the plane of the support path.</p>
+        <p>To generate a supports model using the simple geometry method, first a <a href="Supports,Data.htm#SupportPathOrigin">support path</a> must be defined. The path starts at the support path origin (defined with respect to the owner's axes), and is initially in the direction of the support path origin's $x$-axis.</p>
+        <p>The continuation of the support path is defined by the <a href="Supports,Data.htm#SupportPathSections">support path sections table</a>. Each row of the table defines a section of the support path by its <a href="Supports,Data.htm#SupportPathSections">length</a> and <a href="Supports,Data.htm#SupportPathSections">bend radius</a>. These sections are added to the path, starting from the support path origin, in the order they are given in the table. The support path $x$ and $z$ directions, initially aligned with the support path origin axes, track with the path curvature.</p>
+        <p>Having defined the supports path, the supports themselves are placed along it according to the <a href="Supports,Data.htm#SupportsTable">supports table</a>, which defines their <a href="Supports,Data.htm#SupportsTable">arc length</a> along the path and their <a href="Supports,Data.htm#SupportsTable">z offset</a> from it in the path $z$ direction. For the purposes of <a href="Vesselresults.htm#SupportResults">reporting results</a>, supports are referred to by their <b>number</b> in the supports table.</p>
+        <p class="Figure">
+            <img src="../image/drawings/simpleGeometry.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Support placement using the <i>simple</i> geometry specification.</td>
+            </tr>
+        </table>
+        <h3><a name="UsingTheExplicitGeometrySpecification"></a>Using explicit geometry</h3>
+        <p>The explicit geometry specification gives you full control over the positions and orientations of individual supports. These are defined with respect to user-defined coordinate systems for complete flexibility: multiple supports can be associated with a single coordinate system, allowing for simple grouping of supports into frames which may then be moved or rotated <i>en bloc</i>.</p>
+        <p>User-defined coordinate systems are specified with respect to the owner's axes in the <a href="Supports,Data.htm#CoordinateSystemTable">coordinate system</a> table. Supports are then added to the <a href="Supports,Data.htm#SupportCoordinatesTable">support coordinates</a> table, each of which nominates one of these coordinate systems and defines the support position and orientation with respect to this coordinate system.</p>
+        <p class="Figure">
+            <img src="../image/drawings/explicitGeometry.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Support placement using the <i>explicit</i> geometry specification.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

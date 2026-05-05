@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment|Wave scatter conversion">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Wave scatter conversion: Output</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Wave scatter conversion: Output</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a name="WaveScatterConversionOutput"></a>To perform the wave scatter conversion you simply click the <b>show regular wave scatter table</b> button which is found on the regular waves page. This command is also available from the action menu. Note that this button is not available if you have a user-specified regular wave scatter table.</p>
+        <p>The output is presented in a <a href="Spreadsheets.htm">spreadsheet window</a> which, like all such windows in OrcaFlex, can be saved as an Excel file. The spreadsheet is made up of the following sheets:</p>
+        <h3>Sea state table</h3>
+        <p>The input data which specified the <a href="Wavescatterconversion,Data.htm#WaveScatterConversionSeaStateTable">sea state scatter</a> table.</p>
+        <h3>Regular wave bins</h3>
+        <p>The regular wave height and wave period bins.</p>
+        <h3>Regular wave scatter table</h3>
+        <p>The main output from the wave scatter conversion – a table listing the number of occurrences of waves in each regular wave bin. Any bins which have occurrences below the <a href="Wavescatterconversion,Data.htm#WaveScatterConversionOccurrenceThreshold">occurrence threshold</a> are omitted.</p>
+        <p>This sheet also displays the total number of bins and the total probability covered by the table. This latter value provides an important check that your bins extend far enough along the wave height and period axes. If  is significantly less than 1 then your bins need to be extended.</p>
+        <h2><a name="WaveScatterConversionAutomation"></a>Automation</h2>
+        <p>Once you have obtained the regular wave scatter table you will usually want to generate a regular wave simulation file for each regular wave bin. There are two options available, determined by the <b>automation method</b> data item:</p>
+        <ul>
+            <li value="1"><b>Text data file</b>: each regular wave bin is mapped to a corresponding <a href="Textdatafiles.htm">text data file</a>. The files are generated when you press the <b>create text data files</b> button.</li>
+            <li value="2"><b>Batch script</b>: a batch script file is created that will generate a data file for each regular wave bin. The <b>export batch script</b> button can be used to write an OrcaFlex <a href="Batchscript,Introduction.htm">batch script</a> file to automate the generation of these simulation files. Alternatively the <b>create script table spreadsheet</b> button can be used to create a <a href="Batchscript,Automatingscriptgeneration.htm">script table spreadsheet</a> which can be pasted into an <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex Excel spreadsheet</a>.</li>
+        </ul>
+        <h3><a name="WaveScatterConversionBaseCaseFileName"></a>Base case file name</h3>
+        <p>The name of an OrcaFlex data file on which all the load cases are to be based. This data file should specify a regular wave. The wave height, wave period and simulation duration data will be specified either in the generated text data files, or by the generated batch script file.</p>
+        <p>If you have already <a href="Wavescatterconversion,Introduction.htm">saved</a> the wave scatter data then <a href="Relativepaths.htm">relative paths</a> can be used when locating this file.</p>
+        <h3><a name="WaveScatterConversionSimulationFileNameTemplate"></a>Simulation file name template</h3>
+        <p>Each load case file (corresponding to a single regular wave bin) is given a name based on this template. Special format strings can be used to customise the file names as follows:</p>
+        <ul>
+            <li value="1">%N will be replaced with the load case number. Each load case is assigned a unique number.</li>
+            <li value="2">%H will be replaced with the wave height for that load case.</li>
+            <li value="3">%T will be replaced with the wave period for that load case.</li>
+        </ul>
+        <p>The default value of the template is "Case #%N, H=%H, T=%T" and this will lead to files named, for example: "Case #01, H=0.5, T=3.dat", "Case #02, H=0.5, T=5.dat" and so on for all load cases.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>You do not need to use all three format strings in your template. However, you must use enough of them to make the simulation file names unique. OrcaFlex will display an error message if the simulation file names are not unique.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Do not specify the file extension as part of the template. OrcaFlex will supply an appropriate file name, either <code>.dat</code> for binary data files or <code>.yml</code> for text data files.</td>
+            </tr>
+        </table>
+        <h3><a name="WaveScatterConversionSimulationDuration"></a>Simulation duration</h3>
+        <p>The durations of the build-up stage and stage 1 for each load case, in terms of the number of wave cycles (different load cases have different wave periods, so we cannot use explicit time durations here).</p>
+        <h3><a name="WaveScatterConversionLogging"></a>Override base case log interval and target number of log samples per wave period</h3>
+        <p>These allow you to set the simulation log interval for each load case simulation file by specifying the number of log samples in each wave period instead of defining the absolute length in seconds of the log interval. This allows load cases with longer wave periods to use a longer logging interval than those with shorter wave periods and hence reduce the sizes of the simulation files.</p>
+        <h2><a name="WaveScatterConversionFatigue"></a>Fatigue</h2>
+        <p>Having generated a regular wave simulation file for each regular wave bin you will commonly want to perform a fatigue analysis. Clicking the <b>export fatigue analysis file</b> button produces an OrcaFlex <a href="Fatigueanalysis,Introduction.htm">fatigue analysis</a> file.</p>
+        <p>This file lists each load case together with the corresponding number of occurrences for that load case. The file produced is not complete and other data, such as the S-N curve data, will need to be added. However, it provides a good starting point for performing the fatigue analysis.</p>
+        <p>The <b>fatigue line name</b> data item can be used to specify the <a href="Fatigueanalysis,Loadcasesdataforregularanalysis.htm#FatigueRegularLineName">corresponding fatigue analysis data item</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

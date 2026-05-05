@@ -1,0 +1,293 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|3D views">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>View filter examples</title>
+        <style>
+            table.vf, th.vf, td.vf {
+                border: 0.1em solid;
+                border-collapse: collapse;
+            }
+            th.vf, td.vf {
+                padding: 0.2em;
+            }
+            th.vfl, td.vfl {
+                text-align: left;
+            }
+            th.vfc, td.vfc {
+                text-align: center;
+            }
+        </style>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>View filter examples</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a href="Viewfilters.htm">View filters</a> can have a significant learning curve. There are a lot of options, and the pattern matching language can be intimidating for users who are not familiar with regular expressions. This walk-through of a series of examples is intended to help flatten this learning curve.</p>
+        <h2>A01 Catenary riser – filter basics</h2>
+        <p>We start with the simplest model presented in the examples:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesA01.png" width="959px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td><a href="https://www.orcina.com/resources/examples/?key=a#1" target="_blank">A01 Catenary riser example</a>
+                </td>
+            </tr>
+        </table>
+        <p>One of the nuances of the filter algorithm is that there can be multiple ways to achieve the same thing. Partly this may be personal choice, based on your mental model for the desired final state, but you should consider how the filter you define will perform as you make changes to your model or similar models in future.</p>
+        <p>Now suppose that we want to show the local axes of the line ends but not the vessel. In previous versions of OrcaFlex that was not possible. To illustrate the multiple paths to the same outcome, we first show all local axes and then use a filter to remove the axes for the vessel. For convenience, OrcaFlex replicates the <a href="Viewmenu.htm#MenuViewAxes">View | Axes and labels</a> menu as checkboxes on the view filter form. This allows you to modify these preferences without having to switch to a different part of the user interface, i.e. the view menu, or the preferences form.</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesA01AxesAndLabelsLocalAxesIncluded.png" width="697px" />
+        </p>
+        <p>Here we have unchecked all of these preferences, apart from the local axes. The resulting view shows the local axes for all objects, as you would expect:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesA01LocalAxesShown.png" width="641px" />
+        </p>
+        <p>Now we can add a filter to exclude the local axes for the vessel. Once again we are faced with two paths to doing this, as we can either apply this based on the object type or the object name:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesA01LocalAxesExcludeByType.png" width="697px" />
+        </p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesA01LocalAxesExcludeByName.png" width="697px" />
+        </p>
+        <p>Each of these alternative approaches produces the same result:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesA01LocalAxesExcludedForVessel.png" width="641px" />
+        </p>
+        <p>Of course, we could have approached this by hiding all local axes and then using a filter to include them only for the lines:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesA01AxesAndLabelsLocalAxesExcluded.png" width="697px" />
+        </p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesA01LocalAxesIncludeByType.png" width="697px" />
+        </p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesA01LocalAxesIncludeByName.png" width="697px" />
+        </p>
+        <p>Either of these approaches produces the same result as before.</p>
+        <h2>B06 Running BOP – regular expressions</h2>
+        <p>Having got that gentle introduction out of the way, let's move on to something a little more complex, which can better showcase the benefits of view filters. We will now look at the <a href="https://www.orcina.com/resources/examples/?key=b#7" target="_blank">B06 Running BOP example</a>.</p>
+        <p>Suppose that we are interested in the rotation of the BOP during lowering. Looking at the local axes during a replay can be a great way to visualise its behaviour. However, when turning on the local axes in a plan wireframe we will struggle to know which axes are of interest.</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06AllLocalAxesShown.png" width="514px" />
+        </p>
+        <p>We'll address this by first excluding all local axes, and then including local axes just for the BOP:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06OnlyBOPLocalAxesFilter.png" width="697px" />
+        </p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06OnlyBOPLocalAxes.png" width="514px" />
+        </p>
+        <h3>Filtering algorithm</h3>
+        <p>It is worth taking a bit of time to break down this filter, as this is the first time we have had multiple items. Filter items are <a href="Viewfilters.htm#ViewFilterAlgorithm">applied sequentially</a>. So when we said above that we would first exclude all local axes, and then include them for the BOP, the filter represents these sequential steps exactly:</p>
+        <ol>
+            <li value="1">The first filter item has the exclude action. Because both <a href="Viewfilters.htm#ViewFilterPatterns">patterns are empty</a>, the filter matches with all objects, thus excluding local axes for all objects.</li>
+            <li value="2">Then the second filter uses the include action, and matches against object name BOP, to enable local axes for this object.</li>
+        </ol>
+        <p>Note that the state of the local axes preference is now irrelevant, because excluding local axes for all objects in item 1 overrides whatever that preference is set to.</p>
+        <p>You can check this for yourself by toggling that preference and noting that it has no impact on the view. However, we also provide a debugging tool to streamline such testing, called the <b>audit</b> tool.</p>
+        <p>This is available by clicking the <b>test and audit</b> button on the view filter form. This has pages for testing pattern matching, and auditing the filter. We are going to look at the <b>audit filter</b> page. The audit tool allows you to debug and inspect, step by step, how the <a href="Viewfilters.htm#ViewFilterAlgorithm">filtering algorithm</a> is applied to a specific property and object.</p>
+        <p>We are interested in the <i>local axes</i> property for the object named BOP. And we are trying to see the impact of using different <i>default values</i>, which for the local axes property means different values of the local axes preference. We can use the audit tool to compare the two paths through the filtering algorithm for the two possible values of this preference, <b>true</b> or <b>false</b>. The user has to set each of the four input fields, and then the audit is reported as text:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06AuditLocalAxesTrue.png" width="616px" />
+        </p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06AuditLocalAxesFalse.png" width="616px" />
+        </p>
+        <p>Here we can see the different paths through the filtering algorithm, but both leading to the same outcome, namely <i>included = true</i>.</p>
+        <p>This is quite a simple demonstration of the auditing tool, but for more complex, layered filters, it is really useful to help understand why a filter is not behaving as you might expect.</p>
+        <h3>Regular expression pattern matching</h3>
+        <p>What if we are also interested in the guide line <a href="Preferences.htm#PreferencesDrawNodeAxes">node axes</a> but only the BOP guide lines? Use <a href="Viewmenu.htm#MenuViewAxes">View | Axes and labels | Node axes</a> (<span class="KeyPress">CTRL+ALT+Y</span>) to show them for all lines. Equally, we can set this preference on the axes and labels page of the view filter form, as we have already seen.</p>
+        <p>The mesh shaded view looks like this:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06AllNodeAxes.png" width="641px" />
+        </p>
+        <p>If we follow the same process as above and disable all node axes globally, and then add a filter for <code>Guide</code>, we don't seem to have solved the problem:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06NodeAxesForGuideFilter.png" width="697px" />
+        </p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06NodeAxesForGuide.png" width="641px" />
+        </p>
+        <p>This is because there are extra objects which have Guide in their name, and the filter <code>Guide</code> will match all of them. We can investigate this again with the test view filter form, but this time using the pattern matching page. Here we can use the <b>populate text with object names</b> button to get the list of all object names in this model added to the test text. Note that we're also matching the guide wire lines that also start with <code>Guide</code>.</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06TestGuidePattern.png" width="572px" />
+        </p>
+        <p>How do we only include the BOP guides named "Guide 1", "Guide 2", etc.? A naïve approach is to just enumerate all the object names:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06NodeAxesForGuideLinesListedFilter.png" width="697px" />
+        </p>
+        <p>This will have the desired effect, but it is tedious to list all of the line names here. Furthermore, as we develop our model, it's going to take time to update each of these filter items. And what if there are a lot more than 4 objects that we wish to match? This is where pattern matching using regular expressions can help us.</p>
+        <p>A <a href="https://en.wikipedia.org/wiki/Regular_expression" target="_blank">regular expression</a> is a text pattern used to match, search or extract specific parts of text. Had we developed this feature ten years ago, you'd have had to read a textbook or follow an online course to be able to create regular expressions from scratch. If your required pattern was a common one then a search engine may link to a forum post that would point you in the right direction. Nowadays, AI chatbots can produce regular expressions from a good description with high accuracy. You will benefit from educating yourself about regular expressions even when using an AI chatbot, as this will help you frame your prompt correctly.</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06NodeAxesForGuideLinesRegexFilter.png" width="697px" />
+        </p>
+        <p><code>^Guide (\d+)$</code> is a regular expression that matches an entire string consisting of the literal text "Guide " (including one space) followed immediately by one or more digits (a positive integer), with no additional characters before or after.</p>
+        <ul>
+            <li value="1"><code>^ … $</code> anchors the pattern to the entire object name</li>
+            <li value="2"><code>(\d+)</code> matches and captures one or more digits (the integer)</li>
+            <li value="3">The space after <code>Guide</code> enforces the required format</li>
+        </ul>
+        <p>Now the filter is robust to future model changes, and has the desired result:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesB06NodeAxesForGuideLinesRegex.png" width="641px" />
+        </p>
+        <h2>H01 Chinese lantern – per view filters</h2>
+        <p>Suppose we are preparing a report to describe our approach to modelling CALM buoys. This model compares risers with and without torsion, so we will want to include node axes again. We also want to make the individual elements obvious to the reader without additional annotation, so we enable name labels. Further, rotations of the CALM buoys are interesting, so we're going to enable the local axis drawing. We'll produce some snapshots in elevation and plan views, which with all the global view settings applied looks like this:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesH01.png" width="966px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td><a href="https://www.orcina.com/resources/examples/?key=h#31" target="_blank">H01 Chinese lantern example</a>
+                </td>
+            </tr>
+        </table>
+        <p>Dropping the above image into a report probably doesn't win us any style points or make it very easy for the reader to understand what they're looking at. Let's try to construct some view filters that make things clearer.</p>
+        <h3>Elevation view</h3>
+        <table class="vf" style="width: 40em">
+            <tr>
+                <th class="vf vfl">Objects</th>
+                <th class="vf vfc">Shown</th>
+                <th class="vf vfc">Node axes</th>
+                <th class="vf vfc">Local axes</th>
+                <th class="vf vfc">Name labels</th>
+            </tr>
+            <tr>
+                <td class="vf vfl">Risers</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">❌</td>
+                <td class="vf vfc">❌</td>
+            </tr>
+            <tr>
+                <td class="vf vfl">Mooring lines</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">❌</td>
+                <td class="vf vfc">❌</td>
+                <td class="vf vfc">Use global</td>
+            </tr>
+            <tr>
+                <td class="vf vfl">CALM buoys</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">N/A</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">✅</td>
+            </tr>
+            <tr>
+                <td class="vf vfl">Bases</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">N/A</td>
+                <td class="vf vfc">❌</td>
+                <td class="vf vfc">✅</td>
+            </tr>
+        </table>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesH01ElevationFilter.png" width="697px" />
+        </p>
+        <h3>Plan view</h3>
+        <table class="vf" style="width: 40em">
+            <tr>
+                <th class="vf vfl">Objects</th>
+                <th class="vf vfc">Shown</th>
+                <th class="vf vfc">Node axes</th>
+                <th class="vf vfc">Local axes</th>
+                <th class="vf vfc">Name labels</th>
+            </tr>
+            <tr>
+                <td class="vf vfl">Risers</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">❌</td>
+                <td class="vf vfc">❌</td>
+            </tr>
+            <tr>
+                <td class="vf vfl">Mooring lines</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">❌</td>
+                <td class="vf vfc">❌</td>
+                <td class="vf vfc">Use global</td>
+            </tr>
+            <tr>
+                <td class="vf vfl">CALM buoys</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">N/A</td>
+                <td class="vf vfc">✅</td>
+                <td class="vf vfc">✅</td>
+            </tr>
+            <tr>
+                <td class="vf vfl">Bases</td>
+                <td class="vf vfc">❌</td>
+                <td class="vf vfc">
+                </td>
+                <td class="vf vfc">
+                </td>
+                <td class="vf vfc">
+                </td>
+            </tr>
+        </table>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesH01PlanFilter.png" width="697px" />
+        </p>
+        <p>In previous versions of OrcaFlex, all of the options we are working with here would apply to all views. However, with filters we can now set these on a per-view basis, so the bases are hidden in plan but not elevation. The final result is clearer:</p>
+        <p class="Figure">
+            <img src="../image/175/ViewFilterExamplesH01Filtered.png" width="966px" />
+        </p>
+        <p>Note that this screenshot was captured with the drawing labels disabled globally.</p>
+        <p>The view filter files, and an appropriate workspace file, can be downloaded so that you can experiment further:</p>
+        <p><a href="../resources/View filters/H01 Chinese lantern/H01 Chinese lantern.zip"><button>Download filter and workspace files</button></a>
+        </p>
+        <p>You may have noticed that for some filters we've specified both <i>name</i> and <i>type</i> patterns. This is another future-proofing tactic, so that if we add objects of different types with the same starting letters they are unmatched.</p>
+        <p>The complex pattern to match risers:</p>
+        <p><code>^Riser (\d+) (?:with|without) torsion$</code>
+        </p>
+        <p>merits some explanation:</p>
+        <ul>
+            <li value="1"><code>^</code> – must start at the beginning of the line</li>
+            <li value="2"><code>Riser</code> – literal word "Riser"</li>
+            <li value="3"><code>(\d+)</code> – a space, then one or more digits (captured as a group), then a space</li>
+            <li value="4"><code>(?:with|without)</code> – either the word "with" or "without"</li>
+            <li value="5"><code>&#160;torsion</code> – a space, then the literal word "torsion"</li>
+            <li value="6"><code>$</code> – must end at the end of the line</li>
+        </ul>
+        <p>Example candidate matches:</p>
+        <ul>
+            <li value="1"><code>Riser 5 with torsion</code> (matches)</li>
+            <li value="2"><code>Riser 12 without torsion</code> (matches)</li>
+            <li value="3"><code>Riser with torsion</code> (does not match because no digits found)</li>
+        </ul>
+        <h3>Capturing and non-capturing groups</h3>
+        <p>This pattern above includes both capturing and non-capturing groups:</p>
+        <ul>
+            <li value="1"><code>(\d+)</code> is a <i>capturing</i> group, which stores the matched digits so they can be referenced later in code (e.g. <code>match.group(1)</code> in Python).</li>
+            <li value="2"><code>(?:with|without)</code> is a <i>non-capturing</i> group, which groups alternatives without storing the match.</li>
+        </ul>
+        <p>Capturing groups have no effect on the OrcaFlex view filter algorithm – they are only relevant if you plan to use the matched text programmatically.</p>
+        <p><b>Best practice</b>: When you do not need to reuse the matched value, use a non-capturing group, <code>(?:...)</code>, for clarity and efficiency. For example, the equivalent best-practice version of this pattern is:</p>
+        <p><code>^Riser (?:\d+) (?:with|without) torsion$</code>
+        </p>
+        <p>This behaves identically in OrcaFlex but avoids creating unused capturing groups.</p>
+        <p>We have included this discussion because you may encounter capturing groups in regular expressions, especially if they are generated by chatbots or other tools, so it's useful to be aware of them. Although we've described best practice as using non-capturing groups, it's perfectly fine to be more relaxed and just use capturing groups. This has the benefit of making the regular expressions easier to read as a human. And for OrcaFlex usage with view filters, there is no discernible performance impact. So, with all that in mind, you could equally have written the pattern using capturing groups like so:</p>
+        <p><code>^Riser (\d+) (with|without) torsion$</code>
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

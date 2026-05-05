@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Drawing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SetSimulationDrawFrequencyDomainSolveType</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SetSimulationDrawFrequencyDomainSolveType</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_SetSimulationDrawFrequencyDomainSolveType</code> sets the model's frequency domain solve type used for drawing.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This function, and the state that it refers to, are only relevant when working with frequency domain simulations that use the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Frequencydomain.htm" target="_blank">low frequency, combined linearisation solution frequencies</a>. In this particular scenario both wave frequency and low frequency solves have been performed, and it is necessary to specify which solve is used for drawing.</td>
+            </tr>
+        </table>
+        <p>The solve type controls the way drawing functions (<code><a href="C_CreateModel3DViewBitmap.htm">C_CreateModel3DViewBitmap</a></code>, <code><a href="C_SaveModel3DViewBitmapToFile.htm">C_SaveModel3DViewBitmapToFile</a></code>, etc.) behave. These functions draw an OrcaFlex model and the frequency domain solve type is controlled by this function. The <code><a href="C_GetSimulationDrawFrequencyDomainSolveType.htm">C_GetSimulationDrawFrequencyDomainSolveType</a></code> function can be called to retrieve the current value of solve type.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SetSimulationDrawFrequencyDomainSolveType(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>int</b> Value,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>Value (IN)</h3>
+        <p>The solve type used by drawing functions. Subsequent calls to drawing functions will use the solve type specified by this parameter when drawing the model.</p>
+        <p>The solve type must be one of the following values: <code>fdstLatest</code>, <code>fdstWaveFrequency</code> or <code>fdstLowFrequency</code>, as documented for the <code><a href="TObjectExtra2.htm#TObjectExtra2.FrequencyDomainSolveType">TObjectExtra2</a></code> structure.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See Also</h2>
+        <p><code><a href="C_CreateModel3DViewBitmap.htm">C_CreateModel3DViewBitmap</a></code>, <code><a href="C_DrawModel3DViewToBitmapCanvas.htm">C_DrawModel3DViewToBitmapCanvas</a></code>, <code><a href="C_GetSimulationDrawFrequencyDomainSolveType.htm">C_GetSimulationDrawFrequencyDomainSolveType</a></code>, <code><a href="C_SaveModel3DViewBitmapMem.htm">C_SaveModel3DViewBitmapMem</a></code>, <code><a href="C_SaveModel3DViewBitmapToFile.htm">C_SaveModel3DViewBitmapToFile</a></code>, <code><a href="C_SaveModel3DViewMetafileMem.htm">C_SaveModel3DViewMetafileMem</a></code>, <code><a href="C_SaveModel3DViewMetafileToFile.htm">C_SaveModel3DViewMetafileToFile</a></code>, <code><a href="C_SetSimulationDrawTime.htm">C_SetSimulationDrawTime</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

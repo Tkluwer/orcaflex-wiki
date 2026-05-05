@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: Angles</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: Angles</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Azimuth, declination, gamma,<br />Node azimuth, node declination, node gamma</h3>
+        <p>Azimuth, declination and gamma are available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a>. Node azimuth, node declination and node gamma are available at nodes.</p>
+        <p><a href="Directionconventions.htm#DirectionConventionsAzmDec">These angles</a> report the local orientation of the line relative to global axes. The gamma angle is defined as for <a href="Linetheory,Lineendorientation.htm">line ends</a>.</p>
+        <p>Declination is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to azimuth and gamma, so it is possible for values outside the range -360° to +360° to be reported.</p>
+        <h3>Dynamic Rx, dynamic Ry and dynamic Rz</h3>
+        <p>Available at nodes, these angles define the orientation of the node relative to its static orientation. Considered as the components of a vector, $\vec{R} = (Rx, Ry, Rz)$, they define the rotation from the static orientation to the instantaneous orientation. The rotation is about the direction of $\vec{R}$ and has magnitude $|\vec{R}|$.</p>
+        <h3>Ez angle, Exy angle, Ezx angle, Ezy angle</h3>
+        <p>Available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a>. The <a href="Linetheory,Lineendorientation.htm#LineEndDirections">direction angles</a> of the results point (either an end node or a mid-segment point), relative to the end axes of the nearest line end.</p>
+        <p>Ez angle is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to Exy angle, Ezx angle and Ezy angle, so values outside the range -360° to +360° might be reported.</p>
+        <h3>Twist</h3>
+        <p>Available at mid-segment points. The twist per unit length experienced by the segment.</p>
+        <h3><a name="FluidIncidenceAngle"></a>Fluid incidence angle</h3>
+        <p>Available at nodes. The angle between the direction of the <a href="Lineresults,Fluidloads.htm#LineRelVel">principal fluid relative velocity</a> and the line axial direction, in the range 0° to 90°.</p>
+        <h3>No moment azimuth, no moment declination</h3>
+        <p>Available at line ends. The <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth and declination angles</a>, relative to global axes, of the <a href="Linedata,Endconnections.htm#NoMomentDirection">no-moment direction</a> $E_\mathrm{z}$ at the end, allowing for any motion of the object to which the line is connected. These results are only available if the end orientation angles are defined.</p>
+        <p>The no-moment declination is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to no-moment azimuth, so values outside the range -360° to +360° might be reported.</p>
+        <h3><a name="EndForceAngles"></a>End force azimuth, end force declination</h3>
+        <p>Available at line ends. The azimuth and declination of the <a href="Lineresults,Endloads.htm#LineEndLoadsOtherComponents">end force vector</a>, relative to global axes.</p>
+        <p>End force declination is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to end force azimuth, so values outside the range -360° to +360° might be reported.</p>
+        <h3>End force Ez angle, end force Exy angle, end force Ezx angle, end force Ezy angle</h3>
+        <p>Available at line ends. The <a href="Linetheory,Lineendorientation.htm#LineEndDirections">direction angles</a> of the <a href="Lineresults,Endloads.htm#LineEndLoadsOtherComponents">end force vector</a>, with respect to the frame of reference of the line end. These results are only available if the end orientation angles are defined.</p>
+        <p>End force Ez angle is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to the other 3 end force angles, so values outside the range -360° to +360° might be reported.</p>
+        <h3><a name="VIVBoundaryLayerPointResults"></a>VIV stagnation point, VIV neg separation point, VIV pos separation point</h3>
+        <p>Available only at nodes that use one of the <a href="Vortextrackingmodels.htm">vortex tracking VIV models</a>. The values reported are the angular positions of the <a href="Vortextrackingmodels.htm#VIVVTBoundaryLayer">stagnation and separation points</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

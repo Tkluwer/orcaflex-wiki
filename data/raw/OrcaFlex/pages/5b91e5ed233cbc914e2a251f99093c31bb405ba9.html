@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Frequency domain models|SHEAR7">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>SHEAR7</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>SHEAR7</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>SHEAR7 is a frequency domain VIV prediction program developed by Prof. K Vandiver at MIT and distributed by <a href="Referencesandlinks.htm#AMOG">AMOG</a>. The link to SHEAR7 is based around OrcaFlex's ability to export SHEAR7 <a href="SHEAR7datafile.htm">data files</a> and SHEAR7 <a href="SHEAR7modesfile.htm">modes files</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>SHEAR7 is licensed separately to OrcaFlex. Please contact <a href="Referencesandlinks.htm#AMOG">AMOG</a> for details.</td>
+            </tr>
+        </table>
+        <h2><a name="SHEAR7Interface"></a>OrcaFlex SHEAR7 Interface</h2>
+        <p>To use SHEAR7 for VIV analysis of a line, choose SHEAR7 for the line's <a href="VIVanalysis.htm#StaticsVIVType">statics VIV</a>. You must also define further data specific to SHEAR7 on the line data form, as described below, and on the <a href="SHEAR7datafile.htm">SHEAR7 data form</a>.</p>
+        <p>When you perform the OrcaFlex static analysis, SHEAR7 will be run, and the drag coefficients calculated by SHEAR7 will be used by OrcaFlex instead of the user-specified drag coefficients from the <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">line type form</a>. The values of these SHEAR7 drag coefficients, and other results calculated by SHEAR7, are <a href="#SHEAR7ResultsOutput">reported by OrcaFlex</a>.</p>
+        <h3><a name="SHEAR7FileLocations"></a>SHEAR7 executable file location, SHEAR7 lift file location</h3>
+        <p>In order for OrcaFlex to run SHEAR7, the location of the SHEAR7 executable file must be defined. In addition, SHEAR7 requires a file to specify lift coefficients, usually named <code>common.cl</code>. Typically the lift file will be the standard one supplied with SHEAR7.</p>
+        <p>Both of these file locations are given (either as <a href="Relativepaths.htm">relative</a> or full paths) on the <a href="SHEAR7datafile.htm">SHEAR7 data form</a>. The location of the executable file must be given explicitly. The lift file location may be left blank, in which case OrcaFlex will look for a file named <code>common.cl</code> in the same folder as the executable file.</p>
+        <h3><a name="SHEAR7CouplingMethod"></a>SHEAR7 coupling method</h3>
+        <p>Since the SHEAR7 analysis depends on the position of the line and, vice versa, the position of the line depends on the SHEAR7 analysis, OrcaFlex must perform a coupled, iterative statics calculation as follows:</p>
+        <ol>
+            <li value="1">set the line's drag coefficients to those specified on the OrcaFlex <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">line type form</a></li>
+            <li value="2">calculate the static position of the line using those drag coefficients</li>
+            <li value="3">run SHEAR7 to analyse VIV for that position and update the line drag coefficients</li>
+            <li value="4">recalculate the static position of the line for those new drag coefficients</li>
+            <li value="5">repeat steps 3 and 4 until the static position has converged</li>
+        </ol>
+        <p><a name="SHEAR7Tolerance"></a>Convergence is achieved when none of the nodes changes position (compared with the previous iteration) by more than $\textit{tol} \times l$, where $\textit{tol}$ is the value of <b>convergence tolerance</b> and $l$ the length of line represented by that node. Usually only 2 or 3 coupling iterations are required for convergence.</p>
+        <p>The choice of <b>coupling method</b> determines how the coupling iterations and the <a href="SHEAR7modesfile.htm">SHEAR7 modes file</a> are handled.</p>
+        <ul>
+            <li value="1"><b>full</b> coupling generates a new modes file at each coupling iteration (i.e. every time SHEAR7 is called)</li>
+            <li value="2"><b>partial, automatic modes file</b> coupling creates an modes file only on the first coupling iteration; this is used in all subsequent coupling iterations</li>
+            <li value="3"><b>partial, user modes file</b> coupling does not generate an modes file, but uses an existing one, specified on the data form, for all coupling iterations</li>
+            <li value="4"><b>user specified drag amplification</b> does not perform coupling iterations, but instead uses drag amplification factors read from a SHEAR7 <code>.plt</code> file</li>
+        </ul>
+        <p>Full coupling may well be more accurate than partial but, since generating an modes file can be time consuming, especially for more complex models, it can be significantly slower.</p>
+        <p>The partially coupled approaches are more akin to running SHEAR7 separately. However, the ultimate static solution found by these coupled methods will still differ, because they include the effect of drag enhancement.</p>
+        <p>When running SHEAR7 separately from OrcaFlex, you can account for drag enhancement using user specified drag amplification. The drag amplification factors are read from a SHEAR7 <code>.plt</code> file which would typically be generated by your separate SHEAR7 analyses.</p>
+        <h3><a name="SHEAR7ModeSelection"></a>First and last modes</h3>
+        <p>For full and automatic-partial coupling methods, these values determine which modes are to be included in the modes file. They are not relevant to the partial, user modes file method.</p>
+        <p>A value of ~ for <b>first mode</b> is interpreted as the <i>lowest</i>-numbered transverse or inline mode; similarly, ~ for <b>last mode</b> means the <i>highest</i>-numbered such mode. OrcaFlex modal analysis classifies modes as either <a href="SHEAR7modesfile.htm#ModeSelectionTable">transverse and mostly transverse</a> or <a href="SHEAR7modesfile.htm#ModeSelectionTable">inline and mostly inline</a>. The choice of which set of modes, transverse or inline, to output to the automatically-generated modes file is determined by the selected <a href="SHEAR7datafile.htm#SHEAR7Response">response</a> on the <a href="SHEAR7datafile.htm">SHEAR7 data form</a>. (This choice is not available for earlier SHEAR7 versions, for which transverse and mostly transverse modes are output.)</p>
+        <p>The <a href="Batchscript,Scriptcommands.htm#BatchScriptSHEAR7MdsFileCommand">SHEAR7MdsFile batch script command</a> applies the same interpretation to the FirstMode and LastMode parameters.</p>
+        <h3><a name="SHEAR7IncludeCoupledObjects"></a>Include coupled objects</h3>
+        <p>The automatically created modes file is generated by performing a modal analysis. This option determines which <a href="Modalanalysis,Dataandresults.htm#ModalAnalysisIncludedDegreesOfFreedom">degrees of freedom are included</a> in that modal analysis. When left unchecked, only the free degrees of freedom of the line are included; when checked, any coupled degrees of freedom are also included.</p>
+        <h3><a name="SHEAR7ModesFileName"></a>SHEAR7 modes file name</h3>
+        <p>The name of the modes file to be passed to SHEAR7 when using the partial, user modes file coupling method. This may be given as either a <a href="Relativepaths.htm">relative</a> or a full path. The modes file must be generated separately, which is normally done either from the <a href="Modalanalysis,Dataandresults.htm#ModalAnalysisVIV">modal analysis</a> form or using <a href="Batchscript,Scriptcommands.htm#BatchScriptSHEAR7MdsFileCommand">batch script</a>.</p>
+        <h3><a name="SHEAR7PltFileName"></a>SHEAR7 <code>.plt</code> file name</h3>
+        <p>The name of the <code>.plt</code> file to be passed to SHEAR7 when using user specified drag amplification. This may be given as either a <a href="Relativepaths.htm">relative</a> or a full path. The plt file must be generated separately, typically by running SHEAR7; either external to OrcaFlex, or through the OrcaFlex SHEAR7 interface.</p>
+        <h2><a name="SHEAR7ResultsOutput"></a>Results output</h2>
+        <p>When OrcaFlex calls SHEAR7 it captures the resulting output files and incorporates them in the OrcaFlex <a href="Results,Summary.htm">summary results</a> for the line. These output files can also be exported, from the <a href="SHEAR7datafile.htm">SHEAR7 data form</a> or by using the <a href="Batchscript,Scriptcommands.htm#BatchScriptSHEAR7OutputFileCommand">SHEAR7OutputFile</a> batch script command;</p>
+        <p>The output files are automatically exported if you run the static analysis in <a href="Automation,Batchprocessing.htm">batch mode</a> or from <a href="DistributedOrcaFlex.htm">Distributed OrcaFlex</a>. The files are named using a combination of the OrcaFlex data file name and the line name.</p>
+        <p>The enhanced drag coefficients can be obtained from a static state range graph of <a href="Lineresults,Fluidloads.htm#LineResultsDragLiftCoefficients">x drag coefficient</a> (or indeed y drag coefficient which is identical).</p>
+        <h2>Technical details</h2>
+        <p>The SHEAR7 interface operates by calling the SHEAR7 executable directly as follows:</p>
+        <ol>
+            <li value="1">a temporary folder is created to contain the SHEAR7 input and output files</li>
+            <li value="2">a SHEAR7 <code>.dat</code> file is generated in the temporary folder</li>
+            <li value="3">the SHEAR7 modes file is created (according to the <a href="#SHEAR7CouplingMethod">coupling method</a>) in the temporary folder and named <code>common.mds</code></li>
+            <li value="4">the specified <a href="#SHEAR7FileLocations">lift file</a> is copied to the temporary folder and renamed <code>common.cl</code></li>
+            <li value="5">if <a href="SHEAR7datafile.htm#SHEAR7StickSlipHysteresis">stick-slip hysteresis</a> is modelled then a <code>common.cat</code> file and an <code>.inhyst</code> file are generated in the temporary folder</li>
+            <li value="6">the SHEAR7 executable is run, and the SHEAR7 output files are read by OrcaFlex</li>
+            <li value="7">the <code>.plt</code> file is parsed by OrcaFlex to find the drag enhancements factors $C\urm{f}$</li>
+        </ol>
+        <p>This process depends heavily on the current implementation details of SHEAR7. We have developed and tested the SHEAR7 interface with the SHEAR7 versions listed on the <a href="SHEAR7datafile.htm#SHEAR7Version">SHEAR7 data form</a>, but cannot guarantee that other versions of SHEAR7 will be compatible with the SHEAR7 interface.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>If the locations read from the <code>.plt</code> file do not correspond to the node locations of the line in OrcaFlex, OrcaFlex applies linear interpolation to obtain the corresponding $C\urm{f}$ values. This can occur if the discretisation of a user-supplied modes file differs from that of the OrcaFlex line.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>When the partial, user modes file coupling method is used, the interface to SHEAR7 will still name the copy of the specified modes file as <code>common.mds</code>, and the SHEAR7 <code>.dat</code> file will use calculation mode 2. The associated <code>.dat</code> file and input echo in the <code>.out</code> will therefore reflect that the default modes file name has been used. However, the temporary <code>common.mds</code> file that is used by SHEAR7 is a copy of the user-specified modes file, even though it has the default modes file name.</td>
+            </tr>
+            <tr>
+                <td />
+                <td><a name="SHEAR7_411_FileExtensions"></a>For SHEAR7 4.11 and later, all file extensions are prefixed with <code>s7</code>. So <code>.dat</code> becomes <code>.s7dat</code>, <code>.mds</code> becomes <code>.s7mds</code>, etc.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

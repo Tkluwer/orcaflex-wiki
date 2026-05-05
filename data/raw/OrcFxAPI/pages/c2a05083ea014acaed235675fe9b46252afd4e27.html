@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SetProgressHandler</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SetProgressHandler</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SetProgressHandler</code> to set up an application defined handler for progress notification. This allows your application to be given notification of the progress of time consuming operations. Progress is notified when you call:</p>
+        <ul>
+            <li value="1"><code><a href="C_GetRangeGraph.htm">C_GetRangeGraph</a></code>
+            </li>
+            <li value="2"><code><a href="C_GetRangeGraph2.htm">C_GetRangeGraph2</a></code>
+            </li>
+            <li value="3"><code><a href="C_GetRangeGraph3.htm">C_GetRangeGraph3</a></code>
+            </li>
+            <li value="4"><code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>
+            </li>
+            <li value="5"><code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>
+            </li>
+            <li value="6"><code><a href="C_GetSpectralResponseGraph.htm">C_GetSpectralResponseGraph</a></code>
+            </li>
+            <li value="7"><code><a href="C_GetStaticResult.htm">C_GetStaticResult</a></code>
+            </li>
+            <li value="8"><code><a href="C_GetStaticResult2.htm">C_GetStaticResult2</a></code>
+            </li>
+            <li value="9"><code><a href="C_GetTimeHistory.htm">C_GetTimeHistory</a></code>
+            </li>
+            <li value="10"><code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>
+            </li>
+            <li value="11"><code><a href="C_LoadData.htm">C_LoadData</a></code>
+            </li>
+            <li value="12"><code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code>
+            </li>
+            <li value="13"><code><a href="C_OpenLinkedStatistics.htm">C_OpenLinkedStatistics</a></code>
+            </li>
+            <li value="14"><code><a href="C_OpenLinkedStatistics2.htm">C_OpenLinkedStatistics2</a></code>
+            </li>
+            <li value="15"><code><a href="C_ProcessBatchScript.htm">C_ProcessBatchScript</a></code>
+            </li>
+            <li value="16"><code><a href="C_SaveData.htm">C_SaveData</a></code> and <code><a href="C_SaveSimulation.htm">C_SaveSimulation</a></code></li>
+        </ul>
+        <div class="codesection">
+            <p><b>void</b> C_SetProgressHandler(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>TProgressHandlerProc <a href="ProgressHandlerProc.htm">ProgressHandlerProc</a>,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>ProgressHandlerProc (IN)</h3>
+        <p>A callback function to handle progress notifications. If you do not want to receive progress notification pass <code>NULL</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="ProgressHandlerProc.htm">ProgressHandlerProc</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

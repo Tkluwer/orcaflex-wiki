@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Post calculation actions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Post calculation actions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Post calculation actions provide a means to include post-processing as part of your wider OrcaFlex automation process. The data are described below and are specified on the <a href="Generaldata.htm">general data form</a>.</p>
+        <p>For example, consider the <a href="Automation,Batchprocessing.htm">batch processing capability</a>. This is typically used to run large numbers of dynamic simulations. The input data files are added to the batch form, and then OrcaFlex performs the simulations using as many processors are available on the machine.</p>
+        <p>The next step is to post-process the simulations to extract the desired results. This can also be a time consuming task and it is very desirable that it be automated. If the post-processing is performed using the <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a>, then the spreadsheet can also be added to the list of batch form jobs. The post-processing will then be performed after all the simulation files have been generated. So, if your post-processing uses the OrcaFlex spreadsheet then it can be integrated into your automation process.</p>
+        <p>However, if you do not use the OrcaFlex spreadsheet for post-processing, then you need a different mechanism to integrate your post-processing. Post calculation actions meet that need.</p>
+        <p>A model can define one or more post calculation actions. The actions can be executed after a static analysis is completed or after a dynamic analysis is completed. Post calculation actions are executed when you perform a calculation using batch mode or <a href="DistributedOrcaFlex.htm">Distributed OrcaFlex</a> (requires version 5 or later). Post calculation actions can also be invoked from the <a href="Automation,Introduction.htm#OrcFxAPI">OrcaFlex programming interface</a>, and interactively from the <a href="Calculationmenu.htm#MenuCalculationExecutePostCalculationActions">calculation menu</a> for debugging purposes. Note that post calculation actions are not executed automatically when an analysis is performed interactively in OrcaFlex.</p>
+        <p>There are two types of post calculation action: <b>in-process Python</b> actions and <b>command script</b> actions.</p>
+        <h3>In-process Python actions</h3>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>See <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Installation.htm" target="_blank">Python Interface: Installation</a> for more information on installing Python, and on the embedded Python distribution that can be automatically installed as part of the OrcaFlex installation process.</td>
+            </tr>
+        </table>
+        <p>This action type takes advantage of the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Introduction.htm" target="_blank">Python interface to OrcaFlex</a>. The script is run inside the OrcaFlex process, by an embedded Python interpreter. The benefit of using an in-process execution model is that the script has direct access to the same model that OrcaFlex used to perform the analysis. This is in contrast to the command script actions which need to start separate processes to execute the script, and then load the model and simulation file into memory. In fact an in-process Python action is executed <i>before</i> the simulation file is saved.</p>
+        <p>The action is specified by a Python script containing Python code. The script must define a function named <code>Execute</code> which receives a single parameter. The sequence of events that are carried out around the action's execution is as follows:</p>
+        <ol>
+            <li value="1">The OrcaFlex analysis, either statics or dynamics, is performed.</li>
+            <li value="2">The embedded Python engine is loaded into the process.</li>
+            <li value="3">The action's specified script is imported.</li>
+            <li value="4">The <code>Execute</code> function is called.</li>
+            <li value="5">Control returns to OrcaFlex which then saves the simulation file.</li>
+        </ol>
+        <p>The single parameter that is received by the <code>Execute</code> function can be named whatever you like: for the sake of discussion, we adopt the convention of naming it <code>info</code>. The <code>info</code> object defines the following attributes: <code>model</code>, <code>params</code>, <code>modelDirectory</code> and <code>modelFileName</code>.</p>
+        <p>The <code>model</code> attribute is an instance of the <code>Model</code> class defined in the <code>OrcFxAPI</code> module. Through this object you can perform your post-processing in exactly the same way as with a standalone Python script.</p>
+        <p>The <code>params</code> attribute is a string containing the <a href="#PostCalculationActionParams">Parameters</a> text specified on the data form.</p>
+        <p>The other attributes, <code>modelDirectory</code> and <code>modelFileName</code>, provide information about the file on which the analysis was performed. The <code>modelFileName</code> attribute contains the absolute path of the simulation file. Note that the simulation file is yet to be saved. You would typically use <code>modelFileName</code> to create the file name for any output files that your post-processing script saves. For example you might simply change the file extension from <code>.sim</code> to <code>.txt</code>. The <code>modelDirectory</code> attribute is simply the name of the directory that contains <code>modelFileName</code>. Of course, <code>modelDirectory</code> could be obtained by simple text processing of <code>modelFileName</code>, but we provide <code>modelDirectory</code> for the sake of convenience.</p>
+        <p>Post-processing actions can be quite time consuming. If you wish to report progress, you can call <code>model.ReportActionProgress(progressText)</code>. OrcaFlex will then display the contents of the string <code>progressText</code> in the batch form's list of jobs. If the action is executing in the context of Distributed OrcaFlex, then the progress text will appear in the Distributed OrcaFlex viewer's list of jobs.</p>
+        <h3>Command script actions</h3>
+        <p>If your post-processing tool of choice is other than Python, then you must use the command script action type. This action type executes in a separate process. Whilst this is perhaps somewhat less efficient than the in-process Python actions, the command script actions are extremely flexible. The sequence of events is a little different for command script actions:</p>
+        <ol>
+            <li value="1">The OrcaFlex analysis, either statics or dynamics, is performed.</li>
+            <li value="2">OrcaFlex saves the simulation file.</li>
+            <li value="3">A new command interpreter (cmd) process is created.</li>
+            <li value="4">The command interpreter executes the commands in the action's script.</li>
+        </ol>
+        <p>Since the command interpreter cannot perform OrcaFlex post-processing, your script will typically contain a command to launch another process that can. For example you may launch a MATLAB process. See <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Matlabinterface,Installation.htm" target="_blank">MATLAB Interface: Installation</a> for details on installing the OrcaFlex interface for MATLAB.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Command scripts that invoke MATLAB cannot be used when processing using <a href="DistributedOrcaFlex.htm">Distributed OrcaFlex</a>. Distributed OrcaFlex runs as a Windows service which does not allow interaction with the desktop, and the MATLAB executable always interacts with the desktop.</td>
+            </tr>
+        </table>
+        <p>The command script has access to the same information that is passed to in-process Python actions. However, for a command script these values are passed using environment variables with the following names: <code>PostCalcActionParams</code>, <code>PostCalcActionModelDirectory</code> and <code>PostCalcActionModelFileName</code>.</p>
+        <p>Progress is reported simply by writing to the standard output device. If your process buffers the standard output then you will need to flush those buffers in order for the progress to be delivered to OrcaFlex in a timely manner.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>MATLAB uses its own console which captures the standard output and standard error output buffers. Consequently these outputs are not available to OrcaFlex to display.</td>
+            </tr>
+        </table>
+        <h2>Data</h2>
+        <p>Each post calculation action is defined by the following data.</p>
+        <h3><a name="PostCalculationActionRunAfter"></a>Run after</h3>
+        <p>Determines whether the action is run after the static analysis, or after the dynamic analysis.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Command script actions that are scheduled to run after statics are sometimes not executed. If the overall analysis is a dynamic analysis, then a command script action will not execute after the statics calculation. The issue is that the statics calculation is performed as a pre-requisite step for the ultimate dynamic analysis, but the simulation file is not saved until the dynamic simulation is completed. On the other hand, in-process Python actions can run because they are not dependent on the existence of the simulation file. This issue is not usually a problem since, commonly, a single set of OrcaFlex data files is designed with <i>either</i> static analysis <i>or</i> dynamic analysis in mind, and the post calculation actions would be configured to run after statics or dynamics respectively. Furthermore, both types of action can extract <i>static</i> results after a <i>dynamic</i> simulation.</td>
+            </tr>
+        </table>
+        <h3><a name="PostCalculationActionType"></a>Action type</h3>
+        <p>Specifies whether the action is an <b>in-process Python</b> action or a <b>command script</b> action.</p>
+        <h3><a name="PostCalculationActionSource"></a>Action source</h3>
+        <p>Specifies whether the script is <b>embedded</b> directly in the data, or defined in an <b>external file</b>.</p>
+        <h3><a name="PostCalculationActionScript"></a>Script (embedded scripts only)</h3>
+        <p>The action script.</p>
+        <h3><a name="PostCalculationActionScriptFileName"></a>Script file name (external files only)</h3>
+        <p>The file name of the action script. You can give either its full path or a <a href="Relativepaths.htm">relative path</a>.</p>
+        <h3><a name="PostCalculationActionParams"></a>Parameters (external files only)</h3>
+        <p>Text which is passed to the action. This text can be used for whatever purposes you like. For example, you could define a list of results that are to be extracted.</p>
+        <h3><a name="PostCalculationActionSkipSimFileSave"></a>Skip simulation file save</h3>
+        <p>Suppresses the saving of simulation files when running in batch mode or Distributed OrcaFlex (i.e. whenever post calculation actions are active). This is useful if the post calculation action extracts all the output you need from the simulation. Skipping the saving of the simulation file allows you to reduce storage and bandwidth demands.</p>
+        <p>Note that this data item is only available if there are some actions defined. And the data item can only be checked if <i>all</i> of the actions are in-process Python actions, since command script actions rely on the presence of a simulation file.</p>
+        <h2>Examples</h2>
+        <p>To complement the formal descriptions above, we present here examples for each type of post calculation action. These actions should be assigned to a model that contains a line named <i>Line1</i>.</p>
+        <p>These examples assume external script files.</p>
+        <h3>In-process Python actions</h3>
+        <p>Save the following code to a text file named <code>script.py</code> in the same folder as your OrcaFlex data file.</p>
+        <div class="codesection"><b>import</b> os.path<br /><br /><b>def</b> Execute(info):<br />&#160;&#160;&#160;&#160;line = info.model["Line1"]<br />&#160;&#160;&#160;&#160;tension = line.TimeHistory("Effective tension", objectExtra=OrcFxAPI.oeEndA)<br />&#160;&#160;&#160;&#160;outputFileName = os.path.splitext(info.modelFileName)[0] + ".txt"<br />&#160;&#160;&#160;&#160;<b>with</b> open(outputFileName, "w") <b>as</b> f:<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;f.write(line.name + " End A effective tension\n")<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<b>for</b> value <b>in</b> tension:<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;f.write(str(value) + "\n")</div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <code>OrcFxAPI</code> module is imported implicitly into your post calculation action module by the host OrcaFlex process. Therefore, post calculation action code can access the implicitly imported <code>OrcFxAPI</code> module without explicitly importing it, as is demonstrated in this example. In some cases it is permitted to explicitly import the <code>OrcFxAPI</code> module, and in some cases this is not permitted. Full details are provided in the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Installation.htm#ImportingOrcFxAPIForEmbeddedPythonCode" target="_blank">Python API documentation</a>.</td>
+            </tr>
+        </table>
+        <p>Add a single post calculation action and set its data as follows, setting the Python version data to match what is installed on your machine:</p>
+        <p>
+            <img src="../image/175/PostCalculationActionDataInProcessPython.png" width="649px" />
+        </p>
+        <p>Save the data file and run it via the OrcaFlex batch form. Once the dynamic simulation completes, a text file will be created containing the effective tension time history values for end A of the line.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If you are extracting large numbers of time histories, it is significantly more efficient to make a single call to <code>OrcFxAPI.GetMultipleTimeHistories()</code> than it is to make multiple calls to <code>modelObject.TimeHistory()</code>.</td>
+            </tr>
+        </table>
+        <h3>Command script actions</h3>
+        <p>Let's illustrate command script actions with MATLAB. Save the following code to a text file named <code>PostProcess.m</code> in the same directory as your OrcaFlex data file.</p>
+        <div class="codesection">try<br />&#160;&#160;&#160;&#160;modelFileName = getenv('PostCalcActionModelFileName')<br />&#160;&#160;&#160;&#160;model = ofxModel(modelFileName)<br />&#160;&#160;&#160;&#160;line = model('Line1')<br />&#160;&#160;&#160;&#160;tension = line.TimeHistory('Effective tension', ofx.oeEndA)<br />&#160;&#160;&#160;&#160;[pathstr, name, ext] = fileparts(modelFileName)<br />&#160;&#160;&#160;&#160;outputFileName = fullfile(pathstr, [name '.txt'])<br />&#160;&#160;&#160;&#160;outfile = fopen(outputFileName, 'wt')<br />&#160;&#160;&#160;&#160;fprintf(outfile, '%s End A effective tension\n', line.name)<br />&#160;&#160;&#160;&#160;fprintf(outfile, '%f\n', tension)<br />&#160;&#160;&#160;&#160;fclose(outfile)<br />catch<br />&#160;&#160;&#160;&#160;exit(-1)<br />end</div>
+        <p>This MATLAB script performs the exact same operation as the Python script above. The script assumes that the MATLAB interface to OrcaFlex is available. You may need to add it to your global MATLAB path, or include an <code>addpath</code> statement in the <code>.m</code> file above.</p>
+        <p>We also need to create a simple command script to call the MATLAB script. Save the following to a text file named <code>script.bat</code>, again in the same directory as your OrcaFlex data file.</p>
+        <div class="codesection">rem Requires that <code>matlab.exe</code> is on the system path.<br />rem Alternatively, set the PATH variable here:<br />rem     set path=path\to\matlab\bin;%path%<br />matlab.exe -wait -nodesktop -minimize -r "PostProcess, exit"</div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If there is no explicit <b>exit</b> command then MATLAB will remain open and not return to OrcaFlex. If an error occurs within the script then the exit command in the script.bat file will not be reached, so we need to include <b>try</b>…<b>catch</b> statements around our code to trap an error and exit with an error code to OrcaFlex.</td>
+            </tr>
+        </table>
+        <p>Add a single post calculation action and set its data as follows:</p>
+        <p>
+            <img src="../image/175/PostCalculationActionDataCommandScript.png" width="649px" />
+        </p>
+        <p>Save the data file and run it via the OrcaFlex batch form. Once the dynamic simulation completes, a text file will be created containing the effective tension time history values for end A of the line.</p>
+        <h2><a name="PostCalculationActionsDebugging"></a>Development, debugging and testing</h2>
+        <p>Post calculation actions are typically invoked in batch mode or by Distributed OrcaFlex. However, when developing the post calculation action code, this can be inconvenient. As an aid to debugging and testing, post calculation actions can be invoked interactively from the <a href="Calculationmenu.htm#MenuCalculationExecutePostCalculationActions">calculation menu</a>. Note that the model must be in the statics complete or the dynamics complete <a href="Modelstates.htm">model state</a> in order to invoke the actions interactively.</p>
+        <p>An alternative is to use a short Python script to load the simulation file, via the Python interface, and then invoke the post calculation actions. For example:</p>
+        <div class="codesection"><b>import</b> sys<br /><b>import</b> OrcFxAPI<br /><br /><b>for</b> file <b>in</b> sys.argv[1:]:<br />&#160;&#160;&#160;&#160;model = OrcFxAPI.Model(file)<br />&#160;&#160;&#160;&#160;model.ExecutePostCalculationActions(file, OrcFxAPI.PostCalculationActionType.InProcPython)</div>
+        <p>Save this script in the same directory as your simulation files and give it an appropriate name, for example <code>ExecuteActions.py</code>. Now you can execute the script passing the simulation files as arguments:</p>
+        <div class="codesection">python ExecuteActions.py SimFile1.sim SimFile2.sim</div>
+        <p>An advantage to this approach is that, if you are using a Python debugger, you can step through your post calculation action using that debugger.</p>
+        <h3>Debugging MATLAB command scripts</h3>
+        <p>As noted previously, MATLAB does not output to the conventional standard output and error buffers. To capture error information from a script, the following methods can be used:</p>
+        <ol>
+            <li value="1">Run your script in the MATLAB GUI first to test for obvious errors. You will need to change the working directory of MATLAB to the location of your model and script, and you will need to substitute values for the environment variables set by OrcaFlex.</li>
+            <li value="2">Modify your scripts to remove the <b>exit</b> commands and run the model in the OrcaFlex batch form. If an error occurs in your script, the MATLAB console will remain open for you to see the error message.</li>
+            <li value="3">Modify the <b>catch</b> statement in your script to output the error details to a file, for example:</li>
+        </ol>
+        <div class="codesection">try<br />&#160;&#160;&#160;&#160;<i>your script code...</i><br />catch err<br />&#160;&#160;&#160;&#160;errfid = fopen('matlab_error.txt', 'a+')<br />&#160;&#160;&#160;&#160;fprintf(errfid, '%s\n', err.message)<br />&#160;&#160;&#160;&#160;fclose(errfid);<br />&#160;&#160;&#160;&#160;exit(-1)<br />end</div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

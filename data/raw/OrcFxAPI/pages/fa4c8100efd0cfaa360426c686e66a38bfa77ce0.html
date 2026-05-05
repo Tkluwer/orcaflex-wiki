@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TNodeInstantaneousCalculationData</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TNodeInstantaneousCalculationData</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TNodeInstantaneousCalculationData</code> contains information about the <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">instantaneous state</a> of a node in an OrcaFlex line. This information is available for <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a>, <a href="Externallycalculatedaxialstiffness.htm">axial stiffness</a>, <a href="Externallycalculatedtorsionalstiffness.htm">torsional stiffness</a> and applied load <a href="Externalfunctions.htm">external functions</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Some of the fields are noted as being not available for nodes at end A or end B. For such fields values of <code><a href="https://en.wikipedia.org/wiki/NaN" target="_blank">NaN</a></code> are used in these cases.</td>
+            </tr>
+        </table>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Position;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> NodeOrientation;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> OrientationIn;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> OrientationOut;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Velocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> AngularVelocity;</p>
+                <p><b>double</b> AlphaIn;</p>
+                <p><b>double</b> AlphaOut;</p>
+                <p><a href="TVector,TMatrix.htm">TVector2</a> CurvatureIn;</p>
+                <p><a href="TVector,TMatrix.htm">TVector2</a> CurvatureOut;</p>
+                <p><b>double</b> NodeArcLength;</p>
+                <p><b>double</b> MidSegArcLengthIn;</p>
+                <p><b>double</b> MidSegArcLengthOut;</p>
+                <p><b>double</b> SegmentStrain;</p>
+                <p><b>double</b> SegmentTwist;</p>
+            </div>
+            <p>} TNodeInstantaneousCalculationData;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure.</p>
+        <h3>Position</h3>
+        <p>The <b>global axes</b> X,Y,Z coordinates of the position of the node origin relative to the global origin.</p>
+        <h3>NodeOrientation</h3>
+        <p>A matrix containing the orientation of the node, relative to <b>global axes</b>. The matrix is in row-major order, so the first 3 elements are the first row, the next 3 the second row and the last 3 the third row. These rows contain the global axes components of the unit vectors in the node local x-, y- and z-axes directions: the first 3 elements of the matrix (first row) are the global axes components of the node local x-direction, the next 3 elements (second row) are the global axes components of the node local y-direction, and the last 3 (third row) are the global axes components of the node local z-direction.</p>
+        <h3>OrientationIn, OrientationOut</h3>
+        <p>Orientation matrices in the same form as <code>NodeOrientation</code> but containing the orientation of the segments either side of the node, relative to global axes. <code>OrientationIn</code> refers to the segment closer to end A and <code>OrientationOut</code> refers to the segment closer to end B. For the node at end A <code>OrientationIn</code> is the end orientation and likewise for <code>OrientationOut</code> at end B.</p>
+        <h3>Velocity</h3>
+        <p>The X,Y,Z components in the <b>global axes</b> directions, of the velocity of the node origin relative to global.</p>
+        <h3>AngularVelocity</h3>
+        <p>The x,y,z components in the <b>node axes</b> directions, of the angular velocity of the node relative to global.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This vector is given in <b>node axes</b> components, <b>not global axes</b> components.</td>
+            </tr>
+        </table>
+        <h3>AlphaIn, AlphaOut</h3>
+        <p><code>AlphaIn</code> is the angle change, in radians, between the incoming segment direction and the node's axial direction. <code>AlphaOut</code> is the angle change, in radians, between the outgoing segment direction and the node's axial direction.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Any pre-bend is excluded from these values.</td>
+            </tr>
+        </table>
+        <h3>CurvatureIn, CurvatureOut</h3>
+        <p><code>CurvatureIn</code> is a vector with magnitude equal to
+        \begin{equation}
+        \frac{\alpha_\textrm{in}}{\frac{1}{2}L_0}
+        \end{equation}
+        where $\alpha_\textrm{in}$ is <code>AlphaIn</code> and $L_0$ is the unstretched length of the preceding segment. The vector's direction is normal to the node's <b>in</b> plane of bending (defined as the plane containing <code>OrientationIn.Z</code> and <code>NodeOrientation.Z</code>). The vector is given with respect to the node's local <b>in</b> axes, that is the axes defined by <code>OrientationIn</code>.</p>
+        <p>In simple terms this means that the first component can be thought of as the local x component of curvature. Likewise the second component is the local y component of curvature. Because the third component is zero by definition the vector is declared as <code><a href="TVector,TMatrix.htm">TVector2</a></code> – so this component is simply not present.</p>
+        <p><code>CurvatureOut</code> is defined similarly.</p>
+        <p><code>CurvatureIn</code> is not available for the node at end A. <code>CurvatureOut</code> is not available for the node at end B.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Any pre-bend is excluded from these values.</td>
+            </tr>
+        </table>
+        <h3>NodeArcLength</h3>
+        <p>The arclength of the node.</p>
+        <h3>MidSegArcLengthIn, MidSegArcLengthOut</h3>
+        <p>The arclengths of the mid-segment points for the segments either side of the node.</p>
+        <p><code>MidSegArcLengthIn</code> is not available for the node at end A. <code>MidSegArcLengthOut</code> is not available for the node at end B.</p>
+        <h3>SegmentStrain</h3>
+        <p>The total mean axial strain of the outgoing segment. This value corresponds to the total mean axial strain presented in the theory describing OrcaFlex <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Linetheory,Calculationstage1tensionforces.htm#LinesCalculatingTensionForces" target="_blank">line tension calculations</a>.</p>
+        <p>Stretched length here includes contributions from all possible sources of strain. This field is provided as a simple ratio, while the OrcaFlex result for total mean axial strain is reported as a percentage. <code>SegmentStrain</code> is not available for the node at end B.</p>
+        <h3>SegmentTwist</h3>
+        <p>The twist, in radians, for the outgoing segment. <code>SegmentTwist</code> is not available when the line does not include torsion, or for the node at end B.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a>, <a href="Externallycalculatedaxialstiffness.htm">Axial Stiffness</a>, <a href="Externallycalculatedbendstiffness.htm">Bend Stiffness</a>, <a href="Externallycalculatedtorsionalstiffness.htm">Torsional Stiffness</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

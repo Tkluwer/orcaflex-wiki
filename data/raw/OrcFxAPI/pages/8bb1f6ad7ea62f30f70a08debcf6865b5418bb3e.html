@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TTimeHistorySpecification</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TTimeHistorySpecification</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TTimeHistorySpecification</code> data structure is used to define individual time history variables when calling <code><a href="C_GetMultipleTimeHistories.htm">C_GetMultipleTimeHistories</a></code>. With the exception of the period, which is passed separately to <code>C_GetMultipleTimeHistories</code>, this structure contains the input arguments to <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle;</p>
+                <p><a href="TObjectExtra2.htm">TObjectExtra2</a> *lpObjectExtra;</p>
+                <p><b>int</b> VarID;</p>
+            </div>
+            <p>} TTimeHistorySpecification;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>ObjectHandle</h3>
+        <p>The handle of the object for which results are to be obtained.</p>
+        <h3>lpObjectExtra</h3>
+        <p>Points to a <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> variable which specifies additional information, e.g. where on the object results are required. Can be <code>NULL</code> if no additional information is needed.</p>
+        <h3>VarID</h3>
+        <p>Specifies the OrcaFlex variable for which the time history results are requested. Call <code><a href="C_GetVarID.htm">C_GetVarID</a></code> to obtain a <code>VarID</code> from a variable name.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> structure name is <code>TTimeHistorySpecificationW</code> and the ANSI structure name is <code>TTimeHistorySpecificationA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetMultipleTimeHistories.htm">C_GetMultipleTimeHistories</a></code>, <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

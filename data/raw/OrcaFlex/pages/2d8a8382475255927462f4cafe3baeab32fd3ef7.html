@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a name="VesselTypeName"></a>Each <a href="Vessels.htm">vessel</a> has a vessel type: the vessel type determines much of the vessel data, and defines them on the vessel types form. You can define a number of different vessel types, each type having a different <a href="Themodel.htm">name</a> and one of which is then chosen on the vessel data form to specify the type of that particular vessel.</p>
+        <p>Different vessels can have the same type. Consider, for example, a pipe being towed by two identical tugs. This may be modelled by creating a vessel type called 'Tug' and then creating two vessels, each of type 'Tug'. The <a href="Vesseltypes,RAOs.htm">RAOs</a>, for example, are data of the 'Tug' vessel type, since they apply to both tugs. On the other hand the two tugs differ in their positions and any prescribed motion, so these are properties of the individual vessel objects. By sharing the data common to both vessels in this way, we avoid a great deal of data duplication.</p>
+        <p>You do not have to use all, or even any, of the vessel types you define. For example you can set up a data file that defines a number of vessel types but contains no actual vessels. Such a file can then act as a <a href="Libraries.htm">library</a> of vessel types which can be <a href="Usinglibraries.htm">imported</a> into other OrcaFlex data files.</p>
+        <h2><a name="VesselTypeDraughts"></a>Vessel type data</h2>
+        <h3>Draught</h3>
+        <p>For each vessel type you can enter data for multiple <b>draughts</b>, each draught having a user-specified <a href="Themodel.htm">name</a>. Each vessel in the model must specify (on the <a href="Vesseldata.htm">vessel data form</a>) which draught to use. It is not possible to use different draughts at different times during the same simulation.</p>
+        <p>Some of the vessel type data apply to all draughts, but a lot of the data are draught-dependent and so separate data are defined for each defined draught.</p>
+        <h3>Properties data</h3>
+        <p>The vessel type data are then specified on the following separate pages of the data form:</p>
+        <ul>
+            <li value="1"><a href="Vesseltypes,Structure.htm">Structure</a> define the length of the vessel type (same for all draughts) and its mass, inertia and centre of mass (draught-specific).</li>
+            <li value="2"><a href="Vesseltypes,Conventions.htm">Conventions</a> define the meaning of the RAO and QTF data, and the sense in which directions are positive. The conventions apply to all draughts.</li>
+            <li value="3"><a href="Vesseltypes,RAOs.htm">Displacement and load RAOs</a>. Separate RAOs for each different draught.</li>
+            <li value="4"><a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">Wave drift and sum frequency QTFs</a>. Separate QTFs for each different draught.</li>
+            <li value="5"><a href="Vesseltypes,SeastatedisturbanceRAOs.htm">Sea state RAOs</a> define the modification of the sea around the vessel as a result of the diffraction and radiation of waves by the vessel body.</li>
+            <li value="6"><a href="Vesseltypes,Stiffness,addedmassanddamping.htm">Stiffness, added mass and damping</a>. Separate values for each different draught. Wave radiation damping is specified here.</li>
+            <li value="7"><a href="Vesseltypes,Otherdamping.htm">Other damping</a>. For modelling other sources of damping, e.g. viscous roll damping. Separate values for each different draught.</li>
+            <li value="8"><a href="Vesseltypes,Currentandwindloads.htm">Current and wind loads</a>. Separate values for each different draught.</li>
+            <li value="9"><a href="Vesseltypes,Drawing.htm">Drawing and shaded drawing</a>. A single set of drawing data applies to all draughts.</li>
+        </ul>
+        <h3><a name="hcDefaultVesselTypeData"></a>Default vessel type data</h3>
+        <p>When you create a new vessel type, it is given initial default data that correspond to a particular 103m long tanker. You should replace this with accurate data for the vessel you are modelling.</p>
+        <p>If your vessel is similar to this default tanker, then you might find the default data useful – but only if you have no better data available. OrcaFlex automatically <a href="Vesseldata.htm#VesselDataLength">Froude scales</a> vessel type data to the vessel length you give, so if your vessel is a tanker of a different length to this but otherwise similar, and you have no better data, then these default data might still be useful. Be aware, however, that the default tanker has a significant heave resonance in beam seas at 7s period.</p>
+        <p>If your vessel is not similar to this default tanker, then we recommend that you do <i>not</i> use the default data, regardless of Froude scaling.</p>
+        <p>The default data were obtained as follows.</p>
+        <ul>
+            <li value="1">The default structure data, wave load RAOs, wave drift QTFs, stiffness, added mass and damping, and other damping data all come from an NMIWave diffraction analysis of a 103m long tanker in 400m water depth. The tanker used in this analysis had the following properties: Length between perpendiculars 103 m, breadth 15.95 m, draught 6.66 m, transverse GM 1.84 m, longitudinal GM = 114 m, block coefficient 0.804. The diffraction analysis used 8% extra damping in roll about the centre of mass, which is modelled in OrcaFlex using non-zero linear <a href="Vesseltypes,Otherdamping.htm">other damping</a>.</li>
+            <li value="2">The default displacement RAOs have been calculated from the first order wave load RAOs and the stiffness, added mass and damping matrices.</li>
+            <li value="3">The default hydrodynamic and wind drag coefficients are based on graphs given in the standard <a href="Referencesandlinks.htm#OCIMF1994">OCIMF</a> book. Note that the OCIMF book gives different coefficients for different vessel types and draughts. The default vessel type data are approximate averaged deep water coefficients, and they have been rounded to only 1 or 2 significant figures.</li>
+            <li value="4">The hydrodynamic and wind drag areas and area moments are appropriate for this 103m tanker. The wind drag areas are based on an assumed average upperworks height of 12m for surge and 9m for sway.</li>
+            <li value="5">The vessel origin for these default data is on the centreline at midships and at the mean water level.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Some default data values have been taken directly from NMIWave output, and so have only the few significant figures that are included in the NMIWave output file. But other default data have been derived from NMIWave output values by calculation (for example non-dimensional NMIWave output values were dimensionalised for use in OrcaFlex, and the default displacement RAOs are derived from the load RAOs, stiffness, added mass and damping matrices). The derived default data values therefore have many significant figures, but they are really no more accurate than those values with only a few significant figures.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Seabed tangential resistance</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Seabed tangential resistance</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This feature is primarily designed to assist with more advanced pipelay modelling, such as lateral breakout or axial slip from a subsea trench. It is envisaged that this feature will be used in conjunction with <a href="Restartanalyses.htm">restarts</a> to model phenomena such as thermal expansion/contraction, pipe walking, shutdown/startup cycles, berm formation etc.</p>
+        <p>A pipe or line attracts resistive forces as it moves across the surface of the seabed. We call these forces <i>tangential</i> because they act in the tangent plane to the seabed at the point of contact; this distinguishes them from the <i>normal</i> reaction, out of the seabed, which is the force that resists penetration of the line deeper into the substrate (sand/soil). Tangential resistance is often modelled entirely as <a href="Frictiontheory.htm">Coulomb friction</a>. However, this neglects more complex interactions with the seabed, such as the accumulation of soil being pushed ahead of the line. Seabed tangential resistance profiles provide a general and flexible way of capturing these additional seabed forces, at least to a first approximation.</p>
+        <p>A key phenomena in subsea line modelling is breakout/slip of the line from its as-laid position on the seabed. Breakout takes place perpendicular to the axis of the line and occurs when the lateral forces on the line are enough to overcome its initial embedment. Slip is the analog of breakout along the axis of the line (i.e. axially). After the line has escaped its initial embedding, it continues to push soil ahead of its motion, which is often modelled as a small, but constant, residual resistance. Breakout (or slip) can be approximated by a characteristic trilinear resistance profile, with an initial peak representing the force needed to breakout, followed by a reduction in resistance down to the residual constant value.</p>
+        <p class="Figure">
+            <img src="../image/drawings/trilinearSeabedTangentialResistance.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>A trilinear resistance profile</td>
+            </tr>
+        </table>
+        <p>The y-axis on this graph shows non-dimensional <i>normalised resistance</i>, $\mu(\Delta)$ – also known as <i>effective friction coefficient</i> – which is the ratio of the magnitude of the lateral (axial) resistance to the magnitude of the normal resistance. The x-axis is lateral (axial) displacement, $\Delta$.</p>
+        <p>More advanced models exist, such as the <a href="Referencesandlinks.htm#Verley1994">Verley-Sotberg model</a>, discussed in <a href="Referencesandlinks.htm#DNVGL-RP-F114">DNVGL-RP-F114</a>, which considers the work done displacing the soil to update the resistance profile dynamically. Such models are not currently implemented by OrcaFlex.</p>
+        <p>Once initial breakout/slip has been achieved, future shutdown/startup cycles may lead to oscillatory motion of the pipe over the seabed. At the extremes of motion, <i>berms</i> of soil will form gradually as the line traverses backwards and forwards over the same patch of seabed. Such effects may be captured by restarting OrcaFlex with successive resistance profiles that encapsulate the growth of these berms.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Seabed resistance models are designed to be used in conjunction with Coulomb friction. Coulomb friction can be disabled, if desired, by simply setting the <a href="Linetypes,Frictiondata.htm">seabed friction coefficients</a> to zero on the line type data form.</td>
+            </tr>
+        </table>
+        <h2>Technical specification</h2>
+        <p>In OrcaFlex, each node of a line can be assigned a number of lateral and axial <a href="Linedata,Seabed.htm#SeabedTangentialResistanceProfiles">tangential resistance profiles</a>. Each profile specifies normalised resistance, $\mu(\Delta)$, as a function of displacement, $\Delta$. The total contact force, $\vec{F}$, can be written as the sum of the normal reaction, $\vec{V}$, plus the tangential reaction (in the tangent plane to the seabed), $\vec{H}$.
+        \begin{equation}
+            \vec{F} = \vec{H} + \vec{V}
+        \end{equation}
+        $\vec{H}$ can be further split into its axial and lateral components:
+        \begin{equation}
+            \vec{H} = \vec{H}_l + \vec{H}_a = H_l (\Delta_l) \, \hat{\vec{l}} + H_a (\Delta_a) \, \hat{\vec{a}}
+        \end{equation}
+        where $\hat{\vec{l}}$ and $\hat{\vec{a}}$ are the current lateral and axial directions of the line, respectively. These are defined relative to some reference configuration of the line, which is either its original as-laid (or <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a>) position (for a static analysis), or its position at the start of the time step (for a dynamic analysis). If the seabed is curved, then these directions are further projected into the plane of the seabed at the instantaneous contact point.</p>
+        <p>$\Delta_l$ and $\Delta_a$ are the lateral and axial displacements, respectively. These are accumulated by integrating the motion of the node relative to the reference directions. For example, in a dynamic analysis, if a node moves 2m in the lateral direction, $\hat{\vec{l}}$, in a time step, then $\Delta_l$ will increase by 2m.</p>
+        <p>$H_l (\Delta_l)$ and $H_a (\Delta_a)$ are the scalar lateral and axial resistance forces, respectively. There is no particular difference between the lateral and axial models, so let us henceforth just consider a generic profile, $H(\Delta)$, which we write as:
+        \begin{equation}
+            H(\Delta) = \tilde{\mu} (\Delta) \, V
+        \end{equation}
+        where $V$ is the magnitude of the normal reaction, $\vec{V}$, and $\tilde{\mu} (\Delta)$ is a function that is closely related to $\mu(\Delta)$, the user-defined normalised resistance profile. For simplicity, let us consider the case where $\Delta$ has been increasing. $\tilde{\mu} (\Delta)$ is given by:
+        \begin{eqnarray}
+            \tilde{\mu}(\Delta) = \left\{
+                \begin{array}{ll}
+                    \mu( \Delta - \Delta_o ) &amp; \Delta \geq \Delta_\max \; \textrm{or} \; \lambda = \textrm{N/A} \\ &amp; \\
+                    \lambda \, ( \Delta - \Delta_\times ) &amp; \Delta_\times \leq \Delta \leq \Delta_\max \; \textrm{and} \; \lambda \neq \textrm{N/A} \\ &amp; \\
+                    -\mu( \Delta_\times - \Delta ) &amp; \Delta \leq \Delta_\times \; \textrm{and} \; \lambda \neq \textrm{N/A}
+                \end{array}
+            \right.
+        \end{eqnarray}
+        where $\lambda$ is the user-defined <a name="UnloadingStiffness"></a> <![CDATA[ ]]><a href="Linedata,Seabed.htm#SeabedTangentialResistanceProfiles">unloading stiffness</a>, $\Delta_\max$ is the <i>maximum excursion</i> reached so far, $\Delta_o$ is the <i>profile origin</i> and $\Delta_\times$ is given by:
+        \begin{equation}
+            \Delta_\times = \Delta_\max - \frac{ \mu( \Delta_\max - \Delta_o ) }{\lambda}
+        \end{equation}
+        These quantities need some further explanation and are best visualised by the following figure:</p>
+        <p class="Figure">
+            <img src="../image/drawings/TangentialResistanceProfileReversalGraph.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>OrcaFlex's tangential resistance model</td>
+            </tr>
+        </table>
+        <p>The dotted blue line here is the original, user-defined, normalised resistance profile, $\mu(\Delta)$, with its origin moved to the point $\Delta_o$. When the node first makes contact with the seabed, both $\Delta_o$ and $\Delta_\max$ are set to zero and, as the node translates to the right, it feels resistance exactly as defined by the profile of $\mu(\Delta)$. Additional complications arise if the node's motion changes direction between one time step and the next. In this case we broadly adopt the reversal policy of <a href="Referencesandlinks.htm#DNVGL-RP-F114">DNV</a>, supplemented by a user-specified unloading stiffness, $\lambda$, as suggested in <a href="Referencesandlinks.htm#Ballard2013">Ballard <i>et al.</i></a>. Let us assume that $\Delta$ has hitherto been increasing monotonically, to reach a value $\Delta_\max$ at the end of the previous time step. In the next time step, the node changes direction and the displacement decreases: $\Delta \lt \Delta_\max$. Instead of simply reversing along the user-defined profile, we instead linearly reduce $H$ from its maximum value along a line with gradient $\lambda$. This represents the assumption that the motion of the line has smoothed the soil in its wake.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>By default, the unloading stiffness is set equal to the initial slope of $\mu(\Delta)$, but it can be independently set to be any positive value.</td>
+            </tr>
+        </table>
+        <p>If the resistance unloads completely, so that the x-axis is crossed, then we reinitialise the profile in the other direction, redefining the origin via $\Delta_o \rightarrow \Delta_\times$. There is some debate in the literature as to which policy to adopt in this scenario; in OrcaFlex, we most closely follow the DNV approach.</p>
+        <p>The red line on the graph represents the actual normalised resistance profile experienced by the line at some instant in time, with current state variables $\Delta_\max$ and $\Delta_o$. Moving to the right, $\Delta &gt; \Delta_\max$, simply continues along the user-defined profile; the central section, $\Delta_\times \leq \Delta \leq \Delta_\max$, is linear with the specified unloading stiffness; and the left-hand section, $\Delta \lt \Delta_\times$, is simply the original profile reversed.</p>
+        <p>At the end of a time step, the values of $\Delta_\max$ and $\Delta_o$ are updated according to which section of the red curve the node has converged to:
+        \begin{eqnarray}
+            \Delta_o &amp;=&amp; \left\{
+                \begin{array}{ll}
+                    \Delta_o &amp; \Delta &gt; \Delta_\times \\
+                    \Delta_\times &amp; \Delta \leq \Delta_\times
+                \end{array}
+            \right. \\
+            \Delta_{\max} &amp;=&amp; \left\{
+                \begin{array}{ll}
+                    \Delta_\max &amp; \Delta_\times \lt \Delta \leq \Delta_\max \\
+                    \Delta &amp; \textrm{otherwise}
+                \end{array}
+            \right.
+        \end{eqnarray}
+        If the node switches onto the reverse curve – below the x-axis – then the above formulae are modified in the obvious way to reflect that the motion is now trending left rather than right (e.g. $\Delta_\max$ is effectively reinterpreted as a $\Delta_\min$).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>In many analyses, this reversal mechanism will not be relevant because the displacement of the line will be monotonic by construction. Cyclic response of the line will instead be managed by instigating a succession of restarts; however, OrcaFlex must cater for all possibilities and handle reversal sensibly.</td>
+            </tr>
+        </table>
+        <h2><a name="Restarts"></a>Restarts</h2>
+        <p>In a <a href="Restartanalyses.htm">restart analysis</a>, the values of $\Delta_o$ and $\Delta_{\max}$ for each profile can be inherited from the parent analysis, even if the properties of the profile have been modified in the child analysis. OrcaFlex will attempt to reload $\Delta_o$ and $\Delta_{\max}$ for a dynamics-only restart, or any restart analysis that uses the <b>restart</b> <![CDATA[ ]]><a href="Linedata,Statics.htm#LineStaticsSeabedFrictionPolicy">statics seabed friction policy</a>. However, marking the resistance profile as <a href="Variationmodels.htm#VariationModelsChangeTracking">changed</a>, or using an entirely different resistance profile, forces a reinitialisation of $\Delta_o$ and $\Delta_{\max}$, so that the resistance load must build-up from zero again for that profile.</p>
+        <p>
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

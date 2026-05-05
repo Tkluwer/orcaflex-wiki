@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Mid-line connections</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Mid-line connections</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Mid-line connections are those from child mid-line nodes (i.e. nodes other than end nodes) to <a href="Objectconnections.htm">other (parent) objects</a>. The data required for each connection are: the arc length of the node, the position and orientation of the connection, and whether the connection is released during the simulation. Mid-line connections are broadly similar to <a href="Linedata,Endconnections.htm">end connections</a>, with a few differences:</p>
+        <ul>
+            <li value="1">Multiple mid-line connections can be made along the line.</li>
+            <li value="2">Mid-line connections cannot be defined at the end nodes: line end connections are defined separately by the <a href="Linedata,Endconnections.htm">end connections data</a>.</li>
+            <li value="3">Each node may have at most one mid-line connection.</li>
+            <li value="4">Mid-line nodes are rigidly connected to the parent object, whereas end connections allow finite values of connection <a href="Linedata,Endconnections.htm#LineConnectionStiffness">stiffness</a> and <a href="Linedata,Endconnections.htm#LineConnectionDamping">damping</a>. To introduce degrees of freedom, stiffness, damping etc. between a mid-line node and its parent object, use intermediate <a href="Constraints.htm">constraints</a>.</li>
+            <li value="5">When <a href="Linedata.htm#IncludeTorsion">torsion is included</a> on the line, all rotational degrees of freedom are determined by the parent object. When torsion is <i>not</i> included, only the bending degrees of freedom are determined by the parent, and it is assumed that there is no twist along the line, even in the presence of mid-line connections.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption"><a name="MidLineConnectionsStep1Statics"></a>Notes:</td>
+                <td>It is not possible to use mid-line connections when the line's <a href="Linedata.htm#LineLengthAndEndOrientations">length and end orientations</a> are <b>calculated from end positions</b>.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>It is not possible to use the <a href="Linestatics,Spline.htm">spline</a> and <a href="Linestatics,Prescribed.htm">prescribed</a> <![CDATA[ ]]><a href="Linedata,Statics.htm#LineStaticsStep1Method">step 1 statics</a> methods for a line which has mid-line connections.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td><a name="MidLineConnectionsSplinedLineTorsion"></a>A line with mid-line connections can only be a <a href="Supports,Data.htm#SupportedLines">supported line</a> or a <a href="Linecontact,Data.htm#PenetratingAndSplinedLines">splined line</a> in a line contact relationship if the line <a href="Linedata.htm#IncludeTorsion">includes torsion</a>.</td>
+            </tr>
+        </table>
+        <p>The mid-line connection data are given in a table, each row of which defines a node on the line and that node's connection data. The data are:</p>
+        <h3><a name="MidLineConnectionsArclength"></a>Arc length, relative to</h3>
+        <p>The connection is made from the node whose <a href="Lineresults,Positions.htm#ReferenceArclength">reference arc length</a> is closest to the specified arc length, measured relative to either end A or end B, as specified.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>If a line uses <a href="Modellinglinefeeding.htm">line feeding</a> or is partly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>, then the <a href="Lineresults,Positions.htm#ActualArclength">actual arc length</a> of the node where the connection is made may vary as this node approaches a line end at which feeding occurs.</td>
+            </tr>
+        </table>
+        <h3>Node arc length</h3>
+        <p>The <a href="Lineresults,Positions.htm#ReferenceArclength">reference arc length</a> of the node where the connection is made.</p>
+        <h3><a name="MidLineConnectionsConnection"></a>Connection</h3>
+        <p>The parent object to which the mid-line node is connected.</p>
+        <h3><a name="MidLineConnectionsPosition"></a>Position, z relative to</h3>
+        <p>The position of the centre of the node. The precise meaning of this item depends on the nature of the connection:</p>
+        <ul>
+            <li value="1">If the node is connected to another object, then the position is that of the connection point relative to that other object's local axes.</li>
+            <li value="2">If the node is connected to another line, in particular, then the position $z$ coordinate represents the arc length along the parent line, measured relative to end A or end B of that parent line, as given by <b>z relative to</b>. The child node will be connected to the nearest node to this arc length on the parent line, with an offset relative to the parent node's axes given by $(x,y,0)$. $x$ and $y$ may only be non-zero if the parent line <a href="Linedata.htm#IncludeTorsion">includes torsion</a>.</li>
+            <li value="3">If the node is <b>fixed</b>, the position is that of the fixed point relative to global axes.</li>
+            <li value="4">If the node is <b>anchored</b>, the position gives the $x$ and $y$ coordinates of the anchor relative to global axes and the $z$-coordinate relative to the seabed level at that $(x,y)$ position.</li>
+        </ul>
+        <h3><a name="MidLineConnectionsOrientation"></a>Orientation</h3>
+        <p>When a mid-line node is connected to an object, it is rigidly connected to that object and rotates with it. You define the orientation of this connection by giving the child node's <b>azimuth</b>, <b>declination</b> and <b>gamma</b> angles relative to the parent object axes. For <b>fixed</b> or <b>anchored</b> connections, this orientation is given relative to global axes.</p>
+        <p>The orientation angles are defined and interpreted in exactly the same way as the <a href="Linedata,Endconnections.htm#LineDataEndOrientation">end connections orientation angles</a>.</p>
+        <h3><a name="MidLineConnectionsRelease"></a>Release at start of stage</h3>
+        <p>If desired, the node can be <a href="Generaldata,Analysis.htm#AnalysisStageRelease">disconnected</a> at the start of a given stage of the simulation. For no disconnection, set this item to '~'.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SolveEquation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SolveEquation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_SolveEquation</code> is used to solve equations of the form <code>Y(X)&#160;=&#160;TargetY</code> where <code>Y(X)</code> is an application-defined function. That is a value of <code>X</code> is found which satisfies the above equation. <code>C_SolveEquation</code> currently uses the Newton-Raphson method to solve the equation. Newton-Raphson is an iterative solution method that repeatedly calls <code>Y(X)</code>. After each call to <code>Y(X)</code> it chooses a better estimate of <code>X</code> and then calls <code>Y(X)</code> again. This is repeated until either:</p>
+        <ul>
+            <li value="1">an X is chosen which satisfies <code>|&#160;Y(X)&#160;-&#160;TargetY&#160;|&#160;&lt;&#160;Tolerance</code> (Tolerance is specified in <code>lpSolveEquationParameters</code>), or</li>
+            <li value="2">more than <code>MaxNumberOfIterations</code> iterations have been used <code>MaxNumberOfIterations</code> is specified in <code>lpSolveEquationParameters</code>).</li>
+        </ul>
+        <p>Note that the equation only solved up to a tolerance because machine accuracy makes it impossible in general to find an exact solution.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SolveEquation(</p>
+            <div class="indent">
+                <p>INT_PTR Data,</p>
+                <p>TSolveEquationCalcYProc <a href="SolveEquationCalcYProc.htm">SolveEquationCalcYProc</a>,</p>
+                <p><b>double</b> *lpX,</p>
+                <p><b>double</b> TargetY,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TSolveEquationParameters.htm">TSolveEquationParameters</a> *lpSolveEquationParameters,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>Data (IN)</h3>
+        <p>An application defined value that is passed to the callback function <code>SolveEquationCalcYProc</code>.</p>
+        <h3>SolveEquationCalcYProc (IN)</h3>
+        <p>A callback function which defines Y(X).</p>
+        <h3>lpX (IN/OUT)</h3>
+        <p>On calling the function this parameter specifies the initial value of X used by the solution algorithm. In general, the closer this value is to the solution, the faster the solution will be found.</p>
+        <p>On successful return from the function this parameter contains the solution to the equation.</p>
+        <h3>TargetY (IN)</h3>
+        <p>The value used in the equation <code>Y(X)&#160;=&#160;TargetY</code>.</p>
+        <h3>lpSolveEquationParameters (IN)</h3>
+        <p>Points to a structure containing the convergence parameters for the solve equation algorithm.</p>
+        <p>Before calling the <code>C_SolveEquation</code> function, set the <code>Size</code> member of the <code><a href="TSolveEquationParameters.htm">TSolveEquationParameters</a></code> data structure to <code>sizeof(TSolveEquationParameters)</code>.</p>
+        <p>If this parameter is passed as <code>NULL</code> then default convergence parameters are used. These default parameters are the same as those returned by <code><a href="C_GetDefaultSolveEquationParameters.htm">C_GetDefaultSolveEquationParameters</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="TSolveEquationParameters.htm">TSolveEquationParameters</a></code>, <code><a href="C_GetDefaultSolveEquationParameters.htm">C_GetDefaultSolveEquationParameters</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

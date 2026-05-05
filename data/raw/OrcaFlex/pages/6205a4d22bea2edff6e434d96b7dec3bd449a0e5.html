@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Environment theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Current theory</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Current theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="VerticalStretching"></a>Vertical stretching</h2>
+        <p>When <a href="Environment,Currentdata.htm#SeaCurrentApplyVerticalStretching">vertical stretching</a> is applied, the current at position $(X,Y,Z)$ is calculated by replacing $Z$ with a stretched coordinate, $Z_\mathrm{s}$, given by
+        \begin{equation}
+            Z_\mathrm{s} = Z_\mathrm{f} + \lambda (Z - Z_\mathrm{f})
+        \end{equation}
+        where</p>
+        <p class="Indented">$Z_\mathrm{f}$ is the <a href="Environment,Seadata.htm#SeaSurfaceZ">Z coordinate of the still water level</a></p>
+        <p class="Indented">$\lambda = D_\mathrm{n}/D_\mathrm{b}$</p>
+        <p class="Indented">$D_\mathrm{n}$ is the <a href="Environment,Seabeddata.htm#NominalDepth">nominal depth</a></p>
+        <p class="Indented">$D_\mathrm{b}$ is the seabed depth at $(X,Y)$, measured from the still water level.</p>
+        <p>Vertical stretching is primarily intended to provide horizontal variation of current, based on water depth, in cases where the underlying current data has no explicit dependence on $X$ and $Y$. If this is the case, then it means that the current data determine the profile at the <a href="Environment,Seabeddata.htm#NominalDepth">nominal depth</a>, and this profile is then stretched linearly to match the instantaneous seabed depth as defined by the <a href="Environment,Seabeddata.htm#SeabedShapeData">seabed shape</a>; whereas, when <a href="Environment,Currentdata.htm#SeaCurrentApplyVerticalStretching">vertical stretching</a> is <i>not</i> applied, the vertical variation would be the same everywhere and have no dependence on $(X,Y)$ position.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It is permissible to have vertical stretching apply in conjunction with explicit $(X,Y)$ dependence in the data when using the <a href="Environment,Tabularcurrentdata.htm">tabular</a> current method. This might be useful for a model with varying water depth where the current field was originally calculated on the assumption of a flat seabed.</td>
+            </tr>
+        </table>
+        <h2>Vertical current variation</h2>
+        <p>The vertical current variation may be specified by one of two methods when using the <a href="Environment,Variationschemecurrentdata.htm">variation scheme</a> <![CDATA[ ]]><a href="Environment,Currentdata.htm#SeaCurrentModel">current model</a>. The two methods are <a href="#InterpolatedCurrentMethod">interpolated</a> and <a href="#PowerLawCurrentMethod">power law</a>.</p>
+        <h3><a name="InterpolatedCurrentMethod"></a>Interpolated method</h3>
+        <p>Horizontal current is specified as a full 3D profile, variable in magnitude and direction, at discrete depths. The values for intermediate depths are obtained by linear interpolation. The profile should be specified from the still water surface to the seabed; if the data do not cover the full depth, then <a href="#SeaCurrentExtrapolation">extrapolation</a> will be applied.</p>
+        <h3><a name="PowerLawCurrentMethod"></a>Power law method</h3>
+        <p>Current direction is fixed and does not vary with depth. Speed $S$ varies with position $(X,Y,Z)$ according to the formula
+        \begin{equation}
+            S = S_\mathrm{b} +
+            (S_\mathrm{f}-S_\mathrm{b}) \left[\frac{Z-Z_\mathrm{b}}{Z_\mathrm{f}-Z_\mathrm{b}}\right]^{1/p}
+        \end{equation}
+        where</p>
+        <p class="Indented">$S_\mathrm{f}$ and $S_\mathrm{b}$ are the <a href="Environment,Variationschemecurrentdata.htm#SeaCurrentPowerLawSpeeds">current speeds at the surface and seabed</a>, respectively</p>
+        <p class="Indented">$p$ is the <a href="Environment,Variationschemecurrentdata.htm#SeaCurrentPowerLawExponent">power law exponent</a></p>
+        <p class="Indented">$Z_\mathrm{f}$ is the <a href="Environment,Seadata.htm#SeaSurfaceZ">Z coordinate of the still water level</a></p>
+        <p class="Indented">$Z_\mathrm{b}$ is the Z coordinate of the seabed directly below $(X,Y)$.</p>
+        <p>In the presence of waves, the current must be extrapolated vertically above the still water level (or above the smallest depth given, for the interpolated method); in OrcaFlex, we adopt the convention that the surface current applies everywhere above this level.</p>
+        <p>The current at the greatest depth for which it is specified is applied to all greater depths – including those below the seabed. If a non-horizontal seabed is specified, the boundary is inconsistent with a horizontal current: this effect is not usually important, and is not corrected for in OrcaFlex.</p>
+        <h3><a name="SeaCurrentExtrapolation"></a>Extrapolation</h3>
+        <p>For both of these methods, <i>extrapolation</i> beyond the ends of the data may be required.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

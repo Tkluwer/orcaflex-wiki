@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Introduction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Error handling</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Error handling</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The OrcFxAPI functions all share one common parameter, <code>lpStatus</code>, via which the status result for the call is returned. This parameter is the address of an <code>int</code> variable (declared by your code) into which a value is stored indicating whether the function call was successful, and if not then the error code detailing the problem. The <code><a href="C_GetLastErrorString.htm">C_GetLastErrorString</a></code> procedure can be called to obtain a textual description of the error. If the status code indicates that the function call failed, then all function outputs (output parameters and return value) are undefined.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

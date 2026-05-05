@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Importing hydrodynamic data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Importing hydrodynamic data: AQWA</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Importing hydrodynamic data: AQWA</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>AQWA results are output in dimensional form, to a text file with a <code>.lis</code> extension.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The OrcaFlex import of AQWA output data has been developed without assistance from the developers of AQWA. As a result there may be deficiencies in the OrcaFlex import code and you must carefully review the imported hydrodynamic data to confirm the correctness of the import procedure.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>One known issue is that the AQWA output file contains no reliable indication of any yaw rotation between the AQWA fixed reference axes and the analysed structures. In the absence of this information OrcaFlex interprets motions imported along and about the AQWA output x-direction as surge and roll, motions imported along and about the AQWA output y-direction as sway and pitch, etc. This may be significant for users making use of the AQWA "move structure" data record. There may also be further difficulties of similar nature that we have not yet seen.</td>
+            </tr>
+        </table>
+        <h3>Units</h3>
+        <p>OrcaFlex first attempts to determine the units in use in the file, from the values it contains for acceleration due to gravity and water density and the knowledge that the unit of time is the second. If this is successful, then OrcaFlex will scale the data (if necessary) from the units in use in the file to the <a href="Generaldata.htm#GeneralDataUnits">units prevailing in the OrcaFlex model</a>. If the units cannot be determined, or if they are a mixture of SI and US, OrcaFlex will be unable to convert the data in this way: in this case, the raw data will be imported from the file unscaled and a warning will be issued.</p>
+        <h3><a name="AQWAReferenceOrigins"></a>Reference frames</h3>
+        <p class="Figure">
+            <img src="../image/drawings/importAQWAVectors.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Position vectors used for reference during import of AQWA data</td>
+            </tr>
+        </table>
+        <p>You must ensure that the vessel type centre of mass coordinates are set appropriately in OrcaFlex <i>before</i> importing AQWA data.</p>
+        <p>Almost all of the AQWA data have their reference origin at the vessel centre of mass, so OrcaFlex sets the <a href="Vesseltypes,RAOs.htm#VesselTypeRAOOrigin">RAO origins</a>, <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#QTFOrigin">QTF origin</a>, and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">reference origin for stiffness, added mass and damping</a> to the value of the <a href="Vesseltypes,Structure.htm#VesselTypeCofM">centre of mass</a> given on the vessel types <a href="Vesseltypes,Structure.htm">structure</a> page. <a href="Vesseltypes,RAOs.htm#RAOPhaseOrigin">RAO phase origins</a>, likewise, are at the vessel centre of mass, so are set appropriately by OrcaFlex.</p>
+        <p>It is also possible to define a hull model in AQWA which does not correspond to a horizontal vessel condition, but instead represents that vessel at non-zero heel and trim. The AQWA reference axes remain horizontal, but the vessel properties provided to AQWA can still be set appropriately for a rotated vessel condition. In this case, as for centre of mass, those angles should be entered as the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum rotations</a> for the OrcaFlex vessel type, <b>before</b> importing the AQWA data.</p>
+        <p>The only vessel reference point imported from AQWA which is not placed at the centre of mass is the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeCentreOfBuoyancy">centre of buoyancy</a>. As with the <a href="Vesseltypes,Structure.htm#VesselTypeCofM">centre of mass</a> itself, the AQWA value is referred to the AQWA global origin. OrcaFlex deduces the position of the AQWA global origin relative to the OrcaFlex vessel origin from the difference between the centres of mass in the two systems, following which the position of the centre of buoyancy can be expressed, as required, relative to the OrcaFlex vessel origin. Finally, the imported position is rotated through the vessel type datum heel and trim angles.</p>
+        <h3>RAOs</h3>
+        <p><a href="Vesseltypes,RAOs.htm">Displacement RAOs</a> are imported in a straightforward way. <a href="Vesseltypes,RAOs.htm">Load RAOs</a> are imported including the Froude-Krylov contribution. Since AQWA and OrcaFlex use the same conventions for vessel headings, RAO <a href="Vesseltypes,RAOs.htm#RAODirection">directions</a> are imported directly and require no adjustment.</p>
+        <h3><a name="AQWAQTFs"></a>QTFs</h3>
+        <p><a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">QTFs</a> are imported and, as with RAOs, no adjustment is necessary for directions. AQWA writes <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#FullQTFTheory">full QTFs</a> to a separate text file with the same name as the <code>.lis</code> file but a <code>.qtf</code> extension: if this <code>.qtf</code> file is present in the same folder as the <code>.lis</code> file, OrcaFlex will automatically import the QTF data it contains. <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFNewmansApproximationTheory">Newman QTFs</a> are imported directly from the <code>.lis</code> file.</p>
+        <h3>Stiffness, added mass and damping</h3>
+        <p>AQWA outputs the whole $6{\times}6$ matrices for <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDamping">added mass and damping</a> but, on theoretical grounds (at least for zero forward speed), this matrix should be symmetric. OrcaFlex <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#SymmetricAMD">enforces this symmetry</a>, so imports only the upper right triangle of each matrix and sets the lower left triangle values to match. You will receive a warning if any of these matrices, in the imported file, are significantly non-symmetric.</p>
+        <p>The $Z$-component of the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">reference origin datum position</a> is imported. AQWA does not output the heel and trim values at the reference origin datum position, so these values may be required as input to OrcaFlex <i>before</i> the AQWA data are imported. The datum rotations are therefore left unchanged by import of AQWA data.</p>
+        <p>The value of <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeDisplacedVolume">displaced volume</a> is taken from the figure given by AQWA for "mesh-based displacement". <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeCentreOfBuoyancy">Centre of buoyancy</a> is read in if given in the AQWA file (it isn't always), and translated from AQWA body origin to OrcaFlex vessel origin as <a href="#AQWAReferenceOrigins">described above</a>.</p>
+        <p>The heave, roll and pitch components of the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">hydrostatic stiffness matrix</a> are imported. Again, only the upper right triangle is used, and a warning is issued if the AQWA data are non-symmetric.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>AQWA may output the stiffness matrix twice, under the hydrostatic and hydrodynamic headings. If so, and if the two matrices are not the same, a warning will be given and the 'hydrostatic' form will be imported.</td>
+            </tr>
+        </table>
+        <h3>Other damping</h3>
+        <p>Later versions of AQWA output what is labelled "additional damping (frequency independent)" as a $6{\times}6$ matrix. OrcaFlex interprets this as <a href="Vesseltypes,Otherdamping.htm">other damping</a> having a linear damping effect on the wave frequency motion of the vessel, and assumes that the same reference origin and direction conventions as for frequency-dependent damping apply to these data. Upon import of this data, the other damping <a href="Vesseltypes,Otherdamping.htm#ReferenceFrame">frame of reference</a> is set to matching calculation mode and other damping <a href="Vesseltypes,Otherdamping.htm#CalculatedFromPrimary">calculated from primary</a> is set to wave frequency motion.</p>
+        <p>Only the diagonal values of the matrix are imported, since those are the only values OrcaFlex allows for. In general these data are likely to be zero, with the possible exception of the roll-roll term.</p>
+        <h3>Mass and inertia</h3>
+        <p><a href="Vesseltypes,Structure.htm#VesselTypeMass">Mass</a> and <a href="Vesseltypes,Structure.htm#VesselTypeMomentsOfInertia">moments of inertia</a> are imported if requested. Since they are referred to the centre of mass in both AQWA and OrcaFlex, no reference-origin transformation is necessary for these data. The full inertia tensor will, however, be rotated from the <a href="Vesseltheory,Framesofreference.htm#D">diffraction frame</a> to <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a> if the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum rotations</a> are non-zero.</p>
+        <h3>Sea state RAOs</h3>
+        <p>We have no information on the form of AQWA sea state RAOs, so they cannot be imported from AQWA files.</p>
+        <h3>Multibody data</h3>
+        <p>If the file contains data for more than one structure, OrcaFlex will treat all the structures as being members of a <a href="Vesseltypes,Multibodydata.htm">multibody group</a> and <a href="Importinghydrodynamicdata.htm#ImportMultibody">import the multibody data</a> accordingly.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

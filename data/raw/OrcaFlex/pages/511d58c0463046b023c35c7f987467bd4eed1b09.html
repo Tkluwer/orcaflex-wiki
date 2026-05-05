@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Environment theory|Waves">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Waves: Cnoidal theory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Waves: Cnoidal theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This is a steady periodic water wave theory designed to be used for long waves in shallow water, in direct contrast to <a href="Waves,Stokes'5th.htm">Stokes' 5th</a>. The high-order cnoidal theory of <a href="Referencesandlinks.htm#Fenton1979">Fenton (1979)</a> was regarded as the standard reference for many years, but it gives unsatisfactory predictions of water particle velocities and was  superseded by Fenton in <a href="Referencesandlinks.htm#Fenton1990">1990</a> and <a href="Referencesandlinks.htm#Fenton1995">1995</a>.</p>
+        <p>Fenton's original paper gave formulae for fluid velocities based on a Fourier series expansion about the term $\epsilon = H/d=$ wave height / water depth. In his later works Fenton discovered that much better results could be obtained by expanding about a shallowness parameter $\delta$. We follow this latter approach.</p>
+        <p>A 5th order stream function representation is used but, rather than terms involving cosines, the Jacobian elliptic function cn is used instead, hence the term cnoidal. The function takes two parameters, $x$ as usual, and an additional $m$ which determines how <i>cusped</i> the function is. In fact, when $m\!=\!0$, cn is simply cos and the Jacobian elliptic functions can be regarded as the standard trigonometric functions. The solitary wave of infinite length corresponds to $m\!=\!1$, and long waves in shallow water have values of $m$ close to 1. Fenton shows that the cnoidal theory is applicable only to such long shallow-water waves.</p>
+        <p>The initial step of the solution is to determine m from an implicit equation: as in Stokes' theory, this equation is the dispersion relationship. The solution is in this case performed using the bisection method, since the equation shows singular behaviour for $m\!=\!1$ causing derivative methods such as <a href="https://en.wikipedia.org/wiki/Newton%27s_method" target="_blank">Newton's method</a> to fail.</p>
+        <p>With $m$ determined, Fenton gives formulae to calculate surface elevation and other wave kinematics. In practice $m$ is always close to 1, and Fenton takes advantage of this to simplify the formulae. He simply takes $m\!=\!1$ in all cases except where $m$ is the argument of an elliptic or Jacobian function. This technique is known as Iwagaki approximation and proves to be highly accurate.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

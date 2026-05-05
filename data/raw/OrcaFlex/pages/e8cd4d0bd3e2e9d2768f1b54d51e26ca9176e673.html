@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Post-processing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Post-processing: Frequency domain commands</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Post-processing: Frequency domain commands</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>These commands are available for frequency domain dynamic simulations only.</p>
+        <h3>Frequency domain results</h3>
+        <p>Outputs a table containing <a href="Results,Statistics.htm">frequency domain statistics</a> for the selected result variable. These are available for any result variable for which statistics results are available.</p>
+        <p>The <a href="Post-processing,Instructionformat.htm#Results_Spreadsheet_Additional_Data">additional data column</a> is used to specify the storm duration for extreme statistics results. For example:</p>
+        <p class="Indented"><code>StormDuration=3</code>
+        </p>
+        <p>The storm duration is given in hours. If this is omitted, then a default value of 3 is used.</p>
+        <h3>Frequency domain range graph</h3>
+        <p>Produces a table containing <a href="Results,Rangegraphs.htm">range graph</a> results. The table contains arc length, static value and standard deviation. For random wave analyses, most probable maximum (MPM) is reported. For regular wave analyses, amplitude is reported.</p>
+        <p>The <a href="Post-processing,Instructionformat.htm#Results_Spreadsheet_Additional_Data">additional data column</a> is used to specify the storm duration for extreme statistics results, as described above.</p>
+        <h3>Frequency domain process components</h3>
+        <p>A table of the harmonic components of the frequency domain solution of the model, the same components as are reported by the <a href="Results,Statistics.htm#FrequencyDomainStatisticsComponents">frequency domain statistics</a> results. No period, object data or additional data are required.</p>
+        <h3>Frequency domain process results</h3>
+        <p>A table of the real and imaginary parts of the <a href="Results,Statistics.htm#FrequencyDomainStatisticsComponents">complex components</a> of the selected result variable.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Attachments">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Attachments: Drag chains</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Attachments: Drag chains</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Drag chains are <a href="Linedata,Attachments.htm">attachments</a> to a line which model straight chains that hang down from the line. They apply weight, buoyancy and drag forces to the node to which they are attached, but not any added mass effects, as described in detail under <a href="Linetheory,Dragchains.htm">drag chain theory</a>.</p>
+        <p>Drag chains include two facilities that can be important in modelling towed systems. Firstly, the chain's drag coefficients can vary with the incidence angle of the relative flow; this enables modelling the effect that as the relative flow increases the chain hangs at a greater angle to the vertical and so fluid drag generates more lift, which is applied to the line. Secondly, drag chains interact with the seabed (in a simple manner); if the node comes closer to the seabed than the chain length, then the seabed provides a supporting reaction force and a friction force, both of which are applied to the node.</p>
+        <p>Each drag chain attachment is of a named drag chain type, from which it inherits all its properties. The drag chain types are specified on the <a href="Attachmenttypes.htm">attachment types</a> form and have the following data.</p>
+        <h3><a name="DragChainName"></a>Name</h3>
+        <p>Used to refer to the drag chain type.</p>
+        <h3><a name="DragChainLength"></a>Length</h3>
+        <p>Length of the drag chain.</p>
+        <h3><a name="DragChainDiameter"></a>Effective diameter</h3>
+        <p>The effective diameter of the drag chain is the diameter of the cylinder which has the same displaced mass per unit length.</p>
+        <h3><a name="DragChainMass"></a>Mass</h3>
+        <p>Mass per unit length. Mass is assumed to be uniformly distributed along the length of the drag chain.</p>
+        <h3><a name="DragChainFrictionCoefficient"></a>Friction coefficient</h3>
+        <p>Coefficient of friction for contact with the seabed. This coefficient is used for all directions of friction. The value can be set to '~', in which case the drag chain will instead use the <i>axial</i> friction coefficient of the node to which the drag chain is attached.</p>
+        <h3><a name="DragChainDrawing"></a>Drawing</h3>
+        <p>Defines the pen used for <a href="Howobjectsaredrawn.htm">drawing</a> drag chains of this type.</p>
+        <h3><a name="DragChainDragCoefficient"></a><a name="DragChainDataGradientCheck"></a>Drag coefficients</h3>
+        <p>The <a href="Linetheory,Dragchains.htm">fluid drag forces</a> on the chain are determined from a table of the normal and axial drag coefficients, as a function of the incidence angle $\alpha$ between the relative velocity vector and the drag chain. So $\alpha{=}0°$ means flow axially along the drag chain and $\alpha{=}90°$ means flow normal to the drag chain.</p>
+        <p>Coefficients are given for a range of incidence angles between 0° and 90°, and linear interpolation is used to obtain coefficients for intermediate angles. The <b>graph</b> button shows the resulting coefficient variation. Symmetry is used to obtain coefficients for angles outside the range 0° to 90°.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>To be realistic, the normal drag force should increase monotonically as the incidence angle $\alpha$ increases from 0 to 90. This requireS that the gradient of the normal drag coefficient curve $\C{Dn}(\alpha)$ is greater than $-2.\C{Dn}(\alpha) / \tan(\alpha)$ for all $\alpha$. OrcaFlex warns if the drag coefficient data do not satisfy this condition.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

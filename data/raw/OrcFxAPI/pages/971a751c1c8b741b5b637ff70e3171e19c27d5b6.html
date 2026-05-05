@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Native external functions: Capabilities</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Native external functions: Capabilities</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Different versions of OrcaFlex have different capabilities and features. When OrcaFlex communicates with an external function DLL it needs to know what level of functionality that DLL can support.</p>
+        <p>For example, OrcaFlex 9.5 introduced support for <a href="Unicode.htm">Unicode</a> text. In order for an external function DLL to take advantage of this feature, the interface between OrcaFlex and the external function needs to be modified. If OrcaFlex used the new Unicode interface for all communication with external functions, then older external functions would no longer function and would have to be re-compiled. In order to avoid this undesirable scenario, OrcaFlex allows external function DLLs to <i>opt-in</i> to new functionality.</p>
+        <p>In order to opt-in to optional functionality, an external function DLL must export a function called <code>RegisterCapabilities</code>. In C++ the function would be declared as:</p>
+        <div class="codesection">
+            <p><b>void __stdcall</b> RegisterCapabilities(LPDWORD lpCapabilities);</p>
+        </div>
+        <p>In Delphi the function would be declared as:</p>
+        <div class="codesection">
+            <p><b>procedure</b> RegisterCapabilities(<b>var</b> Capabilities: DWORD); <b>stdcall</b>;</p>
+        </div>
+        <p>Note that since the function is identified solely by its name, only a single <code>RegisterCapabilities</code> function can be exported per external function DLL. This means that if multiple external functions are exported from a single DLL, then those external functions must support the same capabilities. Should you wish to implement functions with different capabilities, then multiple external function DLLs would be required.</p>
+        <p>If this function is not exported from the DLL, then OrcaFlex assumes that none of the optional capabilities are supported.</p>
+        <h2>Parameters</h2>
+        <h3>lpCapabilities (IN, OUT)</h3>
+        <p>Points to an integer in which the DLL's capabilities flags are returned. On entry this value is set to 0 which indicates that none of the optional capabilities are supported.</p>
+        <p>The DLL can indicate support for the optional capabilities by adding combinations of the following flags:</p>
+        <table class="flags">
+            <tr>
+                <th>Value</th>
+                <th>Meaning</th>
+            </tr>
+            <tr>
+                <td><code>efcUnicode</code>
+                    <br /><code>0x00000001</code>
+                </td>
+                <td>Specifies that the DLL's external functions support, and wish to use, <a href="Unicode.htm">Unicode</a> text. When this flag is included, external functions will be passed <code><a href="TExtFnInfo.htm">TExtFnInfoW</a></code>. Otherwise, <code><a href="TExtFnInfo.htm">TExtFnInfoA</a></code> is passed.</td>
+            </tr>
+            <tr>
+                <td><code>efcImplicitIntegration</code>
+                    <br /><code>0x00000002</code>
+                </td>
+                <td>Specifies that the DLL's external functions support implicit integration. If this flag is not included, the external function will be restricted to simulations which use explicit integration.</td>
+            </tr>
+        </table>
+        <h2>Remarks</h2>
+        <h3>Unicode</h3>
+        <p>Including the <code>efcUnicode</code> capability results in your external functions receiving <code><a href="TExtFnInfo.htm">TExtFnInfoW</a></code> rather than <code><a href="TExtFnInfo.htm">TExtFnInfoA</a></code>.</p>
+        <p>The OrcFxAPI header file defines <code>TExtFnInfo</code> as an alias to either <code>TExtFnInfoW</code> or <code>TExtFnInfoA</code>, based on the value of the <code>UNICODE</code> conditional. The recommended approach is include <code>efcUnicode</code> if the <code>UNICODE</code> conditional, as demonstrated in the sample implementation below. This allows you to use the alias <code>TExtFnInfo</code> in your code and let the compiler choose the appropriate concrete type.</p>
+        <p>You are at liberty to call Unicode OrcFxAPI functions from a non-Unicode external function. However, it would be quite confusing to do so, and so this practice is generally to be avoided.</p>
+        <h3>Implicit integration</h3>
+        <p>Versions of OrcaFlex prior to 9.5 did not allow external functions to be used in conjunction with implicit integration. Many external functions that were written under the assumption that explicit integration will be used will not work under implicit integration. The most common problem will be for external function that perform some form of time integration, e.g. a PID controller. For more details of this issue please refer to the <code><a href="TExtFnInfo.htm#TExtFnInfo.NewTimeStep">NewTimeStep</a></code> field of <code>TExtFnInfo</code>.</p>
+        <p>Hence we took the decision to force external function authors to declare that their functions supported implicit integration. By doing so we hope to raise awareness that some external functions will require re-work in order to be compatible with implicit integration.</p>
+        <h3>Sample C++ implementation</h3>
+        <div class="codesection">
+            <p><b>void __stdcall</b> RegisterCapabilities(LPDWORD lpCapabilities)</p>
+            <p>{</p>
+            <div class="indent">
+                <p class="conditional">#ifdef UNICODE</p>
+                <p>*lpCapabilities = *lpCapabilities | efcUnicode;</p>
+                <p class="conditional">#endif</p>
+                <p>*lpCapabilities = *lpCapabilities | efcImplicitIntegration;</p>
+            </div>
+            <p>}</p>
+        </div>
+        <p>In C++, the <code>UNICODE</code> conditional is typically set as part of the project build configuration.</p>
+        <h3>Sample Delphi implementation</h3>
+        <div class="codesection">
+            <p><b>procedure</b> RegisterCapabilities(<b>var</b> Capabilities: DWORD); <b>stdcall</b>;</p>
+            <p><b>begin</b>
+            </p>
+            <div class="indent">
+                <p class="conditional">{$IFDEF UNICODE}</p>
+                <p>Capabilities := Capabilities <b>or</b> efcUnicode;</p>
+                <p class="conditional">{$ENDIF}</p>
+                <p>Capabilities := Capabilities <b>or</b> efcImplicitIntegration;</p>
+            </div>
+            <p><b>end</b>;</p>
+        </div>
+        <p>In Delphi, the <code>UNICODE</code> conditional is determined by the compiler version. It is defined for Delphi 2009 and later, and not defined for earlier versions. Basing the Unicode capability on this conditional allows you to write an external function that can be compiled with different versions of Delphi.</p>
+        <h2>See also</h2>
+        <p><a href="Nativeexternalfunctions.htm">Native External Functions</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

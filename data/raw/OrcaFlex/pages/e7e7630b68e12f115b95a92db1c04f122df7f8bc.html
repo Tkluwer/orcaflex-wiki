@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Results for damage based methods</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Results for damage based methods</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Fatigue results are presented in a separate window, in both graphical and tabular form.</p>
+        <h2>Results graphs</h2>
+        <p>Range <a href="Graphs.htm">graphs</a> are presented of fatigue damage or life against arc length.</p>
+        <p>We denote a damage value at arc length $z$ and circumferential position $\theta$ as $D(z, \theta)$. This could be overall total damage or the total exposure damage value for an individual load case. The damage graphs all plot $D(z) = \max\limits_\theta D(z, \theta)$, that is the maximum damage value at a given arc length $z$.</p>
+        <p>The life graphs plot the corresponding life values $T/D(z)$ where $T$ is the exposure time. For individual load cases, $T$ is the exposure time for the load case; for total life, $T$ is the total exposure time of all the load cases.</p>
+        <p>Graphs are available for the <a href="Fatigueanalysis,Howdamageiscalculated.htm">calculated fatigue damage</a> or fatigue life as follows:</p>
+        <ul>
+            <li value="1"><b>Total damage/life</b>: the overall total damage/life</li>
+            <li value="2"><b>Individual load case damage/life</b>: the total exposure damage/life from the specified load case</li>
+            <li value="3"><b>Worst cases</b>: the total exposure damage value from the five most damaging load cases. By most damaging, we mean the load cases with the largest values of $\max\limits_{z, \theta} D(z, \theta)$, the maximum damage value over all $z$ and $\theta$.</li>
+        </ul>
+        <p>The graphs can be customised in a number of ways:</p>
+        <ul>
+            <li value="1">The arc length axis can be either horizontal or vertical, the latter option being more appropriate for vertical risers.</li>
+            <li value="2">The arc length axis can be inverted. When it is inverted increasing values run from right to left (if it is horizontal) or top to bottom (if it is vertical). Again, the latter is appropriate for vertical risers with arc length values that increase from the top end to the bottom end.</li>
+            <li value="3">Fatigue damage/life can optionally be plotted on a logarithmic scale.</li>
+            <li value="4">Individual <a href="Fatigueanalysis,Analysisdata.htm#FatigueArclengthIntervals">arc length intervals</a> can be plotted.</li>
+        </ul>
+        <h2><a name="FatigueResultsTabularOutput"></a>Results tables</h2>
+        <p>Results tables are presented in a <a href="Spreadsheets.htm">spreadsheet</a> consisting of a number of pages: a <b>damage summary</b>, collected <b>damage tables</b>, a page echoing the <a href="Fatigueanalysis,S-NandT-Ncurves.htm#FatigueSNCurves">S-N curve data</a>, and  one page for each <b>load case</b>.</p>
+        <h3>Damage summary sheet</h3>
+        <p>The damage summary (not available for the <a href="Fatigueanalysis,Data.htm#FatigueDamageCalculation">SHEAR7 damage calculation</a>) includes a worst damage table detailing the amount and where on the line it occurred, and an excessive damage table listing all fatigue points at which the overall total damage has exceeded the specified critical damage value.</p>
+        <h3>Damage tables sheet</h3>
+        <p>The damage tables sheet reports the overall damage over total exposure for each arc length, and detailed damage tables for each arc length analysed. These report, for each fatigue point in the cross section at each arc length, the <a href="Fatigueanalysis,Howdamageiscalculated.htm">total exposure damage value</a> from each load case and the <a href="Fatigueanalysis,Howdamageiscalculated.htm">overall total damage</a>.</p>
+        <p>In all of these tables, overall total damage values that exceed the specified critical damage value are highlighted in red.</p>
+        <h3>Load case sheets</h3>
+        <p>The <b>load case</b> sheets contain the derived stress results for each fatigue point that has been analysed, together with general information such as the environmental data that applied to that load case.</p>
+        <p>There is one table of stress results for each arc length covered by the specified arc length intervals. Each such table contains a row of results for each fatigue point in that arc length cross section. These results are the stress ranges (for each of the stress components), the maximum stress range and the resulting <a href="Fatigueanalysis,Howdamageiscalculated.htm">load case damage</a> values. Load case damage is reported as a damage rate using the specified <a href="#FatigueLoadCaseDamageUnits">load case damage units</a>.</p>
+        <p>In addition to the detailed tables a damage summary table is presented which tabulates the load case damage at each fatigue point.</p>
+        <p>For mooring fatigue, tension results rather than stress results are reported. For SHEAR7 fatigue, since the damage calculation has been performed by SHEAR7, only damage values are reported.</p>
+        <h3>Saving and printing</h3>
+        <p>You can save the results by <a href="Spreadsheets.htm#PrintCopyExportSpreadsheet">exporting</a> the spreadsheet, as an Excel sheet or plain text. The results can be <a href="Spreadsheets.htm#PrintCopyExportSpreadsheet">printed</a> directly from OrcaFlex, but for more control we recommend that you export them in Excel format and then print from Excel.</p>
+        <h2>Customising results output</h2>
+        <p>The tabular results output can be customised using the options on the <b>results</b> page of the main fatigue form.</p>
+        <h3><a name="FatigueOutputLoadCaseTables"></a>Output load case tables</h3>
+        <p>You can choose to omit the individual load case sheets from the fatigue results. This can significantly reduce the time and memory required to generate the results tables.</p>
+        <h3><a name="FatigueOutputDetailedLoadCaseTables"></a>Output detailed load case tables</h3>
+        <p>If you do choose to output load case tables, you can further choose whether or not the <i>detailed</i> tables on the load case sheets are omitted from the fatigue results. Again, this can help to reduce the time and memory required to produce the results.</p>
+        <h3><a name="FatigueLoadCaseDamageUnits"></a>Load case damage units</h3>
+        <p><a href="Fatigueanalysis,Howdamageiscalculated.htm">Load case damage</a> values may be reported as damage per hour, damage per day or damage per year.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

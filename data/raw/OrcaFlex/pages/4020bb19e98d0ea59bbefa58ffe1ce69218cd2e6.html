@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Time domain filtering</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Time domain filtering</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex sometimes requires dynamic behaviour to be filtered while the simulation is in progress. The filtering is intended to separate signals into low frequency and high frequency parts, based on some chosen dividing period. A second order Butterworth digital filter is used, as described, for example, in <a href="Referencesandlinks.htm#Bellanger">Bellanger, 1989</a>.</p>
+        <h3><a name="FilterCutoffGraphs"></a>Filter cutoff graphs</h3>
+        <p>The following graphs characterise the filter performance. Time domain digital filters are not perfect: they do not offer a pure step function precisely at the dividing period. Rather, there is a fall-off of amplitude from well above the dividing period and the amplitude approaches zero some way below the dividing period. The example RAO amplitude plot here demonstrates this; the phase lag plot further shows that there is a phase shift of the filtered signal which should also be considered.</p>
+        <p class="Figure">
+            <img src="../image/drawings/TimeDomainAmplitudeGraph.svg"/>
+            <img src="../image/drawings/TimeDomainPhaseGraph.svg"/>
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

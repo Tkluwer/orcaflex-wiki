@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Shapes">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shapes: Curved plates</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shapes: Curved plates</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p class="Figure"><a name="CurvedPlateShapes"></a>
+            <img src="../image/300/CurvedPlates.png" width="328px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Some example curved plate shapes</td>
+            </tr>
+        </table>
+        <p>Curved plate <a href="Shapes.htm">shapes</a> are particularly suited to modelling bellmouths, although they are not restricted to this application. The curved plate shape is similar to the <a href="Shapes,Cylinders.htm">cylinder</a>, in that it is a possibly hollow solid of revolution; it differs in that the radius of the shape may vary smoothly between the ends, and in that the angle of revolution may be less than 360°.</p>
+        <h3><a name="CurvedPlateShapeIsHollow"></a>Shape is hollow</h3>
+        <p>If ticked then the shape is hollow: it has both inner and outer surfaces, and its wall has a <b>thickness</b>. The middle illustration above is not hollow, whereas the other two are.</p>
+        <h3><a name="CurvedPlateOrientation"></a>Orientation</h3>
+        <p>This consists of three angles, <b>azimuth</b>, <b>declination</b> and <b>gamma</b>. The <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth and declination</a> of the principal axis define the shape's orientation relative to the <a href="Objectconnections.htm#ConnectionAxes">connection axes</a>. The gamma value defines the rotation of the shape about its own axis, so is only relevant when the <b>included angle of revolution</b> is less than 360°.</p>
+        <h3><a name="CurvedPlateIncludedAngle"></a>Included angle of revolution</h3>
+        <p>The curved plate is a solid of revolution. A value of 360° gives a complete revolution as shown in the first two of the three figures above. Smaller values can be used to model partial or cut-away curved plates – for example the right-most figure above has an included angle of 90°.</p>
+        <h3><a name="CurvedPlateThickness"></a>Thickness</h3>
+        <p>If the <b>shape is hollow</b> then this value specifies the wall thickness, measured normal to the shape's principal axis.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>You may need to use an artificially large value for thickness in order to avoid objects passing through the wall of the shape during the statics calculation.</td>
+            </tr>
+        </table>
+        <h3><a name="CurvedPlateProfile"></a>Profile</h3>
+        <p>The overall shape of the curved plate is given by a table of diameter, or radius (if you edit one, the other will be updated accordingly), against distance along the shape's principal axis or centreline. The radius is the radial distance (i.e. in direction normal to the shape axis) from the axis to the surface. If the shape is hollow then the profile defines the radius to the inner surface. If the shape is not hollow then the radius is that to the outer surface. <a href="Interpolationmethods.htm">Cubic Bessel interpolation</a> is applied to generate a smooth profile.</p>
+        <p>The remaining curved plate data are common to all <a href="Shapes.htm">geometric shapes</a> and are described under the shape <a href="Shapes,Data.htm">data</a> and <a href="Shapes,Drawing.htm">drawing</a> topics.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Spar buoy and towed fish properties</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Spar buoy and towed fish properties</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A <b>spar buoy</b> is defined relative to the buoy local frame of reference $\Bxyz$, and is built from a series of coaxial cylinders mounted end-to-end along the local $z$-axis. The geometry of a <b>towed fish</b> is identical except that the symmetry axis is aligned with the local $x$-axis. In either case we call this series of cylinders the <i>stack</i>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>These buoys are known collectively as <b>stacked buoys</b> because they are modelled as a stack of cylinders.</td>
+            </tr>
+        </table>
+        <p>The cylinders are numbered backwards along their axis. This may seem counter-intuitive but it means that tables on the buoy data form, arranged in cylinder order, then have the same ordering as a vertically-oriented spar buoy with the cylinder at the base of the stack (lowest $z$) being at the bottom of the table.</p>
+        <p>If you are modelling a CALM or SPAR buoy in particular, there are extensive guidelines for setting up your model under the topic <a href="6Dbuoys,Modellingasurface-piercingbuoy.htm">modelling a surface-piercing buoy</a>.</p>
+        <p class="Figure"><a name="SparBuoyDrawing"></a>
+            <img src="../image/drawings/SparBuoy.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Spar buoy</td>
+            </tr>
+        </table>
+        <h2><a name="StackedBuoyGeometry"></a>Geometry</h2>
+        <p>The shape of a <b>spar buoy</b> or <b>towed fish</b> is determined by its geometry data.</p>
+        <h3><a name="SparBuoyCentreofBase"></a>Stack base centre</h3>
+        <p>The centre of the base of the stack, relative to buoy axes.</p>
+        <h3><a name="StackedBuoyCylinders"></a><a name="SparBuoyDiameter"></a><a name="SparBuoyLength"></a>Cylinders: outer diameter, inner diameter and length</h3>
+        <p>The diameters and length of each cylinder.</p>
+        <p>The stack built of these cylinders represents the buoy geometry from which buoyancy forces and moments are determined. When the buoy pierces the water surface, OrcaFlex allows for the angle of intersection between the sea surface and the buoy axis when calculating the immersed volume and centre of immersed volume, and includes the appropriate contributions to static stability.</p>
+        <p>If the inner diameter is greater than zero then the cylinder is a hollow cylindrical pipe. In this case:</p>
+        <ul>
+            <li value="1">If the buoy <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm">added mass and damping</a> is given by <b>values for each cylinder</b>, then the internal region of the cylinder is treated as being free-flooding with sea water up to the instantaneous sea surface level. When the cylinder is at least partially submerged, the mass of this contained sea water is added to the cylinder's inertia in the directions normal to the cylinder axis, but it is <b>not</b> added to the cylinder's inertia in the axial direction – the sea water is treated as being free to flow in the axial direction relative to the buoy.</li>
+            <li value="2">If the buoy <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm">added mass and damping</a> is given by <b>RAOs &amp; matrices</b>, then the inertia contribution from any contained sea water is assumed instead to be included in the user-specified added mass matrices.</li>
+        </ul>
+        <h2>Hydrodynamic loads</h2>
+        <p>Hydrodynamic parameters are, in general, given for each individual cylinder (with <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm#StackedBuoyRAOsAndMatricesForBuoy">RAOs &amp; matrices</a> option being an exception). Loads are calculated separately for each cylinder, taking surface-piercing into account on a per-cylinder basis, and summed to obtain the total load on the buoy. See the <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm">added mass and damping</a> and <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm">drag and slam</a> topics for more details.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CalculateExtremeStatisticsExcessesOverThreshold</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CalculateExtremeStatisticsExcessesOverThreshold</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_CalculateExtremeStatisticsExcessesOverThreshold</code> calculates the excesses over a specified threshold. Declustering of the time history is also performed.</p>
+        <p>The function is optional in the sense that an analysis can be performed without calling <code>C_CalculateExtremeStatisticsExcessesOverThreshold</code>. There are two main scenarios where the function is useful:</p>
+        <ol>
+            <li value="1">Call <code>C_CalculateExtremeStatisticsExcessesOverThreshold</code> as part of an iterative search algorithm to determine an appropriate choice of threshold. Once the threshold is chosen the analysis proceeds with a call to <code><a href="C_FitExtremeStatistics.htm">C_FitExtremeStatistics</a></code>.</li>
+            <li value="2">Following a call to <code><a href="C_FitExtremeStatistics.htm">C_FitExtremeStatistics</a></code>, <code>C_CalculateExtremeStatisticsExcessesOverThreshold</code> can be used to determine the excesses values used to fit the statistical distribution.</li>
+        </ol>
+        <div class="codesection">
+            <p><b>int</b> C_CalculateExtremeStatisticsExcessesOverThreshold(</p>
+            <div class="indent">
+                <p>TOrcFxAPIHandle ExtremeStatisticsHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TExtremeStatisticsSpecification.htm">TExtremeStatisticsSpecification</a> *lpSpecification</p>
+                <p><b>double</b> *lpExcessses,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ExtremeStatisticsHandle (IN)</h3>
+        <p>The extreme statistics handle returned by <code><a href="C_OpenExtremeStatistics.htm">C_OpenExtremeStatistics</a></code>.</p>
+        <h3>lpSpecification (IN)</h3>
+        <p>Points to a <code><a href="TExtremeStatisticsSpecification.htm">TExtremeStatisticsSpecification</a></code> structure specifying the threshold and decluster period.</p>
+        <p>If <code><a href="C_FitExtremeStatistics.htm">C_FitExtremeStatistics</a></code> has already been called, then <code>lpSpecification</code> can be <code>NULL</code>. In this scenario the function returns the excesses corresponding to the threshold and decluster period that were passed to <code>C_FitExtremeStatistics</code>.</p>
+        <h3>lpExcessess (OUT)</h3>
+        <p>Points to an array of <code>double</code> values. The array is allocated by the caller and must be have length of at least $N$ values, where $N$ is the number of excesses. In order to obtain $N$ call <code>C_CalculateExtremeStatisticsExcessesOverThreshold</code> passing <code>NULL</code> for this parameter.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h3>Return Value</h3>
+        <p>The number of excesses.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtremeStatisticsSpecification.htm">TExtremeStatisticsSpecification</a></code>, <code><a href="C_OpenExtremeStatistics.htm">C_OpenExtremeStatistics</a></code>, <code><a href="C_FitExtremeStatistics.htm">C_FitExtremeStatistics</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

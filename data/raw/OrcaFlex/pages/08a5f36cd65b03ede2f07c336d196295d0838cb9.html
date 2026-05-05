@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Line end orientation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Line end orientation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>At line ends, we usually need to define not only the axial direction of the end fitting but also the twist orientation about that axial direction. This is done by first specifying the <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth and declination</a> of the axial direction and then specifying the twist orientation by giving a third angle called <a href="Linedata,Endconnections.htm#LineDataEndOrientation">gamma</a>.</p>
+        <p>Together, the three angles azimuth, declination and gamma fully determine the rotational orientation of the end fitting. To define how this is done we need a <a href="Coordinatesystems.htm">frame of reference</a> $\Exyz$ for the end fitting, where</p>
+        <ul>
+            <li value="1">$E$ is at the connection point</li>
+            <li value="2">$E\urm{z}$ is the axial direction of the fitting, using the "A to B" convention – i.e. $E\urm{z}$ is <i>into</i> the line at end A, but <i>out of</i> the line at end B</li>
+            <li value="3">$E\urm{x}$ and $E\urm{y}$ are perpendicular to $E\urm{z}$.</li>
+        </ul>
+        <p>The azimuth, declination and gamma angles then define the orientation of $\Exyz$ relative to the local axes $\Lxyz$ of the object to which the end is connected, as follows:</p>
+        <ul>
+            <li value="1">start with $\Exyz$ aligned with $\Lxyz$</li>
+            <li value="2">rotate $\Exyz$ by azimuth degrees about $E\urm{z}$ ($= L\urm{z}$ at this stage)</li>
+            <li value="3">rotate by declination degrees about the resulting $E\urm{y}$ direction</li>
+            <li value="4">finally, rotate by gamma degrees about the resulting (and final) $E\urm{z}$ direction.</li>
+        </ul>
+        <p>For all these rotations, a positive angle means rotation clockwise about the positive direction along the axis of rotation, and a negative angle means anti-clockwise.</p>
+        <p>If the line end is not connected to another object, then it must be either fixed, anchored or free. In all of these cases, the three angles define $\Exyz$ relative to the <i>global</i> axes $\GXYZ$.</p>
+        <p>Three-dimensional rotations are notoriously difficult to describe and visualise. When setting the azimuth, declination and gamma, it can be helpful to check that the resulting $\Exyz$ directions are correct by <a href="Viewmenu.htm#MenuViewAxes">drawing the local axes</a> on the 3D view.</p>
+        <p>Here are some examples of the effect of various values of (azimuth, declination, gamma) for a fixed end. For ends connected to other objects, replace $\GXYZ$ by $\Lxyz$ in these examples.</p>
+        <ul>
+            <li value="1">(0,0,0) sets $\Exyz$ to be aligned with $\GXYZ$</li>
+            <li value="2">(0,30,0) sets $E\urm{x}$ at 30° below $G\urm{X}$ (in the $G\urm{XZ}$ plane), $E\urm{y}$ along $G\urm{Y}$, $E\urm{z}$ at 30° to $G\urm{Z}$, towards $G\urm{X}$</li>
+            <li value="3">(0,180,0) sets $E\urm{x}$ along $-G\urm{X}$, $E\urm{y}$ along $G\urm{Y}$, $E\urm{z}$ along $-G\urm{Z}$.</li>
+            <li value="4">(90,90,0) sets $E\urm{x}$ along $-G\urm{Z}$, $E\urm{y}$ along $-G\urm{X}$, $E\urm{z}$ along $G\urm{Y}$</li>
+            <li value="5">(90,90,90) sets $E\urm{x}$ along $-G\urm{X}$, $E\urm{y}$ along $G\urm{Z}$, $E\urm{z}$ along $G\urm{Y}$.</li>
+        </ul>
+        <h2><a name="LineEndDirections"></a>End direction results</h2>
+        <p>If the end orientation $\Exyz$ is defined, then OrcaFlex offers <a href="Lineresults,Angles.htm">various results with respect to those axes</a>. For a given vector $\vec{v}$ (such as the end-force, for instance), these include the components of $\vec{v}$ with respect to $\Exyz$, and the angles that $\vec{v}$ makes with the various axes of $\Exyz$. The angles offered are</p>
+        <ul>
+            <li value="1"><b>Ez angle</b>, between $\vec{v}$ and the $E\urm{z}$ (axial) direction. This measures how far $\vec{v}$ is away from the end fitting axial direction.</li>
+            <li value="2"><b>Ezx angle</b>, from $E\urm{z}$ to the projection of $\vec{v}$ onto the $E\urm{zx}$ plane (measured positive from $E\urm{z}$ towards $E\urm{x}$). This is the angle $\vec{v}$ makes with $E\urm{z}$ when viewing the $zx$-plane.</li>
+            <li value="3"><b>Ezy angle</b>, from $E\urm{z}$ to the projection of $\vec{v}$ onto the $E\urm{zy}$ plane (measured positive from $E\urm{z}$ towards $E\urm{y}$). This is the angle $\vec{v}$ makes with $E\urm{z}$ when viewing the $zy$-plane.</li>
+            <li value="4"><b>Exy angle</b>, between the $E\urm{x}$ direction and the projection of $\vec{v}$ onto the $E\urm{xy}$ plane (measured positive from $E\urm{x}$ towards $E\urm{y}$). This is the angle $\vec{v}$ makes with $E\urm{x}$ when viewing the $xy$-plane.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

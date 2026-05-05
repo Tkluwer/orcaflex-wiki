@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Results: Producing results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Results: Producing results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>You can access results by either clicking on the select results button <img src="../image/175/Graph.png" width="22px" /> on the <a href="Toolbar.htm">toolbar</a> or by using the <a href="Resultsmenu.htm">select results</a> menu item; the select results form then appears. There is a <b>keep open</b> switch on the form's popup menu, which allows you to choose whether the form automatically closes when you select a result, or alternatively stays open (and on top) until you explicitly close it. If the values of a graph are required in text form then click the <b>values</b> button – this give the values in a <a href="Spreadsheets.htm">spreadsheet</a> window.</p>
+        <p>The select results form allows you to select the results you want by specifying:</p>
+        <h3><a name="ResultType"></a>Result type</h3>
+        <p>This option allows you to select which of the various types of results output you require. Results are available as text tables (<a href="Results,Staticstatetables.htm">static state</a>, <a href="Results,Instantaneousvaluetables.htm">instantaneous value</a>, <a href="Results,Summary.htm">summary results</a>, <a href="Results,Statistics.htm">statistics</a>, <a href="Results,Linkedstatistics.htm">linked statistics</a>, <a href="Results,Extremevaluestatisticsresults.htm">extreme value statistics</a>, <a href="Results,Lineclashingreport.htm">line clashing reports</a> or <a href="Results,Airgapreport.htm">air gap reports</a>) or as graphs (<a href="Results,TimehistoryandXYgraphs.htm">time histories</a>, <a href="Results,Cyclehistograms.htm">cycle histograms</a>, <a href="Results,Rangegraphs.htm">range graphs</a>, <a href="Results,TimehistoryandXYgraphs.htm">XY graphs</a>, <a href="Results,Spectraldensitygraphs.htm">spectral density graphs</a> or <a href="Results,Spectralresponsegraphs.htm">spectral response graphs</a>). The types of results available depend on the current <a href="Modelstates.htm">model state</a> and the <a href="Generaldata,Dynamics.htm">solution method</a>.</p>
+        <h3><a name="ResultsObject"></a>Object</h3>
+        <p>The object for which you want results.</p>
+        <ul>
+            <li value="1">For the <a href="Environment,Results.htm">environment</a> you must specify the global X,Y,Z coordinates of the <b>position</b> for which you want results. For sea surface elevation, velocity and acceleration results there is also an option to specify that the results should be affected by the presence of a <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbanceVessels">disturbance vessel</a>.</li>
+            <li value="2">For <a href="Vessels.htm">vessels</a>, <a href="6Dbuoys.htm">6D buoys</a>, <a href="Constraints.htm">constraints</a> and <a href="Turbines.htm">turbines</a>, the translational position, velocity and acceleration results are reported at a user-specified <b>position</b> on the object. For <a href="Vessels.htm">vessels</a> and <a href="6Dbuoys.htm">6D buoys</a>, sea state results are reported at this position. The coordinates of this position are specified in <a href="Coordinatesystems.htm">object local coordinates</a>.</li>
+            <li value="3">For <a href="Vessels.htm">vessel</a> air gap results, you must specify a <a href="Vesselresults.htm#AirGap">sea surface scaling factor</a>.</li>
+            <li value="4">For <a href="6Dbuoys.htm">6D buoys</a> that have <a href="6Dbuoys,Wings.htm">wings</a> attached, results for the buoy and for each wing are available separately.</li>
+            <li value="5">For <a href="Lines.htm">lines</a> you must specify the <a href="Lineresults.htm">arc length along the line, and possibly other information</a>.</li>
+            <li value="6">For <a href="Winches.htm">winch</a> connection force results you must specify the connection number.</li>
+            <li value="7">For <a href="Supports,Modelling.htm">support</a> results you must specify the <a href="Vesselresults.htm#SupportResults">support index, and for some results, the supported line</a>.</li>
+            <li value="8">For <a href="Morisonelements.htm">Morison element</a> results you must specify the <a href="Vesselresults.htm#MorisonElementResults">element index, and for some results, the arc length</a>.</li>
+            <li value="9">For <a href="Turbines.htm">turbine</a> blade results you must specify the <a href="Turbineresults.htm#TurbineBladeResults">blade number and, for some results, the position on that blade at which you want the result reported</a>.</li>
+            <li value="10">For <a href="Turbines.htm">turbine</a> clearance results you must specify the line to measure clearance from.</li>
+        </ul>
+        <h3><a name="ResultsPeriod"></a>Period</h3>
+        <p>For some result types you must specify the period of the simulation to be included. This can be:</p>
+        <ul>
+            <li value="1">One of the numbered <b>stages</b> of the simulation. If the model <b>is not</b> a <a href="Restartanalyses.htm">restart analysis</a> and the <a href="Generaldata,Analysis.htm#AnalysisRampStartTime">ramp times</a> are default, then the first stage of simulation is labelled as <b>Build-up</b>.</li>
+            <li value="2">The <b>whole simulation</b>.</li>
+            <li value="3">A <b>specified period</b>, defined by a start and end time. These time values can be set to ~ which is interpreted as <i>simulation start time</i> and <i>simulation finish time</i> respectively.</li>
+            <li value="4">The <b>latest wave</b> (only available for regular wave simulations) which is defined to be the wave period immediately preceding the latest simulation time.</li>
+            <li value="5">The <b>static state</b> period.</li>
+            <li value="6"><a name="InstantaneousValue"></a>The <b>instantaneous value</b> period gives results at the instantaneous calculation state, or the active replay time. When a replay is active, the results are reported for the active replay time. Otherwise the results are for the latest simulated time, or the static state.</li>
+        </ul>
+        <h3><a name="ResultsIncludeRestartParentModels"></a>Include restart parent models</h3>
+        <p>For <a href="Restartanalyses.htm">restart analyses</a>, if this option is checked, results from the selected restart parent models are <a href="Restartanalyses.htm#RestartsResults">collated</a>.</p>
+        <p>This option is only available for certain results types: <a href="Results,TimehistoryandXYgraphs.htm">time histories</a>, <a href="Results,Cyclehistograms.htm">cycle histograms</a>, <a href="Results,Rangegraphs.htm">range graphs</a> and <a href="Results,TimehistoryandXYgraphs.htm">XY graphs</a>.</p>
+        <h3><a name="ResultsVariable"></a>Variable</h3>
+        <p>The desired <a href="Results,Selectingresults.htm">variable(s)</a>.</p>
+        <p>Definitions of the results can be obtained by selecting them in the variable list box and then pressing <span class="KeyPress">F1</span>.</p>
+        <h3><a name="ResultsFrequencyDomainSolveType"></a>Frequency domain solve type</h3>
+        <p>Following a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation at <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency, combined linearisation</a> solution frequencies, this option determines whether the selected results are reported for the wave frequency solve or the low frequency solve.</p>
+        <h3><a name="ResultsFrequencyDomainExtremeStatisticsStormDuration"></a>Frequency domain extreme statistics storm duration</h3>
+        <p>The storm duration for which the <a href="Dynamicanalysis,Frequencydomainsolution.htm#Statistics">most probable maximum</a> is reported after conducting a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation.</p>
+        <h2>Logging for time domain results</h2>
+        <p>The results tables are taken directly from the current state of the model. All the other results are derived from the simulation log file which OrcaFlex creates automatically when a simulation is run. As the simulation progresses, OrcaFlex samples the variables for each object at regular intervals and stores the sampled values in the log file. All time histories, statistics and range graphs are derived from the simulation log file.</p>
+        <p>You can control the time resolution of the results by setting the <a href="Generaldata,Logging.htm">target sample interval</a> data item on the general data form. This must be done <b>before</b> the simulation is started. Decreasing the sample interval will improve the time resolution of the results (and increase the number of samples taken). However, because more samples are taken this will also increase the size of the simulation file that is created.</p>
+        <h2><a name="SpikeLogging"></a>Spike logging</h2>
+        <p>A special algorithm is used for logging time domain results that tend to vary rapidly to ensure that any spikes that may occur between samples are recorded. We refer to this algorithm as spike logging. The following variables are spike logged:</p>
+        <ul>
+            <li value="1"><a href="Lineresults.htm">Line results</a>: Effective tension, torque, clash force, clash energy, solid contact force, end force results and vortex force results. In addition other results which are derived from these quantities are effectively spike logged by association. Such variables include wall tension, normalised tension, direct tensile strain, ZZ strain, worst ZZ strain, direct tensile stress, von Mises stress, max von Mises stress and ZZ stress.</li>
+            <li value="2"><a href="Links,Results.htm">Link results</a> and <a href="Winches,Results.htm">winch results</a>: Tension and velocity.</li>
+            <li value="3"><a href="Shapes,Results.htm">Solid results</a>: Contact force magnitude.</li>
+            <li value="4"><a href="Generaldata,Results.htm">General results</a>: Implicit solver iteration count and implicit solver time step.</li>
+        </ul>
+        <p>OrcaFlex monitors spike logged variables at every time step and notes the maximum and minimum values that they took since the last log sample. Then, when it is time to take the next log sample, OrcaFlex does not necessarily log the instantaneous value at the time the sample is taken. Instead it logs in such a way that it records <i>both</i> the minimum and maximum value that the variable took during the previous log interval.</p>
+        <p>How does OrcaFlex record both the maximum and minimum when it's only logging one new sample value? The answer is that as well as (potentially) modifying the new sample OrcaFlex also modifies (if necessary) the <i>previous</i> log sample, which has already been written, but which can be updated.</p>
+        <p>For example, let the previous sample (already logged) be $X_1$ at sample time $T_1$ and the new instantaneous value be $X_2$ at new sample time $T_2$, and suppose for simplicity that $X_1 \lt X_2$. Also suppose that, in between times $T_1$ and $T_2$, the variable $X$ took a minimum of $X_{\mathrm{min}}$ and a maximum of $X_{\mathrm{max}}$. Then, if $X_{\mathrm{min}} \lt X_1$ and $X_{\mathrm{max}} \gt X_2$, OrcaFlex changes the previous sample from $X_1$ to $X_{\mathrm{min}}$ and the new sample from $X_2$ to $X_{\mathrm{max}}$.</p>
+        <p>What if the previously logged sample $X_1$ was already recording a maximum spike from the previous log interval? In that case OrcaFlex cannot change the previous sample to $X_{\mathrm{min}}$, since that would lose the recording of that previous spike. To cover this situation, OrcaFlex keeps track of which samples are recording a maximum and which are recording a minimum. If $X_1$ was already recording a maximum (from the previous log interval) then we cannot now use it to record a minimum, so OrcaFlex instead leaves the previous sample recording $X_{\mathrm{max}}$ and uses the <i>new</i> sample to record $X_{\mathrm{min}}$.</p>
+        <p>The algorithm is rather complex, but the net effect is:</p>
+        <ul>
+            <li value="1">No spikes are missed, i.e. all minima and maxima are recorded.</li>
+            <li value="2">A spike might be reported up to one log sample interval away from when it actually occurred.</li>
+            <li value="3">The maximum from one log interval might be combined with the maximum from the next log interval and recorded as a single maximum (the larger) at the intervening sample point.</li>
+        </ul>
+        <h2>Inadequate segmentation warning</h2>
+        <p>If any lines have, during the simulation, gone into greater compression than their <a href="Linetheory,Treatmentofcompression.htm">segment Euler load</a> then a warning note is added to the select results form. Such lines are marked with the symbol § in the <a href="#ResultsObject">object list</a>. Usually this means that finer segmentation is needed in some sections of these lines in order to model compression adequately.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

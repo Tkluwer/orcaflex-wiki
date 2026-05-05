@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Wing type data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Wing type data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Both <a href="6Dbuoys.htm">6D buoys</a> and <a href="Turbines.htm">wind turbines</a> can use wing type data. 6D buoys can have <a href="6Dbuoys,Wings.htm">wings</a> attached, each with its own wing type, while turbine <a href="Turbinedata,Blades.htm">blades</a> are made up of a number of segments, each of which has its own wing type.</p>
+        <h3><a name="WingTypeName"></a>Name</h3>
+        <p>Used to refer to the wing type.</p>
+        <h2><a name="WingTypeDataProperties"></a>Coefficients</h2>
+        <p>The properties of each wing type are represented by a table of lift, drag and moment coefficients as a function of the incidence angle of the flow relative to the wing.</p>
+        <p>The <b>graph</b> button displays these coefficients graphically, so that you can easily check your data visually.</p>
+        <h3><a name="WingTypeIncidenceAngle"></a>Incidence angle</h3>
+        <p>The incidence angle $\alpha$ is that which the relative flow vector makes with the wing surface. <a href="Interpolationmethods.htm">Linear interpolation</a> is used to obtain coefficients for angles between the values given. You should take care with these data, as the precise interpretation of the incidence angle differs for wings attached to <a href="6Dbuoys,Wings.htm#BuoyWingTypeIncidenceAngle">6D buoys</a> and those attached to <a href="Turbinetheory,Aerodynamicload.htm#TurbineWingTypeIncidenceAngle">turbines</a>.</p>
+        <h3><a name="WingTypeCoefficients"></a>Lift, drag and moment coefficients</h3>
+        <p>These steady coefficients of lift $(\C{l})$, drag $(\C{d})$, and moment $(\C{m})$ define the hydrodynamic and aerodynamic loads applied to the wing for each given incidence angle $\alpha$. See the separate topics for <a href="6Dbuoys,Wings.htm#BuoyWingTypeLoads">buoys</a> and <a href="Turbinetheory,Aerodynamicload.htm#TurbineWingLoads">turbines</a> for the details of the load equations in each case.</p>
+        <h2><a name="WingTypeUA"></a>Unsteady aerodynamics</h2>
+        <p>Data to control and parametrise the <a href="Turbinetheory,Aerodynamicload.htm#UA">UA model</a> for turbines.</p>
+        <h3>UA enabled</h3>
+        <p>If checked, <a href="Turbinetheory,Aerodynamicload.htm#UA">unsteady aerofoil aerodynamics</a> will be calculated for any turbine <a href="Turbinedata,Blades.htm#TurbineBladeSections">blade segments</a> that use this wing type, if the turbine has a <a href="Turbinedata,BEMandUA.htm#UAModel">UA model</a> selected.</p>
+        <h3>α0</h3>
+        <p>The zero lift angle of attack in degrees.</p>
+        <h3>Cd0</h3>
+        <p>The drag force coefficient at <b>α0</b>.</p>
+        <h3>Cm0</h3>
+        <p>The pitching moment coefficient at <b>α0</b>.</p>
+        <h3>Cn1 and Cn2</h3>
+        <p>Lagged components of the normal force coefficient at leading edge separation. <b>Cn1</b> and <b>Cn2</b> are the values for positive and negative angles of attack respectively. <a href="Referencesandlinks.htm#Damiani2019">Damiani and Hayman</a> suggest they can be calculated from the static values of the normal force coefficient at either the break in the pitching moment or the loss of chord force at the onset of stall. These values are aerofoil specific and must be provided.</p>
+        <h3>Cnα</h3>
+        <p>Gradient of the normal force coefficient in the linear region, given per radian. To use this wing type with a UA model, a value greater than zero must be specified. If the gradient is zero, e.g. at a cylindrical root section of the blade, then unsteady aerodynamics are not appropriate and UA should not be enabled for this wing type.</p>
+        <h3>UA aerofoil constants</h3>
+        <p>Constants used to parametrise UA models. In most cases, the default values are appropriate. For information on usage and default values, see <a href="Referencesandlinks.htm#Damiani2019">Damiani and Hayman</a>.</p>
+        <h3>UA time constants</h3>
+        <p>Time constants used to parametrise UA models. For information on their definition and usage, see <a href="Referencesandlinks.htm#Damiani2019">Damiani and Hayman</a>. The default values are consistent with those used by <a href="Referencesandlinks.htm#AeroDyn">AeroDyn</a>; however, these values should be user specified if possible. They can be sensitive to Reynolds number, Mach number and aerofoil shape.</p>
+        <h3>Strouhal number</h3>
+        <p>Strouhal's shedding frequency.</p>
+        <h3><a name="Cutout"></a>Cutout</h3>
+        <p>UA cutout angle in degrees. If the magnitude of the angle of attack is within 5 degrees of the cutout angle, the <a href="Turbinetheory,Aerodynamicload.htm#UA">steady and unsteady</a> aerofoil models will be blended. If the magnitude of the angle of attack is above the cutout angle, the steady values are used.</p>
+        <h3>Filter cutoff</h3>
+        <p>Cutoff reduced frequency for the low pass filtering of the angle of attack and its first two derivatives, in the UA model. The filter cutoff frequency, in Hertz, is calculated from this reduced value by:
+        \begin{equation}
+            \frac{\textrm{filter cutoff} \times U }{\pi \times \textrm{chord}}
+        \end{equation}
+        where $U$ is the magnitude of the inflow velocity.</p>
+        <h2><a name="WingTypeDataPen"></a>Drawing</h2>
+        <p>The drawing data apply only to wings attached to buoys. Turbines have their own <a href="Turbinedata,Drawing.htm">drawing data</a>. In the case of buoys, the wing type pen controls which pen is used to draw wings of this type. <b>Use buoy pen</b> means that the wing will be drawn with the pen of its parent 6D buoy. <b>Use wing pen</b> allows you to define a different pen for all wings of this type.</p>
+        <h3><a name="WingShadedDrawing"></a>Shaded drawing</h3>
+        <p>By default, for <a href="3Dviews.htm#GraphicsMode">shaded 3D views</a>, wings on 6D buoys are drawn as plates with the specified <a href="6Dbuoys,Wingdata.htm#WingDataSpan">span</a> and <a href="6Dbuoys,Wingdata.htm#WingDataChord">chord</a>.</p>
+        <p>Alternatively the object can be represented by an <a href="Shadedgraphics.htm#ShadedGraphicsImporting3DModels">imported 3D model</a> by specifying the <b>shaded drawing file</b>. This can be one of the following formats:</p>
+        <ul>
+            <li value="1">Microsoft's DirectX .x file format</li>
+            <li value="2"><a href="Importing3Dmodels.htm#WavefrontOBJ">Wavefront .obj format</a>
+            </li>
+            <li value="3">Wamit .gdf, .fdf or .csf panel mesh</li>
+            <li value="4">Aqwa .dat panel mesh</li>
+            <li value="5">Hydrostar .hst panel mesh</li>
+            <li value="6">Sesam .fem panel mesh</li>
+            <li value="7">Nemoh .dat panel mesh</li>
+            <li value="8">Gmsh .msh panel mesh</li>
+        </ul>
+        <p>If you use a <a href="Relativepaths.htm">relative path</a> then the path will be taken as relative to the folder containing the OrcaFlex file.</p>
+        <p><b>Draw size</b> (.x, .obj) allows you to scale the drawing. All directions are scaled equally such that the longest side in the drawing is drawn to the given draw size. This longest side is calculated by fitting the smallest possible cuboid around the vertices of the shaded drawing, aligned with the shaded drawing's local axes. The longest side is the length of the longest side of this cuboid.</p>
+        <p>Set draw size to '~' to display the drawing using the absolute coordinates as specified in the drawing file.</p>
+        <p>If you use a value of '~' for draw size, then OrcaFlex uses the coordinates in the drawing file directly, taking them to be in the prevailing <a href="Generaldata.htm#GeneralDataUnits">OrcaFlex units</a>. If these coordinates use a different length unit from your OrcaFlex model, then you should define them in an auxiliary file called AdditionalInformation.txt. The file is a very simple YAML file, which looks like this:</p>
+        <p class="Monospace-Indented"><span class="YAML-identifier">Units</span>: m <span class="YAML-comment"># possible values m, mm, ft, in, km, cm</span></p>
+        <p>The <b>culling mode</b> (.x, .obj) option enables an optimisation that may provide a useful performance benefit. When enabled, only faces towards the viewer are drawn. The backward-facing faces are culled – they are not drawn. By culling these faces, less computation is required and performance is improved. In practice however, typical modern graphics cards are sufficiently powerful that you may not notice any benefit.</p>
+        <p>There are different conventions in common use regarding the specification of the outward facing direction, which we refer to as clockwise or anticlockwise. It is not always possible to detect programmatically which convention is in use, so we must pass the responsibility to you, the user, to do so. It is usually immediately apparent by trial and error which option is correct.</p>
+        <p>Culling requires that the faces defined in the drawing file have their outward-facing directions defined correctly. If this is not the case, then the object will not display correctly; typically, sections of the the object will be missing when it is drawn by OrcaFlex. This problem is usually resolved by disabling culling.</p>
+        <p>The <b>mirror in plane</b> (.x, .obj) option allows you to mirror the whole 3D model about the specified plane. Note that the axes refer to the 3D drawing axes rather than the OrcaFlex axes. This may be required if the original drawing axes convention does not match that assumed by OrcaFlex.</p>
+        <ul>
+            <li value="1">For .x files, OrcaFlex assumes that an imported drawing file uses a left-handed axis convention.</li>
+            <li value="2">For .obj files, OrcaFlex assumes that an imported drawing file uses a right-handed axis convention.</li>
+        </ul>
+        <p>These assumptions may not be appropriate for your mesh file, so this option allows you to adjust the rendering so the model appears correctly. When you choose to mirror in a plane, this has the effect of switching from a left-handed axis convention to a right-handed axis convention, and vice versa.</p>
+        <p>A common sign that the coordinate convention needs switching is if asymmetric features, or text on the model, appear mirrored in the shaded view.</p>
+        <p>For panel mesh files you must specify the <b>mesh length units</b> and the <b>mesh symmetry</b>. OrcaFlex uses length units to scale the mesh panels to match the units system of the OrcaFlex model. Mesh symmetry can be one of the following values: <b>none</b>, <b>xz plane</b>, <b>yz plane</b> or <b>xz and yz planes</b>. This is used to generate the additional panels that are implied by the symmetry.</p>
+        <p>For panel mesh files that support multiple bodies or structures, you must specify the <b>body number</b> to be imported. If the panel mesh file format does not support multiple bodies then this value is ignored.</p>
+        <p>For panel mesh files that define panels above the waterline (dry panels), you must specify whether to <b>import dry panels</b>. If the panel mesh file format does not support dry panels then this value is ignored.</p>
+        <p><b>Shaded drawing origin</b> is provided because the shaded drawing and the wing may have different origins. The shaded drawing origin defines the origin of the shaded drawing with respect to the wing's local axis system. Similarly <b>shaded drawing orientation</b> allows you to reorient the shaded drawing to match the wing's axis system.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

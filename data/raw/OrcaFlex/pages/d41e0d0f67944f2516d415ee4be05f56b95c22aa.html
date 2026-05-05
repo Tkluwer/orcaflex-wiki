@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Environment theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Seabed theory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Seabed theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The seabed reaction force is the sum of a penetration resistance force in the seabed normal direction and a friction force in the direction tangential to the seabed plane and towards the friction target position. If <a href="Generaldata,Dynamics.htm">explicit integration</a> is used in the dynamic analysis then, in addition, seabed damping forces are applied in these normal and tangential directions.</p>
+        <p>The penetration resistance force depends on the choice of <a href="Environment,Seabeddata.htm#SeabedModelType">seabed model</a> used – for details, see the theory for either the <a href="#ElasticSeabedModelTheory">elastic seabed model</a> or the <a href="Seabednonlinearsoilmodeltheory.htm">nonlinear soil model</a>. The friction force is described under the <a href="Frictiontheory.htm">friction theory</a> topic.</p>
+        <h2>Objects affected</h2>
+        <p><a href="Lines.htm">Lines</a>, <a href="3Dbuoys.htm">3D buoys</a> and <a href="6Dbuoys.htm">6D buoys</a>, and <a href="Attachments,Dragchains.htm">drag chains</a> are the only objects which interact with the seabed. Other objects are not affected by it: they are simply unaware of its presence.</p>
+        <p>Line interaction occurs when one of the line <a href="Linetheory,Overview.htm">nodes</a> penetrates the seabed. The seabed reaction forces are calculated using  the penetration of the lower outer surface of the line (based on the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter">line type outer contact diameter</a>), and the seabed forces are applied at that point. The seabed lateral friction force is calculated using the <a href="Linetypes,Frictiondata.htm#LineTypeFriction">line type seabed friction coefficient</a>.</p>
+        <p>A 3D buoy interacts when the buoy origin penetrates the seabed. The seabed reaction forces are calculated using the penetration of the buoy origin, and are applied at the buoy origin. The seabed friction force is calculated using the <a href="3Dbuoys,Data.htm#Buoy3DSeabedFrictionCoefficient">buoy seabed friction coefficient</a>.</p>
+        <p>A 6D buoy interacts when any of its <a href="6Dbuoytheory,Contactforces.htm">vertices</a> penetrates the seabed. Each penetrating vertex experiences its own seabed normal reaction and lateral friction forces, based on the penetration of the vertex and displacement of the vertex from its <a href="Frictiontheory.htm#Overview">friction target position</a>, and the forces are applied at that vertex. This gives a model where each vertex behaves rather like a pad, such as the landing pad on a lunar module.</p>
+        <p>The nature of drag chain interaction with the seabed is somewhat different, and is <a href="Linetheory,Dragchains.htm#DragChainSeabedInteraction">described separately</a>.</p>
+        <h2><a name="ElasticSeabedModelTheory"></a>Elastic seabed model</h2>
+        <p>Under the elastic seabed model, the seabed behaves as an elastic spring in the normal direction, with spring strength determined by the <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">normal seabed stiffness</a> data item.</p>
+        <h3><a name="SeabedTheoryStiffness"></a>Normal seabed stiffness force</h3>
+        <p>The normal stiffness reaction force $\vec{f}_\mathrm{R}$ is given by
+        \begin{equation}
+            \vec{f}_\mathrm{R} = r(d)\ a\ \vec{n}
+        \end{equation}
+        where</p>
+        <p class="Indented">$d=$ depth of penetration</p>
+        <p class="Indented">$r(d)=$ reaction force per unit contact area at penetration $d$</p>
+        <p class="Indented">$a=$ contact area for the <a href="3Dbuoytheory.htm#ContactForces">3D buoy</a>, <a href="6Dbuoytheory,Contactforces.htm">6D buoy</a> or <a href="Linetheory,Interactionwithseabedandshapes.htm">line</a></p>
+        <p class="Indented">$\vec{n}=$ unit vector in the outward normal direction to the seabed.</p>
+        <p>For simple linear stiffness, $r(d)$ is given by $k_\mathrm{n}d$ where $k_\mathrm{n}$ is the <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">normal seabed stiffness</a>. For nonlinear stiffness, $r(d)$ may be defined by a <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">variable data table</a>.</p>
+        <p><a name="SeabedTheoryDamping"></a>If <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">explicit integration</a> is used in the dynamic analysis, then seabed damping forces are applied in the normal and tangential directions, as follows.</p>
+        <h3><a name="SeabedDamping"></a>Normal seabed damping force</h3>
+        <p>The normal seabed damping force is only applied when the penetrating object is travelling <i>into</i> the seabed, not when it is coming <i>out</i> of the seabed, and is given by
+        \begin{equation}
+            \vec{f}_\mathrm{Dn} =
+                \begin{cases}
+                    2 \lambda (m\ k_\textrm{nom} a)^{1/2}\ v_\textrm{n} \vec{n} &amp; \text{for $v_\mathrm{n}\gt0$} \\
+                    0 &amp; \text{for $v_\mathrm{n}\leq0$}
+                \end{cases}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\lambda=$ <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">seabed percent critical damping</a> / 100</p>
+        <p class="Indented">$m=$ mass of the object (e.g. the mass of a node of a line)</p>
+        <p class="Indented">$k_\textrm{nom}=$ nominal normal stiffness</p>
+        <p class="Indented">$v_\mathrm{n}=$ component of velocity normal to the seabed, positive when travelling into the seabed and negative when coming out.</p>
+        <p>For linear stiffness, $k_\textrm{nom} = k_\mathrm{n}$. For nonlinear stiffness, $k_\textrm{nom}$ is taken to be the normal stiffness corresponding to a penetration of zero.</p>
+        <h3>Tangential seabed damping force</h3>
+        <p>The tangential seabed damping force, $\vec{f}_\mathrm{Dt}$, is applied so as to oppose the tangential component of the velocity of the penetrator and is given by
+        \begin{equation}
+            \vec{f}_\mathrm{Dt} = -2 \lambda (m\ k_\mathrm{t} a)^{1/2}\ v_\mathrm{t} \vec{t}
+        \end{equation}
+        where</p>
+        <p class="Indented">$k_\mathrm{t}=$ <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">seabed shear stiffness</a></p>
+        <p class="Indented">$v_\mathrm{t}=$ component of penetrator velocity tangential to the seabed</p>
+        <p class="Indented">$\vec{t}=$ unit vector in the tangential velocity direction.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

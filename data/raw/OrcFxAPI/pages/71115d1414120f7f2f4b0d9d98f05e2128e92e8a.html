@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Linking to OrcFxAPI">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C++</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C++</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>To compile C++ code that uses OrcFxAPI you need to include the header file <code>OrcFxAPI.h</code>. This header file contains declarations of the DLL's data structures, types, constants and functions.</p>
+        <p>In addition you need to link to the DLL, for which there are two options:</p>
+        <ul>
+            <li value="1">For <a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms684184.aspx" target="_blank">load-time dynamic linking</a> to the DLL, we supply the import library <code>OrcFxAPI.lib</code>. You must pass this import library to the linker during the link stage of your build process.</li>
+            <li value="2">For <a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms685090.aspx" target="_blank">run-time dynamic linking</a> you must <b>not</b> link the import library. Instead you compile and link <code>OrcFxAPIExplicitLink.c</code>. In addition you will need to take charge of loading the DLL, typically with a call to <code><a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms684175.aspx" target="_blank">LoadLibrary</a></code>. Before calling any OrcFxAPI functions you must make a call to <code>InitializeOrcFxAPI</code> passing the module handle of the OrcFxAPI DLL.</li>
+        </ul>
+        <p>Note that there are <a href="Nativeexternalfunctions.htm#External_Function_Linking">special linking requirements</a> for external function DLLs.</p>
+        <h3>OrcFxAPI DLL location</h3>
+        <p>When using load-time dynamic linking, the loader will use the <a href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms682586.aspx" target="_blank">DLL search order</a> to locate the OrcFxAPI DLL. Older versions of OrcaFlex installed the OrcFxAPI DLL to the Windows system directory. Starting with OrcaFlex 9.6, the DLL is no longer installed to the Windows system directory. Instead the installation program places the DLL under the OrcaFlex installation directory, in directories named <code>OrcFxAPI\Win32</code> and <code>OrcFxAPI\Win64</code>. The Win32 directory contains 32 bit versions of DLL and LIB files; the Win64 directory contains the 64 bit files.</p>
+        <p>In order for your program to be able to load the OrcFxAPI DLL, it follows therefore that it must be found in the DLL search order. The recommended way to meet this requirement is to place the OrcaFlex DLL in the same directory as your program's executable file.</p>
+        <p>For run-time dynamic linking, you are responsible for specifying the location of the DLL. Either rely on the DLL search order by passing <code>"OrcFxAPI.dll"</code> to <code>LoadLibrary</code>, or specify the full path to the DLL.</p>
+        <h3>OrcFxAPI DLL dependencies</h3>
+        <p>Starting with version 11.0, the OrcFxAPI DLL's dependencies must be located alongside the DLL. These dependencies are packaged as a Windows assembly, installed to directories named <code>OrcFxAPI\Win32\lib32</code> and <code>OrcFxAPI\Win64\lib64</code>. If you copy the OrcFxAPI DLL to a location away from its installation directory (e.g. to your program's executable directory), then you must also copy the appropriate dependencies (<code>lib32</code> or <code>lib64</code> depending on the bitness of the DLL) to the same location.</p>
+        <h3>Finalisation</h3>
+        <p>If the OrcFxAPI DLL is unloaded other than during process termination, then you should call <code><a href="C_FinaliseLibrary.htm">C_FinaliseLibrary</a></code> immediately before the DLL is unloaded. Note that you must not call <code>C_FinaliseLibrary</code> while inside a <code><a href="https://docs.microsoft.com/en-us/windows/win32/dlls/dllmain" target="_blank">DllMain</a></code> function.</p>
+        <h3>Object oriented interface</h3>
+        <p>The <code>OrcFxAPI.h</code> header file presents a purely functional interface which is designed to be accessible from C code as well as from C++. This interface exposes the raw low-level interface to OrcaFlex and as such is not very convient to use.</p>
+        <p>We also provide an experimental, unsupported interface for C++. This is an object oriented wrapper around the low-level interface and is supplied in the form of C++ source code that sits on top of <code>OrcFxAPI.h</code>. This interface can be accessed from a C++ project simply by adding the source files, <code>OrcFxAPI_wrapper.h</code> and <code>OrcFxAPI_wrapper.cpp</code>, to the project. The code is written for C++11 and is not expected to work with older versions of the language. This wrapper only supports Unicode text.</p>
+        <p>We stress that the object oriented interface is purely experimental and is supplied on an unsupported, as-is basis. It is not documented, although it is very similar to the Python and MATLAB interfaces. This interface is incomplete in that not all functionality of OrcFxAPI has been implemented. However, in spite of all these provisos, we feel that this interface could be useful in some circumstances.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

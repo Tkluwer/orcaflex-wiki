@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types: Shaded drawing</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="VesselTypeShadedDrawing"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types: Shaded drawing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Wire frame data</h2>
+        <p>By default, for <a href="3Dviews.htm#GraphicsMode">shaded 3D views</a>, vessels are drawn using the <a href="Vesseltypes,Drawing.htm#VesselTypeDrawing">wire frame data</a>.</p>
+        <p>The wire frame drawing data comprises vertices and either edges or panels, but OrcaFlex needs a solid surface for the shaded graphics representation. If the wire frame data is specified by panels, then these are used directly to define a surface. This typically results in a good representation of the object in shaded graphics view, and so it is usually preferable to specify the wire frame by panels where possible.</p>
+        <p>When the wire frame is specified by edges, OrcaFlex uses the following procedure to generate a surface from the wire frame vertices and edges.</p>
+        <p>First any edges with numerical diameter (i.e. diameter not '~') are drawn as cylinders. This allows you to use such edges to visualise parts of the structure that are not solid, e.g. crane boom latticework. These edges are now handled and are excluded from the remainder of the procedure.</p>
+        <p>The remaining edges are used to partition the vertices into sets of connected vertices. Two vertices are deemed to be connected if there exists a path of edges between the two vertices.</p>
+        <p>Finally, for each set of connected vertices, the smallest convex hull enclosing the set is drawn.</p>
+        <p>This algorithm does not always generate the shaded drawings that you might expect. Consider the following two wire frame vessels. When drawn in wire frame mode they look the same, but in shaded mode they differ.</p>
+        <p class="Figure">
+            <img src="../image/300/WireVessels.png" width="253px" />
+            <img src="../image/300/ShadedVessels.png" width="253px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Wire frame and shaded drawing</td>
+            </tr>
+        </table>
+        <p>For the green vessel the superstructure and the hull share vertices, and so all vertices are connected. This gives a single convex hull. The red vessel's superstructure and hull do <i>not</i> share vertices, so there are two distinct sets of connected vertices resulting in two separate convex hulls and a more appropriate representation.</p>
+        <h2><a name="ImportedShadedDrawing"></a>Imported drawing data</h2>
+        <p>Alternatively the object can be represented by an <a href="Shadedgraphics.htm#ShadedGraphicsImporting3DModels">imported 3D model</a> by specifying the <b>shaded drawing file</b>. This can be one of the following formats:</p>
+        <ul>
+            <li value="1">Microsoft's DirectX .x file format</li>
+            <li value="2"><a href="Importing3Dmodels.htm#WavefrontOBJ">Wavefront .obj format</a>
+            </li>
+            <li value="3">Wamit .gdf, .fdf or .csf panel mesh</li>
+            <li value="4">Aqwa .dat panel mesh</li>
+            <li value="5">Hydrostar .hst panel mesh</li>
+            <li value="6">Sesam .fem panel mesh</li>
+            <li value="7">Nemoh .dat panel mesh</li>
+            <li value="8">Gmsh .msh panel mesh</li>
+        </ul>
+        <p>If you use a <a href="Relativepaths.htm">relative path</a> then the path will be taken as relative to the folder containing the OrcaFlex file.</p>
+        <p><b>Draw size</b> (.x, .obj) allows you to scale the drawing. All directions are scaled equally such that the longest side in the drawing is drawn to the given draw size. This longest side is calculated by fitting the smallest possible cuboid around the vertices of the shaded drawing, aligned with the shaded drawing's local axes. The longest side is the length of the longest side of this cuboid.</p>
+        <p>Set draw size to '~' to display the drawing using the absolute coordinates as specified in the drawing file.</p>
+        <p>If you use a value of '~' for draw size, then OrcaFlex uses the coordinates in the drawing file directly, taking them to be in the prevailing <a href="Generaldata.htm#GeneralDataUnits">OrcaFlex units</a>. If these coordinates use a different length unit from your OrcaFlex model, then you should define them in an auxiliary file called AdditionalInformation.txt. The file is a very simple YAML file, which looks like this:</p>
+        <p class="Monospace-Indented"><span class="YAML-identifier">Units</span>: m <span class="YAML-comment"># possible values m, mm, ft, in, km, cm</span></p>
+        <p>The <b>culling mode</b> (.x, .obj) option enables an optimisation that may provide a useful performance benefit. When enabled, only faces towards the viewer are drawn. The backward-facing faces are culled – they are not drawn. By culling these faces, less computation is required and performance is improved. In practice however, typical modern graphics cards are sufficiently powerful that you may not notice any benefit.</p>
+        <p>There are different conventions in common use regarding the specification of the outward facing direction, which we refer to as clockwise or anticlockwise. It is not always possible to detect programmatically which convention is in use, so we must pass the responsibility to you, the user, to do so. It is usually immediately apparent by trial and error which option is correct.</p>
+        <p>Culling requires that the faces defined in the drawing file have their outward-facing directions defined correctly. If this is not the case, then the object will not display correctly; typically, sections of the the object will be missing when it is drawn by OrcaFlex. This problem is usually resolved by disabling culling.</p>
+        <p>The <b>mirror in plane</b> (.x, .obj) option allows you to mirror the whole 3D model about the specified plane. Note that the axes refer to the 3D drawing axes rather than the OrcaFlex axes. This may be required if the original drawing axes convention does not match that assumed by OrcaFlex.</p>
+        <ul>
+            <li value="1">For .x files, OrcaFlex assumes that an imported drawing file uses a left-handed axis convention.</li>
+            <li value="2">For .obj files, OrcaFlex assumes that an imported drawing file uses a right-handed axis convention.</li>
+        </ul>
+        <p>These assumptions may not be appropriate for your mesh file, so this option allows you to adjust the rendering so the model appears correctly. When you choose to mirror in a plane, this has the effect of switching from a left-handed axis convention to a right-handed axis convention, and vice versa.</p>
+        <p>A common sign that the coordinate convention needs switching is if asymmetric features, or text on the model, appear mirrored in the shaded view.</p>
+        <p>For panel mesh files you must specify the <b>mesh length units</b> and the <b>mesh symmetry</b>. OrcaFlex uses length units to scale the mesh panels to match the units system of the OrcaFlex model. Mesh symmetry can be one of the following values: <b>none</b>, <b>xz plane</b>, <b>yz plane</b> or <b>xz and yz planes</b>. This is used to generate the additional panels that are implied by the symmetry.</p>
+        <p>For panel mesh files that support multiple bodies or structures, you must specify the <b>body number</b> to be imported. If the panel mesh file format does not support multiple bodies then this value is ignored.</p>
+        <p>For panel mesh files that define panels above the waterline (dry panels), you must specify whether to <b>import dry panels</b>. If the panel mesh file format does not support dry panels then this value is ignored.</p>
+        <p><b>Shaded drawing origin</b> is provided because the shaded drawing and the vessel type may have different origins. The shaded drawing origin defines the origin of the shaded drawing with respect to the vessel type's local axis system. Similarly, <b>shaded drawing orientation</b> allows you to reorient the shaded drawing to match the vessel type's axis system.</p>
+        <h3>Vessel length scaling</h3>
+        <p>If the <a href="Vesseldata.htm#VesselDataLength">vessel length</a> and the <a href="Vesseltypes,Structure.htm#VesselTypeLength">vessel type length</a> are different then the shaded drawing is scaled accordingly. This scaling is applied in addition to the scaling of the shaded drawing specified by the draw size.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

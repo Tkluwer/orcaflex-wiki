@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TAVIFileParameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TAVIFileParameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TAVIFileParameters</code> data structure is used to control how an AVI video file is constructed.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>char</b> Codec[4];</p>
+                <p><b>double</b> Interval;</p>
+            </div>
+            <p>} TAVIFileParameters;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TAVIFileParameters)</code> before calling a function with a <code>TAVIFileParameters</code> parameter.</p>
+        <h3>Codec</h3>
+        <p>The four character code (FOURCC) of the codec to be used to compress the AVI file. For wire frame videos this should be "MRLE". For shaded graphics videos this would normally be set to "XVID" to specify the XVID codec.</p>
+        <p>If a compressed video stream cannot be created using the specified codec then the AVI file will be generated uncompressed. This could happen if the wrong FOURCC is specified or if the codec does not allow encoding.</p>
+        <h3>Interval</h3>
+        <p>The interval in seconds between frames of the video.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This is the interval between frames when the video is viewed. It is <b>not</b> the interval in OrcaFlex simulation time between frames.</td>
+            </tr>
+        </table>
+        <h2>See also</h2>
+        <p><a href="C_AVIFileInitialise.htm">AVIFileInitialise</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

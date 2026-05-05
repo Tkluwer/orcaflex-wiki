@@ -1,0 +1,371 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Buried line examples</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Buried line examples</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The following examples demonstrate how line <a href="Linedata,Seabed.htm#CoveredSections">covered sections</a> and <a href="Covertypes.htm">cover types</a> can be used to model buried lines. The examples range from quite simple to very advanced, and illustrate many of the concepts outlined in the corresponding <a href="Linetheory,Buriedlines.htm">theory topic</a>.</p>
+        <h2><a name="ConcreteMattress"></a>Example 1: concrete mattress</h2>
+        <p>In this example, we use a covered section to prevent a buoyant line from lifting off the seabed. The cover represents an array of concrete mattresses that have been laid over of the line. These apply a constant weight force per unit arc length. In this simple model, the only property of the cover that matters is its weight; the concepts of as-buried seabed penetration and cover height are not relevant.</p>
+        <p><a href="../resources/Buried lines/Concrete mattress/Concrete mattress.zip"><button>Download example</button></a>
+        </p>
+        <p>The line in this model has a central buoyant section (green) between two heavier sections (yellow). In the initial set-up, it is effectively uncovered. If you run the model, you will see that the buoyant part the line floats up to the sea surface in the statics analysis:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, concrete mattress, buoyant line.png" width="843px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>The static solution without concrete mattresses</td>
+            </tr>
+        </table>
+        <p>To prevent this, the central portion of the line, between arc lengths 235m and 265m, can be covered:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, concrete mattress, covered section data.png" width="991px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Line covered section data</td>
+            </tr>
+        </table>
+        <p>The <a href="Linedata,Seabed.htm#CoverHeight">cover height</a> is not relevant in this example (the uplift resistance will be the same for all the nodes within the covered section) and has been set to N/A to indicate this. The <a href="Linedata,Seabed.htm#AsBuriedSeabedPenetration">as-buried seabed penetration</a> is also irrelevant, since we'll be applying a constant weight force that does not vary with uplift. The properties of the covering material are embodied in the <i>ConcreteMattress</i> cover type:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, concrete mattress, cover type data.png" width="1200px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Cover type data</td>
+            </tr>
+        </table>
+        <p>The <a href="Covertypes.htm#NormalisedResistance">normalised resistance</a> has been set to 1 here. This means that the <a href="Linetheory,Buriedlines.htm#UpliftResistance">uplift resistance</a> will always be equal to the <a href="Covertypes.htm#ResistanceScale">resistance scale</a>, which in this case is 0 (meaning that the line in the initial setup is effectively uncovered). The cover <a href="Covertypes.htm#ResistanceScale">downward stiffness</a> has also been set to 0, since we are not concerned with <a href="Linetheory,Buriedlines.htm#DownwardResistance">downward resistance</a> generated when descending through the cover.</p>
+        <p>Now increase the resistance scale value from 0 in multiples of 10 kN/m, re-running the statics analysis each time. You will see that the central portion of the line starts to bow downwards as the weight on it increases. At a resistance scale of 40 kN/m, the portion of the line beneath the concrete mattress becomes firmly depressed into the seabed. This is illustrated by following animation:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, concrete mattress.gif" width="800px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>The effect of increasing mattress weight</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The above animation is not a time domain replay. Instead, it was produced from a series of statics <a href="Restartanalyses.htm">restarts</a>, with each restart increasing the resistance scale by 2 kN/m.</td>
+            </tr>
+        </table>
+        <h2>Example 2: generic uplift resistance profile</h2>
+        <p>In this example, we demonstrate how to use a cover type to apply a simple uplift resistance profile to a line.</p>
+        <p><a href="../resources/Buried lines/Generic uplift resistance profile/Generic uplift resistance profile.zip"><button>Download example</button></a>
+        </p>
+        <p>For simplicity, the line in this model has a single-segment that is 1m in length. Both ends are attached to a constraint, so there are no free degrees of freedom in the model. The analysis runs over a period of 0-10s, during which the constraint lifts the line at a constant velocity of 1 m/s. The covered section data is as follows:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, generic uplift resistance profile, covered section data.png" width="991px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Line covered section data</td>
+            </tr>
+        </table>
+        <p>The value of -149m for the as-buried seabed penetration has been chosen so that the initial position of the line is also its as-buried position. In this case, it means that the bottom of the line is 149m above the seabed. The data for <i>FibonacciCover</i> is as follows:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, generic uplift resistance profile, cover type data.png" width="1200px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Cover type data</td>
+            </tr>
+        </table>
+        <p>We have set the <a href="Covertypes.htm#ResistanceScale">resistance scale</a> and <a href="Covertypes.htm#MobilisationScale">mobilisation scale</a> to unit values, which effectively redimensionalises the <a href="Covertypes.htm#NormalisedResistance">normalised resistance</a> to make it a function of uplift resistance (per unit length) versus upwards displacement:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, generic uplift resistance profile, Fibonacci normalised resistance.png" width="1083px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Normalised resistance data</td>
+            </tr>
+        </table>
+        <p>The uplift resistance values have been set equal to the first eleven Fibonacci numbers, which will make it easy for us to confirm that the model is reporting the expected results. Now run the model and open the <i>genericUpliftResistanceProfile.wrk</i> workspace.</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, generic uplift resistance profile, Fibonacci results.png" width="1096px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>The model results</td>
+            </tr>
+        </table>
+        <p>Notice how the distinctive Fibonacci numbers reappear in these results: our original normalised resistance has been directly translated into the cover resistance (per unit length); and, since the line is of unit length, this also translates into the constraint connection force.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <i>UnitUpliftRate</i> constraint in this model has a constant applied load of 1.765197 kN, acting vertically upwards. This is to cancel out the weight of the line so that it does not contribute to the constraint connection force and obscure the key observation that the Fibonacci numbers appear in the model results.</td>
+            </tr>
+        </table>
+        <h2><a name="DNVDrained"></a>Example 3: DNV drained soil model with ratcheting</h2>
+        <p>In this example, we implement the DNV model for drained soil (see <a href="Referencesandlinks.htm#DNVGL-RP-F114">DNVGL-RP-F114</a>).</p>
+        <p><a href="../resources/Buried lines/DNV drained soil model with ratcheting/DNV drained soil model with ratcheting.zip"><button>Download example</button></a>
+        </p>
+        <p>We define the <a href="Covertypes.htm#ResistanceScale">resistance scale</a>, $R_c$, to be equal to the peak resistance of the DNV model:
+        \begin{equation}
+            R_c(D, H) = \gamma' \left[ D H + \left(\frac12 - \frac{\pi}{8} \right) D^2 + f \left(H + \frac{D}{2} \right)^2 \right]
+        \end{equation}
+        where $H$ is the cover height, $D$ is the pipe diameter, $\gamma'$ is the submerged weight of the soil (per unit volume) and $f$ is known as the <i>uplift resistance factor</i>. We combine this with the formula for <a href="Covertypes.htm#MobilisationScale">mobilisation scale</a>, $d_m$, given in equation 5 of <a href="Referencesandlinks.htm#Thusyanthan2010">Thusyanthan <i>et al.</i>, 2010</a>:
+        \begin{equation}
+            d_m(D, H) = \frac{D}{50} \, \exp \left( \frac{H}{2D} \right)
+        \end{equation}
+        </p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This formula for $d_m$ as a function of both $D$ and $H$ is a rarity in the literature. Usually, $d_m$ is directly proportional to <i>either</i> $D$ <i>or</i> $H$.</td>
+            </tr>
+        </table>
+        <p>In addition, we also define a <a href="Covertypes.htm#RatchetingLength">ratcheting length</a>, $d_r$, based on the geometry of figure 5 in <a href="Referencesandlinks.htm#Thusyanthan2011">Thusyanthan <i>et al.</i>, 2011</a>:
+        \begin{equation}
+            d_r(D) = \frac{D}{2} \, \frac{1 - \cos \alpha}{\cos \alpha}
+        \end{equation}
+        where $\alpha$ is the angle of repose of the soil (the angle at which the material on the slope face is on the verge of sliding). We implement this in OrcaFlex by defining a <a href="Covertypes.htm#CoverLoadModels">cover load model</a> (<i>DrainedLoadModel</i>) with the following equation script:</p>
+        <div class="codesection">
+            <p>R_c = gammaPrime*(D*H + (1/2 - pi/8)*D**2 + f*(H + D/2)**2)</p>
+            <br />
+            <p>d_m = 0.02*D*exp( H/(2*D) )</p>
+            <br />
+            <p>cosAlpha = cos(rad(alpha))</p>
+            <p>d_r = (D/2) * ( (1-cosAlpha)/cosAlpha )</p>
+        </div>
+        <p>where the <code>rad</code> function converts degrees to radians. <code>gammaPrime</code>, <code>f</code> and <code>alpha</code> are defined as <a href="Pythonvariabledata.htm#Constants">Python variable data constants</a>:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, DNV drained soil model with ratcheting, cover load model constants.png" width="981px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Constants for DNV drained soil cover load model</td>
+            </tr>
+        </table>
+        <p>To emphasise the effect of the cover, the model contains two lines, <i>Uncovered</i> (yellow) and <i>Covered</i> (purple). The analysis is broken up into two parts: the first is a static analysis (for which neither line is covered), to lay both lines down onto the seabed; the second is a dynamics-only <a href="Restartanalyses.htm">restart analysis</a>, in which the ends of the two lines are lifted up from the seabed by constraints. The two lines are identical in the parent statics analysis, then the central portion of <i>Covered</i> is buried under a layer of soil in the restart analysis:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, DNV drained soil model with ratcheting, covered section data.png" width="993px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Line covered section data</td>
+            </tr>
+        </table>
+        <p>The central portion of <i>Covered</i> (between arc lengths 200m and 300m) has been buried under a trapezium-shaped mound of soil:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, DNV drained soil model with ratcheting, cover height data.png" width="1083px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Cover height profile</td>
+            </tr>
+        </table>
+        <p>The value of ~ for the <a href="Linedata,Seabed.htm#AsBuriedSeabedPenetration">as-buried seabed penetration</a> indicates that the line is considered to have been buried in the position it was in at the end of the parent statics analysis. The data for the <i>DrainedSoil</i> cover type is:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, DNV drained soil model with ratcheting, cover type data.png" width="1200px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Cover type data</td>
+            </tr>
+        </table>
+        <p>The resistance scale, mobilisation scale and ratcheting length will all be determined by the <i>DrainedLoadModel</i> cover load model, detailed above. The normalised resistance has been set to a <a href="Linetheory,Buriedlines.htm#TypicalTrilinearCurve">typical trilinear curve</a>, incorporating an additional safety factor:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, DNV drained soil model with ratcheting, normalised resistance.png" width="1083px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Normalised resistance</td>
+            </tr>
+        </table>
+        <p>The final point of note is that the cover <a href="Covertypes.htm#ResistanceScale">downward stiffness</a> has been set equal to ~, which means that the seabed normal stiffness (at zero penetration) will be used to determine the downward resistance when descending through the cover.</p>
+        <p>There are two <a href="Constraints,Curvilinearcoordinates.htm">curvilinear constraints</a> in the model, <i>UncoveredConstraint</i> and <i>CoveredConstraint</i>. The first of these lifts the ends of <i>Uncovered</i> line; the second lifts the ends of <i>CoveredLine</i>. Both constraints have identical data:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, DNV drained soil model with ratcheting, constraint data.png" width="557px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Constraint data</td>
+            </tr>
+        </table>
+        <p>The <code>z = 10*t</code> line in the mapping means that the out-frame of the constraint will lift at a constant rate of 10 m/s (the simulation starts at $t=0$). The <a href="Constraints,Curvilinearcoordinates.htm#ConstraintOutFrameReleaseCondition">out-frame release condition</a> means that the constraint will 'break' when the downwards force exceeds 50,000 kN. If this happens, then the out-frame will be released from the in-frame and the line will begin to fall back towards the seabed.</p>
+        <p>The outcome of running the model is illustrated by the following animation:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, DNV drained soil model with ratcheting.gif" width="800px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>DNV drained soil model with ratcheting</td>
+            </tr>
+        </table>
+        <p>Firstly, notice that the central portion of the purple <i>Covered</i> line is retarded by its motion through the cover, compared to the yellow <i>Uncovered</i> line. This is because of the extra resistance applied by the mound of cover (<a href="Howobjectsaredrawn.htm">drawn</a> as a grey trapezium). This extra resistance eventually exceeds the 50,000 kN breaking strength of the constraint, which causes the line to fall back down towards the seabed. Note how its fall is eventually arrested by the mound of soil beneath it. This happens because the ratcheting length is relatively short, meaning that the soil fills beneath the line as it rises. If you reset the model and set the ratcheting length for <i>DrainedSoil</i> to <code>Infinity</code>, then this means that there will be no infill of soil and a void will be formed beneath the uplifting line instead. This results in <i>Covered</i> falling freely back through the cover and returning to its original position on the seabed:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, DNV drained soil model without ratcheting.gif" width="800px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>DNV drained soil model without ratcheting</td>
+            </tr>
+        </table>
+        <h2>Example 4: DNV undrained soil model</h2>
+        <p>In this example, we sketch how to implement the DNV model for undrained soil (see <a href="Referencesandlinks.htm#DNVGL-RP-F114">DNVGL-RP-F114</a>) in OrcaFlex. In undrained conditions there are two contributions to the peak uplift resistance: a local resistance caused by soil displacing around and below the pipe as it rises; and a global resistance that embodies the pipe lifting the entire weight of the soil above it. The peak resistance (which we again set to be the <a href="Covertypes.htm#ResistanceScale">resistance scale</a>, $R_c$) is the minimum of these two contributions:
+        \begin{equation}
+            R_c(D, H) = \min \left( R_\textrm{local} (D), R_\textrm{global} (D, H) \right)
+        \end{equation}
+        where
+        \begin{equation}
+            R_\textrm{local} (D) = N_c \bar{s}_u D - \frac{\pi}{4} \gamma' D^2 \\
+            R_\textrm{global} (D, H) = \gamma' \left[ D H + \left(\frac12 - \frac{\pi}{8} \right) D^2 \right] + 2 \bar{s}_u \left( H + \frac{D}{2} \right)
+        \end{equation}
+        $N_c$ is the <i>bearing capacity factor</i>, $\bar{s}_u$ is the average undrained shear strength and $\gamma'$ is again the submerged unit soil weight. In OrcaFlex, we can encode this equation in a cover load model with the following <a href="Pythonvariabledata.htm#EquationType">SymPy</a> variable data equation script:</p>
+        <div class="codesection">
+            <p>R_local = N_c*s_u*D - (pi/4)*gammaPrime*D**2</p>
+            <br />
+            <p>R_global = gammaPrime*(D*H + (1/2 - pi/8)*D**2) + 2*s_u*(H + D/2)</p>
+            <br />
+            <p>R_c = Min(R_local, R_global)</p>
+        </div>
+        <p>with <code>N_c</code>, <code>s_u</code> and <code>gammaPrime</code> defined as <a href="Pythonvariabledata.htm#Constants">Python variable data constants</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For simplicity, this equation script does not include formulae for <code>d_m</code> and <code>d_r</code>. This is fine, as long as the cover type only expects <code>R_c</code> to be provided by this model.</td>
+            </tr>
+        </table>
+        <h2><a name="Wang2012"></a>Example 5: residual post-peak resistance</h2>
+        <p>In this example, we sketch how to implement the post-peak resistance model of <a href="Referencesandlinks.htm#Wang2012">Wang <i>et al.</i></a>. This is very similar to the <a href="#DNVDrained">DNV model for drained soil</a>. The difference is that the resistance to uplift starts to decrease (as the depth of cover above the line reduces) once the initial peak resistance has been fully mobilised. In the original DNV model, the soil, once lifted, is treated as if it remains on top of the pipe for evermore. In the model of Wang <i>et al.</i>, any soil raised above the top of the cover falls away to the sides, apart from a residual wedge of soil that remains in perpetuity. This is illustrated by the following schematic:</p>
+        <p class="Figure">
+            <img src="../image/drawings/Buried lines/ResidualPostPeakResistance.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>The conceptual difference between the DNV model and that of Wang <i>et al.</i></td>
+            </tr>
+        </table>
+        <p>The modified formula for the resistance scale is:
+        \begin{equation}
+            R_c(D, H) = \gamma' \left[ D h + \left(\frac12 (1 + \tan \alpha) - \frac{\pi}{8} \right) D^2 + f \left(h + \frac{D}{2} \right)^2 \right]
+        \end{equation}
+        where $h = H - z$, $\gamma'$ is the submerged unit soil weight, $f$ is the uplift resistance factor and $\alpha$ is the soil angle of repose (critical soil intergranular friction angle). This is the same as the DNV formula for drained soil, but with two important differences:</p>
+        <ol>
+            <li value="1">The instantaneous cover height, $h$, is used instead of the as-buried cover height, $H$. $h$ is the distance remaining between the top of the pipe and the top of the cover when the line is in its <i>current</i> position.</li>
+            <li value="2">The $\tan \alpha$ term corresponds to the weight of a residual wedge of cover above the line.</li>
+        </ol>
+        <p>In OrcaFlex, we can encode this equation in a cover load model with the following <a href="Pythonvariabledata.htm#EquationType">SymPy</a> variable data equation script:</p>
+        <div class="codesection">
+            <p>h = Max(H - z, 0)</p>
+            <br />
+            <p>R_c = gammaPrime*(D*h + ((1/2)*(1 + tan(rad(alpha))) - pi/8)*D**2 + f*(h + D/2)**2)</p>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For simplicity, this equation script does not include formulae for <code>d_m</code> and <code>d_r</code>. This is fine, as long as the cover type only expects <code>R_c</code> to be provided by this model.</td>
+            </tr>
+        </table>
+        <p>$R_c$ here is a function of $D$, $H$ and $z$. The fact that it is a function of z means that it has to be re-evaluated at every time-step of the simulation (whereas a function of just $D$ and $H$ only needs to be evaluated once for each node). Here, we've used the SymPy <code>Max</code> function to prevent $h$ from becoming negative when the top of the line leaves the cover. Unfortunately, this <code>Max</code> function is quite slow to evaluate in SymPy, which may lead to poor performance. An alternative is to evaluate the script with <a href="Pythonvariabledata.htm#EquationType">ordinary Python</a> instead of SymPy.</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, residual post-peak behaviour, drained resistance model.png" width="408px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Normalised resistance</td>
+            </tr>
+        </table>
+        <p>This requires a slight modification to the script to replace SymPy's <code>Max</code> with Python's built-in <code>max</code>. A downside of using ordinary Python instead of SymPy is that OrcaFlex will no longer evaluate the derivative of $R_c$ with respect to $z$, which may be detrimental to the accuracy of a frequency domain model, or the convergence of a time domain one.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Usually, the $z$-dependence of the uplift resistance can be encoded into the normalised resistance, rather than into the resistance scale. In most cases, this will be sufficient for your needs.</td>
+            </tr>
+        </table>
+        <h2><a name="Thusyanthan2008"></a>Example 6: backfill plus rockdump</h2>
+        <p>In this example, we implement the backfill plus rockdump resistance model of <a href="Referencesandlinks.htm#Thusyanthan2008">Thusyanthan <i>et al.</i></a>. The example is a modified version of the <a href="#DNVDrained">DNV drained soil with ratcheting</a> model described above, and has broadly the same features and behaviour. Since the models are so similar, only the key differences will be explained in this section.</p>
+        <p><a href="../resources/Buried lines/Backfill plus rockdump/Backfill plus rockdump.zip"><button>Download example</button></a>
+        </p>
+        <p>This is an example of a cover type composed of two distinct layers: a lower layer of soil, of thickness $H_b$, with a coarser layer of rock, of thickness $H_r$, on top of it. The formula for the resistance scale will be a function of both $H_b$ and $H_r$, which means that it should be modelled as a single 2-layer cover type, rather than as two separate (non-interacting) cover types (for which the resistances would be computed separately and summed). The formula for the resistance scale is:
+        \begin{equation}
+            R_c(D, H_b, H_r) = \gamma' \left[ D H_b + \frac{1}{10} D^2 + f_\textrm{p} \left(H_b + \frac{D}{2} \right)^2 \right] + \gamma_r' H_r \left( D + 2 f_\textrm{p} H_b + f_\textrm{rp} H_r \right)
+        \end{equation}
+        where $\gamma'$ and $\gamma_r'$ are the unit soil weight and unit rock weight, respectively; and $f_\textrm{p}$ and $f_\textrm{rp}$ are non-dimensional coefficients.</p>
+        <p>The equation for $R_c$ is encoded in the <i>BackfillPlusRockdumpLoadModel</i> cover load model:</p>
+        <div class="codesection">R_c = gammaPrime*(D*H[0] + 0.1*D**2 + f_p*(H[0] + D/2)**2) + gamma_rPrime*H[1]*(D + 2*f_p*H[0] + f_rp*H[1])
+        </div>
+        <p>Notice that $H$ is now an indexed quantity: <code>H[0]</code> corresponds to $H_b$, the height of the backfill (lower layer); <code>H[1]</code> corresponds to $H_r$, the height of the rock dump (upper layer). We arrange this by setting the number of layers of the <i>BackfillPlusRockdump</i> cover type to 2:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, backfill plus rockdump, cover type data.png" width="1200px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Cover type data</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For simplicity, the mobilisation distance and ratcheting length have been set to fixed values in this example, rather than being determined by a cover load model.</td>
+            </tr>
+        </table>
+        <p>The covered section data for <i>Covered</i> must also reflect that there are two layers of cover, by referencing a 2-layer <a href="Linedata,Seabed.htm#CoverHeightModels">cover height model</a> (<i>BackfillPlusRockdumpLayerHeights</i>):</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, backfill plus rockdump, covered section data.png" width="993px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Line covered section data</td>
+            </tr>
+        </table>
+        <p>The cover height model has the following equation script:</p>
+        <div class="codesection">H = (4, 2 + 3*sin(pi*s/100))
+        </div>
+        <p>where <code>s</code> is the arc length within the covered section (between arc lengths 200 m and 300 m). This means that the lower layer of backfill is 4 m thick (measured from the top of the as-buried line), and the upper layer of rock dump is 2 m thick at the edges (of the covered section) and 5 m thick in the centre.</p>
+        <p>Running the model results in the following behaviour:</p>
+        <p class="Figure">
+            <img src="../image/175/Buried lines, backfill plus rockdump.gif" width="800px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Backfill plus rockdump</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

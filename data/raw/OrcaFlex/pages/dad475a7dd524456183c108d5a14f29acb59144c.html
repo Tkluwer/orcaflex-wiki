@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Results: Line clashing report</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Results: Line clashing report</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The line clashing report is a detailed tabular report of the line clashing events during a simulation. Line clashing reports are only available for <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> analyses.</p>
+        <h3>To obtain a line clashing report:</h3>
+        <ul>
+            <li value="1">Select <b>line clashing report</b> on the <b>select results</b> form.</li>
+            <li value="2">Select a line.</li>
+            <li value="3">Select the <a href="Results,Producingresults.htm#ResultsPeriod">period</a> required.</li>
+            <li value="4">Click the <b>show</b> button.</li>
+        </ul>
+        <p>The report is presented in a <a href="Spreadsheets.htm">spreadsheet</a>.</p>
+        <h2>Contents of the line clashing report</h2>
+        <p>The report consists of a summary table followed by a detailed table, as described below.</p>
+        <h2>Summary table</h2>
+        <p>The summary table lists all clash events for segments on the selected line. A <b>clash event</b> is deemed to start when a segment from the selected line first comes into contact with another line segment. We shall refer to the particular segment on the selected line as $S_1$. The clash event ends when $S_1$ is no longer in contact with any other line segments.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>During the course of a clash event the segment $S_1$ may be in contact with a number of different line segments from other lines, e.g. if the clash is a sliding contact. This is counted as a single clash event from the perspective of $S_1$.</td>
+            </tr>
+        </table>
+        <p>For each clash event the following results are reported:</p>
+        <h3>Event number</h3>
+        <p>A number of clash events may occur during the simulation. Each event is given a number to identify it. This is useful when relating the summary results of a clash event to the detailed results.</p>
+        <h3>Segment number and segment arc length</h3>
+        <p>This identifies the segment S1 on the selected line.</p>
+        <h3>Start time, end time and duration</h3>
+        <p>The simulation time of the start and end of the clash event together with its duration.</p>
+        <h3>Total impulse</h3>
+        <p>The total <a href="Lineresults,Contact.htm#LineResultsLineClashImpulse">impulse</a> of the clash event.</p>
+        <h3>Peak clash force</h3>
+        <p>A scalar value reporting the greatest value of clash force achieved during the clash event. The clash force vector is monitored during each clash event and the greatest magnitude of this vector is reported.</p>
+        <h3><a name="LineClashingReportPeakClashEnergy"></a>Peak clash energy</h3>
+        <p>A scalar value reporting the greatest value of <a href="Lineresults,Contact.htm#LineClashEnergy">clash energy</a> achieved during the clash event.</p>
+        <h3>Max penetration</h3>
+        <p>At each time step we calculate the depth of penetration between the outer surfaces of segment $S_1$ and all other segments. Let $S_2$ be a segment on another line.</p>
+        <p>Let the radii of the two segments be $r_1$ and $r_2$ (as defined by the line type <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>). OrcaFlex calculates the shortest separation distance, $d$, between the centrelines of the two segments. The penetration of these two segments is defined to be $\left(r_1+r_2\right)–d$. The value reported as max penetration is the maximum value of penetration between segment $S_1$ and any other segment over the duration of the clash event.</p>
+        <h2>Detailed table</h2>
+        <p>The detailed table reports information about each individual contact between segment $S_1$ and another segment. If during the course of a clash event segment $S_1$ is in contact with a number of segments on other lines then the start time, end time and duration of each of those individual contacts is reported.</p>
+        <h3><a name="LineClashingReportContactVelocity"></a>Contact velocity</h3>
+        <p>The detailed table also includes the contact velocity for each individual contact. This is the normal component of relative velocity of the two contact points at the start of the time step during which the clash event started.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

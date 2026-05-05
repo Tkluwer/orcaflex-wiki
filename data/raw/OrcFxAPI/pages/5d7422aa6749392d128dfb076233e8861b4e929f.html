@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions|Python external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external function examples: Externally calculated vessel motion</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external function examples: Externally calculated vessel motion</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Pythonexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/PythonExternalFunctionExamples.zip"><button>Download Python external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the Python external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>External functions that calculate vessel primary motion must return the vessel motion in <code>info.StructValue</code> instead of <code>info.Value</code>. When used for vessel motion, this <code>StructValue</code> is an instance of <a href="Pythonexternalfunctions,ExternallyCalculatedImposedMotion.htm">ExternallyCalculatedImposedMotion</a>.</p>
+        <p>This example comprises the <code>ExternallyCalculatedVesselMotion.py</code> example, OrcaFlex model <code>ExternallyCalculatedVesselMotion.dat</code> and OrcaFlex workspace file <code>ExternallyCalculatedVesselMotion_default.wrk</code>. Open that model, run the simulation and open the default workspace file to see the imposed motion.</p>
+        <h3>Orientation matrices</h3>
+        <p>One attribute of the imposed motion struct is an orientation matrix. Orientation matrices define the directions of the child frame axes with respect to some parent frame axes directions. For a vessel motion struct, the rows of the orientation matrix are the unit vectors in the vessel local axes directions, expressed as components with respect to global axes directions.</p>
+        <p>For the sake of an example, consider the attributes <code>Orientation</code> and <code>Velocity</code>. Referring to the finer details in the <a href="TExternallyCalculatedImposedMotionStructValue.htm">C++ documentation</a>, we note that the velocity vector is expressed with respect to global axes directions. We add a suffix to include the reference frame in the variable name, writing <code>VelocityWrtGlobal</code> in our example code.</p>
+        <p>Now suppose we wish to express the velocity with respect to the vessel axes directions. This is achieved by pre-multiplying the vector by the orientation matrix. In pseudo-code:</p><pre class="Code">VelocityWrtGlobal = Velocity
+VesselWrtGlobal = Orientation
+VelocityWrtVessel = VesselWrtGlobal × VelocityWrtGlobal</pre>
+        <p>In this equation we treat both vectors as column vectors.</p>
+        <p>To perform such a re-orientation in Python we would typically use the numpy module. The code to do so could look like this:</p><pre class="Code">import numpy
+
+VelocityWrtGlobal = numpy.array(Velocity)
+VesselWrtGlobal = numpy.array(Orientation)
+VelocityWrtVessel = VesselWrtGlobal @ VelocityWrtGlobal</pre>
+        <p>Now suppose that you wished to perform the re-orientation in the opposite direction. That is to re-orient a vector with respect to child axes directions to a vector with respect to parent axes directions. So, for example, consider the attribute named <code>AngularVelocity</code>. In order to express this vector with respect to global axes directions we post-multiply with the orientation:</p><pre class="Code">AngularVelocityWrtVessel = AngularVelocity
+VesselWrtGlobal = Orientation
+AngularVelocityWrtGlobal = AngularVelocityWrtVessel × VesselWrtGlobal</pre>
+        <p>In this equation we treat both angular velocity vectors as row vectors.</p>
+        <p>The equivalent code in Python is this:</p><pre class="Code">import numpy
+
+AngularVelocityWrtVessel = numpy.array(AngularVelocity)
+VesselWrtGlobal = numpy.array(Orientation)
+AngularVelocityWrtGlobal = AngularVelocityWrtVessel @ VesselWrtGlobal</pre>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

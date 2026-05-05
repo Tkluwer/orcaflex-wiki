@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions|Native external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Native external function examples: Line stress external result</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Native external function examples: Line stress external result</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Nativeexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/NativeExternalFunctionExamples.zip"><button>Download native external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the native external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>This example uses the track calculation feature of the bend stiffness variable data source to provide a custom line stress component result. The track calculation feature allows an external function access to a line node's instantaneous calculation data without incurring the performance expense of having to implement bend stiffness within the external function. The external function is specified as a tracking function in the bend stiffness data source on the variable data form.</p>
+        <p>The custom stress component result calculated by this example allows the user to specify tension and curvature stress factors as well as the component angle.</p>
+        <p>The OrcaFlex data file for this example is <code>LineStressExternalResult.dat</code>. The model is very simple, a fifty segment line connected to a vessel. The line type uses a variable Bend stiffness called Stiffness1 which is a simple Curvature/Bend Moment table, but has an associated external function called Line Stress Factors. In turn, Line Stress Factors is used to call the external function <code>LineStressExternalResult</code> in the <code>LineStressExternalResult.dll</code>.</p>
+        <h3>Initialise</h3>
+        <p>Initialisation consists of instantiating a data class called <code>CNodeHalfSegmentData</code>. This data class instance gives the external function a persistent store for recording instantaneous curvature values for use during the calculation. We also use this data class to store away some calculated values that remain constant for the duration of the simulation. <code>ArcLength</code> is the arc length along the line associated with this instance of the external function and <code>SegmentIn</code> is a <code>bool</code> that is <code>true</code> if we are the external function instance associated with the in side of the segment. The initialisation function is called twice for each segment, once for the in half and then again for the out half.</p>
+        <h3>Finalise</h3>
+        <p>The <code>eaFinalise</code> action is called for each external function instance (twice for each segment – in and out) where we delete the <code>CNodeHalfSegmentData</code> instance created during <code>eaInitialise</code> action.</p>
+        <h3>Track Calculation</h3>
+        <p>The <code>eaTrackCalculation</code> action is called once per log interval, but before the calls to <code>eaLogResultCreate/eaLogResultDestroy</code>. This action is passed the instantaneous data for the half segment in the <code>info.InstantaneousCalculationData</code> field. The incoming or outgoing curvature at our associated node is saved within this action.</p>
+        <h3>Register Result</h3>
+        <p>In the <code>eaRegisterResults</code> action our single result is registered when the helper function <code>RegisterResult</code> is called. We supply the result name, <i>External Stress</i>, the units to appear in OrcaFlex and an ID which OrcaFlex uses to refer to this result. Although this method will be called once for each instance, OrcaFlex only permits unique result IDs and ignores duplicate registrations.</p>
+        <h3>Log Result</h3>
+        <p>In the <code>eaLogResultCreate</code> action we query the model to obtain the wall tension at the half segment arc length. The accumulated curvature and wall tension data are logged with OrcaFlex by setting the <code>info.lpLogData</code> and <code>info.lpLogDataLength</code> fields to point to a temporary <code>LogResult</code> structure. This allocated <code>LogResult</code> memory is deleted within the <code>eaLogResultDestroy</code> action.</p>
+        <p>Results are also made available from our <a href="Nativeexternalfunctionexamples,Dynamicpositioningsystem.htm">dynamic positioning</a> external function example. In that code, the allocation of memory was managed only in initialise and finalise actions, so the log result actions could be a little simpler. If results are of particular interest, refer also to that example.</p>
+        <h3>Derive Result</h3>
+        <p>When requesting this result from OrcaFlex, the user can specify stress concentration factors for tension and curvature, and an angular position. These parameters are passed into the <code>eaDeriveResult</code> action in the <code>info.lpObjectExtra.ExternalResultText</code> property.</p>
+        <p>The external result text is expected to be a valid JSON string, and parsing that string is done using a library that you can find in the included source files for this example.</p>
+        <p>The parameter text specifying a tension and stress factor of 10 and 250e3 respectively with a theta of 30 degrees would be represented in the external result text as:</p>
+        <p><code>{"w": 10, "c": 250e3, "t": 30}</code>
+        </p>
+        <h2>Externally Calculated Fatigue</h2>
+        <p>An externally calculated result variable can be consumed by the OrcaFlex fatigue module. This allows you to define a bespoke stress result variable in your external function and let OrcaFlex calculate and collate fatigue damage.</p>
+        <p>An example of this can be found in the fatigue file <code>ExternallyCalculatedStress.ftg</code>. In order to carry out the fatigue analysis you need to create a load case simulation file. This is based on <code>LineStressExternalResult</code>.dat and so you will need to generate a dynamic OrcaFlex simulation file based on that data file.</p>
+        <p>Once you have generated the simulation file, open the <code>.ftg</code> file in the OrcaFlex fatigue module. Note that the <i>damage calculation</i> data is set to <i>externally calculated stress</i>. This is the setting that determines that an external results variable will be used.</p>
+        <p>Now switch to the Components page. This is very similar to the input data for <i>stress factor</i> fatigue. Indeed, the form of our external result was chosen so that we can compare against the built-in stress factor fatigue option.</p>
+        <p>The <i>stress result</i> data item is <i>External Stress</i>, i.e. the name of our external result variable. The <i>component name</i> data item is used to specify the external result text. In our example file this is:</p>
+        <p><code>{"w": 10, "c": 250e3, "t": %theta%}</code>
+        </p>
+        <p>This text is parsed as JSON, in the same way as described above. However, note that we use the special symbol <code>%theta%</code> rather than specifying a fixed value. The reason being that OrcaFlex extracts multiple stress results, at different circumferential points, at each arc length along the line. When OrcaFlex calls the external function it replaces <code>%theta%</code> with the true theta value, in degrees, and then calls the <code>eaDeriveResult</code> action.</p>
+        <p>You can now calculate the fatigue for this input data and view results just as you would for any other OrcaFlex damage calculation.</p>
+        <p>Now switch the <i>Damage Calculation</i> to <i>Stress factors</i>. Note that the data has been setup to match that which we used for externally calculated stress. The tension stress factor is 10 and the curvature stress factor is 250e3. You can calculate fatigue now and confirm that the results are the same as we obtained using externally calculated stress.</p>
+        <p>One final point to make is that fatigue analysis is one of the most demanding calculations that OrcaFlex performs. Using externally calculated stress can lead to slower performance of the fatigue calculation.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

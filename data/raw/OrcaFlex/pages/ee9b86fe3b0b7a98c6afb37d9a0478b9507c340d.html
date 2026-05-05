@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Data for response calculation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Data for response calculation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <b>response calculation</b> wave type is only used for <a href="Spectralresponseanalysis.htm">spectral response analysis</a>, and has the following data.</p>
+        <h3><a name="ResponseCalculationHs"></a>H<sub>s</sub></h3>
+        <p>The significant wave height of the truncated white noise spectrum used for the spectral response analysis. A truncated white noise spectrum has energy spread evenly over the a specified range of frequencies.</p>
+        <p>The total energy of the spectrum is determined by $\Hs$ using the standard formula $m_0 = (\Hs/4)^2$, where $m_0$ is the zeroth <a href="Environment,Dataforrandomwaves.htm#SpectralMoments">spectral moment</a>, i.e. the total spectral energy. OrcaFlex reports the value of $\Tz = (m_0/m_2)^{1/2}$. This value is not editable: it depends entirely on $\Hs$.</p>
+        <p>A discussion of the issues involved in choosing $\Hs$ is given in <a href="Fatigueanalysis,Loadcasesdataforspectralanalysis.htm">load cases data for spectral analysis</a>.</p>
+        <h3><a name="ResponseCalculationFrequencies"></a>Target frequency range</h3>
+        <p>The frequency range of the truncated white noise spectrum used for the spectral response analysis.</p>
+        <p>The wave components that OrcaFlex uses to represent this spectrum are carefully chosen. They are selected to match the frequencies produced by the fast Fourier transform (FFT) used to calculate the spectral response. This process is described in more detail in the <a href="Spectralresponseanalysis.htm">spectral response analysis</a> theory section.</p>
+        <p>It is possible for the range of FFT frequencies to fail to cover the target frequency range. OrcaFlex reports the fundamental (minimum) and Nyquist (maximum) FFT frequencies on the data form, so you can see if this is the case; you will also be warned at the start of the simulation. If this happens then the simulation will still proceed, using as much of the target range as possible.</p>
+        <p>The resulting number of wave components is also reported; again, it is possible that this number is insufficient to represent the spectral response accurately, and if this is the case OrcaFlex will report an error at the start of the simulation. The number of components is governed by the length of the <a href="Generaldata,Responsecalculation.htm">response calculation simulation period</a> and the <a href="Generaldata,Logging.htm">sample interval</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

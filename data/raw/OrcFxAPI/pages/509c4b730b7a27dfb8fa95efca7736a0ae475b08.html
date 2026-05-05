@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetTimeHistoryCollated</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetTimeHistoryCollated</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetTimeHistoryCollated</code> to extract collated time history results. To find the corresponding simulation times, call <code><a href="C_GetSampleTimesCollated.htm">C_GetSampleTimesCollated</a></code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetTimeHistoryCollated(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> CollatedResultsHandle,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectExtra2.htm">TObjectExtra2</a> *lpObjectExtra,</p>
+                <p><b>int</b> VarID,</p>
+                <p><b>double</b> *lpValues,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>CollatedResultsHandle (IN)</h3>
+        <p>The collated results handle obtained by calling <code><a href="C_CreateCollatedResultsAdmin.htm">C_CreateCollatedResultsAdmin</a></code>.</p>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object for which you want time history results.</p>
+        <h3>lpObjectExtra (IN)</h3>
+        <p>Points to a <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> variable which specifies additional information, e.g. where on the object results are required. Can be <code>NULL</code> if no additional information is needed.</p>
+        <h3>VarID (IN)</h3>
+        <p>Specifies the OrcaFlex variable for which the time history results are requested. Call <code><a href="C_GetVarID.htm">C_GetVarID</a></code> to obtain a <code>VarID</code> from a variable name.</p>
+        <h3>lpValues (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length $N$, where $N$ is the number of samples for the specified collated results and can be obtained by calling <code><a href="C_GetNumOfSamplesCollated.htm">C_GetNumOfSamplesCollated</a></code>. The function populates the array with the $N$ sample values.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetTimeHistoryCollatedW</code> and the ANSI function name is <code>C_GetTimeHistoryCollatedA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateCollatedResultsAdmin.htm">C_CreateCollatedResultsAdmin</a></code>, <code><a href="C_DestroyCollatedResultsAdmin.htm">C_DestroyCollatedResultsAdmin</a></code>, <code><a href="C_GetMultipleTimeHistoriesCollated.htm">C_GetMultipleTimeHistoriesCollated</a></code>, <code><a href="C_GetNumOfSamplesCollated.htm">C_GetNumOfSamplesCollated</a></code>, <code><a href="C_GetRangeGraphCollated.htm">C_GetRangeGraphCollated</a></code>, <code><a href="C_GetSampleTimesCollated.htm">C_GetSampleTimesCollated</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

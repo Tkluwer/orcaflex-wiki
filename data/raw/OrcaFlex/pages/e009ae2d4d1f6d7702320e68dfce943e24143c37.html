@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|OrcaFlex files">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Text data files</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Text data files</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Text data files are used to define and represent OrcaFlex models in a human readable and easily editable format. Text data files can be <a href="Filemenu.htm#MenuFileOpen">opened</a> and <a href="Filemenu.htm#MenuFileSave">saved</a> by OrcaFlex. A very simple example is shown below:</p>
+        <div class="codesection"><span class="YAML-identifier">General</span>:<br />&#160;&#160;<span class="YAML-identifier">StageDuration</span>:<br />&#160;&#160;&#160;&#160;- 10.0<br />&#160;&#160;&#160;&#160;- 50.0<br /><span class="YAML-identifier">Lines</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Line1<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">Length, TargetSegmentLength</span>:<br />&#160;&#160;&#160;&#160;&#160;&#160;- [60.0, 5.0]<br />&#160;&#160;&#160;&#160;&#160;&#160;- [40.0, 2.0]<br />&#160;&#160;&#160;&#160;&#160;&#160;- [120.0, 10.0]</div>
+        <p>This example first defines a 10s build-up stage followed by stage 1 with 50s duration. Then a line is created and named "Line1". Finally the section data are specified: three sections are created with varying section lengths and segment lengths. Default values are used for all data which are not specified.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The formatting (colour, bold, italic etc.) in the examples here has been added to aid readability, and is not a feature or requirement of text data files themselves.</td>
+            </tr>
+        </table>
+        <h2>Editing models as text in the OrcaFlex user interface</h2>
+        <p>The text data representation of an OrcaFlex model can be viewed and edited using the <a href="Modelmenu.htm#MenuModelEditDataAsText">edit data as text</a> item on the <a href="Modelmenu.htm">model menu</a>.</p>
+        <h2>YAML file format</h2>
+        <p>Text data files use a standard file format called YAML and should be saved with the <code>.yml</code> file extension. The YAML file format was chosen because it is extremely easy to read and write.</p>
+        <p>YAML files are plain text files and so can be edited in any text editor. We have found Notepad++ to be a very effective editor for YAML files. Notepad++ has a tabbed interface for easy editing of multiple files and has code folding and syntax highlighting facilities that work well with YAML files.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>YAML files must be saved with the UTF-8 character encoding.</td>
+            </tr>
+        </table>
+        <p>More details on the YAML format and Notepad++ can be obtained from the following web sites:</p>
+        <ul>
+            <li value="1"><a href="https://en.wikipedia.org/wiki/YAML" target="_blank">https://en.wikipedia.org/wiki/YAML</a> – YAML page on Wikipedia.</li>
+            <li value="2"><a href="http://www.yaml.org/" target="_blank">http://www.yaml.org/</a> – Official YAML homepage.</li>
+            <li value="3"><a href="http://www.yaml.org/spec/" target="_blank">http://www.yaml.org/spec/</a> – Complete technical specification of YAML.</li>
+            <li value="4"><a href="https://notepad-plus-plus.org/" target="_blank">https://notepad-plus-plus.org/</a> – Notepad++.</li>
+        </ul>
+        <h2>Elements of a text data file</h2>
+        <p>The most basic element of a text data file is the <b>name/value</b> pair:</p>
+        <div class="codesection"><span class="YAML-identifier">UnitsSystem</span>: SI</div>
+        <p>The name (UnitsSystem) is written first, followed by a colon (:), then a <span class="KeyPress">SPACE</span>, and then the value (SI). The names used in text data files are the same as used to identify data items in <a href="Batchscript,Obtainingdatanames.htm">batch script files</a>.</p>
+        <p>Names and values in YAML files can contain spaces and other punctuation:</p>
+        <div class="codesection"><span class="YAML-identifier">Lines</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: 12" Riser<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Umbilical, upper<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: £"!\$%^&amp;*(){}[]=+-_#~'@:;/?.&gt;,&lt;\|</div>
+        <p>This example also contains a <b>list</b>. New items in a list are introduced by a dash (-) followed by a <span class="KeyPress">SPACE</span>. Items in a list can span more than a single line:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿Lines</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Riser<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">TopEnd</span>: End B<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">ContentsDensity</span>: 0.8<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Umbilical<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">TopEnd</span>: End A<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">ContentsDensity</span>: 0.0</div>
+        <p>Outline indentation is used to delimit blocks in a YAML file. This concept, known as <b>significant indentation</b>, is perhaps a little unusual as most data formats and programming languages use symbols to indicate the beginnings and ends of blocks. To understand this better consider the following example:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿General</span>:<br />&#160;&#160;<span class="YAML-identifier">UnitsSystem</span>: SI<br />&#160;&#160;<span class="YAML-identifier">DynamicsSolutionMethod</span>: Implicit<br /><span class="YAML-identifier">Environment</span>:<br />&#160;&#160;<span class="YAML-identifier">WaterDepth</span>: 80</div>
+        <p>The two lines immediately following <span class="YAML-identifier">General</span>: which are indented by two spaces, form a single block. This block is ended by <span class="YAML-identifier">Environment</span>: because it is not indented. A second block follows <span class="YAML-identifier">Environment</span>: containing a single name/value pair which defines the water depth.</p>
+        <p>Indentation must be made with <span class="KeyPress">SPACE</span> characters rather than <span class="KeyPress">TAB</span> characters. It does not matter how many spaces are used so long as the indentation is consistent within each block. However, it is good practice to use the same indentation throughout a file. OrcaFlex itself uses indentation of two spaces when it writes YAML files.</p>
+        <p>Lists are commonly used to represent <b>tables</b> of data:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿Lines</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Line1<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">LineType, Length, TargetSegmentLength</span>:<br />&#160;&#160;&#160;&#160;&#160;&#160;- [Line Type1, 60, 5]<br />&#160;&#160;&#160;&#160;&#160;&#160;- [Line Type1, 40, 2]<br />&#160;&#160;&#160;&#160;&#160;&#160;- [Line Type2, 120, 10]</div>
+        <p>The name <span class="YAML-identifier">LineType, Length, TargetSegmentLength</span> indicates three columns of data, <span class="YAML-identifier">LineType</span>, <span class="YAML-identifier">Length</span> and <span class="YAML-identifier">TargetSegmentLength</span> which are interpreted in that order. The comma (,) character is used as a separator. Note that you do not have to present the data in the same order as it appears in OrcaFlex. The following example is equivalent to the previous example:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿Lines</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Line1<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">Length, TargetSegmentLength, LineType</span>:<br />&#160;&#160;&#160;&#160;&#160;&#160;- [60, 5, Line Type1]<br />&#160;&#160;&#160;&#160;&#160;&#160;- [40, 2, Line Type1]<br />&#160;&#160;&#160;&#160;&#160;&#160;- [120, 10, Line Type2]</div>
+        <p>You can, if you wish, omit columns, in which case default values will be used:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿Lines</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Line1<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">LineType, Length</span>:<br />&#160;&#160;&#160;&#160;&#160;&#160;- [Line Type1, 60]<br />&#160;&#160;&#160;&#160;&#160;&#160;- [Line Type1, 40]<br />&#160;&#160;&#160;&#160;&#160;&#160;- [Line Type2, 120]</div>
+        <p>Some data are closely related to each other and can naturally be <b>grouped</b> in a text data file:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿3DBuoys</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: 3D Buoy1<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">InitialPosition</span>: [0, 0, 10]<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">DragArea</span>: [100, 100, 30]<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">Pen</span>: [4, Solid, Yellow]</div>
+        <p>Without grouping the file would be significantly longer:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿3DBuoys</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: 3D Buoy1<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">InitialX</span>: 0<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">InitialY</span>: 0<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">InitialZ</span>: 10<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">DragAreaX</span>: 100<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">DragAreaY</span>: 100<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">DragAreaZ</span>: 30<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">PenWidth</span>: 4<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">PenStyle</span>: Solid<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">PenColour</span>: Yellow</div>
+        <p>The majority of grouped data are X,Y,Z components and we adopt the convention that these components appear in that order when grouped.</p>
+        <p>YAML files may contain <b>comments</b> which are introduced by a hash (#) character followed by a <span class="KeyPress">SPACE</span>. All subsequent text on the same line is comment and is ignored when OrcaFlex reads a text data file. Comments are not preserved by OrcaFlex and any user comments in a manually edited YAML file opened with OrcaFlex will be lost if the file is saved. Comments are formatted in green in the following example:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿General</span>:<br />&#160;&#160;<span class="YAML-comment"># Statics</span><br />&#160;&#160;<span class="YAML-identifier">BuoysIncludedInStatics</span>: Individually Specified<br />&#160;&#160;<span class="YAML-comment"># Dynamics</span><br />&#160;&#160;<span class="YAML-identifier">StageDuration</span>:<br />&#160;&#160;&#160;&#160;- 8<br />&#160;&#160;&#160;&#160;- 16<br />&#160;&#160;<span class="YAML-identifier">TargetLogSampleInterval</span>: 0.1<br />&#160;&#160;<span class="YAML-comment"># Integration</span><br />&#160;&#160;<span class="YAML-identifier">DynamicsSolutionMethod</span>: Implicit<br />&#160;&#160;<span class="YAML-identifier">ImplicitConstantTimeStep</span>: 0.1</div>
+        <p><a name="IncludeFile"></a>A text data file can be rather large, particularly if it contains vessel hydrodynamic data. Code folding editors can help somewhat, but even so such files can be awkward to work with. The <span class="YAML-identifier">IncludeFile</span> identifier allows you to move data into a separate file which is then <b>included</b> in the main file:</p>
+        <div class="codesection"><span class="YAML-comment"># File: C:\Desktop\main.yml</span>﻿<br /><span class="YAML-identifier">VesselTypes</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: FPSO<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">IncludeFile</span>: FPSO.yml<br /><span class="YAML-identifier">Vessels</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Vessel1<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">VesselType</span>: FPSO</div>
+        <p>The included file contains just the data for the vessel type:</p>
+        <div class="codesection"><span class="YAML-comment"># File: C:\Desktop\FPSO.yml</span>
+            <br /><span class="YAML-identifier">Length</span>: 240<br /><span class="YAML-identifier">RAOResponseUnits</span>: degrees<br /><span class="YAML-identifier">RAOWaveUnit</span>: amplitude<br /><span class="YAML-identifier">WavesReferredToBy</span>: period (s)<br /><span class="YAML-comment"># ... remainder of large file omitted ...</span></div>
+        <p>As well as making the main file shorter and more readable, using this approach can offer significant QA benefits. The included file can be a text file or a ZIP file containing a single text YAML file.</p>
+        <p>In this example we have used a <a href="Relativepaths.htm">relative path</a> and so OrcaFlex will look for FPSO.yml in the same directory as the main text data file.</p>
+        <p>A text data file saved by OrcaFlex contains some extra information:</p>
+        <div class="codesection">﻿%YAML 1.1<br /><span class="YAML-comment"># Program: OrcaFlex 9.3a</span><br /><span class="YAML-comment"># File: C:\Desktop\untitled.yml</span><br /><span class="YAML-comment"># Created: 12:35 on 21/07/2009</span><br /><span class="YAML-comment"># User: kevin</span><br /><span class="YAML-comment"># Machine: crusher42</span><br />---<br /><span class="YAML-identifier">General</span>:<br />&#160;&#160;<span class="YAML-comment"># Statics</span><br />&#160;&#160;<span class="YAML-identifier">BuoysIncludedInStatics</span>: Individually Specified<br />&#160;&#160;<span class="YAML-comment"># Dynamics</span><br />&#160;&#160;<span class="YAML-identifier">StageDuration</span>:<br />&#160;&#160;&#160;&#160;- 8<br />&#160;&#160;&#160;&#160;- 16<br />&#160;&#160;<span class="YAML-identifier">TargetLogSampleInterval</span>: 0.1<br />&#160;&#160;<span class="YAML-comment"># Integration</span><br />&#160;&#160;<span class="YAML-identifier">DynamicsSolutionMethod</span>: Implicit<br />&#160;&#160;<span class="YAML-identifier">ImplicitConstantTimeStep</span>: 0.1<br /><span class="YAML-identifier">Environment</span>:<br />&#160;&#160;<span class="YAML-comment"># Seabed</span><br />&#160;&#160;<span class="YAML-identifier">SeabedType</span>: Flat<br />&#160;&#160;<span class="YAML-identifier">WaterDepth</span>: 100<br />&#160;&#160;<span class="YAML-identifier">SeabedModel</span>: Linear<br />&#160;&#160;<span class="YAML-identifier">SeabedNormalStiffness</span>: 100<br />&#160;&#160;<span class="YAML-comment"># Current</span><br />&#160;&#160;<span class="YAML-identifier">RefCurrentSpeed</span>: 0.4<br />&#160;&#160;<span class="YAML-identifier">RefCurrentDirection</span>: 180<br />...</div>
+        <p>The section between the <code>---</code> and <code>...</code> lines is the main body of the file and is known in YAML terminology as a <i>document</i>. Everything else is in fact optional and can be omitted. A YAML file can contain multiple documents, separated by <code>---</code> lines but OrcaFlex has no special treatment for such multi-document files and all data are read into a single OrcaFlex model.</p>
+        <p>The first line (<code>%YAML 1.1</code>) is known as the YAML directive and specifies which version of YAML the file adheres to. The YAML directive can be omitted. The rest of the header contains a number of comments detailing the version of OrcaFlex which created the file, the file name etc. Again, these comments can be omitted.</p>
+        <h2>Ordering issues</h2>
+        <p>The order in which the data appear in a text data file is very important. OrcaFlex processes the file line by line in the order in which it appears in the file.</p>
+        <p>Any <b>references</b> (e.g. lines referring to line types) must be ordered so that the referenced object appears before any references to it. So line types appear before lines in the file. Similarly vessels and 3D/6D buoys appear before lines, links, winches and shapes so that any connection references (e.g. a line connected to a vessel) can be ordered correctly.</p>
+        <p>The other ordering issue relates to <b>inactive data</b>. Data which are not currently available are known as inactive data. For example, data relating to the explicit solver are inactive when the implicit solver is selected. Inactive data cannot be specified in a text data file.</p>
+        <p>This rule has implications for the order in which data are presented in the text data file. Consider the following example:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿General</span>:<br />&#160;&#160;<span class="YAML-identifier">InnerTimeStep</span>: 0.01<br />&#160;&#160;<span class="YAML-identifier">DynamicsSolutionMethod</span>: Explicit</div>
+        <p>Since the default integration method is the implicit solver the attempt to set the explicit time step (<span class="YAML-identifier">InnerTimeStep</span>) will fail because it is inactive data. The solution is to set the integration method before setting the time step:</p>
+        <div class="codesection"><span class="YAML-identifier">﻿General</span>:<br />&#160;&#160;<span class="YAML-identifier">DynamicsSolutionMethod</span>: Explicit<br />&#160;&#160;<span class="YAML-identifier">InnerTimeStep</span>: 0.01</div>
+        <p>This principle applies in general – you should set as soon as possible all data which influences whether other data are active.</p>
+        <h2><a name="Automation"></a>Automation</h2>
+        <p>Text data files can easily be modified and/or generated by computer programs/scripts. This means that the text data file format, combined with a text processing script language (e.g. <a href="http://www.python.org/" target="_blank">Python</a>, <a href="http://www.perl.org/" target="_blank">Perl</a>, <a href="http://www.ruby-lang.org/" target="_blank">Ruby</a> etc.), can form a very effective automation tool. The <a href="Textdatafiles,Automatinggeneration.htm">OrcaFlex spreadsheet</a> provides a simple, yet effective, facility for automating the production of text data files. A common automation task is to make systematic variations to a base case; this can readily be achieved via the use of <a href="Variationmodels.htm">variation models</a>. The automation topic <a href="Textdatafiles,Examplesofsettingdata.htm">text data files: examples of setting data</a> has various examples of setting model data items using variation files. Another specialist automation feature is the <a href="#ExpressionEvaluator">expression evaluator</a>. To create a base file for automation, or to discover data names and data structure for an object, we would recommend that you start by using the OrcaFlex user interface. The text representation of your model can then be viewed and edited using the <a href="Modelmenu.htm#MenuModelEditDataAsText">edit data as text</a> item on the <a href="Modelmenu.htm">model menu</a>.</p>
+        <h2><a name="UpdateModelWhilstReadingFile"></a>Updating issues</h2>
+        <p>Some data items are interpreted with respect to the values of other data in the model – for example connection data. The way such data are handled can make certain automation tasks difficult. Consider the following simple example consisting of two YAML input files, base.yml and rotation.yml:</p>
+        <div class="codesection"><span class="YAML-comment"># base.yml</span>
+            <br /><span class="YAML-identifier">Vessels</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Vessel1<br /><span class="YAML-identifier">Lines</span>:<br />&#160;&#160;- <span class="YAML-identifier">Name</span>: Line1<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">EndAConnection</span>: Vessel1<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">EndAX</span>: 45<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">EndBX</span>: 90</div>
+        <div class="codesection"><span class="YAML-comment"># rotation.yml</span>
+            <br /><span class="YAML-identifier">BaseFile</span>: base.yml<br /><span class="YAML-identifier">Line1</span>:<br />&#160;&#160;<span class="YAML-identifier">EndAConnection</span>: Fixed<br /><span class="YAML-identifier">Vessel1</span>:<br />&#160;&#160;<span class="YAML-identifier">InitialHeading</span>: 45<br /><span class="YAML-identifier">Line1</span>:<br />&#160;&#160;<span class="YAML-identifier">EndAConnection</span>: Vessel1</div>
+        <p>The idea here is to rotate the vessel, but leave the line in the exact same position, with respect to global axes, that it was in before the rotation. Unfortunately the above files do not achieve this, because updates to the position and connection are postponed until the entire file loading process has been completed. This can be very counter-intuitive since the same actions, carried out interactively in the GUI behave as expected. We have illustrated the point here with connection data, but a few other data items also suffer from this problem.</p>
+        <p>The solution is to force OrcaFlex to update the model fully after each item has been read from the YAML file. This can be achieved by setting a special attribute of the General object named <code>UpdateModelWhilstReadingFile</code>, as illustrated below:</p>
+        <div class="codesection"><span class="YAML-comment"># rotation.yml</span>
+            <br /><span class="YAML-identifier">BaseFile</span>: base.yml<br /><span class="YAML-identifier">General</span>:<br />&#160;&#160;<span class="YAML-identifier">UpdateModelWhilstReadingFile</span>: True<br /><span class="YAML-identifier">Line1</span>:<br />&#160;&#160;<span class="YAML-identifier">EndAConnection</span>: Fixed<br /><span class="YAML-identifier">Vessel1</span>:<br />&#160;&#160;<span class="YAML-identifier">InitialHeading</span>: 45<br /><span class="YAML-identifier">Line1</span>:<br />&#160;&#160;<span class="YAML-identifier">EndAConnection</span>: Vessel1</div>
+        <p>This setting is disabled by default because it does affect load performance. So for a very large YAML file it is not desirable to enable this. However, for a small YAML variation file, the impact is negligible. So, it makes sense to use this feature as a matter of course for text data file automation.</p>
+        <h2><a name="ExpressionEvaluator"></a>Expression evaluator</h2>
+        <p>OrcaFlex can understand mathematical expressions in text data files. An expression is indicated by the presence of a prefixed equals sign.</p>
+        <div class="codesection"><span class="YAML-identifier">General</span>:<br />&#160;&#160;<span class="YAML-identifier">StageDuration</span>:<br />&#160;&#160;&#160;&#160;- =4+3<br />&#160;&#160;&#160;&#160;- =5*(4+3)</div>
+        <p>This file specifies a model with two stages of duration 7 and 35.</p>
+        <p>In addition you can define named variables. So the previous file could also be written as follows:</p>
+        <div class="codesection"><span class="YAML-identifier">Variables</span>:<br />&#160;&#160;<span class="YAML-identifier">BuildUp</span>: 7<br />&#160;&#160;<span class="YAML-identifier">Stage1</span>: =5*BuildUp<br /><span class="YAML-identifier">General</span>:<br />&#160;&#160;<span class="YAML-identifier">StageDuration</span>:<br />&#160;&#160;&#160;&#160;- =BuildUp<br />&#160;&#160;&#160;&#160;- =Stage1</div>
+        <p>The expression evaluator supports the following operators:</p>
+        <ul>
+            <li value="1">The basic arithmetic operators: <code>+</code>&#160;&#160;<code>-</code>&#160;&#160;<code>*</code>&#160;&#160;<code>/</code></li>
+            <li value="2">The exponentiation operator: <code>^</code></li>
+            <li value="3">The comparison operators: <code>&lt;</code>&#160;&#160;<code>&lt;=</code>&#160;&#160;<code>&gt;</code>&#160;&#160;<code>&gt;=</code>&#160;&#160;<code>&lt;&gt;</code>&#160;&#160;<code>=</code></li>
+        </ul>
+        <p>The comparison operators evaluate to 1 if the condition is satisfied, otherwise to 0. These operators will invariably be used with the conditional function <code>if(X, Y, Z)</code>.</p>
+        <p>The pre-defined constant <code>pi</code> can be used to express the value $\pi$. In addition, a number of pre-defined functions are supported:</p>
+        <table class="leftAlign">
+            <!-- add font-style:normal to second column to avoid inexplicable italic styling in manual -->
+            <col style="width:9em;" />
+            <tr>
+                <th>Function</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td><code>abs(X)</code>
+                </td>
+                <td style="font-style:normal">The magnitude or absolute value of X</td>
+            </tr>
+            <tr>
+                <td><code>sgn(X)</code>
+                </td>
+                <td style="font-style:normal">The sign of X, evaluates to -1 if X&lt;0, +1 if X&gt;0, 0 if X=0</td>
+            </tr>
+            <tr>
+                <td><code>rand</code>
+                </td>
+                <td style="font-style:normal">A random number between 0 and 1</td>
+            </tr>
+            <tr>
+                <td><code>if(X, Y, Z)</code>
+                </td>
+                <td style="font-style:normal">The conditional operator, evaluates to Y if X≠0, Z if X=0</td>
+            </tr>
+            <tr>
+                <td><code>round(X)</code>
+                </td>
+                <td style="font-style:normal">The nearest integer to X</td>
+            </tr>
+            <tr>
+                <td><code>floor(X)</code>
+                </td>
+                <td style="font-style:normal">The largest integer not greater than X</td>
+            </tr>
+            <tr>
+                <td><code>ceil(X)</code>
+                </td>
+                <td style="font-style:normal">The smallest integer not less than X</td>
+            </tr>
+            <tr>
+                <td><code>pow(X, Y)</code>
+                </td>
+                <td style="font-style:normal">X<sup>Y</sup>, equivalent to the exponentiation operator X^Y</td>
+            </tr>
+            <tr>
+                <td><code>sqrt(X)</code>
+                </td>
+                <td style="font-style:normal">The square root of X</td>
+            </tr>
+            <tr>
+                <td><code>exp(X)</code>
+                </td>
+                <td style="font-style:normal">The exponential function, e<sup>X</sup></td>
+            </tr>
+            <tr>
+                <td><code>ln(X)</code>
+                </td>
+                <td style="font-style:normal">The natural logarithm, log<sub>e</sub></td>
+            </tr>
+            <tr>
+                <td><code>log10(X)</code>
+                </td>
+                <td style="font-style:normal">Logarithm to base 10, log<sub>10</sub></td>
+            </tr>
+            <tr>
+                <td><code>deg(X)</code>
+                </td>
+                <td style="font-style:normal">Converts from radians to degrees, evaluates to $\frac{180}{\pi}$ X</td>
+            </tr>
+            <tr>
+                <td><code>rad(X)</code>
+                </td>
+                <td style="font-style:normal">Converts from degrees to radians, evaluates to $\frac{\pi}{180}$ X</td>
+            </tr>
+            <tr>
+                <td><code>sin(X)</code>
+                </td>
+                <td style="font-style:normal">The sine of X</td>
+            </tr>
+            <tr>
+                <td><code>cos(X)</code>
+                </td>
+                <td style="font-style:normal">The cosine of X</td>
+            </tr>
+            <tr>
+                <td><code>tan(X)</code>
+                </td>
+                <td style="font-style:normal">The tangent of X</td>
+            </tr>
+            <tr>
+                <td><code>asin(X)</code>
+                </td>
+                <td style="font-style:normal">The inverse sine of X</td>
+            </tr>
+            <tr>
+                <td><code>acos(X)</code>
+                </td>
+                <td style="font-style:normal">The inverse cosine of X</td>
+            </tr>
+            <tr>
+                <td><code>atan(X)</code>
+                </td>
+                <td style="font-style:normal">The inverse tangent of X</td>
+            </tr>
+            <tr>
+                <td><code>atan2(Y, X)</code>
+                </td>
+                <td style="font-style:normal">The <a href="http://en.wikipedia.org/wiki/Atan2" target="_blank">two argument version of the inverse tangent</a>.</td>
+            </tr>
+            <tr>
+                <td><code>sinh(X)</code>
+                </td>
+                <td style="font-style:normal">The hyperbolic sine of X</td>
+            </tr>
+            <tr>
+                <td><code>cosh(X)</code>
+                </td>
+                <td style="font-style:normal">The hyperbolic cosine of X</td>
+            </tr>
+            <tr>
+                <td><code>tanh(X)</code>
+                </td>
+                <td style="font-style:normal">The hyperbolic tangent of X</td>
+            </tr>
+            <tr>
+                <td><code>asinh(X)</code>
+                </td>
+                <td style="font-style:normal">The inverse hyperbolic sine of X</td>
+            </tr>
+            <tr>
+                <td><code>acosh(X)</code>
+                </td>
+                <td style="font-style:normal">The inverse hyperbolic cosine of X</td>
+            </tr>
+            <tr>
+                <td><code>atanh(X)</code>
+                </td>
+                <td style="font-style:normal">The inverse hyperbolic tangent of X</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

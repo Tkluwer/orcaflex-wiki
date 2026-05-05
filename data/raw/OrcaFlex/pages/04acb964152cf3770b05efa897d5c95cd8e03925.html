@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Lines</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Lines</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Lines are flexible linear elements used to model cables, hoses, chains or other similar items. Lines are represented in OrcaFlex by a lumped mass model. That is, the line is modelled as a series of 'lumps' of mass joined together by massless springs, rather like beads on a necklace. The lumps of mass are called <i>nodes</i> and the springs joining them are called <i>segments</i>. Each segment represents a short piece of the line, whose properties (mass, buoyancy, drag etc.) have been lumped, for modelling purposes, at the nodes at its ends. The figure below shows an example of a line spanning from a vessel to a buoy.</p>
+        <p class="Figure">
+            <img src="../image/drawings/lineModel.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Line model</td>
+            </tr>
+        </table>
+        <p>The properties of a line are specified by dividing it up into a number of consecutive user-defined <i>sections</i>. For each section you must define its length, the <a href="Linetypes,Data.htm">line type</a> of which it is made and the number of segments into which it should be divided for modelling purposes. A line type is essentially a collection of properties (for example diameter, mass per unit length, bend stiffness), given a name to which it can be referred. The line types are defined separately, on the <a href="Linetypes,Data.htm">line types</a> data form. This allows the same set of line properties to be used for a number of different sections of the line, or for different lines. There is also a <a href="Linetypewizard.htm">line type wizard</a> tool to help you set up line types representing common structures like chains, ropes, etc.</p>
+        <p><i>Attachments</i> may be defined, to represent items connected to the line. For example, attachments may be used to model clump weights, drag chains, or buoyancy bags attached to the line. Two types of attachment are available – clumps (buoyant or heavy) and drag chains.</p>
+        <p>Each attachment on the line is defined by its <b>attachment type</b> and the arc length at which it should be attached. The attachment is actually made at the node nearest to that arc length. Attachment types are analogous to line types – they are simply named sets of attachment properties. The properties themselves are given separately, on the <a href="Attachmenttypes.htm">attachment types</a> data form, allowing the same set of attachment properties to be used for a number of different attachments.</p>
+        <p>The two ends of a line are referred to as end A and end B and each end can be independently free, fixed, anchored or connected to a vessel, buoy, line, etc. The two ends of a line are treated in essentially the same way, but some aspects of the line are dependent on which end is which. In particular the numbering of parts of a line is always done starting at end A.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

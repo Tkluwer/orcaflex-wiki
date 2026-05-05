@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Diffraction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SaveSymmetrisedDiffractionBodyMesh</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SaveSymmetrisedDiffractionBodyMesh</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SaveSymmetrisedDiffractionBodyMesh</code> to save a symmetrised body mesh for the selected body as a WAMIT <code>.gdf</code> file.</p>
+        <p>The contents of the body's original mesh file are clipped along the specified symmetry plane(s). That is, panels on the negative side of the plane are removed and any panels which straddle the plane are clipped to remove the portion on the negative side. The <code>ClippingTolerance</code> parameter, which must be positive, specifies a length that is used by this method in the same way that <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm#CalculationTolerances" target="_blank">waterline Z tolerance</a> is used when OrcaWave <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Bodies.htm#MeshClipping" target="_blank">clips</a> a body mesh along the free surface.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SaveSymmetrisedDiffractionBodyMesh(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> DiffractionHandle,</p>
+                <p><b>int</b> Symmetry,</p>
+                <p><b>double</b> ClippingTolerance,</p>
+                <p>LPCSTR lpFileName,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>DiffractionHandle (IN)</h3>
+        <p>The diffraction handle returned by <code><a href="C_CreateDiffraction.htm">C_CreateDiffraction</a></code>.</p>
+        <h3>Symmetry (IN)</h3>
+        <p>Must be one of <code>msXZ</code>, <code>msYZ</code> or <code>msXZYZ</code>. For more details see above.</p>
+        <h3>ClippingTolerance (IN)</h3>
+        <p>Must be positive. For more details see above.</p>
+        <h3>lpFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the exported mesh file.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_SaveSymmetrisedDiffractionBodyMeshW</code> and the ANSI function name is <code>C_SaveSymmetrisedDiffractionBodyMeshA</code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

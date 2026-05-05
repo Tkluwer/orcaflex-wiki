@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Rayleigh damping">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Rayleigh damping</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Rayleigh damping</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\C}{\mat{C}}$ override macro in local.js
+            $\newcommand{\M}{\mat{M}}$
+            $\newcommand{\K}[1]{\mat{K}\urm{#1}}$
+            $\newcommand{\l}[1]{\lambda\urm{#1}}$
+        </div>
+        <p>Rayleigh damping is used to model structural damping for <a href="Lines.htm">lines</a> and <a href="Turbines.htm">turbine blades</a>. It is only available under the <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">implicit integration scheme</a>.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Rayleigh damping can easily be misused – please refer to our <a href="Rayleighdamping,Guidance.htm">guidance</a> to avoid this.</td>
+            </tr>
+        </table>
+        <h3>Classical Rayleigh damping</h3>
+        <p>Classical Rayleigh damping uses a system damping matrix $\C$ defined as
+        \begin{equation}
+            \C = \mu \M + \l{} \K{}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\mu$ is the mass proportional Rayleigh damping coefficient</p>
+        <p class="Indented">$\l{}$ is the stiffness proportional Rayleigh damping coefficient</p>
+        <p class="Indented">$\M$ is the system structural mass matrix</p>
+        <p class="Indented">$\K{}$ is the system structural stiffness matrix</p>
+        <p>With this formulation the damping ratio is the same for axial, bending and torsional response.</p>
+        <p><a name="DampingRatioEqn"></a>Classical Rayleigh damping results in different damping ratios for different response frequencies, according to the equation
+        \begin{equation}
+            \xi = \frac12 \left(\frac{\mu}{\omega} + \l{} \omega \right)
+        \end{equation}
+        where</p>
+        <p class="Indented">$\xi$ is the damping ratio (a value of 1 corresponds to critical damping)</p>
+        <p class="Indented">$\omega$ is the response frequency in rad/s.</p>
+        <p>It can be seen from this that the mass proportional term gives a damping ratio inversely proportional to response frequency and the stiffness proportional term gives a damping ratio linearly proportional to response frequency.</p>
+        <h3>Separated Rayleigh damping</h3>
+        <p>In addition to classical Rayleigh damping, OrcaFlex offers a separated Rayleigh damping model in which $\C$ is defined as
+        \begin{equation}
+            \C = \mu \M + \l{a} \K{a} + \l{b} \K{b} + \l{t} \K{t}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\l{a}$ is the stiffness proportional Rayleigh damping coefficient for axial deformation</p>
+        <p class="Indented">$\l{b}$ is the stiffness proportional Rayleigh damping coefficient for bending deformation</p>
+        <p class="Indented">$\l{t}$ is the stiffness proportional Rayleigh damping coefficient for torsional deformation</p>
+        <p class="Indented">$\K{a}$ is the system structural stiffness matrix corresponding to axial deformation</p>
+        <p class="Indented">$\K{b}$ is the system structural stiffness matrix corresponding to bending deformation</p>
+        <p class="Indented">$\K{t}$ is the system structural stiffness matrix corresponding to torsional deformation</p>
+        <p>Note that $\K{} = \K{a} + \K{b} + \K{t}$.</p>
+        <p>The separated model allows for different damping ratio in axial, bending and torsional response.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Rayleigh damping is not applied to any <a href="Linedata,Structure.htm#LineStructureSegmentation">line segment</a> whose unstretched length is actively varying because of <a href="Modellinglinefeeding.htm">line feeding</a>. This is because the Rayleigh damping tends to work against the feeding and can cause the simulation to become unstable. Rayleigh damping will be applied to all line segments once they are fully grown to their <a href="Modellinglinefeeding.htm#NodeArcLengths">reference unstretched lengths</a>.</td>
+            </tr>
+        </table>
+        <h2><a name="RayleighDampingData"></a>Data</h2>
+        <p>Each <a href="Linetypes,Data.htm">line type</a> and <a href="Turbinedata,Blades.htm#TurbineBladeRayleighDampingCoefficients">turbine</a> has structural damping properties determined by a named Rayleigh damping coefficient data set. Multiple such data sets can be defined, each with the following data.</p>
+        <h3><a name="RayleighDampingMode"></a>Rayleigh damping mode</h3>
+        <p>OrcaFlex offers four distinct methods for specifying the Rayleigh damping coefficients:</p>
+        <ul>
+            <li value="1">Stiffness proportional</li>
+            <li value="2">Mass and stiffness proportional</li>
+            <li value="3">Coefficients (classical)</li>
+            <li value="4">Coefficients (separated)</li>
+        </ul>
+        <h3><a name="RayleighDampingDampingRatioModes"></a>Stiffness proportional and mass and stiffness proportional modes</h3>
+        <p>These two modes allow you to define structural damping in terms of % critical <b>damping ratio</b>. In addition you need to give <b>response periods</b> at which the damping ratio will be achieved. For stiffness proportional damping only one response period can be specified.</p>
+        <p>If response period 1 is '~', then OrcaFlex will choose response periods automatically, based on the wave period (for regular waves) or on peak period $\Tp$ (for irregular waves). This method is generally recommended; it is particularly useful if you are running a batch of cases with varying wave conditions.</p>
+        <p>In these two modes, OrcaFlex uses the classical Rayleigh damping model and reports the values of the mass and stiffness proportional coefficients $\mu$ and $\l{}$.</p>
+        <h3><a name="RayleighDampingCoefficientModes"></a>Coefficients (classical) and coefficients (separated) modes</h3>
+        <p>In these modes, you specify the damping coefficients (as defined above for the two different modes) directly.</p>
+        <h3><a name="RayleighDampingApplyToGeometricStiffness"></a>Apply to geometric stiffness</h3>
+        <p>This controls how the geometric stiffness for bending deformation is handled. If it is false, the stiffness matrix $\K{}$ (for classical) and $\K{b}$ (for separated) is calculated <i>excluding</i> the geometric stiffness terms.</p>
+        <p>This option caters both for scenarios in which it is desirable to apply damping coefficients to geometric stiffness terms, and for others where that is not the case.</p>
+        <h3><a name="RayleighDampingDampingLevelGraph"></a>Damping ratio graph</h3>
+        <p>The damping ratio graph plots the damping ratio that will be achieved for a range of response frequencies. You may choose between period and frequency scales for the graph's $x$-axis.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

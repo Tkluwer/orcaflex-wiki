@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shape theory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shape theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="ElasticSolids"></a>Elastic solids</h2>
+        <p>Elastic solids may be penetrated by <a href="Lines.htm">lines</a>, <a href="3Dbuoys.htm">3D buoys</a>, and <a href="6Dbuoys.htm">6D buoys</a>. Other objects are not affected at all by elastic solids. Penetration generates a contact force consisting of a reaction force and a friction force. If <a href="Generaldata,Dynamics.htm">explicit integration</a> is used in the dynamic analysis then, in addition, a damping force is applied.</p>
+        <h3>Objects affected</h3>
+        <p>Line interaction occurs when one of the line <a href="Linetheory,Overview.htm">nodes</a> penetrates the solid. The reaction force is calculated from the penetration of the outer surface of the line (based on the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter">line type outer contact diameter</a>), and the force is applied at that point.</p>
+        <p>A 3D buoy interacts when the buoy origin penetrates the solid. The reaction forces are calculated from the penetration of the buoy origin, and are applied at the buoy origin.</p>
+        <p>A 6D buoy interacts when any of its <a href="6Dbuoytheory,Contactforces.htm">vertices</a> penetrates the shape. Each penetrating vertex experiences its own  reaction and friction forces, based on the penetration of the vertex and displacement of the vertex from its <a href="Frictiontheory.htm#Overview">friction target position</a>, and the forces are applied at that vertex. This gives a model where each vertex behaves rather like a pad, such as the landing pad on a lunar module.</p>
+        <p>In all cases, the lateral friction force is calculated using the <a href="Frictioncoefficientsdata.htm">friction coefficient</a> data and following the usual <a href="Frictiontheory.htm">friction model</a>.</p>
+        <h3><a name="PenetrationModel"></a>Penetration model</h3>
+        <p>Consider an object which penetrates the surface of the elastic solid. Denote by $\vec{p}_\mathrm{o}$ the position of the penetrating object and by $\vec{p}_\mathrm{s}$ the closest point on the surface of the solid to $\vec{p}_\mathrm{o}$. Note that if the penetrating object has non-zero contact diameter (e.g. a line node) then this closest point may be on an edge or corner of the shape.</p>
+        <p>The reaction force on the penetrating object, $\vec{f}_\mathrm{R}$, is then
+        \begin{equation}
+            \vec{f}_\mathrm{R} = r(d)\ a\ \vec{n}
+        \end{equation}
+        where</p>
+        <p class="Indented">$d = \lvert\vec{p}_\mathrm{o} {-} \vec{p}_\mathrm{s}\rvert=$ depth of penetration</p>
+        <p class="Indented">$r(d)=$ reaction force per unit contact area at penetration $d$</p>
+        <p class="Indented">$a=$ contact area for the <a href="3Dbuoytheory.htm#ContactForces">3D buoy</a>, <a href="6Dbuoytheory,Contactforces.htm">6D buoy</a> or <a href="Linetheory,Interactionwithseabedandshapes.htm">line</a></p>
+        <p class="Indented">$\vec{n}=$ unit vector in direction $\vec{p}_\mathrm{o} {-} \vec{p}_\mathrm{s}$</p>
+        <p>For simple linear stiffness, $r(d)$ is given by $kd$, where $k$ is the <a href="Shapes,Data.htm#SolidStiffness">stiffness</a> of the shape material. For nonlinear stiffness, $r(d)$ may be defined by a <a href="Shapes,Data.htm#SolidStiffness">variable data table</a>.</p>
+        <h3>Damping force</h3>
+        <p>If <a href="Generaldata,Dynamics.htm">explicit integration</a> is used then a reaction damping force $\vec{f}_\mathrm{Dn}$ is also applied when the object is travelling into the solid. This damping force is in the same outward direction $\vec{n}$, and is given by
+        \begin{equation}
+            \vec{f}_\mathrm{Dn} =
+                \begin{cases}
+                    2 \lambda (m\ k_\textrm{nom} a)^{1/2}\ v_\mathrm{n} \vec{n} &amp; \text{for $v_\mathrm{n}\gt0$} \\
+                    0 &amp; \text{for $v_\mathrm{n}\leq0$}
+                \end{cases}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\lambda=$ <a href="Environment,Seabeddata.htm#SeabedStiffnessDamping">percentage of critical damping</a> / 100</p>
+        <p class="Indented">$m=$ mass of the penetrating object</p>
+        <p class="Indented">$k_\textrm{nom}=$ nominal normal stiffness</p>
+        <p class="Indented">$v_\mathrm{n}=$ component of object velocity into the solid.</p>
+        <p>For linear stiffness, $k_\textrm{nom} = k$. For nonlinear stiffness, $k_\textrm{nom}$ is taken to be the stiffness corresponding to a penetration of zero.</p>
+        <h2><a name="TrappedWater"></a>Trapped water</h2>
+        <p>Inside a trapped water shape the fluid translational velocity and acceleration are calculated on the assumption that the trapped water moves and rotates with the shape. So if the trapped water shape is <b>fixed</b> or <b>anchored</b>, then no fluid motion occurs inside the shape. But if the shape is connected to a moving vessel, for example, then the trapped water is assumed to move and rotate with the vessel.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the shape intersects the water surface then the surface is assumed to pass through the shape unaltered. Thus a wave in the open sea also appears inside the shape. We make this assumption because of the difficulty in predicting realistically how the surface will behave inside the trapped water volume.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>For example, a moonpool with an open connection at the bottom will suppress most of the wave and current action. However there will be some flow in and out of the moonpool, depending on the size of the opening to the sea, pressure difference effects and the local geometry. The surface elevation in the moonpool therefore does respond to the wave outside, but it is attenuated to some extent and lags behind the surface outside.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

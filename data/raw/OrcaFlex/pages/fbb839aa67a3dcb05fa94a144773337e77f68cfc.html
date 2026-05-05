@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Introduction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Parallel processing</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Parallel processing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none"><a href="#NonRepeatabilityOfCalculationsBecauseOfMultiThreading">dummy link for benefit of anchor linked from external source</a>
+        </div>
+        <p>Machines with multiple processors or processors with multiple cores are becoming increasingly common. OrcaFlex can make good use of the additional processing capacity afforded by such machines. For up to date information on hardware choice for OrcaFlex please refer to <a href="https://www.orcina.com/support/hardwarerequirements/benchmark/" target="_blank">www.orcina.com/support/hardwarerequirements/benchmark/</a>.</p>
+        <p>OrcaFlex performs the calculations of the model's <a href="Lines.htm">line</a> objects in parallel. This means that, interactively at least, performance is only improved for models with more than one line object. However, for models with more than one line performance is significantly improved.</p>
+        <p><a href="Automation,Batchprocessing.htm">Batch processing</a>, <a href="Fatigueanalysis,Introduction.htm">fatigue analysis</a> and <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet post-processing</a> tasks process jobs and load cases concurrently, using all available processing resources.</p>
+        <h3>Thread count</h3>
+        <p>OrcaFlex manages a number of <i>execution threads</i> to perform the parallel calculations. The number of these threads (the thread count) normally defaults to the number of logical processors available on your machine, as reported by the operating system. This default will work well for most cases. Should you wish to change the thread count you can use the <a href="Toolsmenu.htm#ThreadCount">Tools | Set thread count</a> menu item. The thread count can also be controlled by a <a href="RunningOrcaFlex.htm#ThreadCountSwitch">command line switch</a>.</p>
+        <p>If you wish to override the default thread count, this can be done using this registry setting:</p>
+        <div class="indent">Key: <code>HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Orcina\OrcaFlex</code><br />Name: <code>DefaultThreadCount</code><br />Type: <code>REG_DWORD</code></div>
+        <h3><a name="NonRepeatabilityOfCalculationsBecauseOfMultiThreading"></a>Non-repeatability of calculations because of multithreading</h3>
+        <p>OrcaFlex performs numerical calculations using double precision floating point arithmetic. Floating point arithmetic is, inevitably, imprecise because values are represented up to a finite precision.</p>
+        <p>This does not mean that calculations are not well-defined and repeatable. The standard that governs floating point arithmetic, IEEE&#160;754, mandates how the fundamental arithmetic operations are to be implemented on a machine which adheres to IEEE&#160;754. The machines on which OrcaFlex runs do adhere to IEEE&#160;754.</p>
+        <p>However, the combination of floating point arithmetic and multithreading, as implemented by OrcaFlex, can result in non-repeatable calculations. The simplest way to illustrate this is to consider the associative law of addition:
+        \begin{equation}
+            A + (B + C) = (A + B) + C
+        \end{equation}
+        Whilst this is a mathemetical truth for all values $A$, $B$ and $C$, this is not the case for floating point arithmetic. In other words, the order in which a set of values are added together can result in different results. Note that these differences will be tiny, at the level of machine precision.</p>
+        <p>Usually the calculation order is the same each time a program is run, in which case multiple runs on the same hardware will produce exactly the same results. However, if the program uses multithreading, then the calculation order can sometimes vary from run to run.</p>
+        <p>To see how this can happen, consider a program whose job is to calculate 100 values and then add them all together. If the calculation of each value involves a lot of computation, then an efficient way to do this is to use parallel processing. The job is split into 100 separate tasks and each task is given to different processors as they become available.</p>
+        <p>Suppose the program is run on a two processor machine. The program creates two separate processing threads, one for each processor, and these threads execute in parallel. Each thread takes the next task from the list of 100, performs it and adds the resulting value to its own thread sub-total. The two threads continue to do this until there are no more tasks on the list. When both threads have finished, the program adds together the two thread sub-totals to obtain the final sum.</p>
+        <p>The order in which each thread picks the next task is undefined and different executions of the program can result in the tasks being shared differently between the threads. Because floating point addition is not associative, this means that the end result can differ for different executions of the program. This is precisely what happens with OrcaFlex.</p>
+        <p>Of course, such differences are normally tiny, as mentioned above, and totally insignificant. The unknowns in the data far outweigh the tiny imprecision in computer calculation.</p>
+        <p>However, it is possible to get cases where the tiny differences are amplified by sensitivity in the calculations involved. In these cases the tiny machine accuracy differences can lead to significant differences in results. Such sensitivity is often referred to as the <a href="http://en.wikipedia.org/wiki/Butterfly_effect" target="_blank">butterfly effect</a>. Such sensitivity can arise in a wide variety on nonlinear systems, weather forecasting being the oft-quoted example. When it does occur the tiny differences due to finite machine accuracy can lead to significantly different results when a run is repeated. It is wrong, however, to think that the problem is the tiny differences. The problem is that the calculation is extremely sensitive, and there are two possible reasons for this.</p>
+        <p>The first possibility is that the real-world system being modelled might indeed be extremely sensitive. In this case the problem is inherent and cannot be avoided. The results will depend significantly on what one might have hoped were trivial aspects of the data, and also depend on the tiny inaccuracies in the computer calculations, so the problem becomes effectively unpredictable. It is believed that this might apply to weather forecasting, in which case we will never be able to get accurate long-term weather forecasts.</p>
+        <p>The second possibility is that the real-world system is not chaotic, but that the model of the real-world system, which of course is never a perfect model, is hyper-sensitive. In this case the problem lies with the modelling and it should be possible to solve the problem by changing to a better model of the real-world system.</p>
+        <p>When using OrcaFlex, in common with any other numerical analysis tool, both of these situations could occur. Vortex induced vibration (VIV) is a highly nonlinear real-world effect that is often quite sensitive to changes in conditions, so it might in some cases be an example of the former. But most real-world systems modelled using OrcaFlex are not anything like as sensitive and are usually quite stable.</p>
+        <p>More often, however, it is the model that is too sensitive and is not a good model of the real-world system. It is not possible to say in general what makes a model too sensitive. However, here are some possibilities:</p>
+        <ul>
+            <li value="1">Contact between objects, particularly when the contact stiffness is high. Contact often gives quite large forces that are relatively short-lived. In a time domain simulation, the difference between contact starting in time step $n$ versus time step $n + 1$ could make a significant difference to how long the contact forces are applied. This would affect the resulting motion and could amplify small differences into much larger ones.</li>
+            <li value="2">Using too long a time step or too high a convergence tolerance.</li>
+        </ul>
+        <p>If you are concerned that your model might be very sensitive, then it is worth re-running simulations using slightly different data. For example, try re-running using a different time step, or with slightly different data values (e.g. line type properties, positions of objects, etc.) to see how significantly such changes affect the results.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

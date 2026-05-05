@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line types: Added mass, inertia, slam data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line types: Added mass, inertia, slam data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="LineTypeAddedMass"></a>Added mass coefficients</h2>
+        <p>The <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryAddedMass">added mass</a> coefficients $\Ca$ are defined for normal ($x$ and $y$-directions) and axial ($z$-direction) flow; the $x$ and $y$ values may be, independently of each other, constant or <a href="Variabledata.htm">variable</a>, while the $z$ coefficient must be constant. The variability may be defined either <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTypeVariableAddedMassCloseToSeaSurface">close to the sea surface</a> or <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTypeVariableAddedMassCloseToSeabed">close to the seabed</a>. Added mass effects are <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryAddedMass">calculated</a> using the displaced mass as the reference mass for each cylinder (either the instantaneous or the fully-submerged displacement is used, depending on the form of the data – see the <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryAddedMass">theory section</a> for details). A value of ~ for the $y$ coefficient may be used, to mean 'same as the $x$ coefficient'.</p>
+        <h2><a name="LineTypeInertia"></a>Inertia coefficients</h2>
+        <p>The inertia coefficients $\Cm$ are defined in the same way as $\Ca$, for normal and axial directions, though only constant values are allowed. A value of ~ here, however, is allowed for both $x$ and $y$ coefficients and tells OrcaFlex to use the usual <a href="Morison'sequation.htm#FroudeKrylov">'Froude-Krylov plus added mass' formulation</a> for inertia: for a constant added mass coefficient $\Ca$, this is equivalent to setting the coefficient $\Cm$ to $1{+}\Ca$.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Inertia coefficients are not specified for homogeneous pipe, but are internally set to '~'.</td>
+            </tr>
+        </table>
+        <h2><a name="LineTypeSlamData"></a>Slam force data</h2>
+        <p>The <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheorySlamming">slam force</a>, as the line enters or exits the water, is determined by the slam force data. Separate values are required for water entry and water exit, and each can be set either to a <a href="Slammingtheory.htm#ConstantSlamData">constant slam coefficient</a> value or to be <a href="Slammingtheory.htm#VariableSlamData">variable with submergence</a> relative to the surface. If a slam coefficient is zero then no slam force is applied for motion through the water surface in the corresponding direction.</p>
+        <p><a href="Lineresults,Fluidloads.htm#LineResultsSlamForce">Slam force results</a> are available at each node on lines which have non-zero slam data.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

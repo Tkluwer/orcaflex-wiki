@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Shapes">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shapes: Cylinders</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shapes: Cylinders</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p class="Figure">
+            <img src="../image/drawings/cylinderShape.svg"/>
+        </p>
+        <p>A cylinder <a href="Shapes.htm">shape</a> is a thick-walled hollow pipe defined by its</p>
+        <ul>
+            <li value="1"><b>Inner</b> and <b>outer diameter</b></li>
+            <li value="2"><b>Length</b>
+            </li>
+            <li value="3"><b>Azimuth</b> and <b>declination</b> of the axis</li>
+        </ul>
+        <p>The <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth and declination</a> define the direction of the cylinder axis relative to the <a href="Objectconnections.htm#ConnectionAxes">connection axes</a>.</p>
+        <p>The remaining cylinder data are common to all <a href="Shapes.htm">geometric shapes</a> and are described under the shape <a href="Shapes,Data.htm">data</a> and <a href="Shapes,Drawing.htm">drawing</a> topics.</p>
+        <p>Cylinders are drawn with circles representing the end faces and a number of rectangular facets around the curved surfaces. The number of facets used is the <a href="Shapes,Drawing.htm#SolidPens">number of lines</a> specified. Two gives a very simple wire frame profile of the cylinder, whilst a very large number gives a pseudo-opaque cylinder at the expense of drawing speed.</p>
+        <p>If the cylinder is of the <a href="Shapes.htm#ShapesElasticSolids">elastic solid</a> type then, on contact with another object, <a href="Shapetheory.htm#PenetrationModel">reaction forces</a> are applied</p>
+        <ul>
+            <li value="1">radially inwards if the object contacts the inner curved surface</li>
+            <li value="2">radially outwards if the object contacts the outer curved surface</li>
+            <li value="3">axially outwards if the object contacts one of the end faces</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

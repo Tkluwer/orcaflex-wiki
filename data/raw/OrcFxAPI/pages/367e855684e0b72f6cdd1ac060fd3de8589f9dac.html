@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TSolveEquationParameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TSolveEquationParameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TSolveEquationParameters</code> data structure holds the convergence parameters used by <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> MaxNumberOfIterations;</p>
+                <p><b>double</b> Tolerance;</p>
+                <p><b>double</b> MaxStep;</p>
+                <p><b>double</b> Delta;</p>
+            </div>
+            <p>} TSolveEquationParameters;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TSolveEquationParameters)</code> before calling a function with a <code>TSolveEquationParameters</code> parameter.</p>
+        <h3>MaxNumberOfIterations</h3>
+        <p>The maximum number of steps that the <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code> will use when trying to solve the given equation.</p>
+        <h3>Tolerance</h3>
+        <p>This controls the accuracy of the solution. <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code> searches for a value of $X$ which satisfies
+        \begin{equation}
+        | Y(X) - \textrm{TargetY} | &lt; \textrm{Tolerance}
+        \end{equation}
+        </p>
+        <h3>MaxStep</h3>
+        <p>This limits the change in $X$ value from one iteration to the next in <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code>. When <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code> choose new values of $X$ it will not choose a value more than <code>MaxStep</code> away from the previous value of $X$.</p>
+        <h3>Delta</h3>
+        <p>This is a perturbation size, used to calculate the derivative of $Y$. <code>Delta</code> should always be less than the tolerance specified. If the latest estimate of the solution is $X$, then the derivative will be estimated as
+        \begin{equation}
+        \frac{Y(X+\delta X) - Y(X)}{\delta X}
+        \end{equation}
+        where $\delta X = \textrm{Delta} \times X$.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_SolveEquation.htm">C_SolveEquation</a></code>, <code><a href="C_GetDefaultSolveEquationParameters.htm">C_GetDefaultSolveEquationParameters</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

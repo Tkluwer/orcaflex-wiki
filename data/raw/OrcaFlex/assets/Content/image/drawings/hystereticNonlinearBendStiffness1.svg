@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1107.000" height="223.924" viewbox="0 0 1107.000 223.924">
+  <!--Original dimensions (w,h) 1107.000 1092.000
+Desired dimensions 227.000 223.924-->
+  <ns0:g transform="scale(0.205) matrix(1 0 0 1 0 -143)">
+    <ns0:rect x="2.4999" y="167.5" width="1092" height="1066" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" />
+    <ns0:path d="M525.5 691.5C566.75 604.111 608 516.722 660.5 453.167 713 389.611 780.5 341.945 840.5 310.167 900.5 278.389 990.5 270.445 1020.5 262.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1.71875-5.97001e-07 1.71911 1032.59-1.71839 1032.59-1.71875 5.97001e-07ZM13.1147 991.782 0.000360646 1038.99-13.114 991.782C-13.3681 990.867-12.8326 989.92-11.918 989.666-11.0034 989.412-10.056 989.947-9.80194 990.862L1.6564 1032.11-1.65569 1032.11 9.80263 990.862C10.0567 989.947 11.0041 989.412 11.9187 989.666 12.8333 989.92 13.3688 990.867 13.1147 991.782Z" transform="matrix(1 0 0 -1 525.5 1219.5)" />
+    <ns0:path d="M30.5001 689.781 1063.07 689.782 1063.07 693.219 30.5001 693.219ZM1022.28 678.386 1069.49 691.5 1022.28 704.615C1021.37 704.869 1020.42 704.333 1020.17 703.419 1019.91 702.504 1020.45 701.557 1021.36 701.303L1062.61 689.844 1062.61 693.157 1021.36 681.698C1020.45 681.444 1019.91 680.497 1020.17 679.582 1020.42 678.667 1021.37 678.132 1022.28 678.386Z" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1000.31 793)">C</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 458.333 245)">M</ns0:text>
+    <ns0:path d="M1019.5 262.5C937.083 437.074 854.667 611.648 749.773 738.611 644.879 865.574 510.015 960.796 390.136 1024.28 270.258 1087.76 90.4395 1103.63 30.5001 1119.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M30.5001 1119.5C112.917 944.926 195.333 770.352 300.227 643.389 405.121 516.426 539.985 421.204 659.864 357.722 779.743 294.241 959.561 278.37 1019.5 262.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M0 0 32.9426 64.7394" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(0.707107 0.707107 0.707107 -0.707107 355.719 538.423)" />
+    <ns0:path d="M402.306 585.011 424.79 515.939" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M0 0 32.943 64.7398" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(0.866025 0.5 0.5 -0.866025 588.645 504.557)" />
+    <ns0:path d="M645.704 537.499 649.544 464.962" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M0 0 32.9426 64.7398" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 730.532 810.796)" />
+    <ns0:path d="M683.944 764.208 661.46 833.28" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+  </ns0:g>
+</ns0:svg>

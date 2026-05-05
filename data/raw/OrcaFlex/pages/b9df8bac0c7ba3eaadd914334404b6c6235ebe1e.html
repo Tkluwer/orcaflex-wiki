@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line types: Limits data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line types: Limits data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="LineTypeLimitCompression"></a>Compression is limited</h2>
+        <p>OrcaFlex has two modes for handling slack segments, i.e. when the distance between two adjacent nodes becomes less than the original unstretched segment length:</p>
+        <ul>
+            <li value="1">If compression is <i>not</i> limited, the segment is treated as a strut which can support unlimited compression. This is the preferred model except where bend stiffness is insignificant.</li>
+            <li value="2">If compression <i>is</i> limited, the segment is treated as an elastic Euler strut – the segment will support compression only up to the segment Euler load. This is a better model for cases where the bend stiffness is insignificant, such as for chains and soft ropes.</li>
+        </ul>
+        <p>The segment Euler load is given by $\pi^2 EI / l_0^2$, where $EI$ is the bending stiffness of the segment and $l_0$ the unstretched segment length. If a segment has been compressed to or beyond the segment Euler load a warning is given on the results form and in the statistics table.</p>
+        <p>For items such as mooring chain, the bending stiffness is zero and so the segment Euler load is also zero. In this case you should choose that compression <i>is</i> limited – this correctly models a chain or very flexible rope, which cannot support any compression. The segment Euler load warning is then simply a warning that the line has gone slack.</p>
+        <p>For a line with non-zero bend stiffness you should interpret the Euler load warning as a warning that the segments at that point are too long to accurately model the bending that is occurring. Effectively, bending is occurring at a scale that is less than the segment length, so shorter segments are needed to model it accurately. Using shorter segments in that area will give a larger segment Euler load, and to obtain an accurate solution you should, ideally, use sufficiently short segments that the resulting segment Euler load is not reached. See <a href="Modellingcompressioninflexibles.htm">modelling compression in flexibles</a> for more details.</p>
+        <h2><a name="LineTypeMaxTension"></a>Allowable tension</h2>
+        <p>The maximum permitted tension for this type of line. This value is used to draw a limit curve on range graphs of tension and to calculate the <a href="Lineresults,Forces.htm#LineResultsNormalisedTension">normalised tension</a> result. It does <i>not</i> limit the tension achieved in the line. To suppress the drawing of this curve, set the allowable tension to '~'.</p>
+        <h2><a name="LineTypeMinBendRadius"></a>Minimum bend radii (MBR)</h2>
+        <p>You can specify the minimum permitted radii of curvature for bending about the $x$ and $y$-directions. These values are optional – they are only used to draw <i>allowable</i> curves on <a href="Results,Rangegraphs.htm">range graphs</a> and in the calculation of <a href="Lineresults,Moments.htm#LineResultsNormalisedCurvature">normalised curvature</a> results. They do <i>not</i> limit the bend radius of the line. To suppress the drawing of either of these curves, set the corresponding MBR to '~'.</p>
+        <p>The $x$ and $y$ radii will often be the same, and this can be indicated by setting the $y$-radius to '~', meaning "same as $x$-radius".</p>
+        <p>The given MBR values are used to draw <i>allowable</i> curves on range graphs of $x$ and $y$-curvature, and also (if the $x$ and $y$ MBR values are equal) on the curvature range graph. In addition, they are used (together with the specified bend stiffness) to derive <i>allowable bend moment</i> curves which are drawn on the $x$ and $y$-bend moment range graphs and (again, if the $x$ and $y$ values are equal) on the bend moment range graph. The MBR is also used to calculate <a href="Lineresults,Moments.htm#LineResultsNormalisedCurvature">normalised curvature</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>MBR can be given as <a href="Variabledata.htm">variable data</a>, defined as a table relating MBR to tension – either wall tension or effective tension can be used. A typical example would be a steel core umbilical. A variable MBR is used solely in the calculation of <a href="Lineresults,Moments.htm#LineResultsNormalisedCurvature">normalised curvature</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The allowable curve may not be visible on the range graph, since it may be outside the range covered by the graph. To see the allowable curve in this case, you will need to <a href="Modifyinggraphs.htm">modify the graph</a> to increase the range of values covered.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

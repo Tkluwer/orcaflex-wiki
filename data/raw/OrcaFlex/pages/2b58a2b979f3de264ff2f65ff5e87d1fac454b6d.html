@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Attachments">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Attachments: Clumps</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Attachments: Clumps</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A clump is a concentrated <a href="Linedata,Attachments.htm">attachment</a> that is connected to a node on a line. It can be buoyant or heavy and represents a small body that experiences forces (weight, buoyancy, drag etc.) in the same way as a <a href="3Dbuoys.htm">3D buoy</a>. But instead of being free to move it is constrained to move with the node to which it is attached, and the forces acting on it are transferred to that node. A clump therefore adds to the mass, buoyancy and hydrodynamic force of the line through its connecting node.</p>
+        <p>Clumps only have the three translational degrees of freedom, $X$,$Y$, and $Z$, which are determined by the position of the node to which they are attached. You may choose whether a clump's axes are aligned with <a href="Coordinatesystems.htm">global axes directions</a> or with the connecting node.</p>
+        <p>Each clump is assigned a height and an offset from its connecting node, which are used to determine the $Z$ position of the clump for the purposes of evaluating buoyancy and hydrodynamic forces: no moment is applied to the connecting node by the clump. Where the clump pierces the water surface, buoyancy and hydrodynamic forces are applied in proportion to the immersed length of the clump.</p>
+        <p>Each clump is of a named clump type, from which it inherits all its properties. The clump types are defined on the <a href="Attachmenttypes.htm">attachment types</a> form and have the following data.</p>
+        <h3><a name="AttachmentsClumpTypeName"></a>Name</h3>
+        <p>Used to refer to the clump type.</p>
+        <h3><a name="AttachmentsClumpMass"></a>Mass</h3>
+        <p>The mass of the clump.</p>
+        <h3><a name="LineClumpVolume"></a>Volume</h3>
+        <p>Used to calculate buoyancy and added mass for each clump of this type on a line. Clumps may be either net buoyant or heavy as desired.</p>
+        <h3><a name="LineClumpHeight"></a>Height</h3>
+        <p>Used in drawing the clump and also to determine how much of the clump is below the water surface.</p>
+        <p>If the clump is aligned with global axes then it is centred at the <b>offset</b> position above the connecting node, and extends for half its height above and below this point.</p>
+        <p>If the clump is aligned with line axes then it is centred at the connecting node, and extends for half its height either side of this point in the node's axial direction.</p>
+        <h3><a name="LineClumpOffset"></a>Offset</h3>
+        <p>A clump may be offset vertically from the line, for example to represent a line supported below the surface by floats. The connection is not modelled fully: the clump is always treated as being at the specified offset vertically above (positive offset) or below (negative offset) its connecting node.</p>
+        <p>If the clump is aligned with line axes then the clump offset is zero and not editable.</p>
+        <h3><a name="ClumpTypeAlignWith"></a>Align with</h3>
+        <p>Determines whether the clump's axes are aligned with <b>global axes</b> or <b>line axes</b>.</p>
+        <p>This setting determines the clump's local axes directions. If it is aligned with global axes then the clump's local axes are in the same directions as the <a href="Coordinatesystems.htm">global axis system</a>. If it is aligned with line axes then its local axis directions are the same as those of its connecting node.</p>
+        <h3><a name="LineClumpDrag"></a>Drag</h3>
+        <p>Drag forces are calculated in clump axis directions for each clump on a line. The drag force $\vec{f}_\mathrm{D}$ on a clump is, in component form
+        \begin{equation}
+            \begin{aligned}
+                f_\mathrm{Dx} &amp;=
+                    -\PW\ \tfrac12\ \rho\ \C{Dx} A_\mathrm{x} v_\mathrm{x} \lvert \vec{v} \rvert \\
+                f_\mathrm{Dy} &amp;=
+                    -\PW\ \tfrac12\ \rho\ \C{Dy} A_\mathrm{y} v_\mathrm{y} \lvert \vec{v} \rvert \\
+                f_\mathrm{Dz} &amp;=
+                    -\PW\ \tfrac12\ \rho\ \C{Dz} A_\mathrm{z} v_\mathrm{z} \lvert \vec{v} \rvert \\
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\PW=$ the clump's proportion wet, based on its immersed length</p>
+        <p class="Indented">$\rho=$ <a href="Environment,Seadensitydata.htm">water density</a></p>
+        <p class="Indented">$\CD=$ the given <b>drag coefficient</b> for each component</p>
+        <p class="Indented">$A=$ the given <b>drag area</b> for each component</p>
+        <p class="Indented">$\vec{v}=$ clump velocity relative to fluid velocity.</p>
+        <p>For isotropic clumps types, the $y$ values for drag coefficient and area may be set to '~', to mean 'same as the $x$ value'.</p>
+        <h3><a name="LineClumpAddedMass"></a>Added mass coefficients</h3>
+        <p>The added mass contribution to clump inertia, $\mathrm{AM}$, in each clump axis direction is calculated as
+        \begin{equation}
+            \mathrm{AM} = \PW\ \rho\ \Ca V
+        \end{equation}
+        where</p>
+        <p class="Indented">$\Ca=$ the corresponding component of the given <b>added mass coefficient</b></p>
+        <p class="Indented">$V=$ the given <b>volume</b>.</p>
+        <h3><a name="LineClumpPen"></a>Pen</h3>
+        <p>Defines the pen used for <a href="Howobjectsaredrawn.htm">drawing</a> clumps of this type.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

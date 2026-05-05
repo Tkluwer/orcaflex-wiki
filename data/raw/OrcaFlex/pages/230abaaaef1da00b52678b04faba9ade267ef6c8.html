@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Attachments">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Attachments: Flex joints</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Attachments: Flex joints</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Flex joints are <a href="Linedata,Attachments.htm">attachments</a> to a line that add additional bending stiffness to a particular node (determined by the attachment's <a href="Linedata,Attachments.htm#LineAttachmentsPosition">z-position</a>). This additional local stiffness acts in series with the underlying <a href="Linetypes,Structuredata.htm#LineTypeBendStiffness">line type bend stiffness</a>. If, for example, you set the stiffness for the flex joint to zero, then you effectively make that node pin-jointed.</p>
+        <p>Each flex joint has properties determined by a named flex joint type. The flex joint types are defined on the <a href="Attachmenttypes.htm">attachment types</a> form and have the following data:</p>
+        <h3>Name</h3>
+        <p>Used to refer to the flex joint type.</p>
+        <h3><a name="FlexJointStiffness"></a>Bend stiffness</h3>
+        <p>The bend stiffness of the flex joint type. You can give differing values for bending about the $x$ and $y$-directions; alternatively, a $y$-bend stiffness value of ~ is interpreted as 'same as $x$-bend stiffness'.</p>
+        <p>Similarly to <a href="Linedata,Endconnections.htm#LineConnectionStiffness">line end connection stiffness</a>, the bend stiffness is specified in terms of moment per degree of deflection.</p>
+        <h3><a name="FlexJointDrawing"></a>Drawing</h3>
+        <p>Defines the pen used for <a href="Howobjectsaredrawn.htm">drawing</a> flex joints of this type.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

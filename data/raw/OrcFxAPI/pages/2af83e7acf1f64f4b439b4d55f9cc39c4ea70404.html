@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TShear7MdsFileParameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TShear7MdsFileParameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TShear7MdsFileParameters</code> structure is used to specify which modes are to be included in a SHEAR7 <code>.mds</code> file created by a call to <code><a href="C_SaveExternalProgramFile.htm">C_SaveExternalProgramFile</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> FirstMode;</p>
+                <p><b>int</b> LastMode;</p>
+                <p>BOOL IncludeCoupledObjects;</p>
+            </div>
+            <p>} TShear7MdsFileParameters;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TShear7MdsFileParameters)</code> before calling a function with a <code>TShear7MdsFileParameters</code> parameter.</p>
+        <h3>FirstMode, LastMode</h3>
+        <p>These members specify which modes are to be included in the <code>.mds</code> file. A value of -1 for the first mode is interpreted as the lowest numbered transverse (or inline) mode. A value of -1 for the last mode is interpreted as the highest numbered transverse (or inline) mode.</p>
+        <p>By transverse we mean that the modal analysis classifies the mode as either Transverse or Mostly Transverse. By inline we mean that the modal analysis classifies the mode as either Inline or Mostly Inline. Whether transverse or inline modes are exported is determined by the setting of the <i>Response</i> data item on the SHEAR7 data form.</p>
+        <p>These members are interpreted in exactly the same way as the <code>FirstMode</code> and <code>LastMode</code> parameters to the <code>SHEAR7MdsFile</code> batch script command.</p>
+        <h3>IncludeCoupledObjects</h3>
+        <p>Determines whether or not coupled objects are included in the modal analysis.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_SaveExternalProgramFile.htm">C_SaveExternalProgramFile</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

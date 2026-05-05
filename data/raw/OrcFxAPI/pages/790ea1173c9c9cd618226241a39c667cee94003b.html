@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Diffraction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_NewDiffraction</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_NewDiffraction</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_NewDiffraction</code> returns all data to their default values. The <code><a href="TNewModelParams.htm">lpParams</a></code> parameter determines the model type: standard, variation model or restart analysis.</p>
+        <div class="codesection">
+            <p><b>void</b> C_NewDiffraction(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> DiffractionHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TNewModelParams.htm">TNewModelParams</a> *lpParams,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>DiffractionHandle (IN)</h3>
+        <p>The diffraction handle returned by <code><a href="C_CreateDiffraction.htm">C_CreateDiffraction</a></code>.</p>
+        <h3>lpStatus (IN)</h3>
+        <p>Points to a structure of type <code><a href="TNewModelParams.htm">TNewModelParams</a></code> which determine the model type and parent model.</p>
+        <p>Passing <code>NULL</code> or setting the <code><a href="TNewModelParams.htm#ModelType">ModelType</a></code> field to <code>mtStandard</code> is equivalent to calling <code><a href="C_ClearDiffraction.htm">C_ClearDiffraction</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>Once <code>C_NewDiffraction</code> has been called, it is not possible to change the model type, with one exception. The model type can be changed from <code>mtVariation</code> or <code>mtRestart</code> to <code>mtStandard</code> by setting the integer data item named <code>ModelType</code> of the diffraction object:</p>
+        <div class="codesection">
+            <p>C_SetDataInteger(DiffractionHandle, "ModelType", 0, mtStandard, &amp;Status);</p>
+        </div>
+        <p>The model type can be obtained using the same data name:</p>
+        <div class="codesection">
+            <p>int modelType;</p>
+            <p>C_GetDataInteger(DiffractionHandle, "ModelType", 0, &amp;modelType, &amp;Status);</p>
+        </div>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_NewDiffractionW</code> and the ANSI function name is <code>C_NewDiffractionA</code>.</p>
+        <h2>See Also</h2>
+        <p><code><a href="TNewModelParams.htm">TNewModelParams</a></code>, <code><a href="C_ClearDiffraction.htm">C_ClearDiffraction</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

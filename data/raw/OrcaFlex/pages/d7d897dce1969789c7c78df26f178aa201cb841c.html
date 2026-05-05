@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>3D buoy theory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>3D buoy theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\ab}{a\urm{b}}$
+            $\newcommand{\af}{a\urm{f}}$
+            $\newcommand{\ar}{a\urm{r}}$
+            $\newcommand{\wet}{_\textrm{wet}}$
+        </div>
+        <p>3D buoys are <a href="3Dbuoys.htm">relatively simple objects</a>. Their three degrees of freedom are the translational ones: they do not support rotation, so the loads described here are all pure forces with no moment contributions. Further, their local axes are always aligned with <a href="Coordinatesystems.htm">global axes</a>, so the forces are defined with respect to global axis directions and are applied at the buoy origin.</p>
+        <p><a name="3DBuoyProportionWet"></a>All the fluid-related forces on a 3D buoy are scaled by the buoy's instantaneous <i>proportion wet</i>, $\PW$, calculated as
+        \begin{equation}
+            \PW = h\wet / h
+        \end{equation}
+        where</p>
+        <p class="Indented">$h\wet=$ wetted height $= \frac12 h + (\text{depth of the buoy origin below the surface})$, taking depth as negative above the surface, so $0 \leq h\wet \leq h$</p>
+        <p class="Indented">$h=$ <a href="3Dbuoys,Data.htm#Buoy3DHeight">buoy height</a>.</p>
+        <h2>Weight</h2>
+        <p>The weight force, acting vertically downwards, is
+        \begin{equation}
+            \vec{f}_\mathrm{w} = -m\ g\ \vec{u}_\mathrm{Z}
+        \end{equation}
+        where</p>
+        <p class="Indented">$m=$ <a href="3Dbuoys,Data.htm#Buoy3DMass">buoy mass</a></p>
+        <p class="Indented">$g=$ <a href="Generaldata.htm#GeneralDataUnits">acceleration due to gravity</a></p>
+        <p class="Indented">$\vec{u}_\mathrm{Z}$ is a unit vector vertically upwards.</p>
+        <h2><a name="Buoyancy"></a>Buoyancy</h2>
+        <p>The buoyancy force, acting vertically upwards, is
+        \begin{equation}
+            \vec{f}_\mathrm{b} = \rho\ g\ V\wet \vec{u}_\mathrm{Z}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\rho=$ <a href="Environment,Seadensitydata.htm">water density</a></p>
+        <p class="Indented">$V\wet=$ wetted volume $= \PW V$</p>
+        <p class="Indented">$V=$ <a href="3Dbuoys,Data.htm#Buoy3DVolume">buoy volume</a>.</p>
+        <h2><a name="Drag"></a>Drag</h2>
+        <p>The drag force applied in each axis direction is given by
+        \begin{equation}
+            \begin{aligned}
+                f_\mathrm{DX} &amp;=
+                    -\PW\ \tfrac12\ \rho\ \C{DX} A_\mathrm{X} v_\mathrm{X} \lvert \vec{v} \rvert \\
+                f_\mathrm{DY} &amp;=
+                    -\PW\ \tfrac12\ \rho\ \C{DY} A_\mathrm{Y} v_\mathrm{Y} \lvert \vec{v} \rvert \\
+                f_\mathrm{DZ} &amp;=
+                    -\PW\ \tfrac12\ \rho\ \C{DZ} A_\mathrm{Z} v_\mathrm{Z} \lvert \vec{v} \rvert \\
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\CD=$ the given  <a href="3Dbuoys,Data.htm#Buoy3DDrag">drag coefficient</a> for each component</p>
+        <p class="Indented">$A=$ the given <a href="3Dbuoys,Data.htm#Buoy3DDrag">drag area</a> for each component</p>
+        <p class="Indented">$\vec{v}=$ buoy velocity relative to the fluid velocity.</p>
+        <h2><a name="FluidInertia"></a>Fluid inertia effects</h2>
+        <p>The added mass load $f_\mathrm{A}$ for each axial component direction follows the inertial part of <a href="Morison'sequation.htm">Morison's equation</a>. Writing $\ab$ for the buoy acceleration relative to earth in the component direction
+        \begin{equation} \label{fA}
+            f_\mathrm{A} = (1 + \Ca)\ \Delta\ \af - \Ca\Delta\ \ab
+        \end{equation}
+        where</p>
+        <p class="Indented">$\Delta$ is the instantaneous reference mass, given by $\rho V\wet$</p>
+        <p class="Indented">$\Ca$ is the <a href="3Dbuoys,Data.htm#Buoy3DAddedMass">added mass coefficient</a> for this component</p>
+        <p class="Indented">$\af$ is the component of fluid acceleration, relative to earth</p>
+        <p class="Indented">$\ab=\af-\ar$ is the buoy acceleration relative to earth, where $\ar$ is the component of fluid acceleration relative to the buoy.</p>
+        <p>The $1$ in $(1{+}\Ca)$ in the first term of expression (\ref{fA}) represents what is known as the Froude-Krylov force; the $\Ca$ in the first term gives rise to the added mass force. The second term, $\Ca\Delta\ \ab$, represents the increase in buoy inertia due to the added mass.</p>
+        <h2><a name="ContactForces"></a>Contact forces</h2>
+        <p>Finally, 3D buoys are also subject to a reaction force $\vec{f}_\mathrm{R}$, from the seabed and any elastic solid with which they come into contact, of the form
+        \begin{equation}
+            \vec{f}_\mathrm{R} = r(d)\ a\ \vec{n}
+        \end{equation}
+        where</p>
+        <p class="Indented">$d=$ depth of penetration of the buoy origin</p>
+        <p class="Indented">$r(d)=$ reaction force per unit contact area at penetration $d$</p>
+        <p class="Indented">$a$ is the 3D buoy <a href="3Dbuoys,Data.htm#Buoy3DContactArea">contact area</a></p>
+        <p class="Indented">$\vec{n}=$ unit vector in the reaction force direction for <a href="Seabedtheory.htm#SeabedTheoryStiffness">seabed</a> or <a href="Shapetheory.htm#PenetrationModel">shapes</a>.</p>
+        <p>If <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">explicit integration</a> is used in the dynamic analysis, 3D buoys may also experience a damping force. For details of both the reaction force and the damping force, see <a href="Seabedtheory.htm#SeabedTheoryDamping">seabed theory</a> and <a href="Shapetheory.htm">shape theory</a>.</p>
+        <p>Frictional forces are also modelled when contact occurs, using the <a href="3Dbuoys,Data.htm#Buoy3DSeabedFrictionCoefficient">seabed friction coefficient</a> and <a href="Frictioncoefficientsdata.htm">friction coefficient</a> data, and following the model described in <a href="Frictiontheory.htm">friction theory</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

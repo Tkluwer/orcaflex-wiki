@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For general information on selecting and producing results, see the <a href="Results,Producingresults.htm">producing results</a> topic.</p>
+        <p>The names of the results follow the convention that lower case letters x,y,z indicate components in the <a href="Coordinatesystems.htm">local axes directions</a> $\Lxyz$, whereas upper case letters X,Y,Z indicate components in the <a href="Coordinatesystems.htm">global axes directions</a> $\GXYZ$.</p>
+        <p><a name="PointPosition"></a>The <a href="#InFrameResults">in-frame</a> and <a href="#OutFrameResults">out-frame</a> translational position and motion results are reported for a user-defined point $\vec{p}$ whose <b>position</b>, <a href="Coordinatesystems.htm">relative to and with respect to</a> the in-frame and the out-frame respectively, is given on the <a href="Results,Producingresults.htm">results form</a>. If $\vec{p} = (0,0,0)$ then the results reported are for the frame origin.</p>
+        <h2>Relative motion results</h2>
+        <h3>Displacement</h3>
+        <p>The magnitude of the displacement between the in-frame and the out-frame.</p>
+        <h3>x, y, z</h3>
+        <p>The position of the out-frame <a href="Coordinatesystems.htm">relative to and with respect to</a> the axes of the in-frame.</p>
+        <h3><a name="AngularDisplacement"></a>Angular displacement</h3>
+        <p>The magnitude of the rotation necessary to rotate the in-frame to the out-frame.</p>
+        <h3>Rx, Ry, Rz</h3>
+        <p>The orientation of the out-frame relative to the in-frame, expressed as a rotation vector, $\vec{R}=(Rx, Ry, Rz)$, with respect to the axes of the in-frame. The magnitude of $\vec{R}$ – the <b>angular displacement</b> – is the angle of rotation necessary to rotate the in-frame to the out-frame; the direction of $\vec{R}$ gives the axis of rotation.</p>
+        <h3>Velocity, x velocity, y velocity, z velocity</h3>
+        <p>The magnitude and components of the velocity of the out-frame relative to and with respect to the in-frame.</p>
+        <h3>Angular velocity, x angular velocity, y angular velocity, z angular velocity</h3>
+        <p>The magnitude and components of the angular velocity of the out-frame relative to the in-frame, but reported with respect to the axes of the out-frame.</p>
+        <h3>Acceleration, x acceleration, y acceleration, z acceleration</h3>
+        <p>The magnitude and components of the acceleration of the out-frame relative to and with respect to the in-frame.</p>
+        <h3>Angular acceleration, x angular acceleration, y angular acceleration, z angular acceleration</h3>
+        <p>The magnitude and components of the angular acceleration of the out-frame relative to the in-frame, but reported with respect to the axes of the out-frame.</p>
+        <h2><a name="InFrameResults"></a>In-frame results</h2>
+        <h3>In-frame X, in-frame Y, in-frame Z</h3>
+        <p>The position, in <a href="Coordinatesystems.htm">global axes coordinates</a>, of the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>In-frame dynamic x, in-frame dynamic y, in-frame dynamic z</h3>
+        <p>The position of the <a href="#PointPosition">user-defined point</a> $\vec{p}$, relative to the static position of $\vec{p}$, and with respect to the static orientation of the in-frame. The static position and static orientation are the position and orientation in the model's static state. So, if $\vec{p}_\textrm{inst}$ is the instantaneous position, and $\vec{p}_\textrm{static}$ is the static position, then these results report $\vec{p}_\textrm{inst} - \vec{p}_\textrm{static}$ with respect to the in-frame's static axis directions.</p>
+        <h3>In-frame azimuth, in-frame declination, in-frame gamma</h3>
+        <p>These <a href="Directionconventions.htm#DirectionConventionsAzmDec">angles</a> define the orientation of the in-frame relative to global axes. Declination is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to the azimuth and gamma angles, so values outside the range -360° to +360° might be reported.</p>
+        <h3>In-frame dynamic Rx, in-frame dynamic Ry, in-frame dynamic Rz</h3>
+        <p>These angles define the orientation of the in-frame relative to its static orientation. Considered as a vector, $\vec{R}=(Rx, Ry, Rz)$ defines the rotation from the static orientation to the instantaneous orientation. The rotation is about the direction of the vector $\vec{R}$, and has magnitude $|\vec{R}|$.</p>
+        <h3>In-frame velocity, in-frame GX velocity, in-frame GY velocity, in-frame GZ velocity</h3>
+        <p>The magnitude and components of the velocity of the in-frame, relative to earth and reported with respect to the <a href="Coordinatesystems.htm">global coordinate frame</a>, at the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>In-frame x velocity, in-frame y velocity, in-frame z velocity</h3>
+        <p>The components of the velocity of the in-frame, relative to earth and reported with respect to the in-frame axes, at the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>In-frame angular velocity, in-frame x angular velocity, in-frame y angular velocity, in-frame z angular velocity</h3>
+        <p>The magnitude and components of the angular velocity of the in-frame, relative to earth and reported with respect to the in-frame axes.</p>
+        <h3>In-frame acceleration, in-frame GX acceleration, in-frame GY acceleration, in-frame GZ acceleration</h3>
+        <p>The magnitude and components of the acceleration of the in-frame, relative to earth and reported with respect to the <a href="Coordinatesystems.htm">global coordinate frame</a>, at the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>In-frame x acceleration, in-frame y acceleration, in-frame z acceleration</h3>
+        <p>The components of the acceleration of the in-frame, relative to earth and reported with respect to the in-frame axes, at the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>In-frame angular acceleration, in-frame x angular acceleration, in-frame y angular acceleration, in-frame z angular acceleration</h3>
+        <p>The magnitude and components of the angular acceleration of the in-frame, relative to earth and reported with respect to the in-frame axes.</p>
+        <h3>In-frame connection force, in-frame connection GX force, in-frame connection GY force, in-frame connection GZ force</h3>
+        <p>The magnitude and components, with respect to <a href="Coordinatesystems.htm">global axes</a>, of the total force applied to the in-frame by the object to which it is connected, including structural inertia loads and added inertia loads.</p>
+        <h3>In-frame connection Lx force, in-frame connection Ly force, in-frame connection Lz force</h3>
+        <p>The components, with respect to the local in-frame axes, of the total force applied to the in-frame by the object to which it is connected, including structural inertia loads and added inertia loads.</p>
+        <h3>In-frame connection moment, in-frame connection GX moment, in-frame connection GY moment, in-frame connection GZ moment</h3>
+        <p>The magnitude and components, with respect to <a href="Coordinatesystems.htm">global axes</a>, of the total moment applied to the in-frame by the object to which it is connected, including structural inertia loads and added inertia loads.</p>
+        <h3>In-frame connection Lx moment, in-frame connection Ly moment, in-frame connection Lz moment</h3>
+        <p>The components, with respect to the local in-frame axes, of the total moment applied to the in-frame by the object to which it is connected, including structural inertia loads and added inertia loads.</p>
+        <h2><a name="OutFrameResults"></a>Out-frame results</h2>
+        <h3>Out-frame X, out-frame Y, out-frame Z</h3>
+        <p>The position, in <a href="Coordinatesystems.htm">global axes coordinates</a>, of the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>Out-frame dynamic x, out-frame dynamic y, out-frame dynamic z</h3>
+        <p>The position of the <a href="#PointPosition">user-defined point</a> $\vec{p}$, relative to the static position of $\vec{p}$, and with respect to the static orientation of the out-frame. The static position and static orientation are the position and orientation in the model's static state. So, if $\vec{p}_\textrm{inst}$ is the instantaneous position, and $\vec{p}_\textrm{static}$ is the static position, then these results report $\vec{p}_\textrm{inst} - \vec{p}_\textrm{static}$ with respect to the out-frame's static axis directions.</p>
+        <h3>Out-frame azimuth, out-frame declination, out-frame gamma</h3>
+        <p>These <a href="Directionconventions.htm#DirectionConventionsAzmDec">angles</a> define the orientation of the out-frame relative to global axes. Declination is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to azimuth and gamma, so values outside the range -360° to +360° might be reported.</p>
+        <h3>Out-frame dynamic Rx, out-frame dynamic Ry, out-frame dynamic Rz</h3>
+        <p>These angles define the orientation of the out-frame relative to its static orientation. Considered as a vector, $\vec{R}=(Rx, Ry, Rz)$ defines the rotation from the static orientation to the instantaneous orientation. The rotation is about the direction of the vector $\vec{R}$, and has magnitude $|\vec{R}|$.</p>
+        <h3>Out-frame velocity, out-frame GX velocity, out-frame GY velocity, out-frame GZ velocity</h3>
+        <p>The magnitude and components of the velocity of the out-frame, relative to earth and reported with respect to the <a href="Coordinatesystems.htm">global coordinate frame</a>, at the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>Out-frame x velocity, out-frame y velocity, out-frame z velocity</h3>
+        <p>The components of the velocity of the out-frame, relative to earth and reported with respect to the out-frame axes, at the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>Out-frame angular velocity, out-frame x angular velocity, out-frame y angular velocity, out-frame z angular velocity</h3>
+        <p>The magnitude and components of the angular velocity of the out-frame, relative to earth and reported with respect to the out-frame axes.</p>
+        <h3>Out-frame acceleration, out-frame GX acceleration, out-frame GY acceleration, out-frame GZ acceleration</h3>
+        <p>The magnitude and components of the acceleration of the out-frame, relative to earth and reported with respect to the <a href="Coordinatesystems.htm">global coordinate frame</a>, at the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>Out-frame x acceleration, out-frame y acceleration, out-frame z acceleration</h3>
+        <p>The components of the acceleration of the out-frame, relative to earth and reported with respect to the out-frame axes, at the <a href="#PointPosition">user-defined point</a> $\vec{p}$.</p>
+        <h3>Out-frame angular acceleration, out-frame x angular acceleration, out-frame y angular acceleration, out-frame z angular acceleration</h3>
+        <p>The magnitude and components of the angular acceleration of the out-frame, relative to earth and reported with respect to the out-frame axes.</p>
+        <h3>Out-frame connection force, out-frame connection GX force, out-frame connection GY force, out-frame connection GZ force</h3>
+        <p>The magnitude and components, with respect to <a href="Coordinatesystems.htm">global axes</a>, of the total force applied to the out-frame by the in-frame, including structural inertia loads and added inertia loads.</p>
+        <h3>Out-frame connection Lx force, out-frame connection Ly force, out-frame connection Lz force</h3>
+        <p>The components, with respect to the local out-frame axes, of the total force applied to the out-frame by the in-frame, including structural inertia loads and added inertia loads.</p>
+        <h3>Out-frame connection moment, out-frame connection GX moment, out-frame connection GY moment, out-frame connection GZ moment</h3>
+        <p>The magnitude and components, with respect to <a href="Coordinatesystems.htm">global axes</a>, of the total moment applied to the out-frame by the in-frame, including structural inertia loads and added inertia loads.</p>
+        <h3>Out-frame connection Lx moment, out-frame connection Ly moment, out-frame connection Lz moment</h3>
+        <p>The components, with respect to the local out-frame axes, of the total moment applied to the out-frame by the in-frame, including structural inertia loads and added inertia loads.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The out-frame connection load results retain the same meaning (i.e. the load between the in-frame and the out-frame) even for a constraint with a <a href="Constraints,Solutionmethod.htm#DoubleSidedConnections">double-sided connection</a>, for which the out-frame is connected to its own <a href="Constraints,Commondata.htm#OutFrameConnection">parent</a>. In this scenario, the out-frame effectively has two parent objects, so OrcaFlex could present results for either. If you require the load between the out-frame and the other object to which it is connected, this can be obtained by instead connecting the out-frame to a dummy constraint (with no degrees of freedom of its own and with no offset between them), then connecting this dummy constraint to the parent object. The connection loads reported by the dummy constraint will be exactly the results required.</td>
+            </tr>
+        </table>
+        <h2>Curvilinear coordinate results</h2>
+        <p>Each <a href="Constraints,Curvilinearcoordinates.htm#ConstraintFreeCoordinates">free coordinate</a> defined by the user in a <a href="Constraints,Curvilinearcoordinates.htm">curvilinear constraint</a> has its own set of results. For a coordinate $q$, these are:</p>
+        <h3>$\textbf{q}$</h3>
+        <p>The value of the $q$ coordinate.</p>
+        <h3>$\textbf{q}$ velocity</h3>
+        <p>The rate of change of the $q$ coordinate. This result is not available for constraints solved via the <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect</a> solution method.</p>
+        <h3>$\textbf{q}$ acceleration</h3>
+        <p>The rate of change of the $q$ velocity. This result is not available for constraints solved via the <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect</a> solution method.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

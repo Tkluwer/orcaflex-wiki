@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Winches">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Winches: Wire properties</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Winches: Wire properties</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="WinchWireStiffness"></a>Wire stiffness</h3>
+        <p>The elastic stiffness $k$ of the winch wire. The <a href="Winchtheory.htm">winch tension</a> contribution from wire stiffness is given by
+        \begin{equation}
+            t = k \epsilon
+        \end{equation}
+        where $\epsilon =$ wire strain.</p>
+        <h3><a name="WinchWireDamping"></a>Wire damping</h3>
+        <p>A dimensional stiffness-proportional material damping factor, $c$, for the winch wire. The <a href="Winchtheory.htm">winch tension</a> contribution from wire material damping is given by
+        \begin{equation}
+            t = c\, k \ODt{\epsilon}
+        \end{equation}
+        where $\ODt{\epsilon} =$ wire strain rate.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The mass of the winch wire is not modelled.</td>
+            </tr>
+        </table>
+        <h3><a name="WinchInertia"></a>Winch inertia (detailed winches only)</h3>
+        <p>The <a href="Winchtheory.htm#Inertia">inertia of the winch drive</a>, which resists changes in the rate of pay out or haul in of the winch wire, if the winch is in <b>force control</b> mode. The winch inertia has no effect if the winch is in <b>length control</b> mode.</p>
+        <p>This is a linear, rather than rotational, inertia. To represent the rotational inertia of a winch drum, set the value for winch inertia to
+        \begin{equation}
+            m = \frac{I}{r^2}
+        \end{equation}
+        where</p>
+        <p class="Indented">$I =$ drum rotational inertia</p>
+        <p class="Indented">$r =$ radius at which the wire is fed.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The winch inertia does <b>not</b> contribute to the mass of any objects to which the winch is connected and so does not <b>directly</b> resist acceleration of any of the connection points. (Such accelerations are resisted indirectly, of course, through the changes they cause to the winch wire path length and hence to the winch wire tension.) To include the true translational inertia of the winch drive, drum and wire it is necessary to suitably increase the masses of the objects to which it is connected.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Setting the winch inertia to a small value, to model a low inertia winch, can lead to very short natural periods for the winch system. These then require very short time steps for the simulation, extending the calculation time. To avoid this, the winch inertia can be <a href="Winchtheory.htm#Inertia">set to zero</a>, rather than to a small value; the winch system inertia is then not modelled at all and the short natural periods are avoided.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

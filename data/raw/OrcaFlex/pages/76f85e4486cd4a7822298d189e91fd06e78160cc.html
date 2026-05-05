@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Automation: Introduction</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Automation: Introduction</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex provides several important facilities for automating and post-processing work:</p>
+        <ul>
+            <li value="1">OrcaFlex is supplied with a <a href="Post-processing,OrcaFlexspreadsheet.htm">special Excel spreadsheet</a> which enables you to automate the extraction of simulation results into your own spreadsheet. You can then use the normal Excel calculation facilities to do your own customised <a href="Post-processing,Introduction.htm">post-processing</a> and graphing.</li>
+            <li value="2">The <a href="Automation,Batchprocessing.htm">batch processing</a> facility enables you to run a set of simulations in unattended mode, for example as an overnight job. The simulations can either be of pre-prepared data files, or else can be specified by a batch script file that defines the simulation as variations on a base data file. The OrcaFlex spreadsheet mentioned above also has facilities for automating the production of <a href="Textdatafiles,Automatinggeneration.htm">text data files</a> and <a href="Batchscript,Automatingscriptgeneration.htm">batch script files</a>, although the latter are now considered a legacy method. Models can define <a href="Generaldata,Postcalculationactions.htm">post calculation actions</a> which are executed after batch analyses.</li>
+            <li value="3"><a name="OrcFxAPI"></a>OrcaFlex includes a well-documented programming interface called OrcFxAPI (short for OrcaFlex Application Program Interface). See the <a href="https://www.orcina.com/webhelp/OrcFxAPI/" target="_blank">OrcFxAPI documentation</a> for details. OrcFxAPI is a Windows dynamic link library (DLL) that is installed with OrcaFlex, and which provides facilities for programatically setting data, calculating static positions and extracting results from those calculations or from pre-run simulation files. For example you can write programs to automate post-processing or that use OrcaFlex as a statics calculation engine. The easiest way to drive OrcaFlex through OrcFxAPI is using our interface to <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?MATLABinterface,Introduction.htm" target="_blank">MATLAB</a> and the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Introduction.htm" target="_blank">Python</a> scripting language – both are included in the OrcaFlex installation. Other examples of using OrcFxAPI include real-time monitoring of pipes, moorings etc. and linking to other modelling software. For further information or to discuss possible applications of OrcFxAPI, please contact <a href="Orcina.htm">Orcina</a>.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

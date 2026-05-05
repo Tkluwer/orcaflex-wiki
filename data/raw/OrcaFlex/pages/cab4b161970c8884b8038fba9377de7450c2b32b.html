@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|OrcaFlex files">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Data files</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Data files</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a name="InactiveData"></a>OrcaFlex models are <a href="Filemenu.htm#MenuFileSave">saved</a> to either binary data files (<code>.dat</code>) or <a href="Textdatafiles.htm">text data files</a> (<code>.yml</code>).</p>
+        <p>The principal differences between the two formats are as follows:</p>
+        <ul>
+            <li value="1">Binary data files have stronger version compatibility features. Whilst we strive to achieve as much compatibility as possible for text data files across program versions, we cannot achieve the same level of compatibility as for binary data files. See below for more details on the compatibility features of each format.</li>
+            <li value="2"><a href="Textdatafiles.htm">Text data files</a>, as written by OrcaFlex, contain only data that are active in the model. For example, if implicit time integration is selected in the model then all data relating to explicit time integration are excluded from the text data file. On the other hand, binary data files contain <i>all</i> data, active or not. The fact that the binary data file contains inactive data can be very useful and we would usually recommend that model building and development is performed using the binary data file.</li>
+            <li value="3"><a href="Textdatafiles.htm">Text data files</a> can be created without the use of OrcaFlex, simply by entering text into a text editor. In general, we would not advocate this approach to model building. It may be a practical approach for very simple models, but more complex models are usually easier to build and inspect using the full capabilities and visualisation strengths of OrcaFlex. On the other hand, text data files can be very effective when making minor changes to existing models. Using text data files for such minor variations of existing models makes it much easier to monitor just what has been changed, for example by using standard text differencing programs.</li>
+            <li value="4"><a href="Textdatafiles.htm">Text data files</a> are highly readable and self-documenting which makes them ideal for QA and archival purposes. Another application well suited to the use of text data files is <a href="Textdatafiles.htm#Automation">automation</a>.</li>
+        </ul>
+        <h2><a name="DataFilesHiddenData"></a>Hidden data</h2>
+        <p>The data structure of an OrcaFlex model can be quite complex. In order to manage that complexity, OrcaFlex only shows data which is currently in use.</p>
+        <p>For example, <a href="6Dbuoys.htm">6D buoy</a> data varies significant depending on the buoy type. <a href="6Dbuoys.htm#Lumped6DBuoys">Lumped buoys</a> have an abstract geometry with no defined shape, and stacked buoys (<a href="6Dbuoys.htm#Spar6DBuoys">spar buoys</a> or <a href="6Dbuoys.htm#6DTowedFish">towed fish</a>) have geometry defined by a stack of cylinders. OrcaFlex shows only the data that is applicable to the object in its current state. So, if the buoy is a lumped buoy, then all the data relating to the stack of cylinders is not available. Likewise, for stacked buoys, the lumped buoy properties are not available.</p>
+        <p>Even though data can be hidden, OrcaFlex still stores it internally. So, if you have defined lumped buoy properties and then change the buoy to be a stacked buoy, the lumped buoy properties that you defined are no longer shown by OrcaFlex, but OrcaFlex retains them internally. If you then switch the buoy back to being lumped, that data becomes available again, with the values that you previously specified.</p>
+        <p>Whilst OrcaFlex retains hidden data internally, hidden data is handled differently by the two data file types. Hidden data is saved to and loaded from binary data files, but is not saved to text data files.</p>
+        <h2>Binary data file program version compatibility</h2>
+        <p>As mentioned above, binary data files have strong version compatibility features. When OrcaFlex opens a binary data file written by an earlier version of the program, it is usually able to ensure that the data are interpreted exactly as they were by previous versions. If it cannot do so, it reports an informative compatibility warning. Similarly, OrcaFlex can report informative compatibility warnings if you open a binary data file written by a later version of the program. For these reasons we recommend that you use the binary data file to transfer models between different program versions.</p>
+        <h2><a name="ConvertTextDataFiles"></a>Text data file program version compatibility</h2>
+        <p>As mentioned above, text data files have weaker version compatibility features than binary data files. Text data files written by one version of OrcaFlex may not be compatible with other OrcaFlex versions. For example, text data files prepared with old program versions may not load in new program versions, or may load but be interpreted differently. This is the main reason we recommend using the binary data file for your model data and to use text data files principally for automation tasks.</p>
+        <p>In case you do need to open text data files prepared with a different version of OrcaFlex, there is a conversion utility available from the <a href="Toolsmenu.htm#ConvertTextDataFiles">Tools</a> menu. The conversion process makes use of the high levels of compatibility afforded by the binary data file. The conversion process takes as input a text data file written with OrcaFlex version A, say. The output is a text data file compatible with the version that performs the conversion, version B say. The procedure is as follows:</p>
+        <ul>
+            <li value="1">A backup of the original text data file is saved to a directory named <code>_textdatafilebackups</code>.</li>
+            <li value="2">Version A opens the text data file.</li>
+            <li value="3">Version A saves the resulting model to a temporary file, in binary data file format.</li>
+            <li value="4">Version B opens the temporary file.</li>
+            <li value="5">Version B saves the resulting model in text data file format, replacing the original version.</li>
+        </ul>
+        <p>As mentioned above, version B is implicitly taken to be the version of OrcaFlex that performs the conversion. To specify version A, you provide the path to the OrcFxAPI DLL for version A. So, in the example below, version A is specified to be OrcaFlex 10.2.</p>
+        <p class="Figure">
+            <img src="../image/175/ConvertTextDataFiles.png" width="638px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Text data file conversion tool</td>
+            </tr>
+        </table>
+        <p>The input text data files are added to the <i>files</i> list, either using the <i>add files</i> button, or by drag and drop. Although the above discussion considered OrcaFlex model data files only, the conversion tool can also handle <a href="Fatigueanalysis,Introduction.htm">fatigue data files</a> and <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Userinterface,OrcaWavemodelfiles.htm" target="_blank">OrcaWave data files</a>.</p>
+        <p>When you are ready to perform the conversion, press the <i>convert</i> button.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>You should only convert text data files that specify base case models. Do not convert text data files that use the <span class="YAML-identifier">IncludeFile</span> identifier. If you do convert such files, the <span class="YAML-identifier">IncludeFile</span> identifier will be processed and lost.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

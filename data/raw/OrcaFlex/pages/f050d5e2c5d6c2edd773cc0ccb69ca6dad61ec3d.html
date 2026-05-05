@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Winch theory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Winch theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Static analysis</h2>
+        <p>The winch <a href="Winches,Control.htm#Statics">control mode in statics</a> may be set to either specified length or specified tension.</p>
+        <h3>Specified length</h3>
+        <p>The unstretched length of wire paid out, $l_0$, is set to the specified length for the static analysis, and the wire tension $t$ and winch drive force $f$ are determined from the equation
+        \begin{equation} \label{statics}
+            t = f = k \epsilon
+        \end{equation}
+        where</p>
+        <p class="Indented">$k=$ <a href="Winches,Wireproperties.htm">wire stiffness</a></p>
+        <p class="Indented">$\epsilon=$ wire strain $= (l-l_0)/l_0$</p>
+        <p class="Indented">$l=$ total length of the winch wire path.</p>
+        <h3>Specified tension</h3>
+        <p>The wire tension $t$ and winch drive force $f$ are both set to the specified tension for the static analysis, and the unstretched length paid out, $l_0$, is then determined so as to satisfy the wire tension in equation (\ref{statics}) above.</p>
+        <h2>Dynamic analysis</h2>
+        <p>Winch control throughout the dynamic analysis may take a number of different forms: it may be given for the <a href="Winches,Control.htm#WholeSimulation">whole simulation</a> or individually <a href="Winches,Control.htm#ByStage">for each stage</a>; it can define constant values, change in value or rate of change; and it may be <a href="Winches,Control.htm#WholeSimulation">constant, time-varying or defined by external function</a>. In all cases, however, at any one time the winch is either <a href="Winches,Control.htm#Length">length-controlled</a> or <a href="Winches,Control.htm#Tension">tension-controlled</a>, and we can calculate its properties accordingly.</p>
+        <h3>Length-controlled</h3>
+        <p>Whatever the form of the control over the winch length, we can determine at any time the unstretched length of winch wire paid out, $l_0$. The winch wire tension $t$ (which is applied to each point on the wire) is then given by the dynamic form of equation (\ref{statics})
+        \begin{equation} \label{dynamics}
+            t = \max\left\{0,\ k \epsilon + c k \ODt{\epsilon} \right\}
+        \end{equation}
+        where</p>
+        <p class="Indented">$k$ and $c$ are the wire stiffness and wire damping values given on the <a href="Winches,Wireproperties.htm">winch data form</a></p>
+        <p class="Indented">$\ODt{\epsilon}=$ wire strain rate $= \frac{1}{l_0} \left(\ODt{l}-\ODt{l_0}\right)$</p>
+        <p class="Indented">$l=$ total length of the winch wire path.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The winch wire is not allowed to go into compression, so the $\max$ function in equation (\ref{dynamics}) ensures that $t$ is never negative.</td>
+            </tr>
+        </table>
+        <h3><a name="TensionControlled"></a>Tension-controlled</h3>
+        <p>Tension-controlled winches may specify a tension value directly or indirectly (through a change, or rate of change); that value is the <i>target</i> tension $t_\textrm{target}$ which the winch drive aims to achieve.</p>
+        <p>For simple winches, the drive is always assumed to achieve the target tension instantaneously, so $t_\textrm{target}$ is the actual winch wire tension.</p>
+        <p>For detailed winches, the winch drive tries to achieve the target tension by applying a drive force to one side of the winch inertia, opposing the wire tension being applied to the other side. The drive force $f$ applied is then a function of payout rate $v$
+        \begin{equation}
+            f(v) =
+            \begin{cases}
+                    f(0) - d + c\urm{i} v - d\urm{i} v^2 &amp; v \lt 0 \\
+                    f(0)                                 &amp; v = 0 \\
+                    f(0) + d + c\urm{o} v + d\urm{o} v^2 &amp; v \gt 0 \\
+            \end{cases} \label{fv}
+        \end{equation}
+        where</p>
+        <p class="Indented">$v=$ rate of payout $= \mathrm{d}l_0/\mathrm{d}t$</p>
+        <p class="Indented">$d=$ winch drive deadband</p>
+        <p class="Indented">$c\urm{i},c\urm{o}=$ winch drive damping terms for haul in and pay out</p>
+        <p class="Indented">$d\urm{i},d\urm{o}=$ winch drive drag terms for haul in and pay out</p>
+        <p class="Indented">$f(0) = t_\textrm{target} + s\ (l_0-l_{00})$</p>
+        <p class="Indented">$s=$ winch drive stiffness</p>
+        <p class="Indented">$l_{00}=$ original value of $l_0$ at the start of the simulation (set by the static analysis).</p>
+        <p class="Figure">
+            <img src="../image/drawings/winchForceControlMode.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Tension-control operation for detailed winches</td>
+            </tr>
+        </table>
+        <p><a name="Inertia"></a>If the winch inertia $m$ is non-zero, then the winch wire tension is calculated according to equation (\ref{dynamics}) above, and the winch inertia reacts by paying out or hauling in wire according to Newton's law
+        \begin{equation}
+            m \DDt{l_0} = t-f
+        \end{equation}
+        so the wire tension $t$ therefore tends towards the winch drive force $f$ and is hence controlled by the given tension.</p>
+        <p>If the winch inertia $m$ is zero, then the winch is assumed to be instantly responsive so that
+        \begin{equation} \label{zeroInertia}
+            f = t \qquad \text{at all times}
+        \end{equation}
+        Given the current value of $l_0$, the common value of $f$ and $t$ in this case is then found by solving the simultaneous equations (\ref{dynamics}), (\ref{fv}) and (\ref{zeroInertia}) for the payout rate $v = \mathrm{d}l_0/\mathrm{d}t$. The unstretched length of winch wire out, $l_0$, is then subjected to the calculated payrate $v$ as the simulation progresses.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the winch inertia is set to zero, then it is recommended that at least one of the damping and drag terms $c\urm{o},c\urm{i},d\urm{o},d\urm{i}$ should be non-zero, since otherwise the simultaneous equations (\ref{dynamics}), (\ref{fv}) and (\ref{zeroInertia}) may have no solution.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

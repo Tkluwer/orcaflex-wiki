@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Environment theory|Waves">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Waves: Stokes' 5th</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Waves: Stokes' 5th</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The engineering industry's standard reference on 5th order Stokes' wave theory is <a href="Referencesandlinks.htm#SkjelbreiaandHendrickson61">Skjelbreia and Hendrickson (1961)</a>, which presents a 5th order Stokes' theory with expansion term $ak$ where $a$ is the amplitude of the fundamental harmonic and $k=2\pi/L$ is the wave number ($L=$ wavelength). The length a has no physical meaning, and choosing $ak$ as expansion parameter means that convergence for very steep waves cannot be achieved.</p>
+        <p><a href="Referencesandlinks.htm#Fenton1985">Fenton (1985)</a> subsequently presented a 5th order Stokes' theory based instead around an expansion term $kH/2$ ($H=$ wave height), and demonstrated that it is more accurate than Skjelbreia and Hendrickson's original theory. We therefore implement Fenton's theory in OrcaFlex. It is worth noting that the linear theory of Airy is a 1st order Stokes' theory.</p>
+        <p>Assuming that the wave train data supplied are water depth, wave height and wave period, then the wave number $k$ must be computed before the theory can be applied. This is done by solving a nonlinear implicit equation in terms of $k$, the dispersion relationship, using <a href="https://en.wikipedia.org/wiki/Newton%27s_method" target="_blank">Newton's method</a>. Once $k$ is known, a number of coefficients are calculated and these are used in power series expansions to find the surface profile and wave kinematics.</p>
+        <h3><a name="Stokes_5th_accuracy"></a>Accuracy</h3>
+        <p>Inherent in the 5th order method is a truncation of all terms of order greater than 5. For long waves in shallow water, these discarded terms become significant and make the theory invalid. Essentially this is a deep water, steep wave theory. See <a href="Waves,Rangesofapplicability.htm">ranges of applicability</a> for a discussion of the validity of the different theories.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

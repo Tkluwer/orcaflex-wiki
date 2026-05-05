@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetFrequencyDomainProcessComponents3</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetFrequencyDomainProcessComponents3</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetFrequencyDomainProcessComponents3</code> to get a list of the model's frequency domain process components for a specified solve type.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetFrequencyDomainProcessComponents3(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>int</b> FrequencyDomainSolveType,</p>
+                <p><b>int</b> *lpCount,</p>
+                <p><a href="TFrequencyDomainProcessComponent2.htm">TFrequencyDomainProcessComponent2</a> *lpFrequencyDomainProcessComponents,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>FrequencyDomainSolveType (IN)</h3>
+        <p>Specifies which frequency domain solve type the frequency domain process components are returned for. Can be one of the following constants defined in <code>OrcFxAPI.h</code>:</p>
+        <ul>
+            <li value="1"><code>fdstLatest</code>: return components for the latest solve type run, i.e., for <i>low frequency, combined linearisation</i> solution frequencies, the low frequency components will be returned.</li>
+            <li value="2"><code>fdstWaveFrequency</code>: return the wave frequency components, if available.</li>
+            <li value="3"><code>fdstLowFrequency</code>: return the low frequency components, if available.</li>
+        </ul>
+        <h3>lpCount (OUT)</h3>
+        <p>Points to a variable in which the total number of process components is returned.</p>
+        <h3>lpFrequencyDomainProcessComponents (OUT)</h3>
+        <p>Points to a block of memory to receive the array of process components.</p>
+        <p>To find out how much memory to allocate, call <code>C_GetFrequencyDomainProcessComponents3</code> passing <code>NULL</code> as the <code>lpFrequencyDomainProcessComponents</code> parameter and use the value returned in <code>lpCount</code> to determine the array length. The array must be of length <code>*lpCount</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="TFrequencyDomainProcessComponent2.htm">TFrequencyDomainProcessComponent2</a></code>, <code><a href="C_GetFrequencyDomainResultsProcess.htm">C_GetFrequencyDomainResultsProcess</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_ProcessBatchScript</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_ProcessBatchScript</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_ProcessBatchScript</code> to process an OrcaFlex batch script file. For details on OrcaFlex batch script files please refer to the OrcaFlex documentation.</p>
+        <div class="codesection">
+            <p><b>void</b> C_ProcessBatchScript(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>LPCTSTR lpBatchScriptFileName,</p>
+                <p><a href="StringProgressHandlerProc.htm">TStringProgressHandlerProc</a> BatchScriptProgressHandlerProc,</p>
+                <p>TStaticsProgressHandlerProc <a href="StaticsProgressHandlerProc.htm">StaticsProgressHandlerProc</a>,</p>
+                <p>TDynamicsProgressHandlerProc <a href="DynamicsProgressHandlerProc.htm">DynamicsProgressHandlerProc</a>,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TRunSimulationParameters.htm">TRunSimulationParameters</a> *lpRunSimulationParameters,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <p>If you pass the handle of an existing model then the batch script is processed in the context of that model. That is the initial state for the batch script is the state of the model passed in this parameter. Also, once the script has finished processing the model passed in will have been modified by whatever batch script commands were processed.</p>
+        <p>Alternatively, you can pass <code>NULL</code> for this parameter, in which case an empty model is created and the script is processed in the context of this empty model.</p>
+        <h3>lpBatchScriptFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the batch script file to process.</p>
+        <h3>BatchScriptProgressHandlerProc (IN)</h3>
+        <p>A callback function to handle notifications of the progress of batch script file execution. If you do not want to receive such notifications pass <code>NULL</code>.</p>
+        <h3>StaticsProgressHandlerProc (IN)</h3>
+        <p>A callback function to handle progress notifications during static calculations. If you do not want to receive such notifications pass <code>NULL</code>.</p>
+        <h3>DynamicsProgressHandlerProc (IN)</h3>
+        <p>A callback function to handle progress notifications during simulations. If you do not want to receive such notifications pass <code>NULL</code>.</p>
+        <h3>lpRunSimulationParameters (IN)</h3>
+        <p>Points to a structure holding parameters relating to simulation auto save – see <code><a href="TRunSimulationParameters.htm">TRunSimulationParameters</a></code> for details.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <code>AutoSaveFileName</code> member of this structure is ignored because it is redundant. The batch script command <code>Run</code> specifies the name of the output file and it is this file name which is used when auto save is enabled.</td>
+            </tr>
+        </table>
+        <p>If <code>NULL</code> is passed for this parameter then simulation auto save is disabled.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_ProcessBatchScriptW</code> and the ANSI function name is <code>C_ProcessBatchScriptA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code>, <code><a href="C_RunSimulation2.htm">C_RunSimulation2</a></code>, <code><a href="StringProgressHandlerProc.htm">StringProgressHandlerProc</a></code>, <code><a href="StaticsProgressHandlerProc.htm">StaticsProgressHandlerProc</a></code>, <code><a href="DynamicsProgressHandlerProc.htm">DynamicsProgressHandlerProc</a></code>, <code><a href="TRunSimulationParameters.htm">TRunSimulationParameters</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

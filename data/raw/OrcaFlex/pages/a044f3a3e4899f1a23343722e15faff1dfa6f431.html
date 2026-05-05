@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Turbines">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbines</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbines</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><b>Turbines</b> are used to model horizontal axis wind turbines. The OrcaFlex turbine object comprises dedicated models for the generator, gearbox, hub and blades. Blade pitch and generator torque/motion control are supported through <a href="Externalfunctions.htm#ExternalFunctionVariableData">external functions</a>. Blades can be represented as rigid objects, or allowed to be flexible to capture aeroelastic coupling effects. The <a href="Turbinetheory,Blades.htm">blade structural model</a> is analogous to <a href="Linetheory,Structuralmodeldetails.htm">that for lines</a>.</p>
+        <p><a href="Turbinetheory,Aerodynamicload.htm">Aerodynamic loading</a> is calculated in OrcaFlex using a <a href="Turbinetheory,Aerodynamicload.htm#BEM">blade element momentum (BEM) method</a> adapted from <a href="Referencesandlinks.htm#AeroDyn">AeroDyn</a>. Initially, we assume a quasi-steady BEM model, or equilibrium wake, in which the <i>induction factors</i> for each blade segment are recalculated every time step (or every <a href="Dynamicanalysis,Timedomainsolution.htm">iteration of the implicit solver</a>), as a function of the instantaneous relative flow conditions. To capture the physics of dynamically varying flow conditions, the <a href="Turbinetheory,Aerodynamicload.htm#DynamicInflow">Øye dynamic inflow model</a> can <a href="Turbinedata,BEMandUA.htm#DynamicInflowEnabled">optionally</a> be applied to the quasi-steady induction values and the <a href="Turbinetheory,Aerodynamicload.htm#UA">González and Minnema Pierce</a> models can be included to modify the steady aerofoil coefficients.</p>
+        <p>Axial and tangental induction (or axial alone) can be <a href="Turbinedata,BEMandUA.htm#IncludedInduction">included in the BEM calculation</a>; Prandtl tip loss and hub loss, and Pitt and Peters skewed wake correction, can all, independently, be <a href="Turbinedata,BEMandUA.htm#PrandtlLosses">enabled</a>. The skewed-wake correction, if it is enabled, is decoupled from the induction factor calculation. The flow conditions can <a href="Turbinedata,Tower.htm">optionally</a> account for the influence of a <a href="#DefiningATower">tower</a>.</p>
+        <h3><a name="DefiningATurbine"></a>Defining a turbine</h3>
+        <p class="Figure">
+            <img src="../image/drawings/turbine.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Turbine frames of reference</td>
+            </tr>
+        </table>
+        <p>A turbine is a collection of component parts, and to define it we must set down their relative positions and orientations, their <a href="Coordinatesystems.htm">frames of reference</a>. The turbine frame itself may be fixed or <a href="Objectconnections.htm">connected to a parent object</a>, but cannot be free. Its <a href="Turbinedata.htm">position and attitude</a> relative to its parent are explicitly specified. If the <a href="Turbinedata,Hub.htm#TurbineInitialRotorAngle">initial rotor angle</a> is zero, the hub frame of reference is initially coincident with that of the turbine. Otherwise, the hub is initially rotated, about the turbine's $z$-axis, by the initial rotor angle. The hub and main rotor shaft rotate about the turbine's $z$-axis, with positive rotation defined to be clockwise about the positive turbine $z$-direction. Thus for a conventional turbine, operating without tilt or skew, the turbine $z$-axis would point in the same direction as the wind velocity.</p>
+        <p>When a child is <a href="Objectconnections.htm">connected to the turbine</a>, the connection is either made to the <i>hub frame</i> or to a specific blade (more precisely, to the <a href="Turbinetheory,Blades.htm#NodeStructuralFrames">node structural frame</a> at the specified arc length along the blade). So that child objects can distinguish between these connection points, they are represented by unique text strings in the user interface and API. Connections to the hub simply refer to the turbine name (in the same way as connections made to other objects); connections to specific blades refer to the name of the turbine appended with <code>' (blade #)'</code>, where <code>#</code> is the blade number.</p>
+        <h3>Defining blades</h3>
+        <p>Each blade has a <b>fitting frame</b>, the frame of reference which defines the position and orientation of its connection to the hub. The fitting frame, relative to the hub, is determined by the <a href="Turbinedata,Hub.htm">hub radius</a>, <a href="Turbinedata,Blades.htm">pre-cone angle and blade count</a>. The first blade's fitting frame, relative to the hub, is obtained as follows:</p>
+        <ol>
+            <li value="1">initially, the two frames are coincident</li>
+            <li value="2">reorient the fitting frame so that the $x$ and $z$ axes are interchanged. This will reverse the direction of the $y$-axis</li>
+            <li value="3">translate the fitting frame origin by the hub radius in the fitting $z$-direction</li>
+            <li value="4">rotate the fitting frame through the pre-cone angle about the hub $y$-axis</li>
+        </ol>
+        <p>This results in the $xz$-planes of the two frames coinciding and, for a conventional turbine, with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, the fitting $y$-axis pointing <i>away from</i> the direction of rotation (for a turbine with anticlockwise rotation sense, it points in the direction of rotation). The final position is illustrated in the figure above. The blade pitch angle then represents rotation of the blade root about the fitting $z$-axis.</p>
+        <p>A blade is divided into a number of <a href="Turbinedata,Blades.htm#TurbineBladeSections">sections</a>. You define for each section its length, wing type, and the number of segments into which it should be further divided. (The structure of sections and segments follows <a href="Linedata,Structure.htm">that of lines</a>). Each wing type has a table of aerodynamic coefficients, and these are applied to all sections using that wing type. The geometrical and structural properties of the blade are represented by the <a href="Turbinedata,Bladeprofile.htm">blade profile</a> data, specified at a number of discrete arc lengths along the blade independently of the section data. These properties are determined, for an individual segment, by linear interpolation of this blade profile, evaluated at the mid-segment arc length.</p>
+        <p><a name="TurbineBladeEnds"></a>The ends of a blade are referred to as end A and end B. End A is always at the blade root, i.e. where it meets the hub. End B is always at the blade tip.</p>
+        <p>All the blades of a given turbine have identical structure. You define the structure for a single blade, and OrcaFlex distributes them evenly around the hub according to the <a href="Turbinedata,Blades.htm">blade count</a>.</p>
+        <h3><a name="DefiningATower"></a>Defining a tower</h3>
+        <p>The turbine can, optionally, be associated with a <a href="Turbinedata,Tower.htm">tower</a>, the presence of which <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">modifies the wind field</a>. This <i>disturbed</i> wind field represents the inflow in the turbine's <a href="Turbinetheory,Aerodynamicload.htm">aerodynamic calculation</a>.</p>
+        <p>The tower is modelled as a profiled cylinder, which is free to change length but cannot undergo bending. The two ends of the tower are referred to as end A and end B. Each end can be fixed, or <a href="Objectconnections.htm">connected to another object</a>, at a user specified position. In this way, each end follows the motion of its parent and the tower's centre line is simply the vector between them.</p>
+        <p>The tower associated with an OrcaFlex turbine has the sole purpose of influencing the wind field used in the turbine's aerodynamic calculation. Structural and aerodynamic properties of the tower itself are typically modelled by a <a href="Lines.htm">line</a>, in which case the ends of the turbine's tower are naturally connected to the respective ends of this line.</p>
+        <p>To calculate the tower's impact on the wind field, you must specify its: outer diameter; drag coefficient, in the case of the <a href="Turbinedata,Tower.htm#TowerInfluence">Bak tower influence model</a> or either <a href="Turbinedata,Tower.htm#TowerShadow">tower shadow model</a>; and turbulence intensity, in the case of the <a href="Turbinedata,Tower.htm#TowerShadow">Eames tower shadow model</a>. This is done by specifying  <a href="Turbinedata,Tower.htm#TowerProfile">tower profiles</a>, which relate these properties to the unstretched arc length along the tower. The arc length is the distance to a point on the tower's centre line measured from end A. These profiles are linearly interpolated, on arc length, to find the properties at any given point on the tower. In this way, the tower properties are a continuous function of tower arc length.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

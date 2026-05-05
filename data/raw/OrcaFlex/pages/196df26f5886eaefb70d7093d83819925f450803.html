@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Vessel theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel theory: Frequency domain</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel theory: Frequency domain</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\enc}{{_\mathrm{e}}}$
+            $\newcommand{\dL}{d_\mathrm{L}}$
+            $\newcommand{\dT}{d_\mathrm{T}}$
+        </div>
+        <h2><a name="FrequencyDomainWaveDriftLoad"></a>Wave drift load process</h2>
+        <p>When conducting <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain</a> analysis at low frequency <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">solution frequencies</a>, OrcaFlex will solve for the model's response at the user specified <a href="Environment,Wavedriftfrequencies.htm">wave drift frequencies</a> and <a href="Environment,Winddata.htm"> wind component</a> frequencies. The only external loading the model attracts at wave drift frequencies is the wave drift load (2<sup>nd</sup> order) for vessel objects which <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">include</a> it. Unfortunately, due to the second order nature of the wave drift load, there is no linear mapping between the wave elevation process and the wave drift load process. Instead, the wave drift load cross-spectral density matrix, at wave drift frequency $\mu$, can be calculated, in multi-directional seas, based on a generalisation of the methods given by <a href="Referencesandlinks.htm#Pinkster1988">Pinkster</a> and <a href="Referencesandlinks.htm#Langley1987">Langley</a>, as
+        \begin{equation}
+            L_{ij}(\mu) = 8 \sum_m \sum_n \int_{-\infty}^\infty c(i,j)\ Q_i(\beta_m,\beta_n, f+\mu,f)\  Q_j(\beta_m,\beta_n, f+\mu,f)\ S_m(f+\mu)\ S_n(f)\,\ud\! f
+        \end{equation}
+        where</p>
+        <p class="Indented">$i$ and $j$ represent the $i$<sup>th</sup> and $j$<sup>th</sup> degrees of freedom of the vessel</p>
+        <p class="Indented">$Q_i(\beta_m,\beta_n, f{+}\mu,f)$ is the QTF, in the vessel's $i$<sup>th</sup> degree of freedom, calculated from the <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#QTFNewmansApproximation">diagonal QTF data</a>, $Q_\mathrm{d}(\beta_m, f{+}\mu)$ and $Q_\mathrm{d}(\beta_n, f)$, by Newman's approximation method using the <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFNewmansApproximationGeometricMean">geometric mean</a></p>
+        <p class="Indented">$S_m(f)$ is the wave elevation spectrum in the $m$<sup>th</sup> <![CDATA[ ]]><a href="Wavetheory.htm#WaveSpreadingTheory">wave direction</a>, $\beta_m$</p>
+        <p class="Indented">$c(i,j)$ is a scaling factor which, for a single vessel, simply takes the value 1 independently of the values of $i$ and $j$.</p>
+        <p>For models containing multiple vessels, this method for calculating the wave drift load cross-spectral density matrix can be further generalised. The indices $i$ and $j$ now range over all <a href="Vesseldata,Calculationdata.htm#VesselLowFrequencyMotion">low frequency calculated</a> vessel degrees of freedom, for vessels which <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">include</a> wave drift load. The scaling factor $c(i,j)$ is now given by
+        \begin{equation}
+            c(i,j) =
+                \begin{cases}
+                1, &amp; \text{if $i$ and $j$ are for the same vessel} \\
+                \exp\left\{-\mathrm{i} \left(\vec{k}_m(f+\mu)-\vec{k}_n(f)\right) \left(\vec{x}_\mathrm{A}-\vec{x}_\mathrm{B}\right)\right\}, &amp; \text{if $i$ and $j$ are for different vessels A and B.}
+                \end{cases}
+        \end{equation}
+        Here</p>
+        <p class="Indented">$\vec{k}_m$ and $\vec{k}_n$ are the vector-valued wave numbers associated with the $m$<sup>th</sup> and $n$<sup>th</sup> wave directions respectively</p>
+        <p class="Indented">$\vec{x}_\mathrm{A}$ and $\vec{x}_\mathrm{B}$ are the vector-valued positions of vessel A and vessel B respectively</p>
+        <p class="Indented">$c(i,j)$ is now complex-valued when $i$ and $j$ represent different vessels.</p>
+        <p>The integral over frequency, $f$, is numerically evaluated using a composite Simpson's rule with a user-defined <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSubIntervalCounts"> sub-interval count</a>. The limits of the integral are replaced with the minimum and maximum wave frequency component band ranges, given by the <a href="Wavetheory.htm#SpectrumDiscretisationTheory">wave spectrum discretisation</a> algorithm, evaluated across all wave trains.</p>
+        <p>Finally, eigen decomposition is used to decompose the wave drift load cross-spectral density matrix, $\mat{L}(\mu)$, into $N$ independent complex vector-valued wave drift load processes, where $N$ is the number of non-zero eigenvalues. The response due to each independent wave drift load process is then solved separately in the <a href="Dynamicanalysis,Frequencydomainsolution.htm">usual way</a>, by applying a series of linear mappings from each process through to the response process. This means that, for each <a href="Environment,Wavedriftfrequencies.htm">wave drift frequency</a>, OrcaFlex will repeat the solve $N$ times, resulting in a total solution count of ($N \times$ number of wave drift frequencies) + (number of <a href="Environment,Winddata.htm"> wind component frequencies</a>).</p>
+        <p>When wave drift damping is included, and a non-zero current speed is present, the QTF values used in the calculation of the wave drift load are inclusive of <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#WaveDriftDampingTheory">encounter effects</a> evaluated at the static current speed.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Only QTF data for <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#QTFNewmansApproximation">Newman's approximation</a> method are supported in the frequency domain. The <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#FullQTFs">full QTF method</a> is not supported.</td>
+            </tr>
+        </table>
+        <h2><a name="FrequencyDomainWaveDriftDamping"></a>Wave drift damping</h2>
+        <p>If a vessel object <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">includes</a> both wave drift load (2<sup>nd</sup> order) and wave drift damping, a frequency-<i>independent</i> wave drift damping matrix $\mat{C}$ is calculated, in multi-directional seas, using a generalisation of the method given by <a href="Referencesandlinks.htm#Molin1994">Molin</a>\begin{equation}
+            C_{ij} = \sum_m \int_{-\infty}^\infty 2\ D_{ij}(\beta_m,f)\ S_m(f)\,\ud\!f
+        \end{equation}
+        where</p>
+        <p class="Indented">$D_{ij}(\beta_m,f)$ are the coefficients of the frequency-dependent wave drift damping matrix $\mat{D}$ for the $m^\text{th}$ wave direction, which are internally calculated from the QTF data for <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#QTFNewmansApproximation">Newman's approximation</a> method</p>
+        <p class="Indented">$S_m(f)$ is the wave elevation spectrum in the $m^\text{th}$ <a href="Wavetheory.htm#WaveSpreadingTheory">wave direction</a>, $\beta_m$</p>
+        <p>The integral over frequency, $f$, is numerically evaluated using a composite Simpson's rule with a user-defined <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSubIntervalCounts"> sub-interval count</a>. The limits of the integral are replaced with the minimum and maximum wave frequency component band ranges, given by the <a href="Wavetheory.htm#SpectrumDiscretisationTheory">wave spectrum discretisation</a> algorithm, for each individual wave direction in the summation.</p>
+        <p>The frequency-<i>dependent</i> wave drift damping matrix, $\mat{D}(\beta,f)$, for wave direction $\beta$, is calculated as
+        \begin{equation}
+            \begin{aligned} %%for only one equation number
+                D_{11}(\beta,f) &amp;= \left[
+                    \cos\beta \cdot \dL + \sin\beta \cdot \dT
+                \right] Q_{\mathrm{d}1}(\beta\enc,f\enc) \\
+                D_{12}(\beta,f) &amp;= \left[
+                    \sin\beta \cdot \dL - \cos\beta \cdot \dT
+                \right] Q_{\mathrm{d}1}(\beta\enc,f\enc) \\
+                D_{21}(\beta,f) &amp;= \left[
+                    \cos\beta \cdot \dL + \sin\beta \cdot \dT
+                \right] Q_{\mathrm{d}2}(\beta\enc,f\enc) \\
+                D_{22}(\beta,f) &amp;= \left[
+                    \sin\beta \cdot \dL - \cos\beta \cdot \dT
+                \right] Q_{\mathrm{d}2}(\beta\enc,f\enc)
+            \end{aligned}
+        \end{equation}
+        where
+        \begin{equation}
+            \begin{aligned} %%for only one equation number
+                \dL &amp;= -\left[\frac{1}{C_\mathrm{g}}\left(f\PD{\alpha}{f}-2 \right) - A\enc\frac{f}{C_\mathrm{p}}\PD{}{f\enc}\right] \\
+                \dT &amp;= -\frac{A\enc}{C_\mathrm{g}} \PD{}{\beta\enc}
+            \end{aligned}
+        \end{equation}
+        $A\enc$, $f\enc$, and $\beta\enc$ are the <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#WaveDriftDampingTheory">encounter factor, encounter frequency, and encounter direction</a> evaluated at the static current speed. $Q_{\mathrm{d}{i}}(\beta\enc,f\enc)$ is the user-specified <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#QTFNewmansApproximation">diagonal QTF data</a> for Newman's approximation method, in the vessel's $i^\text{th}$ degree of freedom. $C_\mathrm{p}$, $C_\mathrm{g}$, and $\alpha$ are the <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#WaveDriftDampingTheory">wave phase velocity, wave group velocity, and their ratio</a>. As is the case in <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#WaveDriftDampingTheory">time domain application</a>, the wave drift damping is only applied at low frequency in the vessel's surge $(i{=}1)$ and sway $(i{=}2)$ degrees of freedom.</p>
+        <h2><a name="FrequencyDependentAddedMassAndDamping"></a>Frequency-Dependent added mass and damping</h2>
+        <p>To implement <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingFrequency">frequency-dependent added mass and damping</a> in the frequency domain, there is no requirement to calculate the <a href="Vesseltheory,Impulseresponseandconvolution.htm">impulse response function</a>. Instead, the added mass and damping load can be simply included by pointwise product, so at each solution frequency $f$ we calculate
+        \begin{equation}
+            \left[-(2\pi f)^2 \mat{A}(f) + \mathrm{i}2\pi f \mat{B}(f)\right] \vec{x}(f)
+        \end{equation}
+        where $\mat{A}(f)$ is the frequency dependent added mass matrix, $\mat{B}(f)$ the frequency dependent damping matrix, and $\vec{x}(f)$ the vessel's response.</p>
+        <p>The data for $\mat{A}(f)$ and $\mat{B}(f)$ are given at specific user-defined frequencies $f_i, i=1,2,3,…,m$ which, in general, will not coincide with the desired solution frequencies. We therefore assume the following forms for added mass and damping, to allow us to interpolate or extrapolate them to obtain values at each of the solution frequencies.</p>
+        <p>For damping,</p>
+        <ul>
+            <li value="1">$\mat{B}(f)$ is assumed to vary linearly with $f$ between the given frequencies $f_i, i=1,2,3,…,m$.</li>
+            <li value="2">For frequencies below the lowest frequency given, $\mat{B}(f)$ is assumed to decay linearly to zero at zero frequency.</li>
+            <li value="3">For frequencies above the highest frequency given, $\mat{B}(f)$ is assumed to decay as $f^{-3}$ to zero at infinite frequency.</li>
+        </ul>
+        <p>For added mass,</p>
+        <ul>
+            <li value="1">$\mat{A}(f)$ is assumed to vary linearly with $f$ between the given frequencies $f_i, i=1,2,3,…,m$.</li>
+            <li value="2">For frequencies below/above the lowest/highest frequency given, $\mat{A}(f)$ is calculated from the damping by application of the Kramers-Kronig relations (see <a href="Referencesandlinks.htm#KotikMangulis1962">Kotik and Mangulis</a>) through which they should be mathematically related if the data is consistent and complete.</li>
+        </ul>
+        <p>If the infinite frequency added mass has been specified, it is removed from the data before the interpolate or extrapolate takes place. Frequency-dependent added mass and damping are applied at both wave and low frequencies.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The frequency-dependent added mass and damping data should ideally be specified for the full range of frequencies to be analysed, or if this is not possible then for the widest range available. If the data do not cover the full range, OrcaFlex is forced to extrapolate as described above and, since the extrapolated added mass values are derived (via the Kramers-Kronig relations) from the damping data over the whole frequency range, the quality of the added mass extrapolation will be dependent on the quality and range of the specified damping data.</td>
+            </tr>
+        </table>
+        <h2><a name="CurrentAndWindLoad"></a>Current and wind load</h2>
+        <p>Unlike the other quadratic drag models in OrcaFlex, which are <a href="Dynamicanalysis,Frequencydomainsolution.htm#Linearisation">linearised</a> using equivalent linearisation, the <a href="Vesseltypes,Currentandwindloads.htm">OCIMF current and wind</a> loading on the vessel is linearised, if <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included</a>, simply by taking the Jacobian matrix of the load relationship, i.e. the tangent damping defined at the static state of the system. This simplified method is chosen because the directional dependence of the data does not make it amenable to the equivalent linearisation scheme.</p>
+        <p>Current and wind load are only applied at low frequencies.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For high mean flow speeds, which is generally the case for wind, the tangent damping method yields a good linear approximation of the quadratic model. However, for low mean flow speeds, which can be the case for current, then the damping can be underestimated by this linearisation scheme; in the limit of zero mean flow speed there will be no damping contribution from OCIMF current and wind loading.</td>
+            </tr>
+        </table>
+        <p>Although <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included</a> with the current load, the <a href="Vesseltheory,Currentandwindloads.htm#VesselTheoryYawRateDrag">drag due to yaw rate</a> model has no directional dependence and is <a href="Dynamicanalysis,Frequencydomainsolution.htm#Linearisation">linearised</a> using the equivalent linearisation scheme. Because this effect is associated with low frequencies only, when solving with <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">combined linearisation</a> the wave frequency motion does not influence the linearisation of drag due to yaw rate.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

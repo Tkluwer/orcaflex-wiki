@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: Stress / strain</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: Stress / strain</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Stress and strain results are available at mid-segment points and at <a href="Lineresults,Endloads.htm">line ends</a>. The stress calculations make the following assumptions (for terminology see the <a href="Linetheory,Pipestresscalculation.htm#Terminology">pipe stress calculation</a> topic):</p>
+        <ul>
+            <li value="1">At each point along the line all the loads are taken by a single simple cylinder of the specified stress OD and stress ID and made of a homogeneous material.</li>
+            <li value="2">The stresses included are those due to tension, bending, shear and hoop stress.</li>
+            <li value="3">The loads (tension, bend moment, shear and torque) which are used in stress calculations are scaled before being used. Scaling is done either by the <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factors</a>, or will be done automatically if homogeneous pipe <a href="Linetypes,Structuredata.htm#HomogeneousPipeAdditionalBendStiffness">additional bending stiffness</a> is in use.</li>
+            <li value="4">Internal pressure in the line generates wall tension in the line as it would do in a sealed cylinder.</li>
+            <li value="5">For the purpose of calculating the components of the <a href="Linetheory,Pipestressmatrix.htm">stress matrix</a>, the shear stress is assumed to be uniformly distributed across the cross section. Although this is not strictly the case, the shear stress is normally negligible so this simplifying assumption is reasonable.</li>
+            <li value="6">The hoop stress due to static internal and external pressure at the current $Z$-level is included, and is calculated using the standard Lamé equation for thick walled cylinders. However the effect of dynamic variations in pressure, for example from the passage of the wave, are not included.</li>
+        </ul>
+        <h3>Limitations of stress calculations</h3>
+        <p>These assumptions mean that the stress calculations are only valid for pipes such as steel or titanium risers, not for composite flexible risers, ropes chains, etc.</p>
+        <p>If the pipe has nonlinear <a href="Linetypes,Structuredata.htm">stiffness</a> then OrcaFlex cannot, in general, accurately calculate pipe stresses. We use the same formulae for stress calculation as for linear stiffness. For example, the bending stress is calculated as $|\vec{m}|r/I_\mathrm{xy}$. An exception to this is made for a <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe</a> with <a href="Linetypes,Structuredata.htm#LineTypeYoungsModulus">nonlinear stress-strain</a>, where stress results are calculated using the <a href="Modellingnonlinearhomogeneouspipes.htm">stress-strain data</a>. This approach is valid provided that the direct tensile stress remains within the linear elastic region of the stress-strain curve.</p>
+        <p>If the line type <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameters</a> differ from the <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">outer and inner diameters</a>, then see the <a href="Linetheory,Linepressureeffects.htm#StressDiametersNote">note on the line pressure effects</a> page.</p>
+        <p>OrcaFlex does not, and indeed cannot, allow for the complex stress concentrations that can occur at joints or at the top and bottom of a riser.</p>
+        <h2>Results</h2>
+        <h3><a name="TotalMeanAxialStrain"></a>Total mean axial strain</h3>
+        <p>Available at mid-segment points. This result corresponds to the total mean axial strain presented in the theory describing OrcaFlex <a href="Linetheory,Calculationstage1tensionforces.htm#LinesCalculatingTensionForces">line tension calculations</a>. The stretched length used here includes contributions from all possible sources of strain.</p>
+        <h3><a name="LineDirectTensileStrain"></a>Direct tensile strain</h3>
+        <p>Available at mid-segment points and line ends. The component of axial strain due to <a href="Linetheory,Calculationstage1tensionforces.htm">wall tension</a>, $T_\mathrm{w}$ (which includes the effects of internal pressure, external pressure, and tension torque coupling). In the case of linear <a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">axial stiffness</a>, $\EA$, it is calculated as $T_\mathrm{w}/\EA$. When the axial stiffness is nonlinear, the variable data source is linearly interpolated and the strain corresponding the value of wall tension is reported.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The direct tensile strain result is not available at arc lengths where the line type uses <a href="Linetypes,Structuredata.htm#DirectTensileStrainForHystereticOrExternallyCalculatedWallTension">hysteretic, externally calculated, or static-dynamic</a> axial stiffness. Derived results <b>Worst ZZ strain</b>, <b>ZZ strain</b> and <b>Max pipelay von Mises strain</b> are also unavailable.</td>
+            </tr>
+        </table>
+        <h3><a name="LineMaxBendingStrain"></a>Max bending strain</h3>
+        <p>Available at mid-segment points and line ends. The axial strain due to bending at the outer fibre on the outside of the bend.</p>
+        <h3><a name="LineWorstZZStrain"></a>Worst ZZ strain</h3>
+        <p>Available at mid-segment points and line ends. This is whichever of direct tensile strain $\pm$ max bending strain has the larger absolute value.</p>
+        <h3><a name="LineZZStrain"></a>ZZ strain</h3>
+        <p>Available at mid-segment points and line ends. Calculated as direct tensile strain + bending strain. ZZ strain varies across the cross section, and so its value is reported at a specified <a href="Lineresults.htm#CrossSectionRTheta"> cross section position</a>, $(r,\theta)$.</p>
+        <h3><a name="MaxPipelayVonMisesStrain"></a>Max pipelay von Mises strain</h3>
+        <p>Available at mid-segment points and line ends. A simplified equivalent strain measure commonly used in S-lay analysis, given by
+        \begin{equation}
+            \epsilon_\mathrm{vm} = \sqrt{
+              \epsilon_\mathrm{zz}^2 + \epsilon_\mathrm{cc}^2 - \epsilon_\mathrm{zz}\epsilon_\mathrm{cc}
+            }
+        \end{equation}
+        where $\epsilon_\mathrm{zz}$ is the axial strain, due to direct tensile strain and bending strain, and $\epsilon_\mathrm{cc}$ is the hoop strain, calculated as
+        \begin{equation}
+            \epsilon_\mathrm{cc} = \sigma_\mathrm{cc} / E_\textrm{eff}
+        \end{equation}
+        Here, $\sigma_\mathrm{cc}$ is the <a href="Linetheory,Pipestressmatrix.htm">hoop stress</a> and $E_\textrm{eff}$ is an effective Young's modulus. For a <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe</a> $E_\textrm{eff}$ is equal to the user-specified $E$ when $E$ is constant. When nonlinear Young's modulus is used, $E_\textrm{eff}$ is equal to the stress-strain curve gradient at zero strain.</p>
+        <p>For line types without an explicitly defined Young's modulus, $E_\textrm{eff}$ is calculated as
+        \begin{equation}
+            E_\textrm{eff} = C_2 EI_\textrm{nom} / I_\mathrm{xy}
+        \end{equation}
+        where $C_2$ is the bending <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factor</a> and $EI_\textrm{nom}$ the nominal bending stiffness, defined to be the bending stiffness at zero curvature.</p>
+        <p>The pipelay von Mises strain is evaluated at four points in the plane of bending: the inner and outer pipe fibres on each side of the neutral axis of bending. The maximum of these values is reported.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The pipelay von Mises strain result is formulated in a way commonly used in the pipelay industry, and relies upon a number of simplifying assumptions which make it inconsistent with more formal definitions of equivalent strain. The pipe axes are assumed to be the principal axes of the strain tensor, therefore shear strains are not included. The pipe radial strain is assumed to be small and is neglected. A <a href="Linetypes,Structuredata.htm#PoissonRatio">Poisson ratio</a> of zero is assumed in the derivation of this result; to be completely consistent, a Poisson ratio of zero may be given for the line type.</td>
+            </tr>
+        </table>
+        <h3><a name="LinePressureResults"></a>Internal and external pressure</h3>
+        <p>Available at mid-segment points and line ends. The internal and external static pressures, $p_\mathrm{i}$ and $p_\mathrm{o}$, as defined in <a href="Linetheory,Linepressureeffects.htm">line pressure effects</a>.</p>
+        <p>Pressures in OrcaFlex are gauge pressures, not absolute pressures. That is, they are relative to atmospheric pressure and so can be as low as minus 1 atmosphere (-101.325 kPa).</p>
+        <h3><a name="LineNetInternalPressure"></a>Net internal pressure</h3>
+        <p>Available at mid-segment points and line ends. Defined as $p_\mathrm{i} - p_\mathrm{o}$.</p>
+        <h3><a name="PipeStressResultsDirectTensileStress"></a>Direct tensile stress</h3>
+        <p>Available at mid-segment points and line ends. The axial stress due to wall tension (which includes the effects of internal and external pressure). It is constant across the cross section and calculated as $T_\mathrm{w}/a_\textrm{stress}$. A positive value indicates tension; a negative value indicates compression.</p>
+        <h3><a name="PipeStressResultsMaxBendingStress"></a>Max bending stress</h3>
+        <p>Available at mid-segment points and line ends. The maximum value that the bending stress takes anywhere in the cross section, given by
+        \begin{equation}
+            \textrm{max bending stress} =
+              \frac{C_2 |\vec{m}| O\!D_\textrm{stress}}{2 I_\mathrm{xy}}
+        \end{equation}
+        where $C_2$ is the bending <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factor</a>. This maximum occurs at the extreme fibre on the outside of the bend.</p>
+        <p>For a <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe</a> with <a href="Linetypes,Structuredata.htm#LineTypeYoungsModulus">nonlinear stress-strain</a>\begin{align}
+            \textrm{max bending stress}
+              &amp;= \sigma(\epsilon_\mathrm{zz}) - \textrm{direct tensile stress} \\
+              &amp;= \sigma(\epsilon_\mathrm{zz}) - \frac{T_\mathrm{w}}{a_\textrm{stress}}
+        \end{align}
+        where $\sigma(\epsilon)$ is the given <a href="Modellingnonlinearhomogeneouspipes.htm">stress-strain relationship</a> and $\epsilon_\mathrm{zz}$ is the axial strain at the extreme fibre on the outside of the bend.</p>
+        <h3><a name="PipeStressResultsWorstZZStress"></a>Worst ZZ stress</h3>
+        <p>Available at mid-segment points and line ends. The value of <a href="Linetheory,Pipestressmatrix.htm#AxialStress">zz stress</a> that has the greatest magnitude anywhere in the cross section.</p>
+        <h3>Worst hoop stress</h3>
+        <p>Available at mid-segment points and line ends. The <a href="Linetheory,Pipestressmatrix.htm#PipeHoopStress">hoop stress</a> $\sigma_\mathrm{cc}$ is due to internal and external pressure. It varies across the section and can be positive (tension) or negative (compression); this result reports the hoop stress of greatest magnitude. It is obtained by finding the point in the cross section where the unsigned magnitude of the hoop stress is largest: this must be at either the inside or the outside fibre of the stress area.</p>
+        <h3><a name="PipeStressResultsMaxxyShearStress"></a>Max xy shear stress</h3>
+        <p>Available at mid-segment points and line ends. This value is based upon an assumption that the pipe is thin walled, and is calculated as
+        \begin{equation}
+            \textrm{max xy-shear stress} =
+              \frac{C_4 |\tau|\, O\!D_\textrm{stress}}{2I_\mathrm{z}}
+              + \frac{2\, C_3 |\vec{s}|}{a_\textrm{stress}}
+        \end{equation}
+        where $C_3$ and$C_4$ are the shear and torsional <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factors</a> respectively.</p>
+        <h3><a name="PipeStressResultsvonMisesStress"></a><a name="LineResultsMaxvonMisesStress"></a>von Mises stress, max von Mises stress</h3>
+        <p>Available at mid-segment points and line ends. The von Mises stress, $\sigma_\mathrm{vm}$, is often used as a yield criterion. It is a combination of all the components of the stress matrix; in terms of principal stresses it is given by
+        \begin{equation}
+            \sigma_\mathrm{vm} = \sqrt{
+              \frac{(\sigma_1-\sigma_2)^2 + (\sigma_2-\sigma_3)^2 + (\sigma_3-\sigma_1)^2}{2}
+            }
+        \end{equation}
+        where $\sigma_1,\sigma_2,\sigma_3$ are the principal stresses, i.e. the eigenvalues of the $3{\times}3$ <a href="Linetheory,Pipestressmatrix.htm">stress matrix</a>.</p>
+        <p>The <b>von Mises stress</b> varies across the cross section, so its value is reported at a specified <a href="Lineresults.htm#CrossSectionRTheta"> cross section position</a>, $(r,\theta)$.</p>
+        <p>The <b>max von Mises stress</b> is an estimate of the maximum value of the von Mises stress over the cross section. The way in which it is calculated depends on whether the line <a href="Linedata.htm#IncludeTorsion">includes torsion</a> or not, as follows.</p>
+        <ul>
+            <li value="1">If torsion is not included, then we assume that the torque is zero. In this case the maximum value of the von Mises stress must occur in the plane of bending. We also assumes that the maximum occurs at either the inner or outer fibre. (This is a commonly-used assumption that is almost always valid: if the internal pressure stress contribution is dominant then the maximum will be at the inner fibre, whereas if bending stress is dominant then it will occur at the outer fibre.) OrcaFlex therefore calculates the von Mises stress at 4 points ($R = \pm I\!D_\textrm{stress}/2$ and $\pm O\!D_\textrm{stress}/2$, in the plane of bending) and reports the largest value.</li>
+            <li value="2">If torsion <i>is</i> included, then the maximum value of the von Mises stress can, in general, occur anywhere in the pipe wall, so OrcaFlex calculates the von Mises stress at a grid of points across the pipe wall and reports the largest value found. The grid comprises 36 $\theta$-values (i.e. every 10° around the pipe circumference) at each of 5 $R$-values across the pipe wall.</li>
+        </ul>
+        <h3><a name="LineStressComponentResults"></a>RR stress, CC stress, ZZ stress, RC stress, RZ stress, CZ stress</h3>
+        <p>Available at mid-segment points and line ends. These are the individual stress components at a specified <a href="Lineresults.htm#CrossSectionRTheta"> cross section position</a>, $(r,\theta)$. See the <a href="Linetheory,Pipestresscalculation.htm">pipe stress calculation</a> and <a href="Linetheory,Pipestressmatrix.htm">pipe stress matrix</a> topics for details.</p>
+        <h3><a name="LineBendingStress"></a>Bending stress</h3>
+        <p>Available at mid-segment points and line ends. Calculated as zz stress $-$ direct tensile stress. Bending stress varies across the cross section and so its value is reported at a specified <a href="Lineresults.htm#CrossSectionRTheta"> cross section position</a>, $(r,\theta)$.</p>
+        <h3><a name="LinePmPb"></a>Pm, Pb</h3>
+        <p>Available at mid-segment points and line ends. These are the primary membrane stress and primary bending stress, respectively. The results are defined in terms of the ZZ stress, $\sigma_\textrm{ZZ}(r,\theta)$ as follows
+        \begin{equation}
+            \begin{aligned}
+                P_\mathrm{m}(\theta) &amp;= \sigma_\textrm{ZZ}(r_\textrm{mid}, \theta) \\
+                P_\mathrm{b}(\theta) &amp;= \sigma_\textrm{ZZ}(r_\textrm{outer}, \theta) - P_\mathrm{m}(\theta) \\
+                r_\textrm{mid} &amp;= (O\!D_\textrm{stress} + I\!D_\textrm{stress})/4 = \textrm{the mid-wall radius} \\
+                r_\textrm{outer} &amp;= O\!D_\textrm{stress}/2 = \textrm{the outer radius} \\
+            \end{aligned}
+        \end{equation}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

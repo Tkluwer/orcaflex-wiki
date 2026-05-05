@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TTimeSeriesStatistics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TTimeSeriesStatistics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TTimeSeriesStatistics</code> structure is used to store summary statistics for a regularly sampled time series. This information is returned from <code><a href="C_CalculateTimeSeriesStatistics.htm">C_CalculateTimeSeriesStatistics</a></code> or <code><a href="C_CalculateLinkedStatisticsTimeSeriesStatistics.htm">C_CalculateLinkedStatisticsTimeSeriesStatistics</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>double</b> Mean;</p>
+                <p><b>double</b> StdDev;</p>
+                <p><b>double</b> m0;</p>
+                <p><b>double</b> m2;</p>
+                <p><b>double</b> m4;</p>
+                <p><b>double</b> Tz;</p>
+                <p><b>double</b> Tc;</p>
+                <p><b>double</b> Bandwidth;</p>
+                <p><b>double</b> RMS;</p>
+            </div>
+            <p>} TTimeSeriesStatistics;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TTimeSeriesStatistics)</code> before calling <code><a href="C_CalculateTimeSeriesStatistics.htm">C_CalculateTimeSeriesStatistics</a></code> or <code><a href="C_CalculateLinkedStatisticsTimeSeriesStatistics.htm">C_CalculateLinkedStatisticsTimeSeriesStatistics</a></code>.</p>
+        <h3>Mean</h3>
+        <p>The arithmetic mean of the time series.</p>
+        <h3>StdDev</h3>
+        <p>The population standard deviation, σ, of the time series.</p>
+        <h3>m0</h3>
+        <p>The zeroth spectral moment of the time series, calculated as $m_0 = \sigma^2$.</p>
+        <h3>m2</h3>
+        <p>The second spectral moment of the time series, calculated as $m_2 = m_0 / T_z^2$.</p>
+        <h3>m4</h3>
+        <p>The fourth spectral moment of the time series, calculated as $m_4 = m_2  /T_c^2$.</p>
+        <h3>Tz</h3>
+        <p>The mean up-crossing period of the time series, calculated by analysing the mean up-crossings of the time series.</p>
+        <h3>Tc</h3>
+        <p>The mean crest period of the time series, calculated by analysing the crests (or peaks) of the time series.</p>
+        <h3>Bandwidth</h3>
+        <p>The spectral bandwidth parameter $\epsilon$, calculated as $\epsilon = \sqrt{1 - T_c^2 / T_z^2}$.</p>
+        <h3>RMS</h3>
+        <p>The root mean square of the time series.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <code>m2</code>, <code>m4</code>, <code>Tz</code>, <code>Tc</code> and <code>Bandwidth</code> members may be ill-defined if either no mean up-crossings or no crests are present in the time series. Such ill-defined values are set to <code><a href="OrcinaNullReal.htm">OrcinaNullReal()</a></code>.</td>
+            </tr>
+        </table>
+        <h2>See also</h2>
+        <p><code><a href="C_CalculateLinkedStatisticsTimeSeriesStatistics.htm">C_CalculateLinkedStatisticsTimeSeriesStatistics</a></code>, <code><a href="C_CalculateTimeSeriesStatistics.htm">C_CalculateTimeSeriesStatistics</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

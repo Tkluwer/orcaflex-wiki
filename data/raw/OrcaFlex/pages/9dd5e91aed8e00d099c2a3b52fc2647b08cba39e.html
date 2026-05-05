@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Analytic catenary</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Analytic catenary</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\xb}{x\urm{b}}$
+            $\newcommand{\xt}{x\urm{t}}$
+            $\newcommand{\zb}{z\urm{b}}$
+            $\newcommand{\zt}{z\urm{t}}$
+            $\newcommand{\tb}{t\urm{b}}$
+            $\newcommand{\tt}{t\urm{t}}$
+            $\newcommand{\Tb}{T\urm{b}}$
+            $\newcommand{\Tt}{T\urm{t}}$
+            $\newcommand{\tminus}{t\urm{-}}$
+            $\newcommand{\tplus}{t\urm{+}}$
+            $\newcommand{\Tminus}{T\urm{-}}$
+            $\newcommand{\Tplus}{T\urm{+}}$
+            $\newcommand{\ts}{t\urm{s}}$
+            $\newcommand{\Th}{T\urm{h}}$
+            $\newcommand{\sD}{s\urm{\Delta}}$
+            $\newcommand{\wc}{w\urm{c}}$
+        </div>
+        <p>The <a href="Lines,Analyticcatenary.htm">analytic catenary</a> equations used in OrcaFlex account for simple properties of a line such as its weight, buoyancy and axial stiffness. More complicated effects, such as bend stiffness, are ignored. In what follows, we sketch a brief outline of the analytic catenary equations solved by OrcaFlex. These equations vary depending upon whether the line is suspended above the seabed or laid down on the seabed.</p>
+        <h3>Suspended line</h3>
+        <p>For a line with unstretched length $l$, hanging freely in a vertical plane between its bottom end $(\xb,\zb)$ and top end $(\xt,\zt)$, the following equations must hold
+        \begin{align}
+            \tt &amp;=  \tb + \frac{w l}{\Th} \\
+            \xt &amp;= \xb + l \left\{ \frac{1}{\tt - \tb} \ln \left( \frac{\tt + \sqrt{1+\tt^2}}{\tb + \sqrt{1+\tb^2}} \right) + \frac{\Th}{\EA} \right\} \\
+            \zt &amp;= \zb + l \left\{ \frac{\sqrt{1+\tt^2} - \sqrt{1+\tb^2}}{\tt - \tb} + \frac{\Th}{\EA} \frac{\tb + \tt}{2} \right\}
+        \end{align}
+        where</p>
+        <p class="Indented">$\tb$ is the tangent $\OD{z}{x}$ to the line at the bottom end</p>
+        <p class="Indented">$\tt$ is the tangent $\OD{z}{x}$ to the line at the top end</p>
+        <p class="Indented">$w$ is the effective weight of the line per unit length, including any buoyancy contributions</p>
+        <p class="Indented">$\Th$ is the horizontal component of tension in the suspended line, which is constant along its length</p>
+        <p class="Indented">$\EA$ is the axial stiffness of the line</p>
+        <h3>Laid down line</h3>
+        <p>For a line laid down on the seabed, the following relations must hold
+        \begin{align}
+            \xt &amp;= \xb + \sD \cos \theta \\
+            \zt &amp;= \zb + \sD \sin \theta
+        \end{align}
+        Here, $\theta$ is the seabed slope angle ($\theta{=}0$ corresponds to a flat seabed) and $\sD$ is the stretched length laid down on the seabed, given by
+        \begin{equation}
+            \sD =  l + \frac{(\Tt - \Tb) (2 \EA + \Tb + \Tt)}{2 \, \EA \, w (\sin \theta + \mu \cos \theta)}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\Tb$ is the bottom tension</p>
+        <p class="Indented">$\Tt$ is the top tension</p>
+        <p class="Indented">$\mu$ is the axial coefficient of seabed friction</p>
+        <p>$\Tb$ and $\Tt$ are further related by the expression
+        \begin{equation}
+            \Tt = \Tb + w (\sin \theta + \mu \cos \theta) l
+        \end{equation}
+        There is one further caveat: the tension in the laid down section is never permitted to drop below zero (i.e. the line cannot support compression). If this is predicted, then the tension in the relevant part of the line is set identically to zero, provided that there is sufficient friction to support the weight of the line on the sloping seabed.</p>
+        <h3><a name="SeabedFriction"></a>Seabed friction</h3>
+        <p>The simple friction model of the analytic catenary representation differs from the more complicated one used in the <a href="Linetheory,Overview.htm">finite element</a> representation. In particular, the finite element <a href="Frictiontheory.htm">friction model</a> accounts for the past history of the line (i.e. its previous positions). Such effects cannot be captured in the analytic catenary equations because there is no notion of history. Instead, we assume that the friction force acts towards the anchor, so that the tension reduces in the vicinity of the anchor.</p>
+        <h3>Clumps</h3>
+        <p><a href="Attachments,Clumps.htm">Clump attachments</a> are treated as point masses, defined at given arc lengths on the line. How they are handled depends on whether or not they are in contact with the seabed; in either case, for a given clump we define</p>
+        <p class="Indented">$\wc$ is the weight of the clump (including its buoyancy)</p>
+        <p class="Indented">$\tminus$, $\tplus$ are the tangents $\OD{z}{x}$ of the line on the bottom and top side, respectively, at the arc length of the line where the clump is connected</p>
+        <p>Then for a clump that is not in contact with the seabed, the tangents $\tminus$ and $\tplus$ are related by
+        \begin{equation}
+            \tplus = \tminus + \frac{\wc}{\Th}
+        \end{equation}
+        and for a clump that is in contact with the seabed, we instead have
+        \begin{equation}
+            \frac{\ts \tplus + 1}{\sqrt{\tplus^2 + 1}} \Tplus - \frac{\ts\tminus + 1}{\sqrt{\tminus^2 + 1}} \Tminus = \ts \wc
+        \end{equation}
+        where</p>
+        <p class="Indented">$\ts \equiv \tan \theta$, the seabed slope</p>
+        <p class="Indented">$\Tminus$ is the tension at the clump on the bottom side</p>
+        <p class="Indented">$\Tplus$ is the tension at the clump on the top side</p>
+        <h3><a name="SolutionMethod"></a>Solution method</h3>
+        <p>In general, a line will be composed of multiple <a href="Linedata,Structure.htm">sections</a>. Some of these sections may be net heavy, others may be net buoyant. Solutions are parametrised by two values: $\Th$, the horizontal component of the tension at the closest point to the bottom end (the anchor) that is not in contact with the seabed; and $\Delta z$, the vertical offset of the top end (the fairlead) above the datum level defined by its position in reset state. A given solution may include both laid down and suspended sections. The analytic catenary equations are solved iteratively – by varying tangent values and the lengths of laid down sections – for a given value of $\Th$, until a solution is found that places the fairlead at its correct vertical offset. Once this solution is found, the horizontal and vertical coordinates of the fairlead, $(x, z)$, are added to the <a href="Lines,Analyticcatenary.htm#SolutionGrid">solution grid</a> that will be used to compute (via interpolation) the load applied at the fairlead during the simulation.</p>
+        <h3><a name="Limitations"></a>Limitations</h3>
+        <p>The analytic catenary solver cannot handle the following scenarios:</p>
+        <ul>
+            <li value="1">Buoyant lines that float on the sea surface.</li>
+            <li value="2">Laydown of line on any part of the seabed that is out of the water.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

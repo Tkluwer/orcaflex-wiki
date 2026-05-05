@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Modelling stress joints</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Modelling stress joints</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A tapered stress joint is a riser joint with a tapered cross section. Stress joints are used to spread loads over a critical section of the riser. Stress joints are typically fabricated from steel or titanium.</p>
+        <p>Stress joints are modelled in OrcaFlex using <a href="Linetypes,Geometry,massexpansiondata.htm#ProfiledLineTypes">profiled line types</a> as follows:</p>
+        <ol>
+            <li value="1">Create a <a href="Linetypes,Data.htm">line type</a> with the <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe category</a> and set the inner diameter, material data (Young's modulus, Poisson ratio, material density), hydrodynamic properties etc.</li>
+            <li value="2">Create a <b>line type diameter</b> <![CDATA[ ]]><a href="Variabledata.htm">variable data source</a> which defines the stress joint profile.</li>
+            <li value="3">Set the line type <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">outer diameter</a> to refer to the variable data source of the profile.</li>
+            <li value="4">Set the <a href="Linedata,Structure.htm#LineSectionLineType">line type data item</a> on the structure page of the line data form to refer to the profiled line type created above.</li>
+        </ol>
+        <h3>Segmentation</h3>
+        <p>OrcaFlex line segments are straight, that is the diameter is constant over the length of the segment. Each segment in a profile line section has a diameter defined by evaluating the profile data at the mid-point of the segments. Typically, therefore, you will need to use quite short segments to model the taper accurately.</p>
+        <p>However, since a stress joint is usually placed in a region of concentrated stress which would already require short segments for accurate modelling, the use of straight segments to model the profile is not in practice a significant limitation.</p>
+        <p>In order to determine an appropriate segment length we recommend that you perform sensitivity studies on segment length.</p>
+        <h3>Arc length convention</h3>
+        <p>Profile arc length is defined relative to the start of the <a href="Linedata,Structure.htm">line section</a> and increases from end A towards end B. To illustrate this consider a stress joint with outer diameter defined by the following profile:</p>
+        <p class="Figure">
+            <img src="../image/175/StressJointFigure1.png" width="714px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Stress joint profile</td>
+            </tr>
+        </table>
+        <p>A stress joint specified in this way would commonly be used in the first section of a line. If, however, your stress joint is located adjacent to end B of the line, then the end A to end B convention means that the stress joint would be incorrectly configured. This is easy to check with the <a href="Linedata,Structure.htm#LineProfileGraph">profile graph</a> available on the line data form:</p>
+        <p class="Figure">
+            <img src="../image/150/StressJointFigure2.png" width="667px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Stress joint profile at end B, incorrectly modelled</td>
+            </tr>
+        </table>
+        <p>The problem is that the taper is now in the wrong direction: the thicker end of the taper should be adjacent to end B of the line. In order to fix this we simply need to reverse the profile data. This is very simple to do using the <b>reverse</b> button on the variable data form. The result looks like this:</p>
+        <p class="Figure">
+            <img src="../image/175/StressJointFigure3.png" width="676px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Stress joint profile at end B, corrected</td>
+            </tr>
+        </table>
+        <p>The line profile graph when using the reversed profile shows that the data are now applied as intended:</p>
+        <p class="Figure">
+            <img src="../image/150/StressJointFigure4.png" width="667px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Stress joint profile at end B, correctly modelled</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

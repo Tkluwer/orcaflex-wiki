@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TSimulationTimeStatus</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TSimulationTimeStatus</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TSimulationTimeStatus</code> structure stores the results of a call to <code><a href="C_GetSimulationTimeStatus.htm">C_GetSimulationTimeStatus</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>double</b> StartTime;</p>
+                <p><b>double</b> StopTime;</p>
+                <p><b>double</b> CurrentTime;</p>
+            </div>
+            <p>} TSimulationTimeStatus;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>StartTime</h3>
+        <p>The time at which the simulation starts, the beginning of the build-up period.</p>
+        <h3>StopTime</h3>
+        <p>The time at which the simulation is complete, the end of the last simulation stage.</p>
+        <h3>CurrentTime</h3>
+        <p>The current or instantaneous time of the simulation. If a simulation has not started then this time will be <code><a href="OrcinaUndefinedReal.htm">OrcinaUndefinedReal()</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetSimulationTimeStatus.htm">C_GetSimulationTimeStatus</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

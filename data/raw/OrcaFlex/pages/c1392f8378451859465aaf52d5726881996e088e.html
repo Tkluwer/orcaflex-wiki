@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel data: Calculation data</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel data: Calculation data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The calculation data give you overall control of the ways in which the vessel's static position and dynamic motion are determined. You may find <a href="Vesselmodellingoverview.htm">vessel modelling overview</a> helpful in identifying the data relevant to the situation you wish to model.</p>
+        <h2><a name="VesselIncludedInStatics"></a>Included in static analysis</h2>
+        <p>For a vessel whose <a href="Vesseldata.htm#VesselConnection">connection</a> is <b>free</b>, you can control whether the <a href="Buoyandvesselstatics.htm">static analysis</a> calculates the static equilibrium position of the vessel, or simply leaves the vessel in its user-specified <a href="Vesseldata.htm#VesselPositionAndOrientation">initial position</a>. <b>Included in static analysis</b> specifies the vessel degrees of freedom, if any, to be included in this calculation. The choices available are:</p>
+        <ul>
+            <li value="1"><b>None</b>. The vessel simply remains in its initial position. You should be aware that this is not necessarily an equilibrium position.</li>
+            <li value="2"><b>3 DOF</b>. OrcaFlex starts from the initial position and adjusts the vessel's X, Y and heading to an equilibrium position. Note that these three are the only free degrees of freedom of the vessel in the calculation. The remaining three (Z, heel and trim) remain at their initial values, as if the vessel were physically constrained in these directions. Consequently, the $Z$-component of resultant force, and the resultant heel and trim moments, may be non-zero in the equilibrium position.</li>
+            <li value="3"><b>6 DOF</b>. OrcaFlex finds an equilibrium position for all six degrees of freedom. In this case, all of the X, Y, Z forces and heel, trim, heading moments will be zero at the equilibrium position.</li>
+        </ul>
+        <p>The loads on the vessel to be taken into account are governed by the <a href="#VesselIncludedEffects">included effects</a>. In the static analysis there are no waves, so many of these loads (first order wave load, sum frequency QTF, added mass and damping, manoeuvring and other damping) will be zero, and wave drift load will only include the mean drift load (allowing for wave drift damping, if included), not any slowly varying contribution.</p>
+        <h2><a name="VesselDataDynamicAnalysis"></a>Time domain dynamic analysis</h2>
+        <p>When conducting <a href="Dynamicanalysis,Timedomainsolution.htm">time domain analysis</a> OrcaFlex provides two forms of vessel motion, <b>primary</b> and <b>superimposed</b>, for a vessel whose <a href="Vesseldata.htm#VesselConnection">connection</a> is <b>free</b>. When both are applied, this is done concurrently with the latter being (as the names suggest) superimposed on the former. The <a href="Vesselmodellingoverview.htm">vessel modelling overview</a> contains <a href="Vesselmodellingoverview.htm#VesselDataCalculationExamples">some examples</a> of the way in which these different forms of motion can be used.</p>
+        <h3><a name="VesselDataPrimaryMotion"></a>Primary motion</h3>
+        <p>The primary motion determines what we refer to, in OrcaFlex, as the <i>primary position</i> of the vessel. The primary motion takes one of the following forms:</p>
+        <ul>
+            <li value="1"><b>None</b>. No primary motion: the primary position of the vessel remains fixed at the position determined by the static analysis.</li>
+            <li value="2"><b>Prescribed</b> motion allows you to drive the vessel around the sea surface, for example to model the vessel moving station during the simulation. The vessel's speed and course are defined by the <a href="Vesseldata,Prescribedmotion.htm">prescribed motion data</a> on the primary motion page.</li>
+            <li value="3"><a name="VesselDataCalculated3DOFMotion"></a><b>Calculated (3 DOF)</b>. OrcaFlex calculates the vessel primary motion in only three degrees of freedom (surge, sway, yaw) based on the <a href="#VesselIncludedEffects">included effects</a> plus loads from any child objects connected to the vessel. There is no primary motion in heave, roll, or pitch. The data for each of the  the <a href="#VesselIncludedEffects">included effects</a> must be defined.</li>
+            <li value="4"><a name="VesselDataCalculated6DOFAndSuperimposedMotion"></a><b>Calculated (6 DOF)</b>. Here, OrcaFlex calculates the vessel motion in all six degrees of freedom, based on the <a href="#VesselIncludedEffects">included effects</a>, plus loads from any lines or other child objects that are connected to the vessel. The <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">stiffness</a> and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">reference origin datum position</a> of the vessel type must be specified, plus the data for all the <a href="#VesselIncludedEffects">included effects</a>.</li>
+            <li value="5"><b>Time history</b>. The primary motion is given by a <a href="Timehistorydata.htm">time history</a> that defines, as a function of time, the vessel primary X, Y, Z, rotation 1, rotation 2 and rotation 3. The <a href="Vesseldata,Timehistory.htm">time history data</a> are defined on the primary motion page.</li>
+            <li value="6"><b>Externally calculated</b>. The primary motion is defined by an <a href="Vesseldata,Externallycalculatedprimarymotion.htm">external function</a>, specified on the primary motion page.</li>
+        </ul>
+        <h3><a name="VesselDataSuperimposedMotion"></a>Superimposed motion</h3>
+        <p>The superimposed motion is applied as an offset from the position given by the <a href="#VesselDataPrimaryMotion">primary motion</a>. It takes one of the following forms:</p>
+        <ul>
+            <li value="1"><b>None</b>. There is no offset and the vessel is at the primary position at all times.</li>
+            <li value="2"><b>RAOs + harmonics</b>. The vessel position oscillates harmonically about the primary position. The harmonically-varying offset may have contributions from two sources: firstly, in the presence of waves and with non-zero <a href="Vesseltypes,RAOs.htm">displacement RAOs</a>, wave-generated harmonic motions specified by those RAOs; and secondly, any <a href="Vesseldata,Harmonicmotion.htm">harmonic motions</a> defined on the superimposed motion page of the vessel data form.</li>
+            <li value="3"><b>Time history</b>. The offset is defined by a time history which gives the vessel surge, sway, heave, roll, pitch and yaw as a function of time. The <a href="Vesseldata,Timehistory.htm">time history data</a> are defined on the superimposed motion page.</li>
+        </ul>
+        <h2>Frequency domain dynamic analysis</h2>
+        <p>For a <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain analysis</a>, the data required depend on the <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">solution frequencies</a> being solved for. For a low frequency solve you will need to define the form of the <a href="#VesselLowFrequencyMotion">low frequency motion</a>; correspondingly, for a wave frequency solve you will need to define the form of the <a href="#VesselWaveFrequencyMotion">wave frequency motion</a>; and a low frequency solve with combined linearisation will require both. These two forms then define the motion of the vessel about the position determined by the <a href="#VesselIncludedInStatics">static analysis</a>.</p>
+        <h3><a name="VesselLowFrequencyMotion"></a>Low frequency motion</h3>
+        <p>Vessel low frequency motion takes one of the following forms:</p>
+        <ul>
+            <li value="1"><b>None</b>. There is no low frequency motion about the position determined by the static analysis.</li>
+            <li value="2"><b>Calculated (3 DOF)</b>. OrcaFlex calculates the vessel low frequency motion, about the static position, in only 3 degrees of freedom (surge, sway, yaw) based on any <a href="Vesselmodellingoverview.htm#VesselLoadEffectFrequencies">low frequency included effects</a>, plus loads from any lines or other child objects connected to the vessel. There is no low frequency motion in the other 3 degrees of freedom (heave, roll, pitch). The data for all the relevant included effects must be defined.</li>
+            <li value="3"><b>Calculated (6 DOF)</b>. Vessel low frequency motion, about the static position, is calculated in all six degrees of freedom, based on the <a href="Vesselmodellingoverview.htm#VesselLoadEffectFrequencies">low frequency included effects</a>, plus loads from any lines or other child objects connected to the vessel. The <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">stiffness</a> and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">reference origin datum position</a> of the vessel type must be defined, together with the data for all the relevant included effects.</li>
+        </ul>
+        <h3><a name="VesselWaveFrequencyMotion"></a>Wave frequency motion</h3>
+        <p>Vessel wave frequency motion has the following possible forms:</p>
+        <ul>
+            <li value="1"><b>None</b>. There is no wave frequency motion about the position determined by the static analysis.</li>
+            <li value="2"><b>Displacement RAOs</b>. The vessel will oscillate harmonically, about the static position, as determined by the vessel type <a href="Vesseltypes,RAOs.htm">displacement RAOs</a> and the wave elevation process.</li>
+            <li value="3"><b>Calculated (3 DOF)</b>. OrcaFlex calculates the vessel wave frequency motion, about the static position, in only 3 degrees of freedom (surge, sway, yaw) based on the <a href="Vesselmodellingoverview.htm#VesselLoadEffectFrequencies">wave frequency included effects</a>, plus loads from any lines or other child objects that are connected to the vessel. There is no wave frequency motion in the other 3 degrees of freedom (heave, roll, pitch). The data for all the relevant included effects must be specified.</li>
+            <li value="4"><b>Calculated (6 DOF)</b>. Here OrcaFlex calculates the vessel wave frequency motion, about the static position, in all 6 degrees of freedom, based on the <a href="Vesselmodellingoverview.htm#VesselLoadEffectFrequencies">wave frequency included effects</a>, plus loads from any lines or other child objects connected to the vessel. The <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">stiffness</a> and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">reference origin datum position</a> of the vessel type must be defined, together with the data for all the relevant included effects.</li>
+        </ul>
+        <h2><a name="VesselIncludedEffects"></a>Included effects</h2>
+        <p>For all types of analysis, each of the following vessel load effects can be included in the analysis by ticking its corresponding check box on the calculation page of the vessel data form:</p>
+        <ul>
+            <li value="1"><b>Applied loads</b>: data for these are on the vessel form <a href="Vesseldata,Appliedloads.htm">applied loads</a> page.</li>
+            <li value="2"><b>Wave load (1<sup>st</sup> order)</b>: data are on the vessel type form <a href="Vesseltypes,RAOs.htm">load RAOs</a> page.</li>
+            <li value="3"><b>Wave drift load (2<sup>nd</sup> order)</b>: data are on the vessel type form <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">wave drift QTFs</a> page. See also time domain <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm">theory</a> or frequency domain <a href="Vesseltheory,Frequencydomain.htm">theory</a>.</li>
+            <li value="4"><b>Wave drift damping</b>: has no separate data. See also <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#WaveDriftDampingTheory">time domain theory</a> or <a href="Vesseltheory,Frequencydomain.htm">frequency domain theory</a>. Requires that <b>wave load (2<sup>nd</sup> order)</b> is also included.</li>
+            <li value="5"><b>Sum frequency load (2<sup>nd</sup> order)</b>: data are on the vessel type form <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">sum frequency QTFs</a> page. See also <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm">theory</a>.</li>
+            <li value="6"><b>Added mass and damping</b>: data are on the vessel type form <a href="Vesseltypes,Stiffness,addedmassanddamping.htm">stiffness, added mass, damping</a> page. See also <a href="Vesseltheory,Stiffness,addedmassanddamping.htm">time domain theory</a> or <a href="Vesseltheory,Frequencydomain.htm#FrequencyDependentAddedMassAndDamping">frequency domain theory</a>.</li>
+            <li value="7"><b>Manoeuvring load</b>: has no separate data. See <a href="Vesseltheory,Manoeuvringload.htm">manoeuvring load theory</a>.</li>
+            <li value="8"><b>Other damping</b>: data are on the vessel type form <a href="Vesseltypes,Otherdamping.htm">other damping</a> page. See also <a href="Vesseltheory,Otherdamping.htm">theory</a>.</li>
+            <li value="9"><b>Current load</b>: data are on the vessel type form <a href="Vesseltypes,Currentandwindloads.htm">current load</a> page. See also <a href="Vesseltheory,Currentandwindloads.htm">time domain theory</a> or <a href="Vesseltheory,Frequencydomain.htm#CurrentAndWindLoad">frequency domain theory</a>.</li>
+            <li value="10"><b>Wind load</b>: data are on the vessel type form <a href="Vesseltypes,Currentandwindloads.htm">wind load</a> page. See also <a href="Vesseltheory,Currentandwindloads.htm">time domain theory</a> or <a href="Vesseltheory,Frequencydomain.htm#CurrentAndWindLoad">frequency domain theory</a>.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Included effects will only influence the vessel static equilibrium position if <a href="#VesselIncludedInStatics">included in static analysis</a> is other than <b>none</b>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>In the time domain included effects will only influence the vessel motion if the <a href="#VesselDataPrimaryMotion">primary motion</a> is one of the <b>calculated</b> forms.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>In the frequency domain included effects will only affect the vessel motion if the <a href="#VesselWaveFrequencyMotion">wave frequency</a> or <a href="#VesselLowFrequencyMotion">low frequency</a> motion takes one of the <b>calculated</b> forms. In addition, the different load effects are associated with <a href="Vesselmodellingoverview.htm#FrequencyDomainVesselModelling">low frequencies, wave frequencies, or in some cases both</a>. When a load effect is, for instance, associated with wave frequencies only, it is not applied in a low frequency solve even if the corresponding included effect check box is ticked. Likewise, when a load effect is associated with low frequencies only, it is not applied in a wave frequency solve even if the corresponding included effect check box is ticked.</td>
+            </tr>
+        </table>
+        <h2><a name="VesselPrimaryMotionIsTreatedAs"></a>Primary motion is treated as, dividing period</h2>
+        <p>In time domain analysis, some of the <a href="#VesselIncludedEffects">included effects</a> depend on only the low frequency primary motion, some depend on only the wave frequency primary motion, and some depend on all the primary motion. For details see <a href="Vesselmodellingoverview.htm#IncludedEffectsMotionDependence">vessel modelling overview</a>. Consequently, if a vessel has any primary motion, you must choose whether the <b>primary motion is treated as</b> all low frequency, all wave frequency, or a mixture of both low and wave frequency.</p>
+        <p>If you choose it to be a mixture of both, you must also define a <b>dividing period</b> that is used to <a href="Timedomainfiltering.htm">filter the primary motion</a> into its low frequency and wave frequency components so that the calculation can use the appropriate part for each load.</p>
+        <p>Broadly speaking, components of the vessel motion with periods longer than the dividing period will contribute to the low frequency motion, and those components with shorter periods will contribute to the wave frequency motion. The dividing period should ideally be well above the highest period of the significant wave frequency response of your vessel, and at the same time well below the lowest period of significant slow drift response. Review the <a href="Timedomainfiltering.htm#FilterCutoffGraphs">filter cutoff graphs</a> using your chosen dividing period to obtain an estimate of the period range the filter will require before wave frequency input is fully attenuated.</p>
+        <h2><a name="VesselCalculationMode"></a>Calculation mode</h2>
+        <h3>Time domain</h3>
+        <p>The use of loads based on diffraction analysis data in the time domain is, implicitly, an extrapolation of the behaviour from the linear, small wave height assumptions used by potential theory.</p>
+        <p>This extrapolation arises because the waves in an OrcaFlex simulation are full size, not infinitesimally small. If vessels follow the example of other OrcaFlex objects, then the vessel response to these full size waves will affect its subsequent position and orientation, and therefore loading, leading to nonlinear behaviour – but the <i>quadratic</i> part of such an extrapolation is already represented by the vessel QTF data. Nonlinear vessel behaviour in OrcaFlex could therefore lead to <a href="Useofdiffractionanalysisdata.htm#DoubleCounting">double-counting</a> of some of the QTF load. The <b>calculation mode</b> allows you to choose how such double-counting should be avoided:</p>
+        <ul>
+            <li value="1">In <b>filtering</b> mode, diffraction loads are applied using <a href="Vesseltheory,Framesofreference.htm#HeadingFrames">heading frames</a> and <a href="Vesseltheory,Framesofreference.htm#PLFH">filtered</a> heading frames as appropriate. The QTF data are then the only source of quadratic vessel loading, and so are used unmodified by OrcaFlex.</li>
+            <li value="2">In <b>QTF modification</b> mode, vessels have the typical nonlinear time domain behaviour. <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFCommonSecondOrderLoads">Common second order loads</a> are subtracted from the input QTF data as necessary, in order that the quadratic part of vessel loading is included only once.</li>
+        </ul>
+        <p>The <a href="Whatwasnewinpreviousversions.htm#10.0_CalculatedVesselLoads">new in version 10.0</a> notes are a good place to read about the difference between these options. Some initial recommendations can also be presented here regarding this choice:</p>
+        <ul>
+            <li value="1">The common second order loads used for QTF modification are based on diffraction analysis theory. If your vessel has QTF data from another source, such as loads directly obtained from model tests, then these should be used without modification. Choose the filtering calculation mode in this case.</li>
+            <li value="2">The QTF modifications were introduced to address an issue with the filtering mode, in which some cases predicted unrealistically large rotational response. In particular, long slender vessels with relatively low roll stiffness and damping were sometimes predicted to give unrealistically large roll responses in large sea states. If this situation applies to your vessel, then using the QTF modification calculation mode should provide a solution.</li>
+            <li value="3">More of the vessel <a href="#VesselIncludedEffects">included effects</a> are affected by the <a href="Timedomainfiltering.htm">filtering of primary motion</a> when the filtering calculation mode is used. For some cases it can be very hard to set a dividing period for the filter, typically when the highest wave period in the applied environment is close to the shortest vessel slow drift response period, such as the system fundamental response period in surge or sway. Under these conditions, the QTF modification calculation mode might provide behaviour which is less sensitive to the chosen filter dividing period.</li>
+            <li value="4">The QTF modifications assume that the provided vessel displacement RAOs correspond to the motion used in calculation of the QTFs during diffraction analysis. This assumption can be invalid if the displacement RAOs have been altered in some way, or were obtained from a different source than the other vessel type data. The filtering calculation mode does not make the same assumption, and should be more robust when supplied with data from multiple sources.</li>
+        </ul>
+        <p>In cases where a floating body is well-modelled by diffraction theory, our experience is that both calculation modes give similar behaviour.</p>
+        <p>The canonical reference for the applicability of diffraction data to large volume structures is the diagram presented by Chakrabarti, 1987, and reproduced in, for example, <a href="Referencesandlinks.htm#DNV-RP-C205">DNV-RP-C205</a>. This diagram provides a comparison between a chosen characteristic dimension for your structure and the wavelengths of the applied environment. In addition, for time domain analysis, we must consider full size wave conditions. Diffraction analysis assumes that the vessel hull wetted surface and submerged volume do not change significantly. This may no longer be true for vessel behaviour in high seastates, and closely matching results from the two calculation modes cannot always be expected.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The QTF modification mode is not implemented for vessels using the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessMethod">sectional</a> hydrostatic stiffness method.</td>
+            </tr>
+        </table>
+        <h3>Frequency domain</h3>
+        <p>In the frequency domain, load effects based on the results of diffraction analysis can be applied in either a <a href="Vesseltheory,Framesofreference.htm#HeadingFrames">heading frame</a>, which remains horizontal at all times, or in a frame which rotates out of the horizontal plane. Typical vessel rotations away from horizontal are not large, so it is expected that this choice will not usually make a significant difference to simulation results.</p>
+        <p>The choice of frame of reference is made via the <b>calculation mode</b> data item. Choosing the frame of application for loading usually makes a more significant difference in time domain analysis, so the options are labelled according to their time domain consequences:</p>
+        <ul>
+            <li value="1">in <b>filtering</b> mode heading frames, which remain horizontal, are used</li>
+            <li value="2">in <b>QTF modification</b> mode, frames are used which will rotate out of the horizontal plane.</li>
+        </ul>
+        <h3><a name="CalculateHydrostaticStiffnessAnglesBy"></a>Hydrostatic stiffness input angles calculation</h3>
+        <p>When the filtering calculation mode is used, you must choose how to <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#CalcHydrostaticStiffnessAnglesBy">calculate</a> the roll and pitch angles used as input to the <a href="Vesseltheory,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessLoad">hydrostatic stiffness</a> load. Two options are available: <b>subtraction</b> and <b>orientation</b>.</p>
+        <p>The two methods are equivalent if the <a href="Vesseltypes.htm">vessel type</a> has zero <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum trim</a> angle. For significantly non-zero datum trim angle, we believe that the <b>orientation</b> method is preferable.</p>
+        <h3><a name="VesselImposedMotionConsistentWithSolver"></a>Imposed motion consistent with solver</h3>
+        <p>Determines whether OrcaFlex should modify the imposed velocity and acceleration values to be <a href="Dynamicanalysis,Timedomainsolution.htm#ImplicitIntegrationAndImposedMotion">consistent with the implicit integration scheme</a>. This data is only relevant when the vessel has <a href="#VesselDataSuperimposedMotion">superimposed motion</a>; or the <a href="#VesselDataPrimaryMotion">primary motion</a> is set to <a href="Vesseldata,Prescribedmotion.htm">prescribed</a>, <a href="Timehistorydata.htm">time history</a> or <a href="Vesseldata,Externallycalculatedprimarymotion.htm">externally calculated</a>.</p>
+        <h2><a name="ChildVessels"></a>Vessels as child objects</h2>
+        <p>A vessel may be <a href="Vesseldata.htm#VesselConnection">connected as a child object</a> to another parent object. In this case, the vessel's motion is determined by that of the parent object to which it is connected, and many of the calculation options (such as prescribed motion, or any superimposed motion) cannot be permitted. So, for a vessel with a connection other than <b>free</b>, we take away the choices for <a href="#VesselIncludedInStatics">static analysis</a> and for <a href="#VesselDataPrimaryMotion">primary</a> and <a href="#VesselDataSuperimposedMotion">superimposed</a> time domain motion and impose the following:</p>
+        <ul>
+            <li value="1">A <b>fixed</b> or <b>anchored</b> vessel does not move at all, so <b>included in static analysis</b>, <b>primary motion</b> and <b>superimposed motion</b> are all <b>none</b>.</li>
+            <li value="2">A vessel otherwise connected to a parent has <b>included in static analysis</b> $=$ <b>6 DOF</b>, <b>primary motion</b> $=$ <b>calculated (6 DOF)</b>, and <b>superimposed motion</b> $=$ <b>none</b>.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

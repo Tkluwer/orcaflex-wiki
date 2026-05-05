@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Introduction</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Introduction</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The OrcaFlex fatigue analysis tool is a post-processor which calculates fatigue damage using a variety of methods. Fatigue damage is collated and summed for specified load cases and then presented in graphs or tables. The fatigue analysis tool is essentially a self-contained sub-program within OrcaFlex, with its own menus, data and results. The tool is accessed from the <a href="Resultsmenu.htm">Results | Fatigue analysis</a> menu item.</p>
+        <p>Fatigue damage can be <a href="Fatigueanalysis,Data.htm#FatigueDamageCalculation">calculated</a> in a number of ways, depending on the application:</p>
+        <ul>
+            <li value="1">Various S-N curve methods recover stress using <b>homogeneous pipe stress</b> (for metal risers), <b>stress factors</b> (for umbilicals and flexibles), or <b>externally calculated stress</b> (suitable for bespoke applications), then calculate damage based on the specified S-N curve.</li>
+            <li value="2"><b>Mooring</b> line fatigue calculates damage from effective tension ranges using T-N curves.</li>
+        </ul>
+        <p>The damage, having been calculated, is <a href="Fatigueanalysis,Data.htm#FatigueAnalysisType">summed</a> by one of the following analysis types:</p>
+        <ul>
+            <li value="1">deterministic <b>regular</b> wave fatigue analysis</li>
+            <li value="2">deterministic irregular wave fatigue analysis using the <b>rainflow</b> cycle counting method</li>
+            <li value="3">stochastic irregular wave fatigue analysis using <b>spectral</b> methods</li>
+        </ul>
+        <p>Another calculation method is <b>SHEAR7</b>, under which damage is calculated by SHEAR7 rather than by OrcaFlex. OrcaFlex then collates the damage from a number of SHEAR7 load cases.</p>
+        <p>The <b>histograms</b> method does not involve damage at all. Instead, this method performs rainflow cycle counting and collates these cycles into histograms, to be used as inputs to subsequent post-processing – for instance to perform an engineering criticality assessment (ECA).</p>
+        <h2>Performing a fatigue analysis</h2>
+        <p>The steps involved in performing a fatigue analysis are:</p>
+        <ol>
+            <li value="1">With the normal OrcaFlex facilities, set up and run simulations modelling the various <a href="#FatigueLoadCaseData">load cases</a> the line will experience. Alternatively, for a SHEAR7 analysis, create a set of SHEAR7 <code>.plt</code> output files to represent your VIV load cases.</li>
+            <li value="2">Open the fatigue analysis tool and set up the <a href="Fatigueanalysis,Data.htm">fatigue analysis data</a>. These data are held separately from other OrcaFlex data, and saved in a separate file.</li>
+            <li value="3"><a href="Fatigueanalysis,Commands.htm#FatigueAnalysisCheck">Check</a> the data for errors.</li>
+            <li value="4"><a href="Fatigueanalysis,Commands.htm#FatigueAnalysisCalculate">Calculate</a> and collate the damage.</li>
+        </ol>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The calculation stage of a fatigue analysis can take a long time, especially a rainflow analysis with a lot of load cases. To help you manage this, you can <a href="Fatigueanalysis,Commands.htm#EstimateFatigueAnalysisTime">estimate the calculation time</a>, and fatigue analyses can be run in <a href="Automation,Batchprocessing.htm">batch mode</a>. All available processor cores are used, to process load cases concurrently.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The overall speed of the fatigue calculation is often limited by disk access – consequently it is important that the disk access speed is as fast as possible. This usually means that the simulation files are best stored on a local disk of the machine performing the fatigue calculation.</td>
+            </tr>
+        </table>
+        <h2><a name="FatigueLoadCaseData"></a>Load cases</h2>
+        <p>Before the fatigue analysis can be performed you must first prepare a set of OrcaFlex simulation files that model the same system but under the various load conditions that the system will experience in its lifetime. The approach is to divide the range of sea states which the system will experience into a number of <b>wave classes</b>; typically this is done with a <a href="Wavescatterconversion,Introduction.htm">wave scatter</a> table.</p>
+        <p>For both <a href="Fatigueanalysis,Data.htm#FatigueAnalysisType">regular</a> and <a href="Fatigueanalysis,Data.htm#FatigueAnalysisType">rainflow</a> analysis, each wave class is represented by a distinct OrcaFlex dynamic simulation. For regular analysis, the simulation should use a regular wave representative of the wave class; for rainflow analysis, the simulation should use a representative irregular wave.</p>
+        <p>For regular analysis, <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> dynamics must be used. For rainflow analysis, either <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> or <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> dynamics can be used. If frequency domain dynamics are used, then the rainflow calculation is based on <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesised time histories</a>.</p>
+        <p>In a frequency domain <a href="Fatigueanalysis,Data.htm#FatigueAnalysisType">spectral</a> analysis, each wave class should be represented by a distinct OrcaFlex <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation that uses an irregular wave representative of the wave class.</p>
+        <p>For response RAO-based <a href="Fatigueanalysis,Data.htm#FatigueAnalysisType">spectral</a> analysis, multiple wave classes with similar $\Hs$ values may be represented by a single simulation. This must be either a time domain <a href="Environment,Wavedata.htm#SeaWaveType">response calculation</a> simulation, or a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation. In either case, OrcaFlex derives response RAOs and combines them with wave spectra to produce response spectra, for which damage is calculated.</p>
+        <p><a href="Fatigueanalysis,Data.htm#FatigueAnalysisType">SHEAR7</a> fatigue analysis requires that the load cases are specified by a set of SHEAR7 <code>.plt</code> output files. These are most easily generated using the OrcaFlex <a href="SHEAR7.htm#SHEAR7Interface">SHEAR7 interface</a> together with the standard OrcaFlex automation facilities – the <code>.plt</code> files are automatically exported if you run the direct SHEAR7 interface in batch mode.</p>
+        <h3><a name="FatigueLoadCaseExposure"></a>Load case exposure</h3>
+        <p>Each load case is assigned an exposure level. For regular load cases, this is the total number of occurrences of waves within the wave class; otherwise, the exposure level is the total time exposed to waves within the wave class.</p>
+        <p>The exposure is used to scale load case damage rates to calculate total exposure damage values for the load case.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The exposure levels of the load cases define the relative probability of the occurence of the environmental conditions associated with the load cases. It is often helpful to arrange that the total exposure time over all load cases is a meaningful value. For example you might arrange that the total exposure time is one year. This would then mean that reported overall total damage values can be interpreted as overall damage per year.</td>
+            </tr>
+        </table>
+        <h2>Choice of analysis type</h2>
+        <p>You must choose (other than for histogram and SHEAR7 calculations) one of the three analysis types for your fatigue analysis: regular, rainflow or spectral. To help guide your choice, the characteristics of these types are as follows.</p>
+        <p><b>Rainflow</b> fatigue is the most accurate of the methods, but also the most demanding of computer time and disk storage. These requirements can be somewhat alleviated by careful selection of load cases. The other factor which can be adjusted is the duration of the irregular wave load case simulations: reducing this duration will ease the time and storage requirements, at the cost of making the analysis less accurate.</p>
+        <p><b>Regular</b> wave fatigue analysis is much faster and requires much less disk storage than rainflow fatigue. The <a href="Wavescatterconversion,Introduction.htm">wave scatter conversion</a> facility provides an efficient and productive way to generate a regular wave scatter table from a random sea scatter table. Provided that the regular wave bin discretisation is performed well, the results of a regular wave fatigue analysis will generally be in good agreement with those of an equivalent rainflow analysis.</p>
+        <p>The <b>spectral</b> methods are also faster than rainflow but, again, can be less accurate. If frequency domain analysis is applicable and provides sufficiently accurate results then it is to be preferred over the response calculation alternative. However, if your model is not amenable to frequency domain analysis then response calculation may be a good choice. The quality of the results obtained using the response RAO-based spectral method depends critically on the accuracy of the response RAOs. You should take care to check that these RAOs are reasonable.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

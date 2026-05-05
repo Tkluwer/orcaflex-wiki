@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Analysis</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Analysis</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="AnalysisStaticsEnabled"></a>Statics enabled</h3>
+        <p>Specifies whether to run a <a href="Staticanalysis.htm">static analysis</a> for this model. This is most useful for a <a href="Restartanalyses.htm">restart analysis</a>, when restarting from an existing static state or time domain simulation; however, it can also be used to disable statics for a standard OrcaFlex model, in which case dynamics will begin with the various model objects in their <a href="Modelstates.htm#ModelStatesReset">reset state</a> positions.</p>
+        <h3><a name="AnalysisDynamicsEnabled"></a>Dynamics enabled</h3>
+        <p>Specifies whether to run a <a href="Dynamicanalysis.htm">dynamic analysis</a> for this model.</p>
+        <h3><a name="AnalysisStartTime"></a>Start time/actual start time</h3>
+        <p>The <i>start time</i> specifies the <a href="Dynamicanalysis.htm">simulation time</a> at which the simulation will begin. A value of ~ for the start time means that the <i>actual start time</i> (the read-only value actually used in the analysis) is:</p>
+        <ul>
+            <li value="1">Minus the duration of the first stage, if the model <b>is not</b> a <a href="Restartanalyses.htm">restart analysis</a>. This means that the first stage will end at a simulation time of 0s.</li>
+            <li value="2">The simulation time at the end of the <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a>, if the model <b>is</b> a <a href="Restartanalyses.htm">restart analysis</a>. Sometimes, this can differ from the end time specified by the parent model's data because the duration of the parent model was not an exact multiple of its <a href="Generaldata,Dynamics.htm">time step</a>.</li>
+        </ul>
+        <p>Otherwise, the start time and the actual start time are the same.</p>
+        <h3><a name="AnalysisFirstStage"></a>First stage/actual first stage</h3>
+        <p>The <i>first stage</i> is a number labelling the first stage of the simulation; each subsequent stage has a stage number one higher than its predecessor. A value of ~ for the first stage means that the <i>actual first stage</i> (the read-only value actually used in the analysis) is:</p>
+        <ul>
+            <li value="1">Zero, if the model <b>is not</b> a <a href="Restartanalyses.htm">restart analysis</a>.</li>
+            <li value="2">One greater than the final stage of the <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a>, if the model <b>is</b> a <a href="Restartanalyses.htm">restart analysis</a>.</li>
+        </ul>
+        <p>Otherwise, the first stage and the actual first stage are the same. The stage number is used when defining <a href="#AnalysisStageRelease">release at stage</a> data for objects and when selecting a <a href="Results,Producingresults.htm#ResultsPeriod">results period</a>.</p>
+        <h3><a name="AnalysisRampStartTime"></a>Ramp start time/actual ramp start time</h3>
+        <p>The <i>ramp start time</i> is the time at which the <a href="Dynamicanalysis,Ramping.htm">ramp function</a> first becomes non-zero. A value of ~ for the ramp start time means that the <i>actual ramp start time</i> (the read-only value actually in the analysis) is:</p>
+        <ul>
+            <li value="1">Equal to the <a href="#AnalysisStartTime">actual start time</a>, if the model <b>is not</b> a <a href="Restartanalyses.htm">restart analysis</a>.</li>
+            <li value="2">Equal to the actual ramp start time defined by the <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a>, if the model <b>is</b> a <a href="Restartanalyses.htm">restart analysis</a>.</li>
+        </ul>
+        <p>Otherwise, the ramp start time and the actual ramp start time are the same.</p>
+        <h3><a name="AnalysisRampFinishTime"></a>Ramp finish time/actual ramp finish time</h3>
+        <p>The <i>ramp finish time</i> is the time at which the <a href="Dynamicanalysis,Ramping.htm">ramp function</a> first becomes equal to one. A value of ~ for the ramp finish time means that the <i>actual ramp finish time</i> (the read-only value actually in the analysis) is:</p>
+        <ul>
+            <li value="1">Equal to the simulation time at the end of the first <a href="#AnalysisStages">stage</a> (or the <a href="#AnalysisStartTime">actual start time</a> if no stages are defined), if the model <b>is not</b> a <a href="Restartanalyses.htm">restart analysis</a>.</li>
+            <li value="2">Equal to the actual ramp finish time defined by the <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a>, if the model <b>is</b> a <a href="Restartanalyses.htm">restart analysis</a>.</li>
+        </ul>
+        <p>Otherwise, the ramp finish time and the actual ramp finish time are the same. It is possible to define the ramp data so that the ramp start time is greater than the ramp finish time. If this happens, then OrcaFlex will interpret this as <a>ramping down</a> from one before the ramp finish time to zero after the ramp start time. This might be useful as a way of avoiding unwanted transients when redefining wave conditions in a <a href="Restartanalyses.htm">restart analysis</a>, by ramping down the old wave conditions at the end of the parent model and then ramping up the new wave conditions at the start of the child model. The ramp can effectively be turned off altogether by simply defining a ramp that is already fully built-up by the time the simulation starts.</p>
+        <h3><a name="TimeHistoryImportRange"></a>Time history import range</h3>
+        <p>These data determine the range of <a href="Dynamicanalysis.htm">simulation times</a> that will be imported for time history data (<a href="Environment,Datafortimehistorywaves.htm#TimeHistoryWaveData">wave elevation</a>, <a href="Environment,Winddata.htm">wind speed and direction</a>, <a href="Vesseldata,Timehistory.htm">vessel motion</a> and <a href="Constraints,Imposedmotion.htm">constraint imposed motion</a>).</p>
+        <p>Time history data must cover at least the range of times $[T_{\rm start}, T_{\rm finish}]$, where $T_{\rm start}$ and $T_{\rm finish}$ are the simulation start and finish times, respectively. However, the time history data may cover a much greater range of times. It is usually desirable not to import the entire time history data because this can lead to excessive memory use and can result in slower performance due to the increased cost of interpolating into a larger set of data.</p>
+        <p>If the time import range from time is set to ~ then $T_{\rm start}$ will be used. Similarly, if the time import range to time is ~ then $T_{\rm finish}$ will be used.</p>
+        <p>Using ~ for both from and to import range time leads to the minimum amount of data being imported and used. For many situations this is exactly what is required. However, for time domain dynamic <a href="Restartanalyses.htm">restart analyses</a>, and for <a href="Calculationmenu.htm#MenuExtendSimulation">extended simulations</a>, it is sometimes necessary to specify the import time range explicitly, in order to user a wider range of times.</p>
+        <p>Consider a dynamic restart analysis where the child has a simulation start time equal to the finish time of the parent. If the model uses time history data then it would be expected that these time histories would transition continuously from parent analysis to child analysis. However, if ~ is used for the import range times then the parent and child analyses will import different ranges of times. This may result in a discontinuity at the parent to child transition.</p>
+        <p>The time history import range data can be used to overcome this problem. If an explicit range of times is specified that covers both the parent and child simulations, then both parent and child analyses will import the same ranges of times, and therefore the transition from parent to child will be continuous.</p>
+        <p>The above example considers a restart involving two analyses, parent and child. But in general there may be a longer chain of restarts. If you wish to have continuity of time history data for the entire restart chain, then you need to specify an import range that covers the entire chain. That is, the import from time should be the simulation start time of the first model in the chain, and the import to time should be the simulation finish time of the last model in the chain.</p>
+        <p>For <a href="Calculationmenu.htm#MenuExtendSimulation">extended simulations</a> the considerations are a little different. For a restarts, each analysis in the restart chain imports the time history data at the beginning of the calculation. For extended simulations the time history data is not re-imported when the simulation is extended. This means that the entire range of times for the original simulation, and the extension, must be imported at the very beginning of the original calculation. So if ~ is used for the import to time then only times to the end of the original simulation will be imported. This means that extending the simulation will not be possible. To avoid this limitation you should specify an import to time that extends beyond the extended simulation finish time. Of course, this does require you to anticipate the possibility of extending the simulation before you start running the original simulation.</p>
+        <h3><a name="AnalysisRigidConnectionsSolutionMethod"></a>Solution method for rigid connections</h3>
+        <p>Specifies whether rigid connections between objects should be enforced (<a href="Objectconnections.htm#SolutionMethod">wherever possible</a>) via the <b>direct</b> or <b>indirect</b> <![CDATA[ ]]><a href="Objectconnections.htm#SolutionMethod">solution method</a>.</p>
+        <h2><a name="AnalysisStages"></a>Stages</h2>
+        <p>Time domain simulations proceed in a number of <b>stages</b>, each of a given <b>duration</b>. By default, the first stage of the simulation is a <a href="Dynamicanalysis,Ramping.htm">build-up period</a>, during which the sea conditions are slowly ramped up from zero in order to avoid sudden transients when starting a simulation. The default build-up stage is numbered 0, and time during this build-up stage is reported as negative, so that the first stage proper is stage 1 and starts at time $t{=}0$. This default behaviour can be overridden by defining a custom ramp using the above data.</p>
+        <p>If dynamics is <a href="#AnalysisDynamicsEnabled">disabled</a> or a <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain</a> dynamic analysis is being performed, then the stage duration data is not relevant and is unavailable. We nevertheless consider that the static analysis takes place immediately <i>before</i> the <a href="#AnalysisStartTime">actual first stage</a> defined by the <a href="#AnalysisFirstStage">data</a> (but <i>after</i> any preceding stage in a chain of <a href="Restartanalyses.htm">restarts</a>). This is mainly for conceptual clarity when considering <a href="Restartanalyses.htm">restart analyses</a> that can have several sequential static and dynamic analyses defined over a chain of models. Similarly, the static analysis conceptually occurs at precisely the <a href="#AnalysisStartTime">actual start time</a>. This time is used to define the behaviour of those aspects of the model that are active in statics but are usually considered to have time-dependence, such as the value of the <a href="Dynamicanalysis,Ramping.htm">ramp</a> factor when scaling the <a href="Environment,Currentdata.htm#SeaCurrentRamp">current velocity</a>.</p>
+        <p>Conversely, frequency domain dynamic analyses are not considered to 'take place' at a particular stage or simulation time: whilst time is still relevant in the frequency domain, in the sense that we can <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesise time histories</a> after the analysis is complete, this time is an idealised time that is based on infinitesimal periodic motions with no well-defined beginning or end.</p>
+        <p><a name="AnalysisStageRelease"></a>Whilst the stage numbering is generally arbitrary, one context where it can be significant is connection release for <a href="Linedata,Endconnections.htm#LineRelease">lines</a>, <a href="Links,Data.htm#LinkRelease">links</a>, <a href="Winches,Data.htm#WinchRelease">winches</a>, and <a href="Constraints,CalculatedDOFs.htm#ConstraintOutFrameRelease">constraints</a>. Release is defined to take place at the beginning of a given stage. For example, if a link is set to release at the start of stage 0 and the actual first stage is also stage 0, then the link will remain connected during the static analysis (which is deemed to take place immediately <i>before</i> stage 0), but then disconnect once the time-domain simulation begins. However, if the actual first stage were instead set to stage 1, then the link would be disconnected in the static analysis as well because we would consider the static analysis to take place <i>before</i> stage 1 but <i>after</i> stage 0. For most standard models, this distinction is not particularly relevant; however, for <a href="Restartanalyses.htm">restart analyses</a> this is important to maintain continuity and causality within a chain of models.</p>
+        <p>When using <a href="Environment,Dataforregularwaves.htm">regular waves</a>, it is usual to define the whole simulation as a single stage (subsequent to the build-up); results are then presented on a cycle-by-cycle basis. In <a href="Environment,Dataforrandomwaves.htm">random waves</a> there is no meaningful wave cycle. By dividing the simulation time into stages you are free to collect results for specific time periods of interest.</p>
+        <p>Stages are also used to specify discrete events such as</p>
+        <ul>
+            <li value="1">changes in <a href="Winches,Control.htm#ByStage">winch control mode</a></li>
+            <li value="2">vessel <a href="Vesseldata,Prescribedmotion.htm">prescribed motion</a>.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

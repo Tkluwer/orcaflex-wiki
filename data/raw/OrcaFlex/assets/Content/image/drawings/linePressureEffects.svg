@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns2="http://www.inkscape.org/namespaces/inkscape" xml:space="preserve" overflow="hidden" version="1.1" id="svg4120" ns1:docname="linePressureEffects.svg" ns2:version="1.2.2 (732a01da63, 2022-12-09)" width="1708.438" height="201.478" viewbox="0 0 1708.438 201.478">
+  <!--Original dimensions (w,h) 1708.438 508.438
+Desired dimensions 677.000 201.478-->
+  <ns0:defs id="defs4124" />
+  <ns1:namedview id="namedview4122" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" ns2:showpageshadow="2" ns2:pageopacity="0.0" ns2:pagecheckerboard="0" ns2:deskcolor="#d1d1d1" showgrid="false" ns2:zoom="2.2630966" ns2:cx="1614.6019" ns2:cy="235.95988" ns2:window-width="1080" ns2:window-height="1857" ns2:window-x="-8" ns2:window-y="32" ns2:window-maximized="1" ns2:current-layer="g4118" />
+  <ns0:g transform="scale(0.396) translate(1.218914,-163.78125)" id="g4118">
+    <ns0:rect x="1068" y="447" width="191" height="52.000301" fill="#d9d9d9" id="rect3720" />
+    <ns0:rect x="1068" y="190" width="186" height="51.999901" fill="#d9d9d9" id="rect3722" />
+    <ns0:path d="m 1068.5,190.5 v 308" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3724" />
+    <ns0:path d="m 1068.5,190.5 187,1" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3726" />
+    <ns0:path d="m 1068.5,498.5 h 187" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3728" />
+    <ns0:path d="m 1068.5,242.5 h 187" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3730" />
+    <ns0:path d="m 1068.5,447.5 h 187" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3732" />
+    <ns0:path d="M 0,0 18.9999,51.0002" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1,0,0,-1,843.5,370.5)" id="path3734" />
+    <ns0:path d="m 862.5,319.5 19,51" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3736" />
+    <ns0:path d="M 0,0 18.0002,51.0002" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1,0,0,-1,881.5,370.5)" id="path3738" />
+    <ns0:path d="m 974.5,344.5 h 94" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3740" />
+    <ns0:path d="m 974.5,344.5 37,16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3742" />
+    <ns0:path d="M 0,0 37.0001,15.9998" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1,0,0,-1,974.5,344.5)" id="path3744" />
+    <ns0:path d="m 899.5,319.5 19,26" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3746" />
+    <ns0:path d="M 0,0 56,3.60892e-4" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,1142.5,344.5)" id="path3748" />
+    <ns0:path d="m 1086.5,344.5 37,16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3750" />
+    <ns0:path d="M 0,0 36.9998,15.9998" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1,0,0,-1,1086.5,344.5)" id="path3752" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(1146.98,377)" id="text3754">p</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(1172.19,390)" id="text3756">i</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(1179.06,377)" id="text3758">a</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(1204.27,390)" id="text3760">i</ns0:text>
+    <ns0:path d="m 993.5,396.5 56,1" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3762" />
+    <ns0:path d="m 1049.5,396.5 -37,-16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3764" />
+    <ns0:path d="M 0,0 37.0001,16.0002" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,1049.5,396.5)" id="path3766" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(883.437,439)" id="text3768">p</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(908.646,452)" id="text3770">o</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(925.833,439)" id="text3772">a</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(951.042,452)" id="text3774">o</ns0:text>
+    <ns0:path d="m 918.5,344.5 h 56" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3776" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(974.531,314)" id="text3778">T</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(1002.6,327)" id="text3780">e</ns0:text>
+    <ns0:rect x="1255" y="189" width="4.9997602" height="2.0000601" id="rect3782" />
+    <ns0:rect x="1268" y="189" width="4.9997602" height="2.0000601" id="rect3784" />
+    <ns0:rect x="1282" y="189" width="4.0001202" height="2.0000601" id="rect3786" />
+    <ns0:rect x="1295" y="189" width="4.0001202" height="2.0000601" id="rect3788" />
+    <ns0:rect x="1308" y="189" width="5.0001202" height="2.0000601" id="rect3790" />
+    <ns0:rect x="1321" y="189" width="4.9997602" height="2.0000601" id="rect3792" />
+    <ns0:rect x="1334" y="189" width="4.9997602" height="2.0000601" id="rect3794" />
+    <ns0:rect x="1348" y="189" width="5.0001202" height="2.0000601" id="rect3796" />
+    <ns0:rect x="1361" y="189" width="5.0001202" height="2.0000601" id="rect3798" />
+    <ns0:rect x="1374" y="189" width="5.0001202" height="2.0000601" id="rect3800" />
+    <ns0:rect x="1388" y="189" width="3.9997599" height="2.0000601" id="rect3802" />
+    <ns0:rect x="1401" y="189" width="3.9997599" height="2.0000601" id="rect3804" />
+    <ns0:rect x="1414" y="189" width="5.0001202" height="2.0000601" id="rect3806" />
+    <ns0:rect x="1255" y="241" width="4.9997602" height="2.0000601" id="rect3808" />
+    <ns0:rect x="1268" y="241" width="4.9997602" height="2.0000601" id="rect3810" />
+    <ns0:rect x="1282" y="241" width="4.0001202" height="2.0000601" id="rect3812" />
+    <ns0:rect x="1295" y="241" width="4.0001202" height="2.0000601" id="rect3814" />
+    <ns0:rect x="1308" y="241" width="5.0001202" height="2.0000601" id="rect3816" />
+    <ns0:rect x="1321" y="241" width="4.9997602" height="2.0000601" id="rect3818" />
+    <ns0:rect x="1334" y="241" width="4.9997602" height="2.0000601" id="rect3820" />
+    <ns0:rect x="1348" y="241" width="5.0001202" height="2.0000601" id="rect3822" />
+    <ns0:rect x="1361" y="241" width="5.0001202" height="2.0000601" id="rect3824" />
+    <ns0:rect x="1374" y="241" width="5.0001202" height="2.0000601" id="rect3826" />
+    <ns0:rect x="1388" y="241" width="3.9997599" height="2.0000601" id="rect3828" />
+    <ns0:rect x="1401" y="241" width="3.9997599" height="2.0000601" id="rect3830" />
+    <ns0:rect x="1414" y="241" width="5.0001202" height="2.0000601" id="rect3832" />
+    <ns0:rect x="1255" y="446" width="4.9997602" height="3.0000899" id="rect3834" />
+    <ns0:rect x="1268" y="446" width="4.9997602" height="3.0000899" id="rect3836" />
+    <ns0:rect x="1282" y="446" width="4.0001202" height="3.0000899" id="rect3838" />
+    <ns0:rect x="1295" y="446" width="4.0001202" height="3.0000899" id="rect3840" />
+    <ns0:rect x="1308" y="446" width="5.0001202" height="3.0000899" id="rect3842" />
+    <ns0:rect x="1321" y="446" width="4.9997602" height="3.0000899" id="rect3844" />
+    <ns0:rect x="1334" y="446" width="4.9997602" height="3.0000899" id="rect3846" />
+    <ns0:rect x="1348" y="446" width="5.0001202" height="3.0000899" id="rect3848" />
+    <ns0:rect x="1361" y="446" width="5.0001202" height="3.0000899" id="rect3850" />
+    <ns0:rect x="1374" y="446" width="5.0001202" height="3.0000899" id="rect3852" />
+    <ns0:rect x="1388" y="446" width="3.9997599" height="3.0000899" id="rect3854" />
+    <ns0:rect x="1401" y="446" width="3.9997599" height="3.0000899" id="rect3856" />
+    <ns0:rect x="1414" y="446" width="5.0001202" height="3.0000899" id="rect3858" />
+    <ns0:rect x="1255" y="497" width="4.9997602" height="3.0000899" id="rect3860" />
+    <ns0:rect x="1268" y="497" width="4.9997602" height="3.0000899" id="rect3862" />
+    <ns0:rect x="1282" y="497" width="4.0001202" height="3.0000899" id="rect3864" />
+    <ns0:rect x="1295" y="497" width="4.0001202" height="3.0000899" id="rect3866" />
+    <ns0:rect x="1308" y="497" width="5.0001202" height="3.0000899" id="rect3868" />
+    <ns0:rect x="1321" y="497" width="4.9997602" height="3.0000899" id="rect3870" />
+    <ns0:rect x="1334" y="497" width="4.9997602" height="3.0000899" id="rect3872" />
+    <ns0:rect x="1348" y="497" width="5.0001202" height="3.0000899" id="rect3874" />
+    <ns0:rect x="1361" y="497" width="5.0001202" height="3.0000899" id="rect3876" />
+    <ns0:rect x="1374" y="497" width="5.0001202" height="3.0000899" id="rect3878" />
+    <ns0:rect x="1388" y="497" width="3.9997599" height="3.0000899" id="rect3880" />
+    <ns0:rect x="1401" y="497" width="3.9997599" height="3.0000899" id="rect3882" />
+    <ns0:rect x="1414" y="497" width="5.0001202" height="3.0000899" id="rect3884" />
+    <ns0:path d="m 1424.5,216.5 56,1" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3886" />
+    <ns0:path d="m 1480.5,216.5 -37,-15" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3888" />
+    <ns0:path d="M 0,0 37.0001,15.9998" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,1480.5,216.5)" id="path3890" />
+    <ns0:path d="m 1424.5,473.5 56,1" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3892" />
+    <ns0:path d="m 1480.5,473.5 -37,-16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3894" />
+    <ns0:path d="M 0,0 37.0001,16.0002" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,1480.5,473.5)" id="path3896" />
+    <ns0:rect x="1480.5" y="216.5" width="56" height="257" stroke="#000000" stroke-width="1.14583" stroke-miterlimit="8" fill="none" id="rect3898" />
+    <ns0:path d="m 1537.5,344.5 h 56" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3900" />
+    <ns0:path d="m 1593.5,344.5 -37,-16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3902" />
+    <ns0:path d="M 0,0 37.0001,16.0002" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,1593.5,344.5)" id="path3904" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(1604.17,377)" id="text3906">T</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(1632.24,390)" id="text3908">w</ns0:text>
+    <ns0:rect x="443" y="447" width="176" height="52.000301" fill="#d9d9d9" id="rect3910" />
+    <ns0:rect x="429" y="190" width="190" height="51.999901" fill="#d9d9d9" id="rect3912" />
+    <ns0:path d="m 618.5,190.5 1,308" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3914" />
+    <ns0:path d="M 0,0 187,1.00003" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,618.5,190.5)" id="path3916" />
+    <ns0:path d="M 0,0 187,3.60892e-4" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,618.5,498.5)" id="path3918" />
+    <ns0:path d="M 0,0 187,3.60892e-4" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,618.5,242.5)" id="path3920" />
+    <ns0:path d="M 0,0 187,3.60892e-4" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,618.5,447.5)" id="path3922" />
+    <ns0:path d="m 843.5,370.5 -19,-51" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3924" />
+    <ns0:path d="M 0,0 18.0002,51.0002" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,824.5,319.5)" id="path3926" />
+    <ns0:path d="m 806.5,370.5 -19,-51" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3928" />
+    <ns0:path d="M 0,0 94.0002,3.60892e-4" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,712.5,344.5)" id="path3930" />
+    <ns0:path d="m 712.5,344.5 -37,-16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3932" />
+    <ns0:path d="M 0,0 37.0001,16.0002" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,712.5,344.5)" id="path3934" />
+    <ns0:path d="M 0,0 18.9999,26.0001" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,787.5,319.5)" id="path3936" />
+    <ns0:path d="m 543.5,344.5 h 56" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3938" />
+    <ns0:path d="m 599.5,344.5 -36,-16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3940" />
+    <ns0:path d="M 0,0 36.0001,16.0002" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,599.5,344.5)" id="path3942" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(434.844,377)" id="text3944">p</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(460.052,390)" id="text3946">i</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(466.927,377)" id="text3948">a</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(492.136,390)" id="text3950">i</ns0:text>
+    <ns0:path d="M 0,0 55.9997,0.999672" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,693.5,396.5)" id="path3952" />
+    <ns0:path d="m 637.5,396.5 37,16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path3954" />
+    <ns0:path d="M 0,0 36.9998,15.9998" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1,0,0,-1,637.5,396.5)" id="path3956" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(702.396,435)" id="text3958">p</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(727.604,448)" id="text3960">o</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(744.792,435)" id="text3962">a</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(770,448)" id="text3964">o</ns0:text>
+    <ns0:path d="M 0,0 56,3.60892e-4" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,768.5,344.5)" id="path3966" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(664.011,314)" id="text3968">T</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(692.083,327)" id="text3970">e</ns0:text>
+    <ns0:rect x="427" y="189" width="4.0001202" height="2.0000601" id="rect3972" />
+    <ns0:rect x="414" y="189" width="4.0001202" height="2.0000601" id="rect3974" />
+    <ns0:rect x="400" y="189" width="4.9998202" height="2.0000601" id="rect3976" />
+    <ns0:rect x="387" y="189" width="4.9998202" height="2.0000601" id="rect3978" />
+    <ns0:rect x="374" y="189" width="5.0001502" height="2.0000601" id="rect3980" />
+    <ns0:rect x="361" y="189" width="5.0001502" height="2.0000601" id="rect3982" />
+    <ns0:rect x="348" y="189" width="4.0001202" height="2.0000601" id="rect3984" />
+    <ns0:rect x="335" y="189" width="3.9997599" height="2.0000601" id="rect3986" />
+    <ns0:rect x="321" y="189" width="4.9998202" height="2.0000601" id="rect3988" />
+    <ns0:rect x="308" y="189" width="5.0001502" height="2.0000601" id="rect3990" />
+    <ns0:rect x="295" y="189" width="5.0001502" height="2.0000601" id="rect3992" />
+    <ns0:rect x="282" y="189" width="4.0001202" height="2.0000601" id="rect3994" />
+    <ns0:rect x="269" y="189" width="3.9997599" height="2.0000601" id="rect3996" />
+    <ns0:rect x="427" y="241" width="4.0001202" height="2.0000601" id="rect3998" />
+    <ns0:rect x="414" y="241" width="4.0001202" height="2.0000601" id="rect4000" />
+    <ns0:rect x="400" y="241" width="4.9998202" height="2.0000601" id="rect4002" />
+    <ns0:rect x="387" y="241" width="4.9998202" height="2.0000601" id="rect4004" />
+    <ns0:rect x="374" y="241" width="5.0001502" height="2.0000601" id="rect4006" />
+    <ns0:rect x="361" y="241" width="5.0001502" height="2.0000601" id="rect4008" />
+    <ns0:rect x="348" y="241" width="4.0001202" height="2.0000601" id="rect4010" />
+    <ns0:rect x="335" y="241" width="3.9997599" height="2.0000601" id="rect4012" />
+    <ns0:rect x="321" y="241" width="4.9998202" height="2.0000601" id="rect4014" />
+    <ns0:rect x="308" y="241" width="5.0001502" height="2.0000601" id="rect4016" />
+    <ns0:rect x="295" y="241" width="5.0001502" height="2.0000601" id="rect4018" />
+    <ns0:rect x="282" y="241" width="4.0001202" height="2.0000601" id="rect4020" />
+    <ns0:rect x="269" y="241" width="3.9997599" height="2.0000601" id="rect4022" />
+    <ns0:rect x="427" y="446" width="4.0001202" height="3.0000899" id="rect4024" />
+    <ns0:rect x="414" y="446" width="4.0001202" height="3.0000899" id="rect4026" />
+    <ns0:rect x="400" y="446" width="4.9998202" height="3.0000899" id="rect4028" />
+    <ns0:rect x="387" y="446" width="4.9998202" height="3.0000899" id="rect4030" />
+    <ns0:rect x="374" y="446" width="5.0001502" height="3.0000899" id="rect4032" />
+    <ns0:rect x="361" y="446" width="5.0001502" height="3.0000899" id="rect4034" />
+    <ns0:rect x="348" y="446" width="4.0001202" height="3.0000899" id="rect4036" />
+    <ns0:rect x="335" y="446" width="3.9997599" height="3.0000899" id="rect4038" />
+    <ns0:rect x="321" y="446" width="4.9998202" height="3.0000899" id="rect4040" />
+    <ns0:rect x="308" y="446" width="5.0001502" height="3.0000899" id="rect4042" />
+    <ns0:rect x="295" y="446" width="5.0001502" height="3.0000899" id="rect4044" />
+    <ns0:rect x="282" y="446" width="4.0001202" height="3.0000899" id="rect4046" />
+    <ns0:rect x="269" y="446" width="3.9997599" height="3.0000899" id="rect4048" />
+    <ns0:rect x="427" y="497" width="4.0001202" height="3.0000899" id="rect4050" />
+    <ns0:rect x="414" y="497" width="4.0001202" height="3.0000899" id="rect4052" />
+    <ns0:rect x="400" y="497" width="4.9998202" height="3.0000899" id="rect4054" />
+    <ns0:rect x="387" y="497" width="4.9998202" height="3.0000899" id="rect4056" />
+    <ns0:rect x="374" y="497" width="5.0001502" height="3.0000899" id="rect4058" />
+    <ns0:rect x="361" y="497" width="5.0001502" height="3.0000899" id="rect4060" />
+    <ns0:rect x="348" y="497" width="4.0001202" height="3.0000899" id="rect4062" />
+    <ns0:rect x="335" y="497" width="3.9997599" height="3.0000899" id="rect4064" />
+    <ns0:rect x="321" y="497" width="4.9998202" height="3.0000899" id="rect4066" />
+    <ns0:rect x="308" y="497" width="5.0001502" height="3.0000899" id="rect4068" />
+    <ns0:rect x="295" y="497" width="5.0001502" height="3.0000899" id="rect4070" />
+    <ns0:rect x="282" y="497" width="4.0001202" height="3.0000899" id="rect4072" />
+    <ns0:rect x="269" y="497" width="3.9997599" height="3.0000899" id="rect4074" />
+    <ns0:path d="M 0,0 56,1.00003" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,262.5,216.5)" id="path4076" />
+    <ns0:path d="m 206.5,216.5 37,16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path4078" />
+    <ns0:path d="M 0,0 36.9998,15.0001" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1,0,0,-1,206.5,216.5)" id="path4080" />
+    <ns0:path d="M 0,0 56,0.999672" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,262.5,473.5)" id="path4082" />
+    <ns0:path d="m 206.5,473.5 37,16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path4084" />
+    <ns0:path d="M 0,0 36.9998,15.9998" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1,0,0,-1,206.5,473.5)" id="path4086" />
+    <ns0:rect x="150.5" y="216.5" width="56" height="257" stroke="#000000" stroke-width="1.14583" stroke-miterlimit="8" fill="none" id="rect4088" />
+    <ns0:path d="M 0,0 57.0001,3.60892e-4" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,150.5,344.5)" id="path4090" />
+    <ns0:path d="m 93.5,344.5 37,16" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path4092" />
+    <ns0:path d="M 0,0 37.0001,15.9998" stroke="#000000" stroke-width="3.20833" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1,0,0,-1,93.5,344.5)" id="path4094" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(17.1875,378)" id="text4096">T</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="31px" transform="translate(45.2604,391)" id="text4098">w</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(674.896,644)" id="text4100">segment mid</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(936.146,644)" id="text4102">-</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(951.615,644)" id="text4104">point</ns0:text>
+    <ns0:path d="m 849.5,517.5 1,71" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path4106" />
+    <ns0:path d="M 0,0 15.9998,37.0001" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1,0,0,1,849.5,517.5)" id="path4108" />
+    <ns0:path d="m 849.5,517.5 16,37" stroke="#000000" stroke-width="1.14583" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path4110" />
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(246.354,639)" id="text4112">node n</ns0:text>
+    <ns0:text font-family="Arial, Arial_MSFontService, sans-serif" font-weight="400" font-size="46px" transform="translate(1240.94,631)" id="text4114">node n+1</ns0:text>
+    <ns0:rect x="0.499836" y="165.5" width="1705" height="505" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" id="rect4116" />
+  </ns0:g>
+</ns0:svg>

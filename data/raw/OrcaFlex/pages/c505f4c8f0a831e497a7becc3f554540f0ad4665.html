@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Post-processing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Post-processing: Time history and related commands</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Post-processing: Time history and related commands</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="Results_Spreadsheet_Sample_Times_Command"></a>Sample times</h3>
+        <p>Returns the time values that apply to the time history results as a column of $N$ numbers, where $N$ is the number of OrcaFlex log samples in the specified simulation period. So if the output cell is set to G5 and there are 500 log samples in the simulation period, then the time values for those log samples will be written to cells G5…G504.</p>
+        <p>For a frequency domain simulation, the sample times are generated for the period range you specify as your <b>specified period</b> and the sample interval set for the model file in the general data form <a href="Generaldata,Results.htm">results</a> tab.</p>
+        <h3><a name="ResultsSpreadsheetTimeHistoryCommand"></a>Time history</h3>
+        <p>Returns the <a href="Results,TimehistoryandXYgraphs.htm">time history</a> values of the given variable as a column of N numbers, as with the <b>Sample times</b> command.</p>
+        <p>For frequency domain simulations, a <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesised time history</a> is returned. The number of samples in the time history will depend on the period range specified and the frequency domain result sample interval as for the <b>Sample times</b> command above.</p>
+        <h3><a name="Results_Spreadsheet_Min_Max_Mean_SD_Command"></a>Min, Max, Mean, Standard deviation</h3>
+        <p><b>Min</b> returns a single number, the minimum value of the given time history variable during the specified simulation period. Similarly for <b>Max</b>, <b>Mean</b> and <b>Standard deviation</b> (which can be abbreviated to <b>Std dev</b>).</p>
+        <h3><a name="Results_Spreadsheet_Linked_Statistics_Command"></a>Linked statistics</h3>
+        <p>Outputs the same information as the <a href="Results,Linkedstatistics.htm">linked statistics</a> command on the OrcaFlex results form. The <b>variable</b> column of the instruction should contain the names of the results you require, separated by commas.</p>
+        <h3><a name="RayleighExtremes"></a>Rayleigh extremes</h3>
+        <p>Outputs the results of a Rayleigh distribution <a href="Results,Extremevaluestatisticsresults.htm">extreme value statistics</a> analysis: <b>most probable maximum (MPM)</b> and <b>extreme value with risk factor</b>. Parameters for the analysis are specified in the additional data column, separated by semi-colons. For example:</p>
+        <p><code>StormDuration=3; RiskFactor=1; ExtremesToAnalyse=Upper tail</code>
+        </p>
+        <p>The storm duration is given in hours and the risk factor is a percentage.</p>
+        <p>The <code>StormDuration</code> and <code>ExtremesToAnalyse</code> parameters can be omitted. If they are omitted then default values of <b>3</b> and <b>Upper tail</b> are used. If the <code>RiskFactor</code> parameter is omitted then the <b>extreme value with risk factor</b> result is not output.</p>
+        <h3><a name="Results_Spreadsheet_Time_History_Summary_Commands"></a>Empirical distribution, Rainflow half cycles, Rainflow half cycle count</h3>
+        <p>These commands extract <a href="Results,TimehistoryandXYgraphs.htm#GraphEmpiricalDistribution">empirical distribution</a> and <a href="Results,TimehistoryandXYgraphs.htm#GraphRainflowHalfCycleEmpiricalCumulativeDistribution">rainflow half-cycles</a> results for the given variable.</p>
+        <h3><a name="Results_Spreadsheet_Cycle_Histogram_Command"></a>Cycle histograms</h3>
+        <p>Extracts the <a href="Results,Cyclehistograms.htm">cycle histogram</a> of the rainflow cycle counts for the given variable. You can specify the bin size and reporting format in the additional data, for example:</p>
+        <p><code>BinSize=1.25; BinY=Percent</code>
+        </p>
+        <p>Both <code>BinSize</code> and <code>Percent</code> can be omitted, in which case the default bin size will be used and the bin quantity will be reported as a count (<code>BinY=Count</code>).</p>
+        <h3><a name="Results_Spreadsheet_Associated_Mean_Command"></a>Rainflow associated mean</h3>
+        <p>Extracts the <a href="Results,TimehistoryandXYgraphs.htm#GraphRainflowAssociatedMean">rainflow associated mean</a> for each half-cycle range in the time history of the selected variable.</p>
+        <h3><a name="Results_Spreadsheet_R_Ratio_Command"></a>R ratio</h3>
+        <p>Extracts the <a href="Results,TimehistoryandXYgraphs.htm#GraphRainflowAssociatedMean">R ratio</a> for each half-cycle range in the time history of the selected variable.</p>
+        <h3><a name="Results_Spreadsheet_Static_Result_Command"></a>Static result</h3>
+        <p>Returns the value of the given variable in the static configuration.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

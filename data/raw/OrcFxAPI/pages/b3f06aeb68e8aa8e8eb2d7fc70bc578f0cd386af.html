@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetNearestNodeArclength</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetNearestNodeArclength</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_GetNearestNodeArclength</code> returns the reference arc length of the nearest node to a specified arc length, on a line or turbine blade.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetNearestNodeArclength(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><b>double</b> TargetArclength,</p>
+                <p><b>double</b> *lpActualArclength,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of an OrcaFlex line or turbine object.</p>
+        <h3>TargetArclength (IN)</h3>
+        <p>The specified reference arc length.</p>
+        <h3>lpActualArclength (OUT)</h3>
+        <p>Points to a <code>double</code> in which the reference arc length of the nearest node to <code>TargetArclength</code> is returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetNodeArclengths.htm">C_GetNodeArclengths</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

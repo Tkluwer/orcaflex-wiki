@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetModelProperty</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetModelProperty</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetModelProperty</code> to query certain pre-defined properties of an object.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetModelProperty(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>int</b> PropertyId,</p>
+                <p><b>void</b> *lpValue,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the an object. Unless indicated otherwise, this is always the handle of a model.</p>
+        <h3>PropertyId (IN)</h3>
+        <p>Identifies the property. Can be one of the following constants which are defined in <code>OrcFxAPI.h</code>:</p>
+        <ul>
+            <li value="1"><code>propIsTimeDomainDynamics</code>: indicates whether the model's data specify time domain dynamics. The <code>lpValue</code> parameter must point to a variable of type <code>BOOL</code>.</li>
+            <li value="2"><code>propIsFrequencyDomainDynamics</code>: indicates whether the model's data specify frequency domain dynamics. The <code>lpValue</code> parameter must point to a variable of type <code>BOOL</code>.</li>
+            <li value="3"><code>propIsDeterministicFrequencyDomainDynamics</code>: indicates whether the model's data specify deterministic frequency domain dynamics, e.g. a single regular wave analysis. The <code>lpValue</code> parameter must point to a variable of type <code>BOOL</code>.</li>
+            <li value="4"><code>propGeneralHandle</code>: the handle to the general object. The <code>lpValue</code> parameter must point to a variable of type <code><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a></code>.</li>
+            <li value="5"><code>propEnvironmentHandle</code>: the handle to the environment object. The <code>lpValue</code> parameter must point to a variable of type <code><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a></code>.</li>
+            <li value="6"><code>propSolidFrictionCoefficientsHandle</code>: the handle to the solid friction coefficients object. The <code>lpValue</code> parameter must point to a variable of type <code><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a></code>.</li>
+            <li value="7"><code>propLineContactHandle</code>: the handle to the line contact object. The <code>lpValue</code> parameter must point to a variable of type <code><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a></code>.</li>
+            <li value="8"><code>propCodeChecksHandle</code>: the handle to the code checks object. The <code>lpValue</code> parameter must point to a variable of type <code><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a></code>.</li>
+            <li value="9"><code>propShear7DataHandle</code>: the handle to the Shear7 object. The <code>lpValue</code> parameter must point to a variable of type <code><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a></code>.</li>
+            <li value="10"><code>propVIVADataHandle</code>: the handle to the VIVA object. The <code>lpValue</code> parameter must point to a variable of type <code><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a></code>.</li>
+            <li value="11"><code>propIsPayoutRateNonZero</code>: indicates whether the line's data specify a non-zero payout rate at either end. The <code>ObjectHandle</code> parameter must contain the handle of a line object. The <code>lpValue</code> parameter must point to a variable of type <code>BOOL</code>.</li>
+            <li value="12"><code>propCanResumeSimulation</code>: indicates whether the simulation can be resumed after having been saved and then loaded. The <code>lpValue</code> parameter must point to a variable of type <code>BOOL</code>.</li>
+            <li value="13"><code>propStageZeroIsBuildUp</code>: indicates whether the model's data specifies a time domain simulation which starts with a traditional build-up stage. That is a stage, numbered zero, which performs a full dynamic ramp, and ends at simulation time zero. The <code>lpValue</code> parameter must point to a variable of type <code>BOOL</code>.</li>
+            <li value="14"><code>propTargetRestartStateRecordingTimes</code>: the target simulation times where mid-simulation restart state will be recorded. The <code>lpValue</code> parameter must point to a variable of type <code><a href="TMemBuffer.htm">TMemBuffer</a></code>. After a successful call the buffer will contain an array of <code>double</code> values containing the times. These can be obtained by calling <code><a href="C_CopyBuffer.htm">C_CopyBuffer</a></code>. The buffer must be destroyed by calling <code><a href="C_FreeBuffer.htm">C_FreeBuffer</a></code>.</li>
+            <li value="15"><code>propActualRestartStateRecordingTimes</code>: the actual simulation times where mid-simulation restart state have been recorded. These can differ from the target times if the simulation times do not happen to fall exactly at target times. The <code>lpValue</code> parameter must point to a variable of type <code><a href="TMemBuffer.htm">TMemBuffer</a></code>. After a successful call the buffer will contain an array of <code>double</code> values containing the times. These can be obtained by calling <code><a href="C_CopyBuffer.htm">C_CopyBuffer</a></code>. The buffer must be destroyed by calling <code><a href="C_FreeBuffer.htm">C_FreeBuffer</a></code>.</li>
+            <li value="16"><code>propEulerBucklingLimitExceededForLine</code>: indicates whether the line has exceeded its Euler buckling limit during the simulation. The <code>ObjectHandle</code> parameter must contain the handle of a line object. The <code>lpValue</code> parameter must point to a variable of type <code>BOOL</code>.</li>
+            <li value="17"><code>propEulerBucklingLimitExceededForModel</code>: indicates whether a line in the model has exceeded its Euler buckling limit during the simulation. The <code>lpValue</code> parameter must point to a variable of type <code>BOOL</code>.</li>
+        </ul>
+        <h3>lpValue (OUT)</h3>
+        <p>Points to a variable in which the property will be returned. The type of the variable is specified in the documentation for the <code>PropertyId</code> parameter.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

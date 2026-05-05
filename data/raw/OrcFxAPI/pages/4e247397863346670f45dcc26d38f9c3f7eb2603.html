@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SaveExternalProgramFile</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SaveExternalProgramFile</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SaveExternalProgramFile</code> to save a Shear7 input file or a Shear7 output file.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SaveExternalProgramFile(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>int</b> FileType,</p>
+                <p><b>void</b> *lpParameters,</p>
+                <p>LPCTSTR lpFileName,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object.</p>
+        <h3>FileType (IN)</h3>
+        <p>Identifies the file type to be saved. This can be one of the following constants defined in <code>OrcFxAPI.h</code>: <ul><li value="1"><code>eftShear7dat</code></li><li value="2"><code>eftShear7mds</code></li><li value="3"><code>eftShear7out</code></li><li value="4"><code>eftShear7plt</code></li><li value="5"><code>eftShear7anm</code></li><li value="6"><code>eftShear7dmg</code></li><li value="7"><code>eftShear7fat</code></li><li value="8"><code>eftShear7str</code></li><li value="9"><code>eftShear7curv</code></li><li value="10"><code>eftShear7zetahyst</code></li><li value="11"><code>eftShear7sth</code></li><li value="12"><code>eftShear7dth</code></li><li value="13"><code>eftShear7cth</code></li><li value="14"><code>eftShear7out1</code></li><li value="15"><code>eftShear7out2</code></li><li value="16"><code>eftShear7allOutput</code></li><li value="17"><code>eftVIVAInput</code></li><li value="18"><code>eftVIVAOutput</code></li><li value="19"><code>eftVIVAModes</code></li></ul></p>
+        <h3>lpParameters (IN)</h3>
+        <p>If <code>FileType</code> is <code>eftShear7mds</code> this should point to a <code><a href="TShear7MdsFileParameters.htm">TShear7MdsFileParameters</a></code> structure. If <code>NULL</code> is passed then all transverse modes will be included in the exported <code>.mds</code> file. In other words, passing <code>NULL</code> is equivalent to setting <code>FirstMode=-1</code> and <code>LastMode=-1</code>, and setting <code><a href="TShear7MdsFileParameters.htm">IncludeCoupledObjects</a></code> to <code>FALSE</code>.</p>
+        <p>If <code>FileType</code> is <code>eftVIVAModes</code> this should point to a <code><a href="TVIVAModesFilesParameters.htm">TVIVAModesFilesParameters</a></code> structure. If <code>NULL</code> is passed then all transverse modes will be included in the exported <code>.mds</code> file. In other words, passing <code>NULL</code> is equivalent to setting <code>FirstMode=-1</code> and <code>LastMode=-1</code>, and setting <code><a href="TVIVAModesFilesParameters.htm">IncludeCoupledObjects</a></code> to <code>FALSE</code>.</p>
+        <p>For all other values of <code>FileType</code> this parameter is ignored and <code>NULL</code> should be passed.</p>
+        <h3>lpFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the file to be saved.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_SaveExternalProgramFileW</code> and the ANSI function name is <code>C_SaveExternalProgramFileA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TShear7MdsFileParameters.htm">TShear7MdsFileParameters</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

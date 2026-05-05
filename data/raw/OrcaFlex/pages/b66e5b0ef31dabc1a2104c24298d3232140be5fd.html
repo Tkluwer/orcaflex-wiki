@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|3D views">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shaded graphics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="ViewShadedGraphics"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shaded graphics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The shaded graphics mode renders the model as a collection of solid objects with lighting, shading, perspective and hidden line removal.</p>
+        <p class="Figure">
+            <img src="../image/175/Shaded.png" width="691px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Shaded graphics</td>
+            </tr>
+        </table>
+        <h2>Using the shaded graphics mode</h2>
+        <p>To a large extent there is no extra work required to build a model for the shaded graphics mode. You can build a model (or take an existing model) in wire frame mode and simply change to shaded graphics mode to see a high quality shaded rendering of your model. OrcaFlex presents the scene using a physically based rendering (PBR) approach, which aims for realism by simulating the behaviour of light in the real world. There are, in addition, a number of things you can do to improve your experience with the shaded graphics mode as described below.</p>
+        <h3><a name="SeaSurface"></a>Sea surface</h3>
+        <p>The <a href="Environment.htm">sea surface</a> height is sampled across a grid in concentric rings of tiles, with the size of each tile doubling at every level. Thus, the detail is finer close up and coarser further away. To render the surface with higher precision you can increase the <a href="Environment,Drawing.htm#SeaSurfaceGridResolution">sea grid resolution</a>, but this will increase the drawing time. To achieve visual richness whilst keeping a relatively low grid resolution, <a href="Environment,Drawing.htm#SeaSurfaceRipples">small ripples</a> can be added to the surface.</p>
+        <p>The colour of the sea surface is determined by the light transmitted though the surface, and reflected from the environment. The transmitted light is sampled from the scene with no angle of refraction, but a slight offset is made to approximate the effect. The reflected light is sampled from the sky and directly from the sun. The light is also attenuated by absorption and scattering events in the water volume, which are modulated by the more intuitive <a href="Environment,Drawing.htm#SeaSurfaceClarity">clarity</a> parameter. This attenuation applies to the scene when the viewer is underwater too if the <a href="Environment,Drawing.htm#SeaSurfaceUnderwaterPOV">underwater POV</a> is enabled.</p>
+        <h3><a name="Sky"></a>Sky</h3>
+        <p>The sky is also procedurally generated which allows for advanced atmospheric effects such as varying sky colour and volumetric clouds. You can customise the sky using the <a href="Environment,Drawing.htm#SunPosition">sun position</a> and <a href="Environment,Drawing.htm#Clouds">cloud parameters</a>.</p>
+        <h3>Seabed</h3>
+        <p>The <a href="Environment.htm">seabed</a> is drawn with a solid pen colour, or as a procedurally textured surface – refer to the <a href="Environment,Drawing.htm#ShadedSeabedDrawType">seabed type</a> for more detail on this. If there are objects on the other side of this surface then they can be obscured. The <a href="Environment,Drawing.htm#SeabedTranslucency">degree of translucency</a> of the seabed can be adjusted to avoid this.</p>
+        <h3><a name="Shadows"></a>Shadows</h3>
+        <p><a href="Environment,Drawing.htm#SunShadows">Shadows</a> are cast by objects in the scene according to the <a href="Environment,Drawing.htm#SunPosition">sun position</a> and can add depth and realism to the rendering.</p>
+        <h3><a name="ShadedGraphicsImporting3DModels"></a>Importing 3D models</h3>
+        <p>Objects like <a href="Lines.htm">lines</a> are straightforward to draw. OrcaFlex uses the line type <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a> to determine the thickness of each segment of the line.</p>
+        <p>Other objects, such as <a href="Vessels.htm">vessels</a>, present more difficulties. OrcaFlex will, by default, draw a solid, filled-in shape based on the wire frame data of the object. While this can often be sufficient, you may prefer something more elaborate, in which case you can import a more detailed 3D model, e.g. the turret-moored FPSO above. You can import 3D models for <a href="6Dbuoys.htm">6D buoys</a>, <a href="6Dbuoys,Wings.htm">wings</a> and <a href="Shapes.htm">shapes</a> as well as for vessels.</p>
+        <p>We provide with OrcaFlex a very basic collection of generic models which you are free to use. These are an FPSO, a turret-moored FPSO, an installation vessel, a semisub and a subsea template. For information on generating and importing 3D models specific to your project please refer to <a href="Importing3Dmodels.htm">importing 3D models</a>.</p>
+        <h3><a name="ShadedGraphicsViewerPosition"></a>Viewer position</h3>
+        <p>Because the isometric wire frame view is perspective-free, it does not have a viewer position associated with it. Shaded graphics mode, however, does use perspective and so, as well as the view centre, requires in addition the concept of the <b>viewer position</b>. In OrcaFlex we define the viewer position to be in a line in the view direction (defined by the <a href="Viewparameters.htm#ViewAngles">view azimuth and view elevation</a>) at a distance of <a href="Viewparameters.htm#ViewSize">view size</a> $\times$ 1.5 from the <a href="Viewparameters.htm#ViewCentre">view centre</a>. It is possible to <a href="Navigatingin3Dviews.htm#3DViewsRotating">rotate the view</a> around both the view centre and around the viewer position.</p>
+        <h3><a name="ShadedGraphicsVideoExport"></a>Video export</h3>
+        <p>As with wire frame views, OrcaFlex can <a href="Replays.htm#ReplaysExportVideo">export video</a> files of <a href="Replays.htm">replays</a> in shaded views. When producing videos it is very important to use compression, otherwise the video file size quickly becomes unreasonably large. The software that performs this compression is called a <i>codec</i>.</p>
+        <p>For wire frame replays OrcaFlex uses a Windows codec called run-length encoding. This codec is not, however, suitable for shaded replays; in fact, there is no suitable built-in codec in Windows. Consequently, if you wish to export shaded-mode videos, you may need to install an appropriate codec yourself. We recommend using an MPEG-4 codec, many of which are available. In our experience the freely available XVID codec performs very well.</p>
+        <p>The XVID codec can be downloaded from <a href="https://www.xvid.com/" target="_blank">Xvid</a>. Once installed we recommend that you make the following minor configuration changes to the XVID encoder:</p>
+        <ul>
+            <li value="1">Set <b>target quantizer</b> to 2.00.</li>
+            <li value="2">In <b>other options</b> on the <b>encoder</b> page <i>uncheck</i> the <b>display encoding status</b> setting.</li>
+        </ul>
+        <p>The XVID encoder settings can be found in Start Menu | Programs | Xvid | Configure Encoder.</p>
+        <p>In order to export videos from <a href="RunningOrcaFlex.htm#Executable64bit">64 bit OrcaFlex</a>, you must have a 64 bit codec installed. The latest versions of the XVID codec install both 32 and 64 bit versions. However, if you installed an older version of XVID you might only have the 32 bit version of the codec installed: in this case, you will need to install the latest version for 64 bit compatibility.</p>
+        <p>If you wish to install and use a different codec, you must define its properties on the <a href="Preferences.htm#PreferencesVideo">preferences</a> form. Packages containing a number of different video codecs are available on the internet, but you should be aware that these are usually the decoders only (for <i>viewing</i> video): they do not generally contain the encoder part necessary to <i>create</i> video, so cannot be used by OrcaFlex to export video.</p>
+        <h2><a name="ShadedGraphicsHardware"></a>Hardware requirements</h2>
+        <p>The shaded graphics mode requires a DirectX 12 compatible graphics card. If your machine's graphics capabilities are insufficient then the shaded graphics mode may fail to function properly or indeed fail to function at all. For example, low quality, blocky images usually indicate a graphics card with insufficient memory. This problem can also manifest itself by failure to draw the sky, which instead appears plain white.</p>
+        <p>For best results you should centre your model close to the global origin. The <a href="Modelbrowser.htm#ModelBrowserMoveSelectedObjects">move selected objects</a> facility can help you do this.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

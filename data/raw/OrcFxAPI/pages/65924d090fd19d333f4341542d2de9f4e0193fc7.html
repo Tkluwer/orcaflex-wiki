@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetPanelPressureTimeHistory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetPanelPressureTimeHistory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetPanelPressureTimeHistory</code> to calculate <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltheory,Timedomainpanelpressure.htm" target="_blank">time domain panel pressure</a> results for an OrcaFlex vessel.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetPanelPressureTimeHistory(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> VesselHandle,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> DiffractionHandle,</p>
+                <p><b>int</b> ResultPanelsCount,</p>
+                <p><b>const</b> <![CDATA[ ]]><b>int</b> *lpResultPanels,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TPeriod.htm">TPeriod</a> *lpPeriod,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TPanelPressureParameters.htm">TPanelPressureParameters</a> *lpParameters,</p>
+                <p><b>double</b> *lpOutput,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>VesselHandle (IN)</h3>
+        <p>The handle of the vessel for which you want panel pressure results. The vessel must belong to a <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Dynamicanalysis.htm#TimeDomainDynamicAnalysis" target="_blank">time domain</a> OrcaFlex model. The OrcaFlex simulation must be complete – you can call <code><a href="C_RunSimulation2.htm">C_RunSimulation2</a></code> to perform the simulation or call <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code> to open an existing results file.</p>
+        <h3>DiffractionHandle (IN)</h3>
+        <p>The handle of an OrcaWave model model that includes the same vessel. <code>DiffractionHandle</code> can be obtained using <code><a href="C_CreateDiffraction.htm">C_CreateDiffraction</a></code>. The OrcaWave calculation must be complete – you can call <code><a href="C_CalculateDiffraction.htm">C_CalculateDiffraction</a></code> to perform the calculation or call <code><a href="C_LoadDiffractionResults.htm">C_LoadDiffractionResults</a></code> to open an existing results file. The model must include the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm#OutputOptions" target="_blank">output option for intermediate results</a>.</p>
+        <h3>ResultPanelsCount (IN)</h3>
+        <p>The number of panels for which pressure is to be calculated – i.e. the size of the <code>lpResultPanels</code> array.</p>
+        <h3>lpResultPanels (IN)</h3>
+        <p>Points to an array of 0-based panel indices, of length <code>ResultPanelsCount</code>, specifying the panels for which pressure time history is to be calculated:</p>
+        <ul>
+            <li value="1">Each index must be in the range 0 to <code>PanelCount-1</code> inclusive, where <code>PanelCount</code> is the number of panels for which OrcaWave <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,Panelresults.htm" target="_blank">panel results</a> are available. <code>PanelCount</code> can be obtained by calling <code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code> with the <code>dotPanelCount</code> output type.</li>
+            <li value="2">Each index must specify a panel that belongs to the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Bodies.htm" target="_blank">diffraction body</a> corresponding to <code>VesselHandle</code>. If <code>DiffractionHandle</code> points to an OrcaWave model with more than one body, or with a <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm#ResonanceDampingLid" target="_blank">damping lid</a>, you may need to identify the owner of each panel. Do this by calling <code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code> with the <code>dotPanelGeometry</code> output type and using the <code>ObjectId</code> member of the <code><a href="TDiffractionPanelGeometry.htm">TDiffractionPanelGeometry</a></code> structure.</li>
+        </ul>
+        <h3>lpPeriod (IN)</h3>
+        <p>Points to a <code><a href="TPeriod.htm">TPeriod</a></code> variable that specifies the period of the simulation over which results are to be calculated.</p>
+        <h3>lpParameters (IN)</h3>
+        <p>Points to a <code><a href="TPanelPressureParameters.htm">TPanelPressureParameters</a></code> structure that specifies the components of water pressure to be included in the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltheory,Timedomainpanelpressure.htm" target="_blank">panel pressure calculation</a>.</p>
+        <p>If you include the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltheory,Timedomainpanelpressure.htm#ComponentsDefinition" target="_blank">diffraction</a> component of panel pressure, the following requirement applies:</p>
+        <ul>
+            <li value="1">The calculation will include a non-zero contribution only if <b>wave load (1<sup>st</sup> order)</b> is in the vessel's <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseldata,Calculationdata.htm#VesselIncludedEffects" target="_blank">included effects</a>.</li>
+        </ul>
+        <p>If you include the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltheory,Timedomainpanelpressure.htm#ComponentsDefinition" target="_blank">radiation</a> component of panel pressure, the following requirements apply:</p>
+        <ul>
+            <li value="1">The calculation will include a non-zero contribution only if <b>added mass and damping</b> is in the vessel's <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseldata,Calculationdata.htm#VesselIncludedEffects" target="_blank">included effects</a>.</li>
+            <li value="2">The <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Logging.htm" target="_blank">logging sample interval</a> must equal the appropriate time step, i.e. the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Implicitintegration.htm#ImplicitIntegrationTimeStep" target="_blank">implicit integration time step</a> or the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Explicitintegration.htm#GeneralTimeSteps" target="_blank">explicit integration outer time step</a>.</li>
+            <li value="3">If the vessel belongs to a <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltypes,Multibodydata.htm" target="_blank">multibody group</a>, the multibody group must include <b>all</b> the diffraction bodies from the OrcaWave model <b>and</b> in the same order.</li>
+            <li value="4">If the OrcaWave model is multibody but you wish to neglect multibody effects in the OrcaFlex simulation, you must remove the vessel from its multibody group before running the simulation.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Tip:</td>
+                <td>Calculating the radiation component is particularly expensive. Use <code><a href="C_SetModelThreadCount.htm">C_SetModelThreadCount</a></code> to set the number of processing threads, in order to calculate pressure results in parallel for different panels. Use <code><a href="C_SetProgressHandler.htm">C_SetProgressHandler</a></code> to set up a handler for progress notifications.</td>
+            </tr>
+        </table>
+        <h3>lpOutput (OUT)</h3>
+        <p>Points to the output buffer, which is allocated by the caller. This is a two dimensional array with dimensions $N$, <code>ResultPanelsCount</code>. The array is in row-major order and $N$ is the number of samples for this period and can be obtained by calling <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_RunSimulation2.htm">C_RunSimulation2</a></code>, <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code>, <code><a href="C_CreateDiffraction.htm">C_CreateDiffraction</a></code>, <code><a href="C_CalculateDiffraction.htm">C_CalculateDiffraction</a></code>, <code><a href="C_LoadDiffractionResults.htm">C_LoadDiffractionResults</a></code>, <code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code>, <code><a href="C_SetModelThreadCount.htm">C_SetModelThreadCount</a></code>, <code><a href="C_SetProgressHandler.htm">C_SetProgressHandler</a></code>, <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

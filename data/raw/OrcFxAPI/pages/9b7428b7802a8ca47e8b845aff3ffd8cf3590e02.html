@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TVector, TMatrix</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TVector, TMatrix</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>These types are declared as either arrays or as structures. If the conditional compilation flag <code>_IndexedVectorsAndMatrices_</code> is defined in your project then the array declaration will be used – otherwise the structure declaration will be used.</p>
+        <div class="codesection">
+            <p class="conditional">#ifdef _IndexedVectorsAndMatrices_</p>
+            <p><b>typedef double</b> TVector[3];</p>
+            <p><b>typedef </b>TVector TMatrix[3];</p>
+            <p class="conditional">#else</p>
+            <p><b>typedef struct</b> { <b>double</b> X, Y, Z; } TVector;</p>
+            <p><b>typedef struct</b> { TVector X, Y, Z; } TMatrix;</p>
+            <p class="conditional">#endif</p>
+        </div>
+        <p>In addition to the three dimensional types above, there are two and six dimensional variants.</p>
+        <div class="codesection">
+            <p class="conditional">#ifdef _IndexedVectorsAndMatrices_</p>
+            <p><b>typedef double</b> TVector2[2];</p>
+            <p><b>typedef double</b> TVector6[6];</p>
+            <p><b>typedef </b>TVector2 TMatrix2[2];</p>
+            <p><b>typedef </b>TVector6 TMatrix6[6];</p>
+            <p class="conditional">#else</p>
+            <p><b>typedef struct</b> { <b>double</b> X, Y; } TVector2;</p>
+            <p><b>typedef struct</b> { <b>double</b> TX, TY, TZ, RX, RY, RZ; } TVector6;</p>
+            <p><b>typedef struct</b> { TVector2 X, Y; } TMatrix2;</p>
+            <p><b>typedef struct</b> { TVector6 TX, TY, TZ, RX, RY, RZ; } TMatrix6;</p>
+            <p class="conditional">#endif</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

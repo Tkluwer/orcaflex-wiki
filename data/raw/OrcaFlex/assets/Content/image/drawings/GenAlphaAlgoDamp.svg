@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1763.000" height="321.327" viewbox="0 0 1763.000 321.327">
+  <!--Original dimensions (w,h) 1763.000 1133.000
+Desired dimensions 500.000 321.327-->
+  <ns0:defs>
+    <ns0:clipPath id="clip0">
+      <ns0:rect x="1099" y="132" width="1763" height="1133" />
+    </ns0:clipPath>
+  </ns0:defs>
+  <ns0:g clip-path="url(#clip0)" transform="scale(0.284) translate(-1099 -132)">
+    <ns0:rect x="1100" y="133" width="1760" height="1130" fill="#FFFFFF" />
+    <ns0:g>
+      <ns0:path d="M1307.5 971.532 2783.5 971.532M1307.5 883.529 2783.5 883.529M1307.5 796.526 2783.5 796.526M1307.5 708.523 2783.5 708.523M1307.5 621.521 2783.5 621.521M1307.5 533.518 2783.5 533.518M1307.5 446.515 2783.5 446.515M1307.5 358.512 2783.5 358.512M1307.5 270.509 2783.5 270.509M1307.5 183.5 2783.5 183.5" stroke="#D9D9D9" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M1676.56 183.5 1676.56 1059.5M2045.57 183.5 2045.57 1059.5M2414.58 183.5 2414.58 1059.5M2783.5 183.5 2783.5 1059.5" stroke="#D9D9D9" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M0 0 0.000360892 876" stroke="#BFBFBF" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 1307.5 1059.5)" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M1307.5 1059.5 2783.5 1059.5" stroke="#BFBFBF" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M1310.5 1059.5 1348.54 1059.53 1386.55 1058.53 1423.55 1056.53 1461.55 1053.53 1499.55 1047.53 1537.55 1040.53 1575.55 1031.53 1612.55 1019.53 1650.55 1004.53 1688.56 988.533 1726.56 969.532 1763.56 949.531 1801.56 926.531 1839.56 903.53 1877.56 878.529 1914.56 852.528 1952.56 825.527 1990.57 797.526 2028.57 769.525 2065.57 740.524 2103.57 711.523 2141.57 682.523 2179.57 653.522 2216.57 624.521 2254.57 595.52 2292.58 566.519 2330.58 538.518 2368.58 510.517 2405.58 482.516 2443.58 455.515 2481.58 428.514 2519.58 402.513 2556.58 376.513 2594.59 350.512 2632.59 325.511 2670.59 301.51 2707.59 277.509 2745.59 254.509 2783.5 231.5" stroke="#4472C4" stroke-width="6.875" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 1071)">0</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 983)">1</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 896)">2</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 808)">3</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 720)">4</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 633)">5</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 545)">6</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 458)">7</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 370)">8</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1247.88 282)">9</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1226.98 195)">10</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1296.6 1124)">0</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 1650.05 1124)">0.1</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 2019.16 1124)">0.2</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 2388.27 1124)">0.3</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="41" transform="matrix(1 0 0 1 2757.38 1124)">0.4</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(6.12323e-17 -1 1 6.12323e-17 1201.29 888)">Numerical damping ratio (%)</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 2004.63 1193)">Δ</ns0:text>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text fill="#595959" font-family="Calibri,Calibri_MSFontService,sans-serif" font-weight="400" font-size="46" transform="matrix(1 0 0 1 2030.51 1193)">t/T</ns0:text>
+    </ns0:g>
+    <ns0:rect x="1100.5" y="133.5" width="1760" height="1130" stroke="#D9D9D9" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+  </ns0:g>
+</ns0:svg>

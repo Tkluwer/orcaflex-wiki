@@ -1,0 +1,378 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxModel</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxModel</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none"><a href="#threadCount">dummy link for benefit of anchor linked from external source</a>
+        </div>
+        <p>The class <code>ofxModel</code> is the MATLAB interface representation of an OrcaFlex model.</p>
+        <h2>Construction</h2>
+        <div class="codesection">
+            <p>ofxModel([filename][, createModelParams])</p>
+            <p>ofxModel(modelHandle)</p>
+        </div>
+        <p>The constructor creates a new OrcaFlex model object. If the <code>filename</code> parameter is specified then the constructor attempts to open this as a simulation file first and as a data file second. If a <code>modelHandle</code> parameter is specified (from another <code>ofxModel</code> instance) the new <code>ofxModel</code> instance will be a copy of the original <code>ofxModel</code> instance but without ownership of the MATLAB interface objects. If no parameters are given then an empty model is created. See the C API documentation <code><a href="C_CreateModel.htm">C_CreateModel</a></code>.</p>
+        <p>The optional parameter <code>createModelParams</code> is a structure to specify the number of processing threads required for a simulation, see <code><a href="MATLABreference,ofx.htm#CreateModelParams">CreateModelParams</a></code>. When this parameter is specified the C API function <code><a href="C_CreateModel2.htm">C_CreateModel2</a></code> is called. Otherwise the default number of processing threads is the number of processing cores on the computer.</p>
+        <p>When the MATLAB garbage collector destroys this object, and it has ownership of the MATLAB objects it contains, then the <code><a href="C_DestroyModel.htm">C_DestroyModel</a></code> C API function is called.</p>
+        <h2>Properties and functions</h2>
+        <h3><a name="defaultViewParameters"></a>defaultViewParameters</h3>
+        <p>This function returns a structure representing the C API structure <code><a href="TViewParameters.htm">TViewParameters</a></code>. This structure is used as a parameter to the <code><a href="#SaveModelView">SaveModelView</a></code>, <code><a href="#SaveModelViewMem">SaveModelViewMem</a></code>, <code><a href="#SaveModelViewMetafile">SaveModelViewMetafile</a></code> and <code><a href="#SaveModelViewMetafileMem">SaveModelViewMetafileMem</a></code> functions.</p>
+        <p>The attributes of this view parameters object are the same as in <code><a href="TViewParameters.htm">TViewParameters</a></code> and take the same values. There are additional attributes which provide convenient alternatives to handle attributes:</p>
+        <ul>
+            <li value="1"><code>RelativeToObject</code> provides an alternative to <code>RelativeToObjectHandle</code>, allowing an OrcaFlex object to be used instead of a handle.</li>
+            <li value="2"><code>DisturbanceVessel</code> provides an alternative to <code>DisturbanceVesselHandle</code>, allowing an OrcaFlex object to be used instead of a handle.</li>
+            <li value="3"><code>Filter</code> provides an alternative to <code>FilterHandle</code>, allowing a <code><a href="MATLABreference,ofxViewFilter.htm">ViewFilter</a></code> object to be used instead of a handle.</li>
+        </ul>
+        <p>You can use either the handle attribute or its corresponding class based alternative, both approaches will work. However, it is generally more convenient to use the class based alternatives. For example:</p>
+        <div class="codesection">
+            <p>params = model.defaultViewParameters;</p>
+            <p>filter = ofxViewFilter;</p>
+            <p>filter.Add(...);</p>
+            <p>params.Filter = filter;</p>
+            <p>&#160;</p>
+            <p>% equivalent to the above, but slightly more verbose</p>
+            <p>params.FilterHandle = filter.handle;</p>
+        </div>
+        <h3>objects</h3>
+        <p>This function returns a cell array of <code>ofxObject</code> instances for each of the OrcaFlex model objects in the model.</p>
+        <h3>simulationStartTime</h3>
+        <p>This function returns the simulation start time.</p>
+        <h3>simulationStopTime</h3>
+        <p>This function returns the simulation stop time.</p>
+        <h3>simulationComplete</h3>
+        <p>This property returns true if the simulation has completed. See <code><a href="C_GetSimulationComplete.htm">C_GetSimulationComplete</a></code></p>
+        <h3><a name="state"></a>state</h3>
+        <p>This function returns the current state of the OrcaFlex model, see the C API documentation for <code><a href="C_GetModelState.htm">C_GetModelState</a></code>. The value returned will be one of: <code>ofx.msReset, ofx.msCalculatingStatics, ofx.msInStaticState, ofx.msSimulationStopped, ofx.msSimulationStoppedUnstable</code>.</p>
+        <h3>dongleName, dongleAccessMode, donglePort, dongleServer, licenceFileLocation</h3>
+        <p>Properties that give details of the dongle used to provide the OrcaFlex licence. These properties are not available for FlexNet licences.</p>
+        <h3>licenceStatus</h3>
+        <p>A string detailing how the OrcaFlex licence is provided. This property is available for both dongle and FlexNet licences.</p>
+        <h3>latestFileName</h3>
+        <p>The name of file that was most recently loaded or saved.</p>
+        <p>This property can also be assigned to. This is sometimes necessary when loading memory files in order to provide a root for relative paths.</p>
+        <h3>type</h3>
+        <p>The model type, one of the following: <code>ofx.mtStandard</code>, <code>ofx.mtVariation</code> or <code>ofx.mtRestart</code>.</p>
+        <p>It is possible to set this property to <code>ofx.mtStandard</code>, but attempts to assign a value of <code>ofx.mtVariation</code> or <code>ofx.mtRestart</code> are not allowed. In order to create new variation models or restart analysis models, use <code><a href="#NewVariationModel">NewVariationModel()</a></code> or <code><a href="#NewRestartAnalysis">NewRestartAnalysis()</a></code>.</p>
+        <h3>outputBrowserGroupStructureWhenTrackingChanges</h3>
+        <p>A boolean property that determines whether or not the group structure is output when saving text data files for <code>ofx.mtVariation</code> or <code>ofx.mtRestart</code> model types.</p>
+        <h3>restartParentFileNames</h3>
+        <p>A property returning the full chain of parent file names for a restart analysis model.</p>
+        <h3><a name="restartFileNames"></a>restartFileNames</h3>
+        <p>A property returning the full chain of file names for a restart analysis model, including this model, and the parent models.</p>
+        <h3>isFrequencyDomainDynamics</h3>
+        <p>A boolean property that indicates whether the model uses frequency domain dynamics.</p>
+        <h3>isTimeDomainDynamics</h3>
+        <p>A boolean property that indicates whether the model uses time domain dynamics.</p>
+        <div style="display:none"><a href="#canResumeSimulation">suppress check for dead internal links, OrcaFlex help file links to this target</a>
+        </div>
+        <h3><a name="canResumeSimulation"></a>canResumeSimulation</h3>
+        <p>A boolean property that indicates whether the simulation can be resumed after having been saved and then loaded.</p>
+        <h3>targetRestartStateRecordingTimes</h3>
+        <p>The target simulation times where mid-simulation restart state will be recorded.</p>
+        <h3>actualRestartStateRecordingTimes</h3>
+        <p>The actual simulation times where mid-simulation restart state have been recorded. These can differ from the target times if the simulation times do not happen to fall exactly at target times.</p>
+        <h3>EulerBucklingLimitExceeded</h3>
+        <p>A boolean property that indicates whether a line in the model has exceeded its Euler buckling limit during the simulation.</p>
+        <h3>simulationDrawFrequencyDomainSolveType</h3>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This property is only relevant when working with frequency domain simulations that use the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Frequencydomain.htm" target="_blank">low frequency, combined linearisation solution frequencies</a>. In this particular scenario both wave frequency and low frequency solves have been performed, and it is necessary to specify which solve is used for drawing.</td>
+            </tr>
+        </table>
+        <p>This property is used to get or set the frequency domain solve type used by drawing functions such as <code><a href="#SaveModelView">SaveModelView</a></code>, <code><a href="#SaveModelViewMetafile">SaveModelViewMetafile</a></code>, etc. The value is one of <code>ofx.fdstLatest</code>, <code>ofx.fdstWaveFrequency</code> or <code>ofx.fdstLowFrequency</code>.</p>
+        <p>See <code><a href="C_SetSimulationDrawFrequencyDomainSolveType.htm">C_SetSimulationDrawFrequencyDomainSolveType</a></code>.</p>
+        <h3>simulationDrawTime</h3>
+        <p>This property is used to get or set the simulation time used by drawing functions such as <code><a href="#SaveModelView">SaveModelView</a></code>, <code><a href="#SaveModelViewMetafile">SaveModelViewMetafile</a></code>, etc. See <code><a href="C_SetSimulationDrawTime.htm">C_SetSimulationDrawTime</a></code>.</p>
+        <h3>simulationTimeStatus</h3>
+        <p>This function returns a structure with attributes <code>StartTime</code>, <code>StopTime</code> and <code>CurrentTime</code>. See <code><a href="C_GetSimulationTimeStatus.htm">C_GetSimulationTimeStatus</a></code>.</p>
+        <h3>simulationTimeToGo</h3>
+        <p>This function returns the estimated remaining runtime for a long running simulation, see <code><a href="C_GetSimulationTimeToGo.htm">C_GetSimulationTimeToGo</a></code>.</p>
+        <h3>recommendedTimeSteps</h3>
+        <p>This function returns a structure with attributes <code>InnerTimeStep</code> and <code>OuterTimeStep</code>. See <code><a href="C_GetRecommendedTimeSteps.htm">C_GetRecommendedTimeSteps</a></code>.</p>
+        <h3><a name="threadCount"></a>threadCount</h3>
+        <p>The <code>threadCount</code> property gets and sets the number of processing threads the model can use. See <code><a href="C_GetModelThreadCount.htm">C_GetModelThreadCount</a></code> and <code><a href="C_SetModelThreadCount.htm">C_SetModelThreadCount</a></code>.</p>
+        <h3>groupFirstChild</h3>
+        <p>This property returns the first child in the model's group structure.</p>
+        <h3><a name="ProgressHandlers"></a>staticsProgressHandler, dynamicsProgressHandler, progressHandler, batchProgressHandler</h3>
+        <p>These properties can be assigned functions to receive progress callbacks during statics calculation (including line setup wizard), dynamics calculation, <code>TOrcFxAPIHandle</code> running operations and running a batch script respectively. The progress handler function must match the appropriate function signature for the type of progress required:</p>
+        <div class="codesection">
+            <p>function cancel = StaticsProgress(model, progress)</p>
+            <p>function cancel = DynamicsProgress(model, time, start, stop)</p>
+            <p>function cancel = PercentProgress(model, percent)</p>
+            <p>function cancel = BatchProgress(model, progress)</p>
+        </div>
+        <p>Where the <code>model</code> parameter is a MATLAB <code>ofxModel</code> object reference, the <code>progress</code> parameter is a string indicating the current state of progress and the <code>time</code>, <code>start</code>, <code>stop</code> parameters are the current simulation time, simulation start time and simulation stop time respectively. The <code>PercentProgress</code> handler is called during some <code>TOrcFxAPIHandle</code> running operations, see <code><a href="C_SetProgressHandler.htm">C_SetProgressHandler</a></code>, the <code>percent</code> parameter is an integer value.</p>
+        <p>The return value <code>cancel</code> from each progress handler function should be <code>false</code> to continue processing or <code>true</code> to cancel the operation. The example below shows how to set a simple static progress handler:</p>
+        <div class="codesection">
+            <p>% Define the progress handler function somewhere in your code:</p>
+            <p>function cancel = StaticsProgress(model, progress)</p>
+            <div class="indent">
+                <p>disp(progress)</p>
+                <p>cancel = false</p>
+            </div>
+            <p>end</p>
+            <br />
+            <p>model = ofxModel</p>
+            <p>model.staticsProgressHandler = @StaticsProgress</p>
+            <p>model.CalculateStatics</p>
+        </div>
+        <p>The <code><a href="#PauseSimulation">ofxModel.PauseSimulation</a></code> function can be called from within the dynamics progress handler.</p>
+        <h3>warnings</h3>
+        <p>The <code>warnings</code> function returns a cell array of any warning texts generated by a model. This function calls the C API functions <code><a href="C_GetNumOfWarnings.htm">C_GetNumOfWarnings</a></code> and <code><a href="C_GetWarningText.htm">C_GetWarningText</a></code>.</p>
+        <h3>waveComponents</h3>
+        <p>This property returns a structure array of wave components. The structure has the same fields as the C API <code><a href="TWaveComponent2.htm">TWaveComponent2</a></code> structure. See <code><a href="C_GetWaveComponents2.htm">C_GetWaveComponents2</a></code>.</p>
+        <h3><a name="windComponents"></a>windComponents</h3>
+        <p>This property returns a structure array of wind components. The structure has the same fields as the C API <code><a href="TWindComponent.htm">TWindComponent</a></code> structure. See <code><a href="C_GetWindComponents.htm">C_GetWindComponents</a></code>.</p>
+        <h3>frequencyDomainProcessComponents</h3>
+        <p>This property returns a structure array of frequency domain process components. The structure has the same fields as the C API <code><a href="TFrequencyDomainProcessComponent2.htm">TFrequencyDomainProcessComponent2</a></code> structure. See <code><a href="C_GetFrequencyDomainProcessComponents2.htm">C_GetFrequencyDomainProcessComponents2</a></code>.</p>
+        <h3><a name="CreateObject"></a>CreateObject</h3>
+        <p>The <code>CreateObject</code> function creates a new model object and returns either an <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> or one of its <a href="MATLABreference,ofxObject.htm">subclasses</a>, according to the object type requested. This function calls <code><a href="C_CreateObject.htm">C_CreateObject</a></code>.</p>
+        <div class="codesection">
+            <p>CreateObject(type[, name])</p>
+        </div>
+        <p>The <code>type</code> parameter corresponds to the <code>ObjectType</code> value required by <code><a href="C_CreateObject.htm">C_CreateObject</a></code>, object type constants are contained in the static MATLAB OrcaFlex interface class <code><a href="MATLABreference,ofx.htm">ofx</a></code>. The <code>name</code> parameter is an optional text value required for a non-default object name. If the parameter is omitted then OrcaFlex creates a unique default name.</p>
+        <h3><a name="DestroyObject"></a>DestroyObject</h3>
+        <div class="codesection">
+            <p>DestroyObject(obj)</p>
+        </div>
+        <p>This function removes an object from the model, where <code>obj</code> is a model object name or a MATLAB object reference to an <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> or one of its <a href="MATLABreference,ofxObject.htm">subclasses</a>. See <code><a href="C_DestroyObject.htm">C_DestroyObject</a></code>.</p>
+        <h3><a name="CreateClones"></a>CreateClones</h3>
+        <div class="codesection">
+            <p>CreateClones(objects[, model])</p>
+        </div>
+        <p>This function creates new objects that are clones of an existing collections of <code>objects</code>. The newly created cloned objects will have identical data to the source objects. Any dependencies, such as type objects, which are not present in the destination model, will also be cloned.</p>
+        <p>The new objects will be created in the model specified by the <code>model</code> parameter. If this parameter is omitted then the new objects will be created in this model.</p>
+        <h3>DeleteUnusedTypes</h3>
+        <p>Delete any types (e.g. line types, clump types etc.) that are not in use.</p>
+        <h3>DeleteUnusedVariableDataSources</h3>
+        <p>Delete any variable data sources that are not in use.</p>
+        <h3>Reset</h3>
+        <p>Discards any active calculation and returns the model to the reset state.</p>
+        <h3>Clear</h3>
+        <p>Removes all objects from the model, returns the general and environment data to their default values and sets the model to be a standard model.</p>
+        <h3><a name="NewVariationModel"></a>NewVariationModel</h3>
+        <div class="codesection">
+            <p>NewVariationModel(parentFileName)</p>
+        </div>
+        <p>Sets the model to be a variation model based on the specified <code>parentFileName</code>.</p>
+        <h3><a name="NewRestartAnalysis"></a>NewRestartAnalysis</h3>
+        <div class="codesection">
+            <p>NewRestartAnalysis(parentFileName)</p>
+        </div>
+        <p>Sets the model to be a restart analysis based on the specified <code>parentFileName</code>.</p>
+        <h3>DefaultInMemoryLogging, DisableInMemoryLogging, ForceInMemoryLogging</h3>
+        <p>These functions allow you to control the logging storage policy for the model. For more details, see the documentation for the C API function <code><a href="C_DisableInMemoryLogging.htm">C_DisableInMemoryLogging</a></code>.</p>
+        <h3>UseVirtualLogging</h3>
+        <div class="codesection">
+            <p>UseVirtualLogging</p>
+        </div>
+        <p>Enables virtual logging for this model. When virtual logging is enabled, log files are not created, and post-processing is performed by reading directly from the simulation file. For more details, see the documentation for the C API function <code><a href="C_UseVirtualLogging.htm">C_UseVirtualLogging</a></code>.</p>
+        <h3>LoadData</h3>
+        <div class="codesection">
+            <p>LoadData(filename)</p>
+        </div>
+        <p>Load model data from <code>filename</code>.</p>
+        <p>The following file types are supported:</p>
+        <ul>
+            <li value="1"><a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Datafiles.htm" target="_blank">OrcaFlex data file</a> in binary or text format</li>
+            <li value="2"><a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Simulationfiles.htm" target="_blank">OrcaFlex simulation file</a> (only the data part of the file is loaded)</li>
+            <li value="3"><a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Importinghydrodynamicdata,OrcaWave.htm" target="_blank">OrcaWave results file</a>
+            </li>
+        </ul>
+        <h3>LoadDataMem</h3>
+        <div class="codesection">
+            <p>LoadDataMem(buffer[, dataFileType])</p>
+        </div>
+        <p>Load model data from <code>buffer</code> which should be an array of bytes. The <code>dataFileType</code> parameter can be either <code>ofx.dftBinary</code> or <code>ofx.dftText</code> to specify the data format. If the <code>dataFileType</code> parameter is omitted then <code>ofx.dftBinary</code> is used.</p>
+        <p>The same file types are supported as by <code>LoadData</code>.</p>
+        <h3>SaveData</h3>
+        <div class="codesection">
+            <p>SaveData(filename)</p>
+        </div>
+        <p>Save the model data to <code>filename</code>.</p>
+        <p>If the file extension is '.yml' then a text data file will be saved, otherwise a binary data file will be saved.</p>
+        <h3>SaveDataMem</h3>
+        <div class="codesection">
+            <p>result = SaveDataMem([dataFileType])</p>
+        </div>
+        <p>Saves the model data returning it as an array of bytes. The <code>dataFileType</code> parameter can be either <code>ofx.dftBinary</code> or <code>ofx.dftText</code> to specify the data format. If the <code>dataFileType</code> parameter is omitted then <code>ofx.dftBinary</code> is used.</p>
+        <h3><a name="LoadSimulation"></a>LoadSimulation</h3>
+        <div class="codesection">
+            <p>LoadSimulation(filename)</p>
+        </div>
+        <p>Load a simulation file from <code>filename</code>.</p>
+        <h3>LoadSimulationMem</h3>
+        <div class="codesection">
+            <p>LoadSimulationMem(buffer)</p>
+        </div>
+        <p>Load a simulation from <code>buffer</code> which should be an array of bytes</p>
+        <h3>SaveSimulation</h3>
+        <div class="codesection">
+            <p>SaveSimulation(filename)</p>
+        </div>
+        <p>Save a simulation to <code>filename</code>.</p>
+        <h3>SaveSimulationMem</h3>
+        <div class="codesection">
+            <p>result = SaveSimulationMem</p>
+        </div>
+        <p>Saves the simulation returning it as an array of bytes.</p>
+        <h3>CalculateStatics</h3>
+        <div class="codesection">
+            <p>CalculateStatics</p>
+        </div>
+        <p>Run a statics calulation on the model. See <code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code>.</p>
+        <h3><a name="RunSimulation"></a>RunSimulation</h3>
+        <div class="codesection">
+            <p>RunSimulation([enableAutoSave, autoSaveFileName[, autoSaveIntervalMinutes]])</p>
+            <p>RunSimulation % Autosave disabled</p>
+            <p>RunSimulation(true, 'AutoSaved.sim', 10) # Autosave every 10 minutes to AutoSaved.sim</p>
+            <p>RunSimulation(true, 'AutoSaved.sim') % Autosave using the default interval</p>
+        </div>
+        <p>Run a simulation, including calculating statics if the model is in reset state. See <code><a href="C_RunSimulation2.htm">C_RunSimulation2</a></code>. The parameters are optional, if no parameters are specified then autosave is disabled. If <code>enableAutoSave</code> is true and <code>autoSaveIntervalMinutes</code> is omitted then the  default autosave interval is 60 minutes.</p>
+        <h3>ExtendSimulation</h3>
+        <div class="codesection">
+            <p>ExtendSimulation(time)</p>
+        </div>
+        <p>This function extends a simulation by adding a new stage with a duration of <code>time</code>. This function can only be called when the model is either paused or completed. See the C API function <code><a href="C_ExtendSimulation.htm">C_ExtendSimulation</a></code>.</p>
+        <h3><a name="PauseSimulation"></a>PauseSimulation</h3>
+        <div class="codesection">
+            <p>PauseSimulation</p>
+        </div>
+        <p>This function pauses a running simulation, this function should only be called from within a dynamics progress handler. See the C API function <code><a href="C_PauseSimulation.htm">C_PauseSimulation</a></code>.</p>
+        <h3><a name="ProcessBatchScript"></a>ProcessBatchScript</h3>
+        <div class="codesection">
+            <p>ProcessBatchScript(filename[, enableAutoSave, autoSaveFileName[, autoSaveIntervalMinutes]])</p>
+            <p>ProcessBatchScript(filename) % Run the batch script in filename with no auto save.</p>
+            <p>ProcessBatchScript(filename, true, 'AutoSaved.sim') % Run batch script with auto saving at the default interval.</p>
+            <p>ProcessBatchScript(filename, true, 'AutoSaved.sim', 10) % Run batch script with auto saving at 10 minute intervals.</p>
+        </div>
+        <p>This function runs an OrcaFlex batch script file. See the documentation for the C API function <code><a href="C_ProcessBatchScript.htm">C_ProcessBatchScript</a></code>. The optional autosave parameters are as described for <code>RunSimulation</code> above.</p>
+        <h3>InvokeLineSetupWizard</h3>
+        <div class="codesection">
+            <p>InvokeLineSetupWizard()</p>
+        </div>
+        <p>Invokes the line setup wizard calculation. The input data for the wizard should first be set using data assignment commands. These data are owned by a variety of different objects. The model wide data (e.g. calculation mode and convergence parameters) are owned by the General object. The line specific data are owned by each individual line. The following script illustrates this:</p>
+        <div class="codesection">
+            <p>model = ofxModel('inputfile.dat')</p>
+            <p>model.general.LineSetupCalculationMode = 'Calculate line lengths'</p>
+            <p>model.general.LineSetupMaxDamping = 20</p>
+            <p>model('Line1').LineSetupTargetVariable = 'Effective tension'</p>
+            <p>model('Line1').LineSetupLineEnd = 'End A'</p>
+            <p>model('Line1').LineSetupTargetValue = 830.0</p>
+            <p>model('Line2').LineSetupIncluded = 'No'</p>
+            <p>model.InvokeLineSetupWizard()</p>
+        </div>
+        <h3>UseCalculatedPositions</h3>
+        <div class="codesection">
+            <p>UseCalculatedPositions([setLinesToUserSpecifiedStartingShape][, simulationTime])</p>
+        </div>
+        <p>When called with parameter <code>setLinesToUserSpecifiedStartingShape</code> omitted or set to its default value of false this is equivalent to the <b>Model | Use calculated positions</b> menu item in OrcaFlex. When <code>setLinesToUserSpecifiedStartingShape</code> is set to true this is equivalent to the <b>Model | Use specified starting shape for lines</b> menu item in OrcaFlex.</p>
+        <p>If <code>simulationTime</code> is omitted or set to <code><a href="MATLABreference,ofx.htm#SpecialValues">ofx.OrcinaDefaultReal</a></code>, then the calculated positions will be based on the static state, if the model is in statics completed state, or the latest calculated simulation time if a time domain dynamic simulation has been performed. Otherwise, the calculated positions will be based on the closest log sample to the specified <code>simulationTime</code>.</p>
+        <h3>UseStaticLineEndOrientations</h3>
+        <div class="codesection">
+            <p>UseStaticLineEndOrientations()</p>
+        </div>
+        <p>This is equivalent to the <b>Model | Use static line end orientations</b> menu item in OrcaFlex.</p>
+        <h3><a name="SaveModelView"></a>SaveModelView</h3>
+        <div class="codesection">
+            <p>SaveModelView(filename[, viewParameters])</p>
+        </div>
+        <p>This function saves a bitmap of the model view to <code>filename</code>. The view is defined in the structure <code>viewParameters</code>, this structure is obtained by calling the function <code><a href="#defaultViewParameters">defaultViewParameters</a></code> and can be modified to define the view required. The <code>viewParameters</code> parameter is optional and can be omitted if the default view parameters are sufficient. See <code><a href="C_SaveModel3DViewBitmapToFile.htm">C_SaveModel3DViewBitmapToFile</a></code> in the C API.</p>
+        <h3><a name="SaveModelViewMem"></a>SaveModelViewMem</h3>
+        <div class="codesection">
+            <p>result = SaveModelViewMem([viewParameters])</p>
+        </div>
+        <p>Saves a bitmap of the view defined in <code>viewParameters</code> returning it as an array of bytes. The <code>viewParameters</code> parameter is optional and can be omitted if the default view parameters are sufficient. See <code><a href="C_SaveModel3DViewBitmapMem.htm">C_SaveModel3DViewBitmapMem</a></code> in the C API.</p>
+        <h3><a name="SaveModelViewMetafile"></a>SaveModelViewMetafile</h3>
+        <div class="codesection">
+            <p>SaveModelViewMetafile(filename[, viewParameters])</p>
+        </div>
+        <p>Saves an <a href="https://en.wikipedia.org/wiki/Windows_Metafile" target="_blank">enhanced metafile</a> of the model view to <code>filename</code>. The view is defined in the structure <code>viewParameters</code>, this structure is obtained by calling the function <code><a href="#defaultViewParameters">defaultViewParameters</a></code> and can be modified to define the view required. The <code>viewParameters</code> parameter is optional and can be omitted if the default view parameters are sufficient. See <code><a href="C_SaveModel3DViewMetafileToFile.htm">C_SaveModel3DViewMetafileToFile</a></code> in the C API.</p>
+        <h3><a name="SaveModelViewMetafileMem"></a>SaveModelViewMetafileMem</h3>
+        <div class="codesection">
+            <p>SaveModelViewMetafileMem([viewParameters])</p>
+        </div>
+        <p>Saves an <a href="https://en.wikipedia.org/wiki/Windows_Metafile" target="_blank">enhanced metafile</a> of the view defined in <code>viewParameters</code> returning it as an array of bytes. The <code>viewParameters</code> parameter is optional and can be omitted if the default view parameters are sufficient. See <code><a href="C_SaveModel3DViewMetafileMem.htm">C_SaveModel3DViewMetafileMem</a></code> in the C API.</p>
+        <h3>SaveWaveSearchSpreadsheet</h3>
+        <div class="codesection">
+            <p>SaveWaveSearchSpreadsheet(filename)</p>
+        </div>
+        <p>Saves an OrcaFlex wave search spreadsheet to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveLineTypesPropertiesSpreadsheet</h3>
+        <div class="codesection">
+            <p>SaveLineTypesPropertiesSpreadsheet(filename)</p>
+        </div>
+        <p>Saves the OrcaFlex line types properties spreadsheet data to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveCodeChecksProperties</h3>
+        <div class="codesection">
+            <p>SaveCodeChecksProperties(filename)</p>
+        </div>
+        <p>Saves the OrcaFlex code checks properties spreadsheet data to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveConnectionsReport</h3>
+        <div class="codesection">
+            <p>SaveConnectionsReport(filename)</p>
+        </div>
+        <p>Saves the connections report spreadsheet to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveReferencesReport</h3>
+        <div class="codesection">
+            <p>SaveReferencesReport(filename)</p>
+        </div>
+        <p>Saves the references report spreadsheet to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SampleTimes</h3>
+        <div class="codesection">
+            <p>SampleTimes([period])</p>
+        </div>
+        <p>Returns an array of the sample times falling within the specified period, where <code>period</code> is a structure returned by the static function <code><a href="MATLABreference,ofx.htm#Period">ofx.Period</a></code>. If there is no period parameter then the default is used, see <a href="MATLABinterface,Results.htm">MATLAB interface: Results</a>.</p>
+        <p>If the model uses either the implicit or explicit time domain dynamics solution methods, this function returns the sample times that fall within the simulation period defined by <code>period</code>. It is implemented with calls to the C API functions <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code> and <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>.</p>
+        <p>If the model uses the frequency domain dynamics solution method, this function returns the sample times for a synthesised time history, over the specified period, with a sample interval specified by the model data <code>FrequencyDomainSampleInterval</code>. It is implemented with calls to the C API functions <code><a href="C_GetFrequencyDomainTimeHistorySampleCount.htm">C_GetFrequencyDomainTimeHistorySampleCount</a></code> and <code><a href="C_GetFrequencyDomainTimeHistorySampleTimes.htm">C_GetFrequencyDomainTimeHistorySampleTimes</a></code>.</p>
+        <h3>SampleTimesCollated</h3>
+        <div class="codesection">
+            <p>SampleTimesCollated([period][, restartModels])</p>
+        </div>
+        <p>Returns an array of the sample times falling within the specified period, collated for the specified restart models.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="MATLABreference,ofx.htm#Period">specified period</a>, a value of <code><a href="MATLABreference,ofx.htm#SpecialValues">ofx.OrcinaDefaultReal</a></code> for <code>from</code> or <code>to</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p>The <code>restartModels</code> argument is an array of integer indices specifying which models are to be included. You can use <code><a href="#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <h3>SaveSummaryResults</h3>
+        <div class="codesection">
+            <p>object.SaveSummaryResults(filename[, abbreviated])</p>
+        </div>
+        <p>Saves summary results tables for all objects to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <p>If <b>abbreviated</b> is <code>true</code> then the abbreviated summary results will be output. Note that abbreviated results tables are only available for certain objects, e.g. lines and turbines.</p>
+        <h3><a name="FrequencyDomainResultsFromProcess"></a>FrequencyDomainResultsFromProcess, <a name="FrequencyDomainSpectralDensityFromProcess"></a>FrequencyDomainSpectralDensityFromProcess, <a name="FrequencyDomainSpectralResponseRAOFromProcess"></a>FrequencyDomainSpectralResponseRAOFromProcess</h3>
+        <div class="codesection">
+            <p>FrequencyDomainResultsFromProcess(process)</p>
+            <p>FrequencyDomainSpectralDensityFromProcess(process)</p>
+            <p>FrequencyDomainSpectralResponseRAOFromProcess(process)</p>
+        </div>
+        <p>Analogous to the <code><a href="MATLABreference,ofxObject.htm#FrequencyDomainResults">FrequencyDomainResults</a></code>, <code><a href="MATLABreference,ofxObject.htm#SpectralDensity">SpectralDensity</a></code> and <code><a href="MATLABreference,ofxObject.htm#SpectralResponseRAO">SpectralResponseRAO</a></code> methods of <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code>, respectively. Instead of returning results for a specified variable name, these functions instead return results for a specified process. Typically the process is obtained by linearly combining processes returned from calls to <code><a href="MATLABreference,ofxObject.htm#FrequencyDomainResultsProcess">FrequencyDomainResultsProcess</a></code>.</p>
+        <h3>ExecutePostCalculationActions</h3>
+        <div class="codesection">
+            <p>ExecutePostCalculationActions(filename, actionType[, treatExecutionErrorsAsWarnings])</p>
+        </div>
+        <p>Executes the post calculation actions for the specified <code>actionType</code> which can be either <code>ofx.atInProcPython</code> or <code>ofx.atCmdScript</code>.</p>
+        <p>The <code>filename</code> is the name of the simulation file associated with the model. This name will be passed to the post calculation action.</p>
+        <p>Pass true to <code>treatExecutionErrorsAsWarnings</code> if you wish errors that occur during action execution to be treated as OrcaFlex warnings. Pass false if you want such errors to be treated as errors. The <code>treatExecutionErrorsAsWarnings</code> parameter is optional and if omitted defaults to false.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: End loads</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: End loads</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The line end load results are based on the end force and end moment vectors at the line end.</p>
+        <p>Note that these results include the structural inertia load and added inertia load due to acceleration of the end node.</p>
+        <p>There are 3 groups of end load results:</p>
+        <ul>
+            <li value="1"><a href="#LineEndLoadStandardResults">Standard results</a> like effective tension, bend moment, etc. are available at line ends as well as at mid-segment points. For example to obtain the end tension at end A you can ask for the <a href="Lineresults,Forces.htm#LineResultsEffectiveTension">effective tension</a> (or <a href="Lineresults,Forces.htm#LineResultsWallTension">wall tension</a>) at end A.</li>
+            <li value="2"><a href="#LineEndLoadsOtherComponents">Magnitude and individual components</a> of the end force and end moment vectors.</li>
+            <li value="3"><a href="#BendRestrictorLoad">Bend restrictor load</a>, which is a special end load result useful for bend restrictor design.</li>
+        </ul>
+        <h3>Sign convention</h3>
+        <p>When considering the sign of end load components the question arises as to whether the load reported is that applied by the line to the parent object to which it is connected, or vice versa. The OrcaFlex convention is that the load reported at any point is that applied by the B side of that point to the A side. So at end A we report the end load applied <i>by</i> the line <i>to</i> its parent (e.g. a vessel), but at end B we report the end load applied <i>to</i> the line <i>by</i> its parent. This is in keeping with the OrcaFlex convention for the <a href="Linedata,Endconnections.htm#NoMomentDirection">no-moment direction</a>.</p>
+        <h3>Treatment of lines, vessels, turbines, links and winches connected to the end node</h3>
+        <p>Normally, the end force and end moment are the total force and moment acting between the line end and the parent object to which it is connected. These totals include the appropriate contributions from any child objects themselves attached to the end node.</p>
+        <p>If, however, the line end is <a href="Linedata,Endconnections.htm#LineObject">free</a> (or has been <a href="Linedata,Endconnections.htm#LineRelease">released</a>), then it is not connected to any parent object, and the end force and end moment are taken to be the total force and moment acting between the line end and any child lines, vessels, turbines, links or winches (but no other objects) connected to the end node. If the end node has no child lines, vessels, turbines, links or winches (or they have been <a href="Links,Data.htm#LinkRelease">released</a>), the end load is zero.</p>
+        <h2><a name="LineEndLoadStandardResults"></a><a name="Endbendmoment"></a><a name="Endcurvature"></a>Standard results</h2>
+        <h3>Effective tension, wall tension,<br />Shear force, x shear force, y shear force,<br />Bend moment, x bend moment, y bend moment,<br />Curvature, x curvature, y curvature</h3>
+        <p>These results are available at both end nodes and mid-segment points, and which are reported depends on the <a href="Lineresults.htm#ResultPoints">result point</a>. If you ask for these results at end A or end B, or at an arc length that is closer to a line end than to the nearest mid-segment, then the results reported will be those at the line end; otherwise, the results for the nearest mid-segment point will be reported.</p>
+        <p>The mid-segment results are documented under <a href="Lineresults,Forces.htm">line results: forces</a>, <a href="Lineresults,Moments.htm">line results: moments</a> and <a href="Lineresults,Stressstrain.htm">line results: pipe stresses</a>.</p>
+        <p>At line ends, these results report the components of the end loads in the <a href="Linetheory,Structuralmodeldetails.htm">local node directions</a> of the end node, as follows:</p>
+        <ul>
+            <li value="1">Effective tension is the component of the end force vector in the end node axial direction $\vec{N}_\mathrm{z}$.</li>
+            <li value="2">Wall tension is derived from the effective tension at the line end, using the <a href="Linetheory,Linepressureeffects.htm">pressure effects formula</a>.</li>
+            <li value="3">Shear is the component of the end force vector normal to the end node axial direction.</li>
+            <li value="4">x-shear and y-shear are the components of the end force vector in the end node Nx and Ny directions.</li>
+            <li value="5">Torque is the component of the end moment vector in the end node axial direction.</li>
+            <li value="6">Bend moment is the component of the end moment vector normal to the end node axial direction.</li>
+            <li value="7">x-bend moment and y-bend moment are the components in the end node Nx and Ny directions.</li>
+            <li value="8"><a href="Lineresults,Stressstrain.htm">Stress results</a> are based on the end load components in the end node axes directions.</li>
+        </ul>
+        <h3>Differences between end loads and end segment loads</h3>
+        <p>The end values of these results differ from the corresponding values for the end segment for two reasons.</p>
+        <p>Firstly, they include the loads (weight, buoyancy, drag etc.) on the last half segment adjacent to the end.</p>
+        <p>Secondly, they are components in the <a href="Linetheory,Structuralmodeldetails.htm">local node directions Nxyz</a> at the end node, whereas the end segment values are components with respect to the segment directions (Sx,Sy,Sz). The end node is often not aligned with the end segment because end connection stiffness turns it towards the end orientation direction. For example:</p>
+        <ul>
+            <li value="1">If the <a href="Linedata,Endconnections.htm#LineConnectionStiffness">end connection stiffness</a> is zero, or if the line end is <a href="Linedata,Endconnections.htm#LineObject">free</a> or has been <a href="Linedata,Endconnections.htm#LineRelease">released</a>, then the end node directions are aligned with the end segment directions. The end node values then differ from the end segment values only by the loads on the end half segment.</li>
+            <li value="2">If the end connection stiffness is infinity (and the end is not free or released) then the end node directions stay aligned with the line <a href="Linetheory,Lineendorientation.htm">end axes</a> $\Exyz$. The end node values are then usually in different directions to the end segment values.</li>
+            <li value="3">For intermediate values of end connection stiffness, the end node directions will be somewhere between the two. They will tend to be nearer to the end fitting directions if the end connection stiffnesses are stronger than the line <a href="Linetypes,Structuredata.htm#LineTypeBendStiffness">bend stiffness</a> and <a href="Linetypes,Structuredata.htm#LineTypeTorsionalStiffness">torsional stiffness</a>, but nearer to the end segment directions if it is weaker.</li>
+        </ul>
+        <h2><a name="LineEndLoadsOtherComponents"></a>End load magnitude and components</h2>
+        <h3>End force, end moment, horizontal end force,<br />End GX force, end GY force and end GZ force, end GX moment, end GY moment, end GZ moment,<br />End Lx force, end Ly force and end Lz force, end Lx moment, end Ly moment, end Lz moment,<br />End Ex force, end Ey force and end Ez force, end Ex moment, end Ey moment, end Ez moment</h3>
+        <p>These results report the magnitude of the end force and end moment vectors, and their components in the following directions:</p>
+        <ul>
+            <li value="1">The directions of the <a href="Coordinatesystems.htm">global axes</a> $\GXYZ$.</li>
+            <li value="2">The directions of the local axes $\Lxyz$ of the parent object to which the line end is connected. For example, if the line end is connected to a vessel, the $\Lxyz$ axes are the directions of the <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a>.</li>
+            <li value="3">The directions of the <a href="Linetheory,Lineendorientation.htm">line end axes</a> $\Exyz$.</li>
+        </ul>
+        <p>Horizontal end force is the magnitude of the 2-vector whose components are end GX force and end GY force.</p>
+        <p>For a line with a <a href="Modellingbendrestrictors.htm#ModellingBendStiffeners">stiffener</a> attached <a href="Modellingbendrestrictors.htm#results">results are reported separately</a> for the protected line and its stiffener. However, it is sometimes necessary (e.g. when designing end fittings) to report combined end loads including the load from both the protected line and its stiffener.</p>
+        <p>End load results are available for the protected line which include the stiffener end load, in addition to the protected line end load. These results are all prefixed with "Total", e.g. <b>Total end force</b>, <b>Total end moment</b>, <b>Total end GZ force</b> etc.</p>
+        <h3><a name="BendRestrictorLoad"></a>Bend restrictor load</h3>
+        <p>This is defined as bend restrictor load = end force*(1 - cos(<a href="Lineresults,Angles.htm#EndForceAngles">end force Ez angle</a>)). Another commonly used name for this variable is "pseudo-curvature". It is only available for line ends that are pin-connected (zero bending stiffness at the <a href="Linedata,Endconnections.htm#LineConnectionStiffness">line end connection</a>) and without a <a href="Attachments,Stiffeners.htm">stiffener</a> attached.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Model building">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Model building: More complex data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Model building: More complex data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Batchprocessing,Examplesofsettingdata.htm" target="_blank">Batch processing: Examples of setting data</a> in the OrcaFlex documentation is another useful reference for data manipulation. That topic considers the issues from the perspective of OrcaFlex batch script but many of the issues covered there also apply to the current setting.</td>
+            </tr>
+        </table>
+        <h3>Variable Data</h3>
+        <p>Certain data items in OrcaFlex are variable. For example line type bending stiffness can either be a constant value or can specify a moment / curvature relationship. A call to <code><a href="C_GetDataType.htm">C_GetDataType</a></code> for a line type object using the data name <code>xBendingStiffness</code> will return <code>dtVariable</code>.</p>
+        <p>To set a variable data item you call either <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code> or <code><a href="C_SetDataString.htm">C_SetDataString</a></code> to set either a constant value or a variable value respectively.</p>
+        <p>For examples the code fragment below demonstrates both possibilities:</p>
+        <div class="codesection">
+            <p>C_SetDataDouble(LineTypeHandle, "xBendingStiffness", 0, 50.0, &amp;Status);</p>
+            <p>C_SetDataString(LineTypeHandle, "xBendingStiffness", 0, "Stiffness1", &amp;Status);</p>
+        </div>
+        <p>The first line sets the bending stiffness to the constant value 50kN.m<sup>2</sup> (assuming the model uses SI units). The second line sets the bending stiffness to the variable data set called <code>"Stiffness1"</code>.</p>
+        <h3>Wave Train Data</h3>
+        <p>The environment data in OrcaFlex allows for multiple wave trains. Before setting data for a wave train you need to select it by calling either <code><a href="C_SetDataString.htm">C_SetDataString</a></code> with the data name <code>SelectedWaveTrain</code> or <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code> with the data item <code>SelectedWaveTrainIndex</code>. For example the code fragment below sets up a wave with 2 wave trains and illustrates both forms of selection:</p>
+        <div class="codesection">
+            <p>C_SetDataInteger(EnvironmentHandle, "NumberOfWaveTrains", 0, 2, &amp;Status);</p>
+            <br />
+            <p>/* select 1st wave train by index */</p>
+            <p>C_SetDataInteger(EnvironmentHandle, "SelectedWaveTrainIndex", 0, 1, &amp;Status);</p>
+            <p>C_SetDataString(EnvironmentHandle, "WaveTrainType", 0, "JONSWAP", &amp;Status);</p>
+            <p>C_SetDataDouble(EnvironmentHandle, "WaveTrainDirection", 0, 45.0, &amp;Status);</p>
+            <br />
+            <p>/* select 2nd wave train by name */</p>
+            <p>C_SetDataString(EnvironmentHandle, "SelectedWaveTrain", 0, "Wave2", &amp;Status);</p>
+            <p>C_SetDataString(EnvironmentHandle, "WaveTrainType", 0, "ISSC", &amp;Status);</p>
+            <p>C_SetDataDouble(EnvironmentHandle, "WaveTrainDirection", 0, 90.0, &amp;Status);</p>
+        </div>
+        <h3>Current data sets</h3>
+        <p>Manipulation of data when multiple current data sets are defined is similar to that for wave trains and makes use of the data names <code>SelectedCurrent</code> and <code>SelectedCurrentIndex</code>:</p>
+        <div class="codesection">
+            <p>C_SetDataString(EnvironmentHandle, "MultipleCurrentDataCanBeDefined", 0, "Yes", &amp;Status);</p>
+            <p>C_SetDataInteger(EnvironmentHandle, "NumberOfCurrentDataSets", 0, 2, &amp;Status);</p>
+            <br />
+            <p>/* select 1st data set by name */</p>
+            <p>C_SetDataString(EnvironmentHandle, "SelectedCurrent", 0, "Current1", &amp;Status);</p>
+            <p>C_SetDataDouble(EnvironmentHandle, "RefCurrentSpeed", 0, 0.7, &amp;Status);</p>
+            <br />
+            <p>/* select 2nd data set by index */</p>
+            <p>C_SetDataInteger(EnvironmentHandle, "SelectedCurrentIndex", 0, 2, &amp;Status);</p>
+            <p>C_SetDataDouble(EnvironmentHandle, "RefCurrentSpeed", 0, 0.6, &amp;Status);</p>
+            <br />
+            <p>/* set which data set is active */</p>
+            <p>C_SetDataString(EnvironmentHandle, "ActiveCurrent", 0, "Current2", &amp;Status);</p>
+        </div>
+        <h3>Vessel type data</h3>
+        <p>Most vessel type data are draught-specific, in which case a draught must be selected before accessing the data in the usual way. For example:</p>
+        <div class="codesection">
+            <p>C_SetDataString(VesselTypeHandle, "SelectedDraught", 0, "Draught1", &amp;Status);</p>
+        </div>
+        <p>In the case of RAOs there is at least one further selection to be made: the RAO type must be specified as one of Displacement, Wave Load or QTF. For example:</p>
+        <div class="codesection">
+            <p>C_SetDataString(VesselTypeHandle, "SelectedRAOs", 0, "Displacement", &amp;Status);</p>
+        </div>
+        <p>To set the data in an RAO table you also need to select the direction associated with that table. The number of directions (and hence number of tables) may be set to N as follows:</p>
+        <div class="codesection">
+            <p>C_SetDataInteger(VesselTypeHandle, "NumberOfRAODirections", 0, N, &amp;Status);</p>
+        </div>
+        <p>and the i<sup>th</sup> direction, 1 ≤ i ≤ N, is then selected by </p>
+        <div class="codesection">
+            <p>C_SetDataInteger(VesselTypeHandle, "SelectedRAODirectionIndex", 0, i, &amp;Status);</p>
+        </div>
+        <p>Alternatively you may, if you know it, select by the direction value:</p>
+        <div class="codesection">
+            <p>C_SetDataDouble(VesselTypeHandle, "SelectedRAODirectionValue", 0, 45.0, &amp;Status);</p>
+        </div>
+        <p>Following these selection commands you can, for instance, set the value of the direction itself (in degrees) by:</p>
+        <div class="codesection">
+            <p>C_SetDataDouble(VesselTypeHandle, "RAODirection", 0, 40.0, &amp;Status);</p>
+        </div>
+        <p>or, say, the surge amplitude in the first row of the table by:</p>
+        <div class="codesection">
+            <p>C_SetDataDouble(VesselTypeHandle, "RAOSurgeAmplitude", 1, 0.01, &amp;Status);</p>
+        </div>
+        <p>Frequency-dependent added mass and damping data are set in a similar way, with in this case the required selection being that of the individual period or frequency. Again, you must first select the draught; having done so, you can then access the period or frequency data through either the index or the value, analogously to RAO directions:</p>
+        <div class="codesection">
+            <p>C_SetDataInteger(VesselTypeHandle, "NumberOfAddedMassAndDampingPeriodsOrFrequencies", 0, M, &amp;Status);</p>
+            <p>C_SetDataInteger(VesselTypeHandle, "SelectedAddedMassAndDampingPeriodOrFrequencyIndex", 0, i, &amp;Status);</p>
+            <p>C_SetDataDouble(VesselTypeHandle, "SelectedAddedMassAndDampingPeriodOrFrequencyValue", 0, 12.5, &amp;Status);</p>
+        </div>
+        <p>If you use select-by-value, you must ensure that the value you pass is consistent with the <code>WavesReferredToBy</code> convention in use for this vessel type: it must be one of "period (s)", "frequency (rad/s)" or "frequency (Hz)". You can get and set this value in the usual way:</p>
+        <div class="codesection">
+            <p>C_GetDataString(VesselTypeHandle, "WavesReferredToBy", 0, &amp;Status);</p>
+            <p>C_SetDataString(VesselTypeHandle, "WavesReferredToBy", 0, "frequency (Hz)", &amp;Status);</p>
+        </div>
+        <p>Having selected the required period or frequency you can then, for instance, set the value of the period or frequency itself (in the prevailing convention) by:</p>
+        <div class="codesection">
+            <p>C_SetDataDouble(VesselTypeHandle, "AddedMassAndDampingPeriodOrFrequency", 0, 8.0, &amp;Status);</p>
+        </div>
+        <p>or, say, the surge-surge component of added mass by:</p>
+        <div class="codesection">
+            <p>C_SetDataDouble(VesselTypeHandle, "AddedMassMatrixX", 1, 500.0, &amp;Status);</p>
+        </div>
+        <p>or the heave-pitch component of damping by:</p>
+        <div class="codesection">
+            <p>C_SetDataDouble(VesselTypeHandle, "DampingRy", 3, 1.0E4, &amp;Status);</p>
+        </div>
+        <p>There are two tricks to remember here. Firstly, to consider the matrix, either added mass or damping, as a set of six named columns each with six rows. So <code>"DampingRy"</code> here refers to the pitch column, the fifth column of the selected damping matrix, and the <code>3</code> to the third row, the heave row. And secondly, to recall that only the top-right part of these symmetric matrices is editable in OrcaFlex, so to be able to set the data you must interpret "heave-pitch component" in this way, rather than heave column and pitch row which would be in the bottom left.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

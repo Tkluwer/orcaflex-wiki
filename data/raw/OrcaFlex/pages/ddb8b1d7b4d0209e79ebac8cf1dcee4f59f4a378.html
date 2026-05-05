@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Batch script">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Batch script: Obtaining data names</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Batch script: Obtaining data names</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Support for batch script is maintained solely for historical reasons. The preferred way to specify variations on a base data file is to use <a href="Textdatafiles.htm">text data files</a>, specifically <a href="Variationmodels.htm">variation models</a>. The <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a> offers a <a href="Textdatafiles,Automatinggeneration.htm">facility to generate these text data files</a>.</td>
+            </tr>
+        </table>
+        <p>Each OrcaFlex data item has its own name that is used to specify it in a script file. The names of the data items are based on the corresponding labels used on the data form. To find out the name of a data item, open the appropriate data form, select the data item, and then open (e.g. by right click) the popup menu and select the <b>data names</b> command (or press <span class="KeyPress">F7</span>). This displays the name of the selected data item which you can select and copy directly into your batch script.</p>
+        <p>If the data item is in a table (or group) of data items then the data names form displays the names of all the data items in the table. The different columns in the table each have their own names, listed in column order.</p>
+        <p>If the data item is in a table with multiple rows, then the data name is suffixed with <code>[]</code> to indicate that you need to add an index to specify which row you want.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Replays">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Replay parameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Replay parameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a href="Replaymenu.htm#MenuReplayEditReplayParameters"><img src="../image/175/Edit Replay Parameters.png" width="22px" /></a> The <a href="Replays.htm">replay</a> can be controlled by the following parameters that can be set on the replay parameters form, accessed using the edit replay parameters button.</p>
+        <h3><a name="ReplayPeriod"></a>Replay period (regular-spaced times only)</h3>
+        <p>The part of the simulation that the replay covers.</p>
+        <p>For <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> analyses, you can select to replay the whole simulation, just one simulation stage (an asterisk * denotes an incomplete stage), the latest wave period or a user-specified period. If you select user-specified, then you can enter your own start and end times for the replay period. These can be set to ~ which is interpreted as <i>simulation start time</i> and <i>simulation finish time</i> respectively.</p>
+        <p>To <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesise</a> a replay following a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> solve, the start and end times must be specified.</p>
+        <h3><a name="ReplayFrequencyDomainSolveType"></a>Frequency domain solve type (active simulation replays only)</h3>
+        <p>Following a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation at <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency, combined linearisation</a> solution frequencies, this option determines whether the <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesised replay</a> shows the wave frequency solve or the low frequency solve.</p>
+        <h3><a name="ReplayInterval"></a>Interval (regular-spaced times only)</h3>
+        <p>The simulation time step size between frames of the replay. Using shorter intervals means that you see a smoother animation (though the extra drawing required may slow the animation).</p>
+        <p>For <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> analyses, the value ~ is interpreted as the <a href="Generaldata,Logging.htm">actual sample interval</a>, i.e. the smallest possible interval.</p>
+        <p>For <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesised replays</a> following a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> solve, the value ~ is interpreted as the <a href="Generaldata,Results.htm#SampleIntervalForTimeHistorySynthesis">sample interval for time history synthesis</a>.</p>
+        <table class="example">
+            <tr>
+                <td class="caption">Example:</td>
+                <td>For a time domain simulation with stages of 8 seconds each, selecting stage 2 and a replay time step of 0.5 seconds causes the replay to show 16 frames, corresponding to times 8.0, 8.5, 9.0, …, 15.5.</td>
+            </tr>
+        </table>
+        <h3>Frame interval in real time (snapshot times only)</h3>
+        <p>For regular-spaced time replays, there is a well-defined relationship between replay frame rate and real time. For snapshot replays, however, there is no such relationship, so in order to make the replay speed setting meaningful, we introduce an artificial frame interval. For example, if the replay speed is set to 100%, then the replay frame rate is equal to $1/T$ where $T$ is the specified frame interval. If the replay speed is set to 200%, then the frame rate is $2/T$, and so on.</p>
+        <h3><a name="ReplaySpeed"></a>Speed</h3>
+        <p>Determines how fast the replay is played. It is specified as a percentage of real time, so 100% means at real time, 200% means twice as fast etc.</p>
+        <h3><a name="ReplayContinuous"></a>Continuous</h3>
+        <p>Continuous means replaying like an endless film loop, automatically cycling back to the first frame after the last frame has been shown; this is suitable for replays of whole cycles of regular cyclic motion. Non-continuous means that there will be a pause at the end of the replay, before it starts again at the beginning; this is more suitable for non-cyclic motion.</p>
+        <h3><a name="ReplayAllViews"></a>All views</h3>
+        <p>If this is selected, then the replay is shown in all 3D views simultaneously, allowing motion to be viewed from several different viewpoints. Otherwise the replay is played in the currently selected view window only.</p>
+        <h3><a name="ReplayShowTrails"></a>Show trails</h3>
+        <p>If this is selected, then when each frame of the replay is drawn the previous frame is first overdrawn in grey – this results in grey <i>trails</i> showing the path of each object.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

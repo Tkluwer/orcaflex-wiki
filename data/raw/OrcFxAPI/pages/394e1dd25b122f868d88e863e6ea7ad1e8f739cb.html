@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TExtFnResultInfo</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TExtFnResultInfo</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TExtFnResultInfo</code> defines an external function result.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> ID;</p>
+                <p>LPCWSTR lpName;</p>
+                <p>LPCWSTR lpUnits;</p>
+            </div>
+            <p>} TExtFnResultInfo;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TExtFnResultInfo)</code> before calling a function with a <code>TExtFnResultInfo</code> parameter.</p>
+        <h3>ID</h3>
+        <p>The ID of the result. This ID is passed in the <code>ResultID</code> field of the <code><a href="TExtFnInfo.htm">TExtFnInfo</a></code> structure on <code>eaLogResultCreate</code>, <code>eaLogResultDestroy</code> and <code>eaDeriveResults</code> actions.</p>
+        <h3>lpName</h3>
+        <p>A pointer to a string containing the result name.</p>
+        <h3>lpUnits</h3>
+        <p>A pointer to a string containing the result units. The string should be one of the predefined units string codes that OrcaFlex recognises, details of these codes and the units OrcaFlex will substitute under SI and US systems are documented for the equivalent Python API structure: Python external functions: <code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm#ExternalResults">ExternalFunctionInfo</a></code>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the units string is <code>"deg"</code> then <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression" target="_blank">range jump suppression</a> will be performed for the result.</td>
+            </tr>
+        </table>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> structure name is <code>TExtFnResultInfoW</code> and the ANSI structure name is <code>TExtFnResultInfoA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <code><a href="C_RegisterExternalFunctionResult.htm">C_RegisterExternalFunctionResult</a></code>, <a href="Nativeexternalfunctions.htm">Native External Functions</a> and <a href="Nativeexternalfunctions,Results.htm">Native external functions: Results</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

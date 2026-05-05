@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: OrcFxAPI module</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: OrcFxAPI module</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none"><a href="#SaveWamitGdfPanelMesh">dummy link for benefit of anchor linked from external source</a>
+        </div>
+        <p>The OrcFxAPI module encapsulates access to the OrcaFlex C API using Python. It contains a number of classes and functions. The classes are documented in the remaining topics in this section and the functions are documented below.</p>
+        <h3>Vector, Vector2</h3>
+        <div class="codesection">
+            <p>Vector(x, y, z)</p>
+            <p>Vector(sequence)</p>
+            <p>Vector2(x, y, z)</p>
+            <p>Vector2(sequence)</p>
+        </div>
+        <p>The <code>Vector()</code> function returns a Python list of three values which is the equivalent to the C API structure <code><a href="TVector,TMatrix.htm">TVector</a></code>. There are two ways to call it: either pass three parameters, or pass a sequence (i.e. list, tuple etc.) of length three.</p>
+        <p>The <code>Vector2()</code> function is exactly analogous, only it returns returns a Python list of two values, equivalent to the C API structure <code><a href="TVector,TMatrix.htm">TVector2</a></code>.</p>
+        <h3>DLLVersion</h3>
+        <div class="codesection">
+            <p>DLLVersion()</p>
+        </div>
+        <p>This function returns the version number of OrcaFlex DLL being used, as a string. This function calls the C API function <code><a href="C_GetDLLVersion.htm">C_GetDLLVersion</a></code>.</p>
+        <h3>DLLLocation</h3>
+        <div class="codesection">
+            <p>DLLLocation()</p>
+        </div>
+        <p>This function returns the full path of the OrcaFlex DLL being used, as a string.</p>
+        <h3>SetLibraryPolicy</h3>
+        <div class="codesection">
+            <p>SetLibraryPolicy(name, value=None)</p>
+        </div>
+        <p>This function is used to specify module wide policies as listed in the C API function <code><a href="C_SetLibraryPolicy.htm">C_SetLibraryPolicy</a></code>.</p>
+        <h3>FileCreatorVersion</h3>
+        <div class="codesection">
+            <p>FileCreatorVersion(filename)</p>
+        </div>
+        <p>This function returns the version of OrcaFlex used to create the OrcaFlex data or simulation file identified by <code>filename</code>. This function calls the C API function <code><a href="C_GetFileCreatorVersion.htm">C_GetFileCreatorVersion</a></code>.</p>
+        <h3>BinaryFileType</h3>
+        <div class="codesection">
+            <p>BinaryFileType(filename)</p>
+        </div>
+        <p>This function returns the OrcaFlex file type of the OrcaFlex file <code>filename</code>. The value returned is one of the following values: <code>FileType.DataFile</code>, <code>FileType.StaticStateSimulationFile</code>, <code>FileType.DynamicSimulationFile</code>.</p>
+        <div class="codesection">
+            <p>for filename in orcaFlex_filename_list:</p>
+            <div class="indent">
+                <p>if BinaryFileType(filename) == FileType.DynamicSimulationFile:</p>
+                <div class="indent">
+                    <p>DoSomethingWith(filename)</p>
+                </div>
+            </div>
+        </div>
+        <p><code>BinaryFileType</code> calls the C API function <code><a href="C_GetBinaryFileType.htm">C_GetBinaryFileType</a></code>.</p>
+        <h3>RestartParentFileName</h3>
+        <div class="codesection">
+            <p>RestartParentFileName(filename)</p>
+        </div>
+        <p>Returns the parent file name for the specified restart analysis file. If the specified file is not a restart file then <code>None</code> is returned.</p>
+        <h3><a name="SpecialValues"></a>OrcaFlex special values</h3>
+        <div class="codesection">
+            <p>OrcinaDefaultReal()</p>
+            <p>OrcinaDittoReal()</p>
+            <p>OrcinaInfinity()</p>
+            <p>OrcinaUndefinedReal()</p>
+            <p>OrcinaNullReal()</p>
+        </div>
+        <p>These functions return <code>double</code> values that represent special data values in OrcaFlex. See the C API documentation for: <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal</a></code>, <code><a href="OrcinaDittoReal.htm">OrcinaDittoReal</a></code>, <code><a href="OrcinaInfinity.htm">OrcinaInfinity</a></code>, <code><a href="OrcinaUndefinedReal.htm">OrcinaUndefinedReal</a></code>, <code><a href="OrcinaNullReal.htm">OrcinaNullReal</a></code>.</p>
+        <div class="codesection">
+            <p>OrcinaDefaultWord</p>
+        </div>
+        <p>The integer representation of data values which are displayed as <b>~</b> in OrcaFlex. See the C API documentation for <code><a href="OrcinaDefaultWord.htm">OrcinaDefaultWord</a></code>.</p>
+        <h3><a name="MoveObjects"></a>MoveObjects</h3>
+        <div class="codesection">
+            <p>MoveObjects(specification, points)</p>
+        </div>
+        <p>This function exposes the functionality of the OrcaFlex <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Moveselectedobjectswizard.htm" target="_blank">move selected objects wizard</a>. The <code>specification</code> parameter is an instance of <code><a href="Pythonreference,MoveObjectSpecification.htm">MoveObjectSpecification</a></code> and specifies how to move the points. The <code>points</code> parameter is a sequence of instances of <code><a href="Pythonreference,MoveObjectPoint.htm">MoveObjectPoint</a></code> containing the points which are to be moved.</p>
+        <p><code>MoveObjects</code> calls the C API function <code><a href="C_MoveObjects.htm">C_MoveObjects</a></code>.</p>
+        <h3>CompoundProperties</h3>
+        <div class="codesection">
+            <p>CompoundProperties(objects, referenceObject=None, referencePoint=None)</p>
+        </div>
+        <p>Returns overall properties for a collection of objects, specified by the <code>objects</code> parameter. The return value is an object containing attributes corresponding to the fields of the C API type <code><a href="TCompoundProperties.htm">TCompoundProperties</a></code>.</p>
+        <p>Properties are reported with respect to the axes of the <code>referenceObject</code> and <code>referencePoint</code>. If these parameters are omitted then the default reference object and point are used, as described in the documentation for the C API function <code><a href="C_GetCompoundProperties.htm">C_GetCompoundProperties</a></code>.</p>
+        <p>If the <code>referenceObject</code> parameter is specified, it must be a member of <code>objects</code>. The <code>referencePoint</code> parameter is a string whose possible values are described in the documentation for the C API function <code><a href="C_GetCompoundProperties.htm">C_GetCompoundProperties</a></code>.</p>
+        <h3>ExchangeObjects</h3>
+        <div class="codesection">
+            <p>ExchangeObjects(object1, object2)</p>
+        </div>
+        <p>Changes the order in which objects appear in their containing list by exchanging them. This function can be used to implement sorting functions that can re-order objects in a model according to, for example, their names.</p>
+        <p><code>ExchangeObjects</code> calls the C API function <code><a href="C_ExchangeObjects.htm">C_ExchangeObjects</a></code>.</p>
+        <h3>CalculateMooringStiffness</h3>
+        <div class="codesection">
+            <p>CalculateMooringStiffness(vessels)</p>
+        </div>
+        <p>Calculates the mooring stiffness for the specified vessels. The <b>vessels</b> parameter must be an iterable object (e.g. tuple or list) containing one or more vessel objects. The vessel objects must all be part of the same model. The model must be in the statics completed state.</p>
+        <p>The stiffness is returned in a $6N \times 6N$ numpy array, where $N$ is the number of vessels specified.</p>
+        <h3>ReadPanelMesh</h3>
+        <div class="codesection">
+            <p>ReadPanelMesh(filename, format, scale=1, bodyNumber=1, importDryPanels=True)</p>
+        </div>
+        <p>Imports the panel mesh file named <code>filename</code>.</p>
+        <p>The <b>format</b> parameter specifies the format of the panel mesh file, and can be one of the following:</p>
+        <ul>
+            <li value="1"><code>PanelMeshFileFormat.WamitGdf</code>
+            </li>
+            <li value="2"><code>PanelMeshFileFormat.WamitFdf</code>
+            </li>
+            <li value="3"><code>PanelMeshFileFormat.WamitCsf</code>
+            </li>
+            <li value="4"><code>PanelMeshFileFormat.NemohDat</code>
+            </li>
+            <li value="5"><code>PanelMeshFileFormat.HydrostarHst</code>
+            </li>
+            <li value="6"><code>PanelMeshFileFormat.AqwaDat</code>
+            </li>
+            <li value="7"><code>PanelMeshFileFormat.SesamFem</code>
+            </li>
+            <li value="8"><code>PanelMeshFileFormat.GmshMsh</code>
+            </li>
+            <li value="9"><code>PanelMeshFileFormat.WavefrontObj</code>
+            </li>
+        </ul>
+        <p>The <code>scale</code> parameter is used to scale the imported vertices. This is useful when you wish to convert between different length units. Pass 1 to import the mesh without scaling.</p>
+        <p>The <code>bodyNumber</code> parameter is used to specify the body to import, in the case where the mesh file contains multiple bodies.</p>
+        <p>The <code>importDryPanels</code> parameter determines whether or not all panels will be imported (that is both wet diffracting panels and dry panels), or just the panels that are specified as being wet.</p>
+        <p>The return value is an object with attributes <code>panels</code> and <code>symmetry</code>. <code>panels</code> is a numpy array containing the panel vertices. <code>symmetry</code> contains the symmetry defined in the panel mesh file and is one of <code>PanelMeshSymmetry.none</code>, <code>PanelMeshSymmetry.XZ</code>, <code>PanelMeshSymmetry.YZ</code> or <code>PanelMeshSymmetry.XZYZ</code>. Symmetry is not defined for <code>PanelMeshFileFormat.WamitFdf</code>, <code>PanelMeshFileFormat.NemohDat</code>, <code>PanelMeshFileFormat.SesamFem</code>, <code>PanelMeshFileFormat.GmshMsh</code> and <code>PanelMeshFileFormat.WavefrontObj</code> format meshes and a value of <code>PanelMeshSymmetry.none</code> is returned in these cases.</p>
+        <h3><a name="SaveWamitGdfPanelMesh"></a>SaveWamitGdfPanelMesh</h3>
+        <div class="codesection">
+            <p>SaveWamitGdfPanelMesh(filename, panels, header, ulen, grav, isX, isY)</p>
+        </div>
+        <p>Saves a panel mesh as a WAMIT GDF file, whose name is specified by the <code>filename</code> parameter.</p>
+        <p>The <code>panels</code> are defined by a numpy array containing the panel vertices. This has shape <code>(N, 4, 3)</code> where $N$ is the number of panels.</p>
+        <p>The remaining parameters define additional information to be written to the file alongside the panels, as described in the C API structure <code><a href="TWamitGdfHeader.htm">TWamitGdfHeader</a></code>.</p>
+        <h3>SaveWamitGdfPanelMeshMem</h3>
+        <div class="codesection">
+            <p>SaveWamitGdfPanelMeshMem(panels, header, ulen, grav, isX, isY)</p>
+        </div>
+        <p>Saves a panel mesh as a WAMIT GDF file, returning it as a <code>bytearray</code> object.</p>
+        <p>The remaining parameters are treated the same way as for the <code>SaveWamitGdfPanelMesh</code> method.</p>
+        <h3><a name="SolveEquation"></a>SolveEquation</h3>
+        <div class="codesection">
+            <p>SolveEquation(calcY, initialX, targetY, params=None)</p>
+        </div>
+        <p>This function is used to solve equations of the form <code>Y(X) = targetY</code> where <code>calcY</code> is the user defined function <code>Y(X)</code>. The <code>initialX</code> parameter is the start value for X and <code>targetY</code> is the target return value for <code>calcY</code>. The optional <code>params</code> parameter is an instance of <code><a href="Pythonreference,SolveEquationParameters.htm">SolveEquationParameters</a></code>. This function calls the C API function <code><a href="C_SolveEquation.htm">C_SolveEquation</a></code>.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>There is a <a href="https://bugs.python.org/issue38748" target="_blank">bug</a> in Python, introduced in version 3.8.0 (32 bit only), which results in Python crashing when using <code>SolveEquation</code>. This bug was fixed in version 3.12.</td>
+            </tr>
+        </table>
+        <h3><a name="TimeHistorySpecification"></a>TimeHistorySpecification</h3>
+        <div class="codesection">
+            <p>TimeHistorySpecification(modelObject, varName, objectExtra=None)</p>
+        </div>
+        <p>Returns an object that describes a single time history variable. This function is used to create iterable objects to pass to <code><a href="#GetMultipleTimeHistories">GetMultipleTimeHistories</a></code>.</p>
+        <h3><a name="GetMultipleTimeHistories"></a>GetMultipleTimeHistories</h3>
+        <div class="codesection">
+            <p>GetMultipleTimeHistories(specification, period=None)</p>
+        </div>
+        <p>Returns time histories for the specified results variables. Using this function is usually more efficient than making multiple calls to <code>TimeHistory</code>.</p>
+        <p><code>specification</code> is an iterable where each element is a time history specification obtained by calling <code><a href="#TimeHistorySpecification">TimeHistorySpecification</a></code>. <code>period</code> is a Period object, if omitted or set to <code>None</code> then the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>.</p>
+        <p>The function returns a 2D numpy array. The rows of the array correspond to the time axis, and each specified variable is a column in the array.</p>
+        <p>For example, the following code extracts position time histories for all points on on a line object:</p>
+        <div class="codesection">
+            <p>arclengths = line.RangeGraphXaxis("X")</p>
+            <p>varNames = "X", "Y", "Z"</p>
+            <p>spec = [</p>
+            <div class="indent">
+                <p>OrcFxAPI.TimeHistorySpecification(line, varName, OrcFxAPI.oeArcLength(arclength))</p>
+                <p>for varName, arclength in itertools.product(varNames, arclengths)</p>
+            </div>
+            <p>]</p>
+            <p>period = OrcFxAPI.SpecifiedPeriod(0, 10800)</p>
+            <p>values = OrcFxAPI.GetMultipleTimeHistories(spec, period)</p>
+        </div>
+        <h3>GetMultipleTimeHistoriesCollated</h3>
+        <div class="codesection">
+            <p>GetMultipleTimeHistoriesCollated(specification, period=None, restartModels=None)</p>
+        </div>
+        <p>Returns time histories for the specified results variables, that fall within the specified period, collated for the specified restart models. Using this function is usually more efficient than making multiple calls to <code>TimeHistoryCollated</code>.</p>
+        <p><code>specification</code> is an iterable where each element is a time history specification obtained by calling <code><a href="#TimeHistorySpecification">TimeHistorySpecification</a></code>.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="Pythonreference,Period.htm">specified period</a>, a value of <code><a href="#SpecialValues">OrcinaDefaultReal()</a></code> for <code>FromTime</code> or <code>ToTime</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p>The <code>restartModels</code> argument is an iterable of integer indices specifying which models are to be included. You can use <code><a href="Pythonreference,Model.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <p>The function returns a 2D numpy array. The rows of the array correspond to the time axis, and each specified variable is a column in the array.</p>
+        <h3><a name="RayleighStatisticsSpecification"></a>RayleighStatisticsSpecification</h3>
+        <div class="codesection">
+            <p>RayleighStatisticsSpecification(ExtremesToAnalyse=DistributionTail.Upper)</p>
+        </div>
+        <p>This function returns an instance of the class <code><a href="Pythonreference,ExtremeStatisticsSpecification.htm">ExtremeStatisticsSpecification</a></code> for a Rayleigh distribution.</p>
+        <h3><a name="LikelihoodStatisticsSpecification"></a>LikelihoodStatisticsSpecification</h3>
+        <div class="codesection">
+            <p>LikelihoodStatisticsSpecification(Distribution, Threshold, DeclusterPeriod, ExtremesToAnalyse=DistributionTail.Upper)</p>
+        </div>
+        <p>This function returns an instance of the class <code><a href="Pythonreference,ExtremeStatisticsSpecification.htm">ExtremeStatisticsSpecification</a></code>. The parameters correspond to the fields of the C API type <code><a href="TExtremeStatisticsSpecification.htm">TExtremeStatisticsSpecification</a></code>.</p>
+        <h3><a name="RayleighStatisticsQuery"></a>RayleighStatisticsQuery</h3>
+        <div class="codesection">
+            <p>RayleighStatisticsQuery(StormDurationHours, RiskFactor)</p>
+        </div>
+        <p>This function returns an instance of the class <code><a href="Pythonreference,ExtremeStatisticsQuery.htm">ExtremeStatisticsQuery</a></code> for a Rayleigh distribution. The parameters correspond to the fields of the C API type <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code>.</p>
+        <h3><a name="LikelihoodStatisticsQuery"></a>LikelihoodStatisticsQuery</h3>
+        <div class="codesection">
+            <p>LikelihoodStatisticsQuery(StormDurationHours, ConfidenceLevel)</p>
+        </div>
+        <p>This function returns an instance of the class <code><a href="Pythonreference,ExtremeStatisticsQuery.htm">ExtremeStatisticsQuery</a></code> for a Weibull or Generalised Pareto distribution. The parameters correspond to the fields of the C API type <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code>.</p>
+        <h3>TimeSeriesStatistics</h3>
+        <div class="codesection">
+            <p>TimeSeriesStatistics(values, sampleInterval)</p>
+        </div>
+        <p>This function is called by the <code><a href="Pythonreference,OrcaFlexObject.htm#TimeSeriesStatistics">TimeSeriesStatistics</a></code> method of <code>OrcaFlexObject</code>, but can be called directly, passing a list of time series values in the <code>values</code> parameter.</p>
+        <h3>EmpiricalDistribution, RainflowHalfCycles, UnorderedRainflowHalfCycles, RainflowAssociatedMean, Rratio, SpectralDensity</h3>
+        <div class="codesection">
+            <p>EmpiricalDistribution(values)</p>
+            <p>RainflowHalfCycles(values)</p>
+            <p>UnorderedRainflowHalfCycles(values)</p>
+            <p>RainflowAssociatedMean(values)</p>
+            <p>Rratio(range, associatedMean)</p>
+            <p>SpectralDensity(times, values, fundamentalFrequency=None)</p>
+        </div>
+        <p>These functions are called by the <code><a href="Pythonreference,OrcaFlexObject.htm">OrcaFlexObject</a></code> methods with the same names to return time history summary results, but these functions can be also be called directly. You must provide a time history of values in the <code>values</code> parameter. For the <code>Rratio</code> function you provide cycle ranges and their associated mean values. For the <code>SpectralDensity</code> function the <code>times</code> parameter contains the sample times corresponding to the values provided. See <code><a href="Pythonreference,OrcaFlexObject.htm#TimeHistorySummary">EmpiricalDistribution</a></code>, <code>RainflowHalfCycles</code>, <code>UnorderedRainflowHalfCycles</code>, <code>RainflowAssociatedMean</code> and <code><a href="Pythonreference,OrcaFlexObject.htm#SpectralDensity">SpectralDensity</a></code>.</p>
+        <h3>CycleHistogramBins</h3>
+        <div class="codesection">
+            <p>CycleHistogramBins(halfCycleRanges, binSize=None)</p>
+        </div>
+        <p>This function is called by the <code><a href="Pythonreference,OrcaFlexObject.htm#CycleHistogramBins">CycleHistogramBins</a></code> method of <code><a href="Pythonreference,OrcaFlexObject.htm">OrcaFlexObject</a></code> to return rainflow cycle bins, but this function can be also be called directly. You must provide a list of half cycle ranges in the <code>halfCycleRanges</code> parameter which will typically be the result of a call to <code>RainflowHalfCycles</code>. <code>binSize</code> determines the width of each bin. The first bin covers the range 0 to <code>binSize</code>, the second bin covers the range <code>binSize</code> to <code>2*binSize</code>, etc. If <code>None</code> is passed then OrcaFlex chooses a default bin size based on the range of the data and the total number of cycles.</p>
+        <p>The return value is a tuple containing the cycle bins. Each element of the tuple is an object containing attributes named <code>Value</code> and <code>Count</code>, corresponding to the fields of the C API type <code><a href="TCycleBin.htm">TCycleBin</a></code>.</p>
+        <h3>AnalyseExtrema</h3>
+        <div class="codesection">
+            <p>AnalyseExtrema(values)</p>
+        </div>
+        <p>This function is called by the <code><a href="Pythonreference,OrcaFlexObject.htm#AnalyseExtrema">AnalyseExtrema</a></code> method of <code>OrcaFlexObject</code>, but can be called directly, passing a list of values in the <code>values</code> parameter.</p>
+        <h3>FindLocalExtrema</h3>
+        <div class="codesection">
+            <p>FindLocalExtrema(values)</p>
+        </div>
+        <p>This function returns the indices of all local extrema in the time series <code>values</code>.</p>
+        <h3>FrequencyDomainMPM</h3>
+        <div class="codesection">
+            <p>FrequencyDomainMPM(stormDuration, StdDev, Tz)</p>
+        </div>
+        <p>Calculates the most probable maximum for a frequency domain result. This function is called by the <code><a href="Pythonreference,OrcaFlexObject.htm#FrequencyDomainMPM">FrequencyDomainMPM</a></code> method of <code>OrcaFlexObject</code>, but can be called directly, passing the storm duration, standard deviation, and mean up-crossing period. The storm duration and mean up-crossing period must be specified in the same units of time, and the value returned has the same units as the standard deviation.</p>
+        <p>The value returned is the Rayleigh extremes MPM given by σ[2ln(T/T<sub>z</sub>)]<sup>½</sup> where σ is the standard deviation and T is the storm duration.</p>
+        <h3>DisableModule</h3>
+        <div class="codesection">
+            <p>DisableModule(Module)</p>
+        </div>
+        <p>Disables the OrcaFlex module identified by the module constant <code>Module</code> which should be <code>OptionalModule.Dynamics</code>. This function must be called before creating a model, for more details see the C API function <code><a href="C_DisableModule.htm">C_DisableModule</a></code>.</p>
+        <h3>RegisterLicenceNotFoundHandler</h3>
+        <p>This function takes as argument a function written to take action if a licence check is failed during OrcaFlex activity. The OrcaFlex activity must have successfully received a licence at commencement, but there are periodic licence checks after the initial licensing claim. This handler exists to allow wait and retry behaviour upon failure of one of those periodic checks. See <code><a href="LicenceNotFoundHandlerProc.htm">LicenceNotFoundHandlerProc</a></code> for callback details.</p>
+        <p>An example of how this handler might be defined and registered is below. Here we make ten additional reconnection attempts after the first, with ten second pauses between them.</p>
+        <div class="codesection">
+            <p>import time</p>
+            <p>import OrcFxAPI</p>
+            <br />
+            <p>def LicenceErrHandler(action, retry={"attempts": 0}):</p>
+            <div class="indent">
+                <p>if action == OrcFxAPI.LicenceReconnectionAction.Begin:</p>
+                <div class="indent">
+                    <p># First API call, set initial retry count.</p>
+                    <p>retry["attempts"] = 1</p>
+                    <p>print("licence fail, first retry attempt")</p>
+                    <p>time.sleep(10)  # wait a bit</p>
+                    <p>return True  # Signal we want to keep retrying</p>
+                </div>
+                <p>elif action == OrcFxAPI.LicenceReconnectionAction.Continue:</p>
+                <div class="indent">
+                    <p># Subsequent retry calls land here.</p>
+                    <p># Choose to continue retrying or give up.</p>
+                    <p>retry["attempts"] += 1</p>
+                    <p>if retry["attempts"] &gt; 10:</p>
+                    <div class="indent">
+                        <p>print("Given up trying to get the licence.")</p>
+                        <p>return False  # Stop retrying, the API will raise an error.</p>
+                    </div>
+                    <p>else:</p>
+                    <div class="indent">
+                        <p>print(f"""licence fail, retry attempt {retry["attempts"]:d}""")</p>
+                        <p>time.sleep(10)  # wait a bit</p>
+                        <p>return True</p>
+                    </div>
+                </div>
+                <p>elif action == OrcFxAPI.LicenceReconnectionAction.End:</p>
+                <div class="indent">
+                    <p># This action occurs after retry attempts are stopped</p>
+                    <p># (successfully or not). Opportunity to reset any relevant data.</p>
+                    <p>return False</p>
+                </div>
+            </div>
+            <br />
+            <p># This is only required once after the OrcFxAPI module is imported:</p>
+            <p>OrcFxAPI.RegisterLicenceNotFoundHandler(LicenceErrHandler)</p>
+            <br />
+            <p># Now create your model...</p>
+            <p>model = OrcFxAPI.Model()</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

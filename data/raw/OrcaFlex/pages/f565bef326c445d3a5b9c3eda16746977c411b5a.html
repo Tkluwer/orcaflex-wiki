@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Vessel theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel theory: Other damping</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel theory: Other damping</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\vx}{v_\mathrm{x}}$
+            $\newcommand{\vy}{v_\mathrm{y}}$
+            $\newcommand{\vz}{v_\mathrm{z}}$
+            $\newcommand{\vh}{v_\mathrm{h}}$
+            $\newcommand{\wx}{\omega_\mathrm{x}}$
+            $\newcommand{\wy}{\omega_\mathrm{y}}$
+            $\newcommand{\wz}{\omega_\mathrm{z}}$
+            $\newcommand{\wh}{\omega_\mathrm{h}}$
+        </div>
+        <p>The other damping load on the vessel is the sum of linear and quadratic terms that are calculated using the <a href="Vesseltypes,Otherdamping.htm#DampingCoefficients">other damping coefficients</a> specified on the vessel type data form. It is only calculated if <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">other damping is included</a> on the vessel data form.</p>
+        <p>The velocity vectors used in the calculation, the translational velocity, $\vec{v}$, and angular velocity, $\vec{\omega}$, depend on the value specified for <a href="Vesseltypes,Otherdamping.htm#CalculatedFromPrimary">other damping calculated from primary</a>, as follows:</p>
+        <ul>
+            <li value="1"><b>Wave frequency motion</b>: $\vec{v}$ and $\vec{\omega}$ are the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">wave frequency part</a> of the vessel <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion velocity</a> relative to the earth, at the <a href="Vesseltypes,Otherdamping.htm#OtherDampingOrigin">reference origin</a>.</li>
+            <li value="2"><b>Low frequency motion</b>: $\vec{v}$ and $\vec{\omega}$ are the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">low frequency part</a> of the vessel <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion velocity</a> relative to the earth, at the <a href="Vesseltypes,Otherdamping.htm#OtherDampingOrigin">reference origin</a>.</li>
+            <li value="3"><b>Total motion</b>: $\vec{v}$ and $\vec{\omega}$ are the vessel <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion velocity</a> relative to the earth, at the <a href="Vesseltypes,Otherdamping.htm#OtherDampingOrigin">reference origin</a>.</li>
+        </ul>
+        <p>The damping load is applied at the <a href="Vesseltypes,Otherdamping.htm#OtherDampingOrigin">reference origin</a>.</p>
+        <p>The damping model used depends on the <a href="Vesseltypes,Conventions.htm#VesselTypeSymmetryConventions">vessel type symmetry</a>, as follows.</p>
+        <p>If the symmetry is not <b>circular</b> then the damping model treats each degree of freedom independently, and the damping force $(\fx,\fy,\fz)$ and moment $(\mx,\my,\mz)$ are given by
+        \begin{equation}
+            \begin{aligned}
+                \fx &amp;= -L\urm{surge} \vx - Q\urm{surge} \vx\lvert \vx\rvert \\
+                \fy &amp;= -L\urm{sway} \vy - Q\urm{sway} \vy\lvert \vy\rvert \\
+                \fz &amp;= -L\urm{heave} \vz - Q\urm{heave} \vz\lvert \vz\rvert \\
+                \mx &amp;= -L\urm{roll} \wx - Q\urm{roll} \wx \lvert \wx \rvert \\
+                \my &amp;= -L\urm{pitch} \wy - Q\urm{pitch} \wy \lvert \wy \rvert \\
+                \mz &amp;= -L\urm{yaw} \wz - Q\urm{yaw} \wz \lvert \wz \rvert
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$L$ and $Q$ are the linear and quadratic <a href="Vesseltypes,Otherdamping.htm#DampingCoefficients">other damping coefficients</a>, respectively</p>
+        <p class="Indented">subscripts $x, y, z$ denote the axes of the <a href="Vesseltypes,Otherdamping.htm#ReferenceFrame">other damping frame of reference</a>.</p><a name="CrossFlowModel"></a>
+        <p>If the <a href="Vesseltypes,Conventions.htm#VesselTypeSymmetryConventions">vessel type symmetry</a> is <b>circular</b>, then the quadratic term is instead applied as a <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#CrossFlow">cross-flow drag model</a>, with a vertical axis, so
+        \begin{equation}
+            \begin{aligned}
+                \fx &amp;= -L\urm{surge} \vx - Q\urm{surge} \vx\lvert \vh\rvert \\
+                \fy &amp;= -L\urm{sway} \vy - Q\urm{sway} \vy\lvert \vh\rvert \\
+                \fz &amp;= -L\urm{heave} \vz - Q\urm{heave} \vz\lvert \vz\rvert \\
+                \mx &amp;= -L\urm{roll} \wx - Q\urm{roll} \wx \lvert \wh \rvert \\
+                \my &amp;= -L\urm{pitch} \wy - Q\urm{pitch} \wy \lvert \wh \rvert \\
+                \mz &amp;= -L\urm{yaw} \wz - Q\urm{yaw} \wz \lvert \wz \rvert
+            \end{aligned}
+        \end{equation}
+        where
+        \begin{align}
+            \vh &amp;= (\vx, \vy, 0)\ \text{ is the horizontal vector component of }\vec{v} \\
+            \wh &amp;= (\wx, \wy, 0)\ \text{ is the horizontal vector component of }\vec{\omega}
+        \end{align}
+        The axes used when the other damping loads are applied are those of the <a href="Vesseltypes,Otherdamping.htm#ReferenceFrame">other damping frame of reference</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

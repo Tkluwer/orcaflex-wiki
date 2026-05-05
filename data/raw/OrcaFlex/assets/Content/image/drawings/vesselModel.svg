@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns2="http://www.inkscape.org/namespaces/inkscape" xml:space="preserve" overflow="hidden" version="1.1" id="svg1708" ns1:docname="vesselModel.svg" ns2:version="1.2.2 (732a01da63, 2022-12-09)" width="1851.000" height="355.760" viewbox="0 0 1851.000 355.760">
+  <!--Original dimensions (w,h) 1851.000 1224.000
+Desired dimensions 538.000 355.760-->
+  <ns0:defs id="defs1712" />
+  <ns1:namedview id="namedview1710" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" ns2:showpageshadow="2" ns2:pageopacity="0.0" ns2:pagecheckerboard="0" ns2:deskcolor="#d1d1d1" showgrid="false" ns2:zoom="0.74263403" ns2:cx="763.49855" ns2:cy="684.05161" ns2:window-width="1080" ns2:window-height="1857" ns2:window-x="-8" ns2:window-y="32" ns2:window-maximized="1" ns2:current-layer="g1706" />
+  <ns0:g transform="scale(0.291) translate(1 -165)" id="g1706">
+    <ns0:rect x="0.499836" y="166.5" width="1848" height="1221" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" id="rect1618" />
+    <ns0:path d="M0 0 78 825" stroke="#DDDDDD" stroke-width="2.29167" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 403 466)" id="path1624" />
+    <ns0:path d="M45.4999 598.5 325.5 1291.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path1620" />
+    <ns0:path d="M0 0 358 132" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 45.4999 598.5)" id="path1622" />
+    <ns0:path d="M0 0 1680 33" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 45.4999 598.5)" id="path1626" />
+    <ns0:path d="M403.5 466.5 1725.5 565.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path1628" />
+    <ns0:path d="M325.5 1291.5 1648.5 1291.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" id="path1630" />
+    <ns0:path d="M0 0 79.0001 726" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 1726.5 565.5)" id="path1632" />
+    <ns0:path d="M413.792 301.5 413.792 428.963 409.209 428.963 409.208 301.5ZM429.521 402.617 411.5 433.511 393.479 402.617C392.841 401.524 393.211 400.121 394.304 399.483 395.397 398.845 396.8 399.215 397.438 400.308L413.48 427.808 409.521 427.808 425.562 400.308C426.2 399.214 427.603 398.845 428.697 399.483 429.79 400.121 430.159 401.524 429.521 402.617Z" id="path1634" />
+    <ns0:rect x="320" y="235" width="244" height="66" fill="#FFFFFF" id="rect1636" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 319.687 284)" id="text1638">vertex 3</ns0:text>
+    <ns0:path d="M1727.79 400.483 1728.76 527.945 1724.17 527.98 1723.21 400.517ZM1744.29 501.482 1726.5 532.511 1708.25 501.755C1707.6 500.666 1707.96 499.26 1709.05 498.614 1710.14 497.968 1711.54 498.327 1712.19 499.415L1728.44 526.793 1724.48 526.823 1740.31 499.202C1740.94 498.104 1742.34 497.724 1743.44 498.354 1744.54 498.983 1744.92 500.383 1744.29 501.482Z" id="path1640" />
+    <ns0:rect x="1572" y="335" width="200" height="66" fill="#FFFFFF" id="rect1642" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1572.08 384)" id="text1644">vertex 5</ns0:text>
+    <ns0:path d="M902.792 301.5 902.792 495.963 898.209 495.963 898.208 301.5ZM918.522 469.617 900.5 500.511 882.479 469.617C881.842 468.524 882.211 467.121 883.304 466.483 884.397 465.845 885.801 466.215 886.438 467.308L902.48 494.808 898.521 494.808 914.563 467.308C915.2 466.215 916.604 465.845 917.697 466.483 918.79 467.121 919.159 468.524 918.522 469.617Z" id="path1646" />
+    <ns0:rect x="808" y="235" width="275" height="132" fill="#FFFFFF" id="rect1648" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 808.386 284)" id="text1650">edge joining </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 808.386 345)" id="text1652">3 to 5</ns0:text>
+    <ns0:rect x="1013" y="984" width="161" height="73.9999" fill="#FFFFFF" id="rect1654" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1013.49 1033)" id="text1656">pitch</ns0:text>
+    <ns0:rect x="706" y="657" width="275" height="99" fill="#FFFFFF" id="rect1658" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 706.406 706)" id="text1660">z (heave)</ns0:text>
+    <ns0:rect x="1064" y="862" width="275" height="99" fill="#FFFFFF" id="rect1662" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1064.48 911)" id="text1664">y (sway)</ns0:text>
+    <ns0:rect x="1254" y="1123" width="245" height="100" fill="#FFFFFF" id="rect1666" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1254.11 1172)" id="text1668">x (surge)</ns0:text>
+    <ns0:rect x="747" y="1159" width="61.0002" height="99" fill="#FFFFFF" id="rect1670" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 747.083 1208)" id="text1672">V</ns0:text>
+    <ns0:path d="M900.5 1044C900.5 998.436 921.095 961.5 946.5 961.5 971.905 961.5 992.5 998.436 992.5 1044 992.5 1089.56 971.905 1126.5 946.5 1126.5 921.095 1126.5 900.5 1089.56 900.5 1044Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" id="path1674" />
+    <ns0:path d="M994.219 1028.5 994.219 1057.1 990.781 1057.1 990.781 1028.5ZM1010.03 1030.46 992.5 1060.51 974.974 1030.46C974.495 1029.64 974.772 1028.59 975.592 1028.11 976.412 1027.63 977.465 1027.91 977.943 1028.73L993.985 1056.23 991.016 1056.23 1007.06 1028.73C1007.54 1027.91 1008.59 1027.63 1009.41 1028.11 1010.23 1028.59 1010.5 1029.64 1010.03 1030.46Z" id="path1676" />
+    <ns0:rect x="870" y="1027" width="60.9998" height="67" fill="#FFFFFF" id="rect1678" />
+    <ns0:path d="M1.5791-1.66078 242.29 227.211 239.131 230.533-1.5791 1.66078ZM234.037 197.66 244.008 232.007 209.202 223.78C207.97 223.489 207.207 222.254 207.499 221.022 207.79 219.791 209.024 219.028 210.256 219.319L241.239 226.643 238.511 229.512 229.635 198.938C229.283 197.722 229.982 196.451 231.197 196.098 232.413 195.745 233.684 196.444 234.037 197.66Z" transform="matrix(1 0 0 -1 808.5 1160.5)" id="path1680" />
+    <ns0:path d="M1103.5 1143C1103.5 1097.44 1119.62 1060.5 1139.5 1060.5 1159.38 1060.5 1175.5 1097.44 1175.5 1143 1175.5 1188.56 1159.38 1225.5 1139.5 1225.5 1119.62 1225.5 1103.5 1188.56 1103.5 1143Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" id="path1682" />
+    <ns0:path d="M1.69832-0.264192 8.17546 41.3732 4.77881 41.9016-1.69832 0.264192ZM19.7012 12.6259 7.00145 45.0079-14.9348 18.0139C-15.5335 17.2772-15.4216 16.1948-14.6849 15.5961-13.9482 14.9975-12.8658 15.1094-12.2671 15.846L7.81099 40.5534 4.87703 41.0098 16.501 11.3708C16.8476 10.4871 17.8449 10.0517 18.7286 10.3983 19.6123 10.7449 20.0477 11.7422 19.7012 12.6259Z" transform="matrix(-1 0 0 1 1110.5 1093.5)" id="path1684" />
+    <ns0:rect x="1154" y="1125" width="46.0001" height="67" fill="#FFFFFF" id="rect1686" />
+    <ns0:path d="M732.5 896C732.5 868.662 766.75 846.5 809 846.5 851.25 846.5 885.5 868.662 885.5 896 885.5 923.338 851.25 945.5 809 945.5 766.75 945.5 732.5 923.338 732.5 896Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="#FFFFFF" fill-rule="evenodd" id="path1688" />
+    <ns0:path d="M753.319 926.989 774.326 938.368 772.689 941.39 751.681 930.011ZM758.436 911.783 776.507 941.504 741.741 942.605C740.792 942.635 739.999 941.89 739.969 940.941 739.939 939.992 740.684 939.199 741.632 939.169L773.453 938.161 772.039 940.772 755.499 913.569C755.006 912.758 755.263 911.701 756.075 911.207 756.886 910.714 757.943 910.972 758.436 911.783Z" id="path1690" />
+    <ns0:rect x="793" y="812" width="60.9998" height="67.0001" fill="#FFFFFF" id="rect1692" />
+    <ns0:path d="M2.29167-1.92336e-06 2.29202 425.463-2.29131 425.463-2.29167 1.92336e-06ZM18.0215 399.117 0.000359909 430.011-18.0208 399.117C-18.6586 398.024-18.2893 396.621-17.196 395.983-16.1028 395.345-14.6996 395.715-14.0618 396.808L1.97985 424.308-1.97914 424.308 14.0625 396.808C14.7002 395.715 16.1035 395.345 17.1967 395.983 18.2899 396.621 18.6592 398.024 18.0215 399.117Z" transform="matrix(1 0 0 -1 808.5 1160.5)" id="path1694" />
+    <ns0:rect x="588" y="855" width="120" height="73.0002" fill="#FFFFFF" id="rect1696" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 588.386 904)" id="text1698">yaw</ns0:text>
+    <ns0:rect x="1007" y="1164" width="90.0001" height="73.9999" fill="#FFFFFF" id="rect1700" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1006.61 1213)" id="text1702">roll</ns0:text>
+    <ns0:path d="M808.505 1157.21 1231.97 1158.2 1231.96 1162.78 808.495 1161.79ZM1205.66 1142.41 1236.51 1160.5 1205.58 1178.45C1204.48 1179.08 1203.08 1178.71 1202.44 1177.62 1201.81 1176.52 1202.18 1175.12 1203.28 1174.48L1230.81 1158.51 1230.8 1162.47 1203.34 1146.36C1202.25 1145.72 1201.88 1144.32 1202.52 1143.22 1203.16 1142.13 1204.57 1141.77 1205.66 1142.41Z" id="path1704" />
+  </ns0:g>
+</ns0:svg>

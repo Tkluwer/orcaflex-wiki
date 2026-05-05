@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Model building">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Model building: Setting the data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Model building: Setting the data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>There a number of different but closely related functions for setting data. They all receive a parameter called <code>lpDataName</code> which is a string identifying the data item to be set.</p>
+        <p>These names are the same names used to assign values in an OrcaFlex batch script. To find out the name of a data item, open the appropriate data form in OrcaFlex, select the data item, and then open (e.g. by right click) the pop-up menu and select the 'data names' option. This displays the data item name which you can then copy+paste into your program.</p>
+        <p>Once you know the data name you can call one of the functions <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code> or <code><a href="C_SetDataString.htm">C_SetDataString</a></code>. Usually you will know which of these functions to call. For example to set the position of an object you would use <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>; to set the number of segments in a line section you would use <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code>; to set the name of an object you would use <code><a href="C_SetDataString.htm">C_SetDataString</a></code>. Alternatively you can call <code><a href="C_GetDataType.htm">C_GetDataType</a></code> to find out the type of a particular data item.</p>
+        <h2>Examples</h2>
+        <h3>Setting the name of an object:</h3>
+        <div class="codesection">
+            <p>C_SetDataString(ObjectHandle, "Name", 0, "The new name", &amp;Status);</p>
+        </div>
+        <h3>Setting the name of an object in a more general way:</h3>
+        <div class="codesection">
+            <p>void SetName(TOrcFxAPIHandle ObjectHandle, LPCSTR NewName, <b>int</b> *lpStatus)</p>
+            <p>{</p>
+            <div class="indent">
+                <p>C_SetDataString(ObjectHandle, "Name", 0, NewName, lpStatus);</p>
+            </div>
+            <p>}</p>
+        </div>
+        <h3>Setting the position of a line:</h3>
+        <div class="codesection">
+            <p>C_SetDataDouble(LineHandle, "EndAX", 0, 100.0, &amp;Status);</p>
+            <p>C_SetDataDouble(LineHandle, "EndAY", 0, 0.0, &amp;Status);</p>
+            <p>C_SetDataDouble(LineHandle, "EndAZ", 0, 10.0, &amp;Status);</p>
+            <p>C_SetDataDouble(LineHandle, "EndBX", 0, 160.0, &amp;Status);</p>
+            <p>C_SetDataDouble(LineHandle, "EndBY", 0, 30.0, &amp;Status);</p>
+            <p>C_SetDataDouble(LineHandle, "EndBZ", 0, -15.0, &amp;Status);</p>
+        </div>
+        <h3>Setting the section data of a line:</h3>
+        <div class="codesection">
+            <p>C_SetDataInteger(LineHandle, "NumberOfSections", 0, 3, &amp;Status);</p>
+            <p>/* section 1 */</p>
+            <p>C_SetDataString(LineHandle, "LineType", 1, "LType1", &amp;Status);</p>
+            <p>C_SetDataDouble(LineHandle, "Length", 1, 30.0, &amp;Status);</p>
+            <p>C_SetDataInteger(LineHandle, "NumberOfSegments", 1, 20, &amp;Status);</p>
+            <p>/* section 2 */</p>
+            <p>C_SetDataString(LineHandle, "LineType", 2, "LType2", &amp;Status);</p>
+            <p>C_SetDataDouble(LineHandle, "Length", 2, 50.0, &amp;Status);</p>
+            <p>C_SetDataInteger(LineHandle, "NumberOfSegments", 2, 10, &amp;Status);</p>
+            <p>/* section 3 */</p>
+            <p>C_SetDataString(LineHandle, "LineType", 3, "LType3", &amp;Status);</p>
+            <p>C_SetDataDouble(LineHandle, "Length", 3, 150.0, &amp;Status);</p>
+            <p>C_SetDataInteger(LineHandle, "NumberOfSegments", 3, 35, &amp;Status);</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

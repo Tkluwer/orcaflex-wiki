@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: OrcaFlexWizardObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: OrcaFlexWizardObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>OrcaFlexWizardObject</code> is the Python interface representation used for a line type or a bending stiffness variable data source. The reason for its existence is purely to provide access to the C API function <code><a href="C_InvokeWizard.htm">C_InvokeWizard</a></code> which operates either on a line type or a bending stiffness variable data source.</p>
+        <p>This class subclasses <code><a href="Pythonreference,OrcaFlexObject.htm">OrcaFlexObject</a></code> so offers the same attributes and methods, with the addition of the wizard specific methods described here.</p>
+        <h2>Construction</h2>
+        <p>A new <code>OrcaFlexWizardObject</code> is created from a <code><a href="Pythonreference,Model.htm">Model</a></code> object like this:</p>
+        <div class="codesection">
+            <p>lineType = model.CreateObject(ObjectType.LineType, "Line type1")</p>
+        </div>
+        <p>Where the OrcaFlex line type already exists, you use the following syntax:</p>
+        <div class="codesection">
+            <p>lineType = model["Line type1"]</p>
+        </div>
+        <p>For a bending stiffness variable data item these calls become:</p>
+        <div class="codesection">
+            <p>stiffness1 = model.CreateObject(ObjectType.BendingStiffness, "Bending stiffness1")</p>
+            <p>stiffness2 = model["Bending Stiffness2"] # refer to existing object</p>
+        </div>
+        <h2>Attributes and methods</h2>
+        <h3>InvokeWizard (for a line type)</h3>
+        <div class="codesection">
+            <p>lineType.InvokeWizard()</p>
+        </div>
+        <p>This function invokes the line type wizard in OrcaFlex. Before calling this function the line type wizard data items need to be set. For example to create a rope/wire line type:</p>
+        <div class="codesection">
+            <p>lineType = model["Line type1"]</p>
+            <p>lineType.WizardCalculation = "Rope/wire"</p>
+            <p>lineType.RopeNominalDiameter = 0.03</p>
+            <p>lineType.RopeConstruction = "6x19 wire with fibre core"</p>
+            <p>lineType.InvokeWizard()</p>
+        </div>
+        <h3>InvokeWizard (for a bending stiffness variable data source)</h3>
+        <div class="codesection">
+            <p>stiffness.InvokeWizard()</p>
+        </div>
+        <p>This function invokes the plasticity wizard in OrcaFlex. Before calling this function the appropriate data items need to be set. For example:</p>
+        <div class="codesection">
+            <p>stiffness = model["Bending stiffness1"]</p>
+            <p>stiffness.StressOD = 0.30</p>
+            <p>stiffness.StressID = 0.27</p>
+            <p>stiffness.Type = "Stress-strain table"</p>
+            <p>stiffness.Strain = [0, 1, 5]</p>
+            <p>stiffness.Stress = [0, 380000, 400000]</p>
+            <p>stiffness.InvokeWizard()</p>
+            <p>stiffness.Hysteretic = False</p>
+        </div>
+        <p>This function calls the C API function <code><a href="C_InvokeWizard.htm">C_InvokeWizard</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

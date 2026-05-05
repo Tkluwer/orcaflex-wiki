@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line contact">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line contact: Modelling</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line contact: Modelling</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The line contact facility enables you to model contact between pairs of lines, and it is capable of modelling all sorts of contact situations. The model works by placing <i>penetrators</i> at the nodes (or other points) of one of the two lines, which then contact, and <i>penetrate</i>, the inside or outside surface of a curved cylinder representing the other line. For example, the line contact model permits OrcaFlex to model systems where:</p>
+        <ul>
+            <li value="1">One line is contained within another, such as pipe-in-pipe systems, pull-in operations</li>
+            <li value="2">One line is constrained to follow another at certain arc lengths, such as drilling riser choke and kill lines, installation guide wires, piggy-back risers</li>
+            <li value="3">One line strikes the outer surface of another, as seen in riser interference cases.</li>
+        </ul>
+        <h2><a name="LineContactVersusLineClashing"></a>Line contact versus line clashing</h2>
+        <p>OrcaFlex also has another way of modelling contact between lines, called <a href="Linetheory,Clashing.htm">line clashing</a>. The <b>line contact</b> and <b>line clashing</b> models have different features: to help you judge which might be most suitable for your application, here are the main differences, advantages and disadvantages.</p>
+        <ul>
+            <li value="1">Line contact models point-surface contact, with localised penetrators placed at the nodes (or at other points) on one of the two lines (referred to as the <i>penetrating line</i>). These penetrators contact the inner or outer surface of a curved cylindrical solid whose axis follows a smooth spline fitted through the nodes of the other line (the <i>splined line</i>). Line clashing, on the other hand, essentially models segment-segment contact. It considers each segment of the potentially-clashing line as a straight cylinder with an elastic outer surface, calculates any penetration between pairs of those cylinders, and applies contact loads proportional to and opposing that penetration.</li>
+            <li value="2">The line contact model is a relatively sophisticated model that can be used for many different purposes. It can model internal contact, such as pipe-in-pipe or J-tube pull-in, as well as external contact. Friction can be included during the dynamic simulation in both the axial and circumferential directions. Sliding contact can be modelled, including cases where the lines move a lot relative to each other while in contact. The line clashing model, on the other hand, only models contact between the outer surfaces of the lines. Line clashing is not really suitable for cases where the contact persists while the contact location slides significantly along either line, since it does not include friction and the interaction is between straight segments. This means that if the contact location reaches a node then the clashing lines are likely to get locked together at that node (rather as a pair of multi-segment jointed rods would behave if they wrapped around each other).</li>
+            <li value="3">If the line contact model is used for <i>outside</i> contact, there is a danger that the lines may pass through each other without contact occurring. This can occur if the nodes or penetrators on the penetrating line are more widely spaced than the outside diameter of the splined line: the solid cylinder of the splined line may then pass between the penetrators on the penetrating line without making any contact. (This is be avoided by using short segments or extra penetrators on the penetrating line) The problem does not arise with the line clashing model, since the whole of each clash-checked segment, rather than a discrete set of points along its length, is checked for contact with all other clash-checked segments. Under the line clashing model, a line can pass through another without contact only if the segments move a whole diameter or farther in a single time step.</li>
+            <li value="4">Line contact is included in both static and dynamic analysis, whereas line clashing is only active in the dynamic analysis.</li>
+            <li value="5">Line contact can not directly model contact of one part of a line with another part of the same line – to do so, you must model the real continuous line with two (or more) individual lines joined together to allow for contact between the two parts. Line clashing, however, automatically accounts for contact between different segments of the same line.</li>
+        </ul>
+        <h2><a name="LineContactInteractionModel"></a>Interaction model</h2>
+        <p>The line contact model is, essentially, a relationship between two distinct lines in an OrcaFlex model. One of those lines is the splined line, which has a smooth spline curve fitted between the line nodes. This spline curve allows OrcaFlex to represent the line as a smooth cylinder for the purposes of contact modelling. The other line in the relationship is the penetrating line. Penetrators at the nodes of the penetrating line interact with the splined line's contact cylinder – a flexible cylindrical elastic solid whose axis follows the spline.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The splines used for line contact modelling are distinct from the <a href="Linestatics,Spline.htm">splines</a> that may be used for a line's <a href="Linedata,Statics.htm#LineStaticsStep1Method">step 1 statics method</a>.</td>
+            </tr>
+        </table>
+        <p>The penetrators are placed at some or all of the nodes of the penetrating line. By default, they are coincident with the line nodes, but their distribution along the line and offset from the line nodes may alternatively be <a href="Linecontact,Data.htm#LineContactPenetratorLocations">user-defined</a>. When contact occurs between one of these penetrators and the contact surface presented by the splined line, force and moment are applied to the penetrator, which transfers those loads to the node to which it is attached. An equal and opposite load is applied to the contact surface, and that load is transferred to the nodes at the ends of the splined line segment.</p>
+        <p>The contact between penetrating line nodes and splined line segment elastic solids is modelled in the same way as contact between lines and <a href="Shapes.htm#ShapesElasticSolids">elastic solid shapes</a>, following the existing <a href="Shapetheory.htm">shape contact model</a>. Friction can therefore be applied to the contact during the dynamic simulation. Relative motion of the two lines will lead to rolling or sliding contact. The lines cannot be 'locked' together by this model.</p>
+        <p>To fully define the nature of the line contact relationship, you must indicate your intentions for the penetrating line to OrcaFlex through the <a href="Linecontact,Data.htm#PenetratingAndSplinedLines">penetrating line is</a> data item. This may take one of three values, <b>inside</b>, <b>around</b>, or <b>outside</b>: these three different configurations for the penetrating line are described below.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>In the figures below, the deviation of the spline (dashed centreline) from the line segments (solid centreline) has been greatly exaggerated. It is expected that during practical use the segmentation will be sufficiently fine that the splines will remain close to the line segments.</td>
+            </tr>
+        </table>
+        <h3>Penetrating line is inside</h3>
+        <p>The contained inner line is represented by the penetrating line, and the containing outer line by the splined line. When the penetrating line nodes are within the length of the containing line, their penetrators will contact the inner surface (bore) of the containing line. The bore of the containing line is the only contact surface, so the contained line nodes cannot escape other than by running off the end of the containing line.</p>
+        <p class="Figure">
+            <img src="../image/drawings/lineContactInsidePiP.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Line contact with penetrating line inside splined line. The contact surface is the inner surface of the splined line. The penetrating line is the inner line.</td>
+            </tr>
+        </table>
+        <h3>Penetrating line is around</h3>
+        <p>Some or all of the penetrating line nodes have penetrators which constrain the splined line. The lines do not interact at any other points. The splined line runs within the annular constraining penetrators. The splined line can move relative to the penetrators; the smooth splined shape presents the only contact surface.</p>
+        <p class="Figure">
+            <img src="../image/drawings/lineContactAroundPiP.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Line contact with penetrating line around splined line. The contact surface is now at the outer diameter of the splined line. The splined line is the inner line.</td>
+            </tr>
+        </table>
+        <h3>Penetrating line is outside</h3>
+        <p>Neither line is expected to be inside the another, and the nodes of the penetrating line make contact with the outer surface of the splined line cylinder. In this case it is not usually important which of the two lines is chosen to have penetrators at its nodes, and which presents the contact surface.</p>
+        <p class="Figure">
+            <img src="../image/drawings/lineContactOutside.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Line contact with penetrating line outside splined line</td>
+            </tr>
+        </table>
+        <h2>Offset penetrators</h2>
+        <p>If specific <a href="Linecontact,Data.htm#LineContactPenetratorLocations">penetrator locations</a> are defined, then penetrators may be offset from the nodes of the penetrating line. One expected use for this facility is the representation of piggyback riser systems. Lines in this configuration are clamped together with some fixed offset, rather than being inside one another.</p>
+        <p>If the <i>penetrating line is around</i> method is used to model clamps placed between two lines, the penetrating line can be thought of as placing rings around the splined line. The detail of the modelling is therefore reasonably close to reality:</p>
+        <p class="Figure">
+            <img src="../image/drawings/lineContactAroundPiggyback.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Around line contact with penetrators offset from line nodes</td>
+            </tr>
+        </table>
+        <p>The <i>penetrating line is inside</i> model can also be used to place offset penetrators between the two lines to represent clamp behaviour, and is illustrated here for completeness:</p>
+        <p class="Figure">
+            <img src="../image/drawings/lineContactInsidePiggyback.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Inside line contact with penetrators offset from line nodes</td>
+            </tr>
+        </table>
+        <h2>Splined line cylindrical solid diameter</h2>
+        <p>The elastic contact cylinder of the splined line takes its diameter from the line types of the splined line segments. The line type <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a> is used for outside or around contact, and the line type <a href="Linetypes,Contactdata.htm#LineTypeInnerContactDiameter"> inner contact diameter</a> for inside contact. At a change in the line types along the splined line, the diameter may change. This presents a discontinuity in the model, which could lead to simulations becoming unstable.</p>
+        <p>To avoid such a discontinuity, OrcaFlex interpolates linearly at a change in diameter, over 10% of the segment length on each side of the node at the line type boundary:</p>
+        <p class="Figure">
+            <img src="../image/drawings/lineContactDiameterInterpolation.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>A change in diameter is interpolated across the change in line sections.</td>
+            </tr>
+        </table>
+        <h2><a name="LineContactSplineLoadDistribution"></a>Splined line distribution of contact loads</h2>
+        <p>Contact featuring a splined line, where the splined line does not include torsion, and also uses either <a href="Variabledata.htm">variable data</a> for bend stiffness, or a <a href="Modellingnonlinearhomogeneouspipes.htm">stress-strain</a> relationship for Young's modulus, can sometimes suffer difficulty in simulation convergence. A detailed explanation follows.</p>
+        <p>The nodes of the splined line receive loads arising from contact between the spline and either line contact penetrators, or <a href="Supports,Modelling.htm">supports</a>. Generally, contact with the spline takes place between the ends of a splined line segment. Therefore, the contact load given to the line nodes at the segment ends should contain both a force, and a moment due to the offset between node and contact location.</p>
+        <p>OrcaFlex lines may choose whether or not to <a href="Linedata.htm#IncludeTorsion">include torsion</a>. Lines without torsion included cannot receive moments directly onto their nodes; instead, their neighbouring nodes must receive shear forces. These shear forces are related to the intended moment by the bending stiffness of the line types used by the line segments between the node that should receive a moment, and the neighbours receiving shear forces.</p>
+        <p>Line type bend stiffness in OrcaFlex can be discontinuous if variable data is used, or if the line type uses a stress-strain relationship for Young's modulus. The moment-curvature relationship is linearly interpolated, so the gradient, which is the bend stiffness, may suddenly change at the input data points. This can mean that the shear forces on neighbour nodes are also discontinuous, which may sometimes cause difficulty with simulation convergence.</p>
+        <p>Lines with torsion do not suffer this issue, because their nodes can receive moments directly. If you think that your model is encountering this issue, including torsion on your splined line should provide a solution.</p>
+        <h2><a name="LineContactContainmentScaling"></a>Containment scaling</h2>
+        <p>When a penetrating line is inside or around a splined line, one of the lines may protrude from the end of the other. Scaling is applied to the line contact force in this case. It may also be applied, if <a href="Linecontact,Data.htm#LineContactContainmentEnabled">containment is enabled</a>, to the contained line's interaction with the seabed and elastic solids and to the contained line's fluid kinematics.</p>
+        <p>Scaling for line contact depends on what proportion of the contact length represented by each penetrator overlaps with the length of the splined line. Scaling for the contained line's seabed contact, solid contact and fluid kinematics depends on how much of the line length represented by each of the contained line's nodes overlaps with the length of the containing line.</p>
+        <p>When OrcaFlex determines how much length from a line node or penetrator overlaps the length of another line, any angle between the two lines is ignored. The figure below shows penetrators in two cases where the assumptions made result in the same scaling factor of approximately 0.4 being used.</p>
+        <p class="Figure">
+            <img src="../image/drawings/lineContactScaling.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Scaling assumes that penetrator length is aligned with the splined line axis.</td>
+            </tr>
+        </table>
+        <h3><a name="LineContactInnerLineFluidLoadsContainment"></a>Scaled fluid loads</h3>
+        <p>When a penetrating line is inside or around a splined line, then some length of the inner line (the penetrating line if it is inside, or the splined line if the penetrating line is around) might be contained inside the outer line, for part or all of the simulation. When this occurs, OrcaFlex can automatically shield the contained length of inner line from the environmental fluid forces, in the same way that the inner line's contact with elastic solids and the seabed is shielded. For a shielded length of line, OrcaFlex will instead apply fluid forces from the contents fluid and contents motion in the containing outer line. This shielding behaviour is governed by the <a href="Linecontact,Data.htm#LineContactContainmentEnabled">containment enabled</a> setting.</p>
+        <p>The containment behaviour depends on the outer line <a href="Linedata,Contents.htm#LineContentsMethod">contents method</a>, as follows:</p>
+        <ul>
+            <li value="1">The outer line <a href="Linedata,Contents.htm#LineContentsMethod">contents method</a> may not be <b>slug flow</b> – it must be either <b>uniform</b> or <b> free-flooding</b>.</li>
+            <li value="2">If the outer line <a href="Linedata,Contents.htm#LineContentsMethod">contents method</a> is <b>uniform</b>, then the entire inner line is treated as being fully contained within the outer line at all times. In this case the external pressure and buoyancy force experienced by the inner line nodes will be calculated using the internal contents pressure and density of the outer line, and the fluid dynamic forces applied to a given inner line node will be calculated based on the velocity and acceleration of that part of the outer line that contains the inner node at that time.</li>
+            <li value="3">If the outer line <a href="Linedata,Contents.htm#LineContentsMethod">contents method</a> is <b>free-flooding</b>, then the external pressure and density are as for a normal (i.e. non-contained) line. For the fluid dynamic loads on the inner line, OrcaFlex will calculate what proportion of each inner line node is contained within the outer line at each instant. If the inner node is fully contained (i.e. all of the length of inner line that it represents is inside the outer line at that time), then the fluid dynamic forces on the inner line node will be based on the velocity and acceleration of the part of the outer line that contains that inner node at that time. If the inner node is not within the outer line at all, then the fluid velocity and acceleration of the sea, due to any current and waves, will be used. If the inner node is part-contained, e.g. with proportion $\lambda$ of its node length inside the outer line and proportion $1{-}\lambda$ protruding beyond the end of the outer line, then the external fluid velocity and acceleration used to calculate the fluid dynamic forces will be $\lambda$ times the motion of the outer line end, plus $1{-}\lambda$ times the motion of the sea. See above for details of the calculation of the <a href="#LineContactContainmentScaling">containment scaling factor</a> $\lambda$.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>A line can be an inner line in more than one line contact relationship, but only if either (a) the outer line is the same in all those relationships, or (b) all the outer lines have the <b>free-flooding</b> <![CDATA[ ]]><a href="Linedata,Contents.htm#LineContentsMethod">contents method</a>, and each inner line node is inside at most one of those outer lines at any one time. Option (b) allows contact relationships to be set up to model pull-in of a single inner line through multiple free-flooding outer lines, provided that each inner line node leaves one outer line before entering the next outer line.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warnings:</td>
+                <td>The containment modelling does <b>not</b> apply to any <b>attachments</b> to the inner line. So any attached <a href="Attachments,Clumps.htm">clumps</a>, <a href="Attachments,Dragchains.htm">drag chains</a>, <a href="Attachments,Stiffeners.htm">stiffeners</a> or <a href="6Dbuoys.htm">6D buoys</a> will experience external fluid conditions that ignore any containment effects of the inner node to which they are attached. Attachments to any contained inner node will therefore – probably wrongly – be subject to fluid loading based on the fluid density, pressure and kinematics of the sea, not those of the fluid contents of the containing line.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The line results <a href="Lineresults,Fluidloads.htm#LineRelVel">relative velocity</a>, <a href="Lineresults,Fluidloads.htm#LineRelVel">normal relative velocity</a>, <a href="Lineresults,Fluidloads.htm#LineRelVel">axial relative velocity</a>, <a href="Lineresults,Fluidloads.htm#LineStrouhalFrequency">Strouhal frequency</a>, <a href="Lineresults,Fluidloads.htm#LineReynoldsNumber">Reynolds number</a>, <a href="Lineresults,Contact.htm#LineResultsSeabedReactionForce">seabed normal resistance</a> and <a href="Lineresults,Contact.htm#LineResultsSeabedReactionForce">seabed normal resistance/D</a> (when the default <a href="Environment,Seabeddata.htm#SeabedElasticModel">linear</a> seabed resistance model is used) do <b>not</b> take into account line containment. They therefore report the fluid conditions or seabed interaction that the node would have experienced if it had been fully exposed to the environment. The relative velocity and seabed resistance results reported are scaled by each node's containment scaling factor in order to arrive at the conditions actually applied during the simulation. Often, the node is completely contained, and therefore the environmental velocity and seabed resistance values are scaled down to zero. These effects therefore do not affect fully contained nodes at all during the simulation.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>If the outer line <a href="Linedata,Contents.htm#LineContentsMethod">contents method</a> is <b>uniform</b>, the inner line can protrude from the ends of the outer, but will still not be exposed to the environment, even though it is no longer inside the outer line length. This is a common source of error when modelling relatively short outer lines, such as bend stiffeners, pull tubes or riser guides. If these outer lines do not have free-flooding contents, then all of the inner line will be shielded from the environment, and its buoyancy will be calculated using the outer line's contents density.</td>
+            </tr>
+        </table>
+        <p>Note that you should take care if any <a href="VIVanalysis.htm">VIV modelling</a>, <a href="Linedata,Fluidloads.htm#WakeInterference">wake interference</a> or <a href="Linetypes,Dragliftdata.htm#LineTypeLift">lift forces due to seabed proximity</a> are specified for an inner line section for which containment might occur. Specifically:</p>
+        <ul>
+            <li value="1"><a href="VIVanalysis.htm">VIV modelling</a> and <a href="Linetypes,Dragliftdata.htm#LineTypeLift">lift forces</a> will be disabled on an inner line node whenever any amount of the length of line modelled by the node is contained, and so shielded, by the outer line. An inner line node that enters into, or emerges from, an outer line end during the simulation will therefore experience a discontinuity when the force from these effects is suddenly disabled (when entering containment) or re-enabled (emerging from containment).</li>
+            <li value="2"><a href="Linedata,Fluidloads.htm#WakeInterference">Wake interference</a> is not affected by inner line containment – these effects will continue to be included even if the inner line node is contained within the outer line. The inner line nodes will therefore still generate wake (if they are defined to do so) and will still react to any wake generated. This is not appropriate for any inner line nodes that are contained, since they will be shielded by the outer line: we recommend that you do not specify wake generation or wake reaction for any inner line section that will be contained at any time during the simulation.</li>
+        </ul>
+        <h2><a name="PenetratorDiscretisation"></a>Penetrator discretisation</h2>
+        <p>Penetrator discretisation is intended to be used when the line contact penetrators and the spline have the same, or very similar, diameters – for example a centralised pipe, where the centralisers are in an interference fit with the outer pipe. In such a case the true contact force occurs simultaneously at all points on the circumference of the penetrator and so is ill-defined by a single penetrator, which can only represent contact at a single point. This results in a singularity in the force model which can lead to noisy or unstable simulations. By discretising the original penetrator into multiple smaller penetrators, placed around the original contact surface, the contact can be robustly defined. Penetrator discretisation is only available for penetrators from <i>inside</i> or <i>around</i> relationships.</p>
+        <p>If a line contact relationship has a <a href="Linecontact,Data.htm#PenetratorDiscretisationCountAndScale">penetrator discretisation count</a> greater than one, OrcaFlex generates that number of penetrators in place of what would otherwise be a single penetrator. The new set of discretised penetrators are each given a contact diameter $d_\mathrm{d}$ and area $a_\mathrm{d}$, which are scaled from the original single penetrator's <a href="Linecontact,Data.htm#LineContactDiameterAreaLength">diameter and area</a> $d_\mathrm{o}$ and $a_\mathrm{o}$ by the <a href="Linecontact,Data.htm#PenetratorDiscretisationCountAndScale">penetrator discretisation scale</a> $s$, i.e.
+        \begin{align}
+            d_\mathrm{d} &amp;= s\, d_\mathrm{o} \\
+            a_\mathrm{d} &amp;= s\, a_\mathrm{o}
+        \end{align}
+        The discretised penetrator <a href="Linecontact,Data.htm#LineContactDiameterAreaLength">contact length</a> is <i>not</i> scaled. For the default value '~', the contact length $l$ is calculated as contact area divided by contact diameter, so is invariant under the above scaling
+        \begin{equation}
+            l = a_\mathrm{d}/d_\mathrm{d} = a_\mathrm{o}/d_\mathrm{o}
+        \end{equation}
+        The discretised penetrators are evenly distributed in such a way as to best represent the original single penetrator's contact surface. This is most easily described pictorially: the below figure illustrates an original single penetrator, drawn in black, from an <i>inside</i> penetrating line, and a discretisation into multiple penetrators, drawn in blue, using a penetrator discretisation count of 3 and a penetrator discretisation scale of 0.4.</p>
+        <p class="Figure">
+            <img src="../image/drawings/linePenetratorDiscretisation.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Inside penetrator discretisation using count=3 and scale=0.4.</td>
+            </tr>
+        </table>
+        <p>The discretisation of an <i>around</i> penetrator is illustrated below. Again, the original penetrator is drawn in black and the discretised penetrators in blue. This example has a penetrator discretisation count of 3 and a penetrator discretisation scale of 1.6.</p>
+        <p class="Figure">
+            <img src="../image/drawings/linePenetratorDiscretisationAround.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Around penetrator discretisation using count=3 and scale=1.6.</td>
+            </tr>
+        </table>
+        <h3>Using penetrator discretisation</h3>
+        <p>Usually, when discretising an <i>inside</i> penetrator, you will choose a penetrator discretisation scale less than one; conversely for an <i>around</i> penetrator, a scale value greater than one is appropriate. Using a larger number of discretised penetrators will result in a better representation of the true physical contact surface being modelled but this has an associated computational cost. If you are confident that there is only going to be a single point of contact, at any given penetrator location, then penetrator discretisation is not required since the contact surface is well-defined by a single penetrator.</p>
+        <p>In some cases, you can expect to see quite different model behaviour for different count and scale values. This is simply because the representation of the physical system has changed. One such change that can be significant is the effective stiffness between the penetrating line and the splined line: the reaction force a penetrator feels, when it penetrates the spline, is proportional to the penetrator contact area which is scaled by the penetrator discretisation scale, in other words, the reaction force is directly proportional to the penetrator discretisation scale. Another reason for the change in effective stiffness is that the penetrator discretisation count defines the number of discretised penetrators and their distribution around the contact surface: this count therefore determines how many penetrators will come into simultaneous contact with the spline, directly influencing the stiffness of the overall contact between the two lines.</p>
+        <p>You should use a penetrator discretisation count and scale that will ensure a well-defined contact surface. You can then adjust the contact relationship's <a href="Linecontact,Data.htm#LineContactStiffness">normal stiffness</a> value to meet the desired level of effective stiffness between the penetrating line and the splined line.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

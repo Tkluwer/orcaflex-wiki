@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Lumped buoy properties</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Lumped buoy properties</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p class="Figure">
+            <img src="../image/drawings/lumpedBuoy.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Lumped buoy</td>
+            </tr>
+        </table>
+        <p><b>Lumped buoy</b> properties are specified relative to the buoy local frame of reference $\Bxyz$.</p>
+        <h2><a name="LumpedBuoyGeometry"></a>Geometry</h2>
+        <p><b>Volume</b> is the total volume of the buoy, with its centre at the <b>centre of volume</b> defined relative to local axes.</p>
+        <p><b>Height</b> is the buoy vertical extent and is assumed to be equally spaced about the centre of volume. Height is taken to be independent of buoy rotation.</p>
+        <p>The lumped buoy height is used for two main purposes:</p>
+        <ul>
+            <li value="1">To determine the contact area used to calculate forces of <a href="6Dbuoytheory,Contactforces.htm#6DBuoyContactForces">contact with shapes and the seabed</a>.</li>
+            <li value="2">To calculate the <a href="6Dbuoytheory,Overview.htm#6DBuoyProportionWet">proportion wet</a> (used to scale the hydrostatic and hydrodynamic forces) and the centre of <i>wetted</i> volume (the point at which they are applied).</li>
+        </ul>
+        <h2><a name="LumpedBuoyDamping"></a>Damping</h2>
+        <p>Hydrodynamic damping forces and moments may be applied to the buoy. These are directly proportional to the velocity or angular velocity of the buoy; this velocity may be <a href="6Dbuoys,Commondata.htm#BuoyDampingRelativeTo">relative to the fluid or to earth</a>. For each of the buoy axes directions, you define the magnitude of the <b>unit force</b> to be applied when the relative velocity is 1&#160;length&#160;unit/second. OrcaFlex then scales these magnitudes by the instantaneous relative velocity and applies the resulting force at the buoy origin. Similarly you can specify <b>unit moments</b>, applied about each axis, when the relative angular velocity is 1&#160;radian/second. Full details of these calculations are given under the <a href="6Dbuoytheory,Lumpedbuoyaddedmass,dampinganddrag.htm#hcLumpedBuoyDamping">theory for lumped buoy damping</a>.</p>
+        <h2><a name="LumpedBuoyDrag"></a>Drag</h2>
+        <p>Hydrodynamic and aerodynamic drag forces and moments may be applied to the buoy. These are proportional to the square of the relative velocity, or angular velocity, of the sea or wind past the buoy.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Aerodynamic drag is only included if the <a href="Environment,Winddata.htm#WindLoadsIncluded">include wind loads on 6D buoys</a> option is enabled in the environment data.</td>
+            </tr>
+        </table>
+        <p>The drag forces are specified by giving, for each of the local buoy axes directions, the <b>drag area</b> that is subject to drag loading in that direction and the corresponding <b>drag coefficient</b>.</p>
+        <p>Drag moment properties are specified in a similar way, except that instead of
+        a drag area you give a <b>moment of area</b>. See the <a href="6Dbuoytheory,Lumpedbuoyaddedmass,dampinganddrag.htm#Drag">theory for lumped buoy drag</a> for more details.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Drag area moment is the third absolute moment of drag area about the axis.</td>
+            </tr>
+        </table>
+        <h2><a name="LumpedBuoyAddedMassFluidInertia"></a>Fluid inertia</h2>
+        <p>Fluid inertia properties are those that are proportional to the acceleration of the sea and the buoy. These accelerations have two main effects. Firstly, they result in forces and moments being applied to the buoy – these are referred to as the fluid acceleration loads. Secondly, the buoy experiences an increase in inertia – this is known as the added mass. More details are presented in the <a href="6Dbuoytheory,Lumpedbuoyaddedmass,dampinganddrag.htm">lumped buoy added mass and inertia</a> topic.</p>
+        <p>The fluid inertia properties can be specified by providing either only the <b>diagonal values</b> or the <b>full matrices</b>.</p>
+        <h3><a name="DiagonalAddedMassInertia"></a>Fluid inertia specified by diagonal values</h3>
+        <p>These properties are specified separately for translational and rotational motions, and also separately for each local axis direction.</p>
+        <p>The translational fluid inertia properties of the buoy are specified, for each of the local buoy axis directions, by giving a reference <b>hydrodynamic mass</b> together with the two inertia coefficients, $\Ca$ and $\Cm$. The translational $\Cm$ values may take the value '~', meaning $1{+}\Ca$. The translational hydrodynamic mass values may also use '~', meaning in this case that the value used is the fully-submerged displaced mass (= volume $\times$ water density). This is often a convenient hydrodynamic reference mass to use.</p>
+        <p>The rotational fluid inertia properties of the buoy are given, for each buoy axis direction, by a reference <b>hydrodynamic inertia</b> together with a rotational added inertia coefficient $\Ca$.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Rotational $\Cm$ values are not required. The sea motion is treated as irrotational, so its angular acceleration is zero.</td>
+            </tr>
+        </table>
+        <h3><a name="Full6x6AddedMassInertia"></a>Fluid inertia specified by full matrices</h3>
+        <p>In this case, the added mass and fluid inertia properties are given as full $6{\times}6$ symmetric matrices. These matrices should be defined at the <b>centre of volume</b> and be for the fully submerged geometry that the buoy represents; when the buoy is not fully submerged they will be scaled by the <a href="6Dbuoytheory,Overview.htm#6DBuoyProportionWet">proportion wet</a>. The added mass matrix is simply added in to the buoy's virtual mass matrix. The fluid inertia matrix is multiplied by the instantaneous fluid acceleration vector to produce the fluid acceleration loads.</p>
+        <p>The units of the $3{\times}3$ blocks of the added mass and fluid inertia matrices are
+        \begin{equation} \nonumber
+            \left[
+                \begin{matrix}
+                    M &amp; ML \\
+                    ML &amp; ML^2
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $M$ and $L$ denote the <a href="Generaldata.htm">units</a> of mass and length, respectively.</p>
+        <h2><a name="LumpedBuoySlamData"></a>Slam/water exit force</h2>
+        <p>The <a href="6Dbuoytheory,Slamforce.htm">slam force</a>, as the buoy enters or exits the water, can be modelled by setting the <b>slam force data</b> and (if constant slam coefficient data are specified) the <b>slam area</b>. Separate slam data are specified for water entry and water exit, and each can be either a constant coefficient or <a href="6Dbuoytheory,Slamforce.htm#VariableSlamData">variable with submergence</a>.</p>
+        <p>If variable slam data are in use for water entry/exit then the slam area is not used for that direction of motion. If constant slam coefficients are in use for entry/exit then no slam/water exit force will be applied for that direction of motion if the value for slam area is zero, and the <a href="6Dbuoys,Results.htm#6DBuoySlamForceResults">slam force results</a> will not be available.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

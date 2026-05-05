@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Native external functions: Instantaneous calculation data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Native external functions: Instantaneous calculation data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Some external functions provide information about the OrcaFlex object's instantaneous state (e.g. position, orientation, velocity etc.) through <code>lpExtFnInfo-&gt;<a href="TExtFnInfo.htm#TExtFnInfo.lpInstantaneousCalculationData">lpInstantaneousCalculationData</a></code>.</p>
+        <p>Some external functions do not provide any such information and set this member to <code>NULL</code>. For those that do provide information, it differs for each type of OrcaFlex object as described below:</p>
+        <h3>6D Buoys</h3>
+        <p>For external functions for 6D buoys <code><a href="TExtFnInfo.htm#TExtFnInfo.lpInstantaneousCalculationData">lpInstantaneousCalculationData</a></code> points to a <code><a href="TBuoyInstantaneousCalculationData.htm">TBuoyInstantaneousCalculationData</a></code> structure.</p>
+        <h3>Vessels</h3>
+        <p>For external functions for vessels <code><a href="TExtFnInfo.htm#TExtFnInfo.lpInstantaneousCalculationData">lpInstantaneousCalculationData</a></code> points to a <code><a href="TVesselInstantaneousCalculationData.htm">TVesselInstantaneousCalculationData</a></code> structure.</p>
+        <h3>Wings</h3>
+        <p>For external functions for wings <code><a href="TExtFnInfo.htm#TExtFnInfo.lpInstantaneousCalculationData">lpInstantaneousCalculationData</a></code> points to a <code><a href="TWingInstantaneousCalculationData.htm">TWingInstantaneousCalculationData</a></code> structure.</p>
+        <h3>Lines</h3>
+        <p>For external functions for lines <code><a href="TExtFnInfo.htm#TExtFnInfo.lpInstantaneousCalculationData">lpInstantaneousCalculationData</a></code> points to a <code><a href="TNodeInstantaneousCalculationData.htm">TNodeInstantaneousCalculationData</a></code> structure.</p>
+        <h3>Constraints</h3>
+        <p>For external functions for constraints <code><a href="TExtFnInfo.htm#TExtFnInfo.lpInstantaneousCalculationData">lpInstantaneousCalculationData</a></code> points to a <code><a href="TConstraintInstantaneousCalculationData.htm">TConstraintInstantaneousCalculationData</a></code> structure.</p>
+        <h3>Turbines</h3>
+        <p>For external functions for turbines <code><a href="TExtFnInfo.htm#TExtFnInfo.lpInstantaneousCalculationData">lpInstantaneousCalculationData</a></code> points to a <code><a href="TTurbineInstantaneousCalculationData.htm">TTurbineInstantaneousCalculationData</a></code> structure.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <code><a href="TBuoyInstantaneousCalculationData.htm">TBuoyInstantaneousCalculationData</a></code>, <code><a href="TConstraintInstantaneousCalculationData.htm">TConstraintInstantaneousCalculationData</a></code>, <code><a href="TNodeInstantaneousCalculationData.htm">TNodeInstantaneousCalculationData</a></code>, <code><a href="TTurbineInstantaneousCalculationData.htm">TTurbineInstantaneousCalculationData</a></code>, <code><a href="TVesselInstantaneousCalculationData.htm">TVesselInstantaneousCalculationData</a></code>, <code><a href="TWingInstantaneousCalculationData.htm">TWingInstantaneousCalculationData</a></code>, <a href="Nativeexternalfunctions.htm">Native External Functions</a>, <a href="Externallycalculatedaxialstiffness.htm">Axial Stiffness</a>, <a href="Externallycalculatedbendstiffness.htm">Bend Stiffness</a>, <a href="Externallycalculatedtorsionalstiffness.htm">Torsional Stiffness</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

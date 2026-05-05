@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Static analysis|Line statics">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line statics: Spline</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line statics: Spline</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The spline method gives the line an initial shape that is based on a user-defined smooth Bezier spline curve. It is therefore not, in general, an equilibrium position so, if you choose the spline method for <a href="Linestatics.htm#LineStaticsCalculationMethods">step 1</a>, you should also select <a href="Linestatics,Fullstatics.htm">full statics</a> for step 2 if you want to obtain the true equilibrium position.</p>
+        <p>The Bezier curve is specified by giving a series of <a href="Linedata,Splinestartingshape.htm#LineSplineControlPoints">control points</a> – it is a curve that tries to follow those control points – and the Bezier curve and its control points (marked by +) can be seen on the 3D view when in <a href="Modelstates.htm#ModelStatesReset">reset state</a>. The smoothness of the spline can be controlled using the <a href="Linedata,Splinestartingshape.htm#LineSplineOrder">spline order</a>.</p>
+        <p>The spline method puts the line into a position that, as far as possible, follows the Bezier curve. However the Bezier curve may have the wrong length (depending on how accurately you have set up the control points), so the spline method scales the Bezier spline curve up or down until the resulting line shape has the correct <a href="Linedata,Statics.htm#LineAsLaidTension">as laid tension</a>, as specified on the line data form.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

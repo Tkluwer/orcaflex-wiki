@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Model browser">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Model browser</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Model browser</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>At any time you can use the <b>model browser</b> to see what objects you have in your model. To display the model browser, use the model browser button <img src="../image/175/Model Browser.png" width="22px" /> or the <a href="Modelmenu.htm#MenuModelModelBrowser">Model | Model browser</a> menu item or use the <a href="Mouseandkeyboardactions.htm">keyboard shortcuts</a> (<span class="KeyPress">F6</span> to open the model browser).</p>
+        <p class="Figure">
+            <img src="../image/175/ModelBrowser.png" width="218px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Model browser</td>
+            </tr>
+        </table>
+        <p><a name="Symbols"></a>The model browser consists of a list of all the objects in the model, arranged into categories according to object type. Several symbols are used in the list of objects:</p>
+        <table>
+            <col style="width:3em;" />
+            <tr>
+                <td>
+                    <img src="../image/200/browser_toolbar_folder.png" width="16px" />
+                </td>
+                <td><b>Categories</b> can be opened, to show their contents, or closed, to simplify viewing a complex model.</td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="../image/200/browser_toolbar_item.png" width="16px" />
+                </td>
+                <td><b>Objects</b>. Use double click to view or edit the object's data.</td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="../image/200/browser_toolbar_key.png" width="16px" />
+                </td>
+                <td><b>Locked</b>. These objects cannot be dragged by the mouse in the <a href="3Dviews.htm">3D view</a>.</td>
+            </tr>
+        </table>
+        <p><a name="ModelBrowserSelectingObjects"></a>You can navigate the list and select the object required by clicking with the mouse, or with the arrow keys. If the list is longer than the window then you can either enlarge the window or use the scroll bar.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>You can act (e.g. delete, copy, hide, show, locate) on multiple objects at once by selecting all the objects you want to apply the action. To select more than one object, use the standard Windows key presses <span class="KeyPress">CTRL</span>+click to add to a selection and <span class="KeyPress">SHIFT</span>+click to extend a selection. Or, if all the objects are in a <a href="Modelbrowserviews.htm">browser group</a>, simply select the group.</td>
+            </tr>
+        </table>
+        <h2><a name="ModelBrowserFacilities"></a>Model browser facilities</h2>
+        <p>The model browser menus, and its popup menu, provide the following model management facilities.</p>
+        <h3>Library</h3>
+        <p>The <a href="Libraries.htm">Library</a> menu facilities allow you to open a second data file. You can then <a href="Usinglibraries.htm">import</a> objects from that second file into the current model. You can also import using drag and drop with the mouse.</p>
+        <h3>Add</h3>
+        <p>Add a new object to the model.</p>
+        <h3>View by groups</h3>
+        <p>When checked the browser shows the <a href="Modelbrowserviews.htm#ModelBrowserGroupsView">groups view</a>, otherwise the <a href="Modelbrowserviews.htm#ModelBrowserTypesView">types view</a> is shown.</p>
+        <h3>Edit</h3>
+        <p>Open the selected object's data form. This action can also be invoked by double-clicking an item, or by selecting it and pressing <span class="KeyPress">ENTER</span>.</p>
+        <h3><a name="ModelBrowserMoveSelectedObjects"></a>Move selected objects</h3>
+        <p>Opens the <a href="Moveselectedobjectswizard.htm">move selected objects wizard</a>.</p>
+        <h3><a name="ModelBrowserSortSelectedObjectsByName"></a>Sort selected objects by name</h3>
+        <p>Reorders the selected objects into either ascending or descending order, by name.</p>
+        <h3><a name="ModelBrowserRename"></a>Rename</h3>
+        <p>Rename the selected object.</p>
+        <h3><a name="ModelBrowserLocate"></a>Locate</h3>
+        <p>Finds and highlights the selected object in any open <a href="3Dviews.htm">3D view</a> windows. This is useful in complex models where many objects are on the 3D view. The highlighting method is determined by the <a href="Preferences.htm#PreferencesLocateObjectMethod">locate object method</a> preference.</p>
+        <h3><a name="Compare"></a>Compare</h3>
+        <p>Compares data for the two selected objects. The objects can be simple OrcaFlex objects (e.g. vessels, lines etc.) or browser groups. The <a href="Comparingdata.htm">compare data</a> configuration is used to perform the comparison.</p>
+        <h3><a name="LockUnlock"></a>Lock/unlock</h3>
+        <p><a href="Toolsmenu.htm#MenuToolsLockUnlockObjects">Lock or unlock</a> the selected object.</p>
+        <h3><a name="ModelBrowserShowHide"></a>Show/hide</h3>
+        <p>Control whether or not the selected object is <a href="Howobjectsaredrawn.htm">drawn</a> on <a href="3Dviews.htm">3D views</a>.</p>
+        <h3>Report mooring stiffness</h3>
+        <p>Calculates and reports the <a href="Vesselmooringstiffnesscalculation.htm">mooring stiffness</a> for the selected vessels.</p>
+        <h3><a name="ObjectProperties"></a>Properties</h3>
+        <p>Shows the <a href="Dataforms.htm#DataFormProperties">object properties</a> form for the selected object. If multiple objects are selected then <a href="Compoundobjectpropertiesreport.htm">compound object properties</a> are reported.</p>
+        <h3>Show all objects/hide all objects</h3>
+        <p>Control whether or not <i>all</i> objects are, collectively, drawn on 3D views.</p>
+        <h3><a name="ModelBrowserExpandCollapse"></a>Expand all/collapse all</h3>
+        <p>Expands or collapses all top level containers in the current browser view.</p>
+        <h3>Cut/copy</h3>
+        <p>Cut or copy the selected object to the clipboard.</p>
+        <h3>Paste</h3>
+        <p>Paste an object from the clipboard into the model.</p>
+        <h3>Delete</h3>
+        <p>Delete the selected object from the model.</p>
+        <h3><a name="FloatingDocked"></a>Floating, dock left, dock right</h3>
+        <p>Determines whether the model browser is a separate, floating, top-level window or is docked inside the main OrcaFlex window.</p>
+        <h3><a name="ModelBrowserDragDrop"></a>Reordering</h3>
+        <p>You can use drag and drop with the mouse to reorder objects in the model. This is useful if you are working on the static position of one particular line – you can drag it up to the top of the list of lines, so that it will be tackled first when OrcaFlex does the static analysis.</p>
+        <h3><a name="SwitchToMainWindow"></a>Switch to main window</h3>
+        <p>The browser's Window menu (only visible for a <b>floating</b> browser) enables you to switch focus to the main form without closing the browser window. A corresponding command on the main form's Window menu switches focus back. The <a href="Mouseandkeyboardactions.htm">keyboard shortcut</a> for this, <span class="KeyPress">SHIFT+F6</span>, is available regardless of whether the browser is floating or docked.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

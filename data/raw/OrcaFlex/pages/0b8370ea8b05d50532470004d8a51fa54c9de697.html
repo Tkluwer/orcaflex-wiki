@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Components data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Components data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Kt}{K_\mathrm{t}}$
+            $\newcommand{\Kc}{K_\mathrm{c}}$
+            $\newcommand{\Cx}{C_\mathrm{x}}$
+            $\newcommand{\Cy}{C_\mathrm{y}}$
+        </div>
+        <p>The <b>components data</b> page is only available when damage is calculated using <a href="Fatigueanalysis,Data.htm#FatigueDamageCalculation">stress factors</a> or using <a href="Fatigueanalysis,Data.htm#FatigueDamageCalculation">externally-calculated stress</a>. The components are those for which damage is to be calculated. Components can represent, for instance, different layers of, or elements in, the cross section of an umbilical or a flexible.</p>
+        <h3>Component name</h3>
+        <p>This is used to identify the component in the results.</p>
+        <p>In the case of externally-calculated stress, this name is also passed to the <a href="Externalfunctions.htm">external function</a> that calculates stress, in the <code>ExternalResultText</code> of the <code>ObjectExtra</code> structure, allowing you to pass parameters to the external function. The most important use of this facility is to pass the <a href="Fatigueanalysis,Analysisdata.htm#FatigueNumOfThetas">$\theta$ value</a> to the external function. The convention is that, before the external function is called to derive a stress result, any occurrence of the text <b>%theta%</b> is replaced with the actual value of theta, in degrees. So suppose that the component name was specified to be <i>theta=%theta%</i>. The actual <code>ExternalResultText</code> strings passed to the external function would be of the form <i>theta=0.0</i>, <i>theta=45.0</i> etc.</p>
+        <h3><a name="FatigueComponentTensionVariable"></a>Tension variable (stress factors only)</h3>
+        <p>Specifies which tension variable, wall tension or effective tension, is used to calculate stress.</p>
+        <h3><a name="FatigueComponentStressFactors"></a>Tension and curvature stress factors (stress factors only)</h3>
+        <p>The stresses used to calculate damage are calculated according to the formula
+        \begin{equation}
+            S = \Kt T + \Kc(\Cx \sin \theta - \Cy \cos \theta)
+        \end{equation}
+        where</p>
+        <p class="Indented">$S$ is stress,</p>
+        <p class="Indented">$\Kt$ and $\Kc$ are the tension and curvature stress factors, respectively</p>
+        <p class="Indented">$T$ is either wall tension or effective tension, as specified by the <b>tension variable</b></p>
+        <p class="Indented">$\Cx$ and $\Cy$ are the components of curvature in the line's local $x$ and $y$ directions, respectively</p>
+        <p class="Indented">$\theta$ is the circumferential location of the <a href="Fatigueanalysis,Fatiguepoints.htm">fatigue point</a></p>
+        <p>In effect, this formula defines stress to be the sum of contributions due to direct tensile strain and bending strain. The circumferential variation (i.e. the terms which refer to $\theta$) is to account for the fact that bending strain varies with $\theta$. So, for a point in the plane of bending, stress is given by $S = \Kt T \pm \Kc|C|$, where $C$ is the curvature vector $(\Cx,\Cy)$. Similarly, for a point at 90° to the plane of bending, stress is given by $S = \Kt T$.</p>
+        <p>The stress factors will typically be calculated from experimental data or from detailed analytic models of the umbilical or riser cross section. Suppliers of such products are usually able to provide the necessary stress factors.</p>
+        <h3>Stress result (externally-calculated stress only)</h3>
+        <p>The name of the externally-calculated result that provides the stress values.</p>
+        <h3>S-N curve</h3>
+        <p>Specifies which <a href="Fatigueanalysis,S-NandT-Ncurves.htm#FatigueSNCurves">S-N curve</a> is used for damage calculations for this component.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

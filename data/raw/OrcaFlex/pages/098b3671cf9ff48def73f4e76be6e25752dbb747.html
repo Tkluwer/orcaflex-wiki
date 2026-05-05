@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types: Wave drift and sum frequency QTFs</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types: Wave drift and sum frequency QTFs</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The wave drift QTFs and sum frequency QTFs pages on the vessel type data form contain the <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm">quadratic transfer function (QTF)</a> data that OrcaFlex uses to calculate a wave drift load and sum frequency QTF load, respectively. Wave drift load can be used to <a href="Modellingvesselslowdrift.htm">model vessel slow drift</a> and for this reason is often referred to as slow drift load. Different <a href="Vesseltypes.htm#VesselTypeDraughts">draughts</a> of the vessel type have their own separate QTF data and QTF origins.</p>
+        <p>Wave drift loads can be important for moored vessels, since they include low frequency components that might excite slow drift motion of the vessel on its moorings. Sum frequency loads include high frequency components that can be important in systems with high frequency natural modes, such as ringing of TLPs.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The wave drift load is only calculated for a vessel if the <b>wave drift load (2<sup>nd</sup> order)</b> option is checked in the list of vessel <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>. The sum frequency QTF load is only calculated if the <b>sum frequency load (2<sup>nd</sup> order)</b> option is checked in the list of vessel <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>. These loads will only affect the vessel motion if the vessel <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> is set to one of the <b>calculated</b> options.</td>
+            </tr>
+        </table>
+        <p><a name="QTFsAreDimensional"></a>QTFs, like wave load RAOs, are given in dimensional form and with respect to waves of unit amplitude. Translational QTFs have units of force per unit length squared $(F/L^2)$, and rotational QTFs of moments per unit length squared $(FL/L^2)$.</p>
+        <p>See <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm">wave drift and sum frequency loads</a> for details of the second order load calculation in OrcaFlex.</p>
+        <h2><a name="QTFMethod"></a>QTF specification method (wave drift only)</h2>
+        <p>For the wave drift load (but not for the sum frequency load) OrcaFlex supports two calculation methods: <b>Newman's approximation</b> and <b>full QTFs</b>.</p>
+        <p>The full QTF method is generally preferable, but <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFNewmansApproximationTheory">Newman's method</a> requires far fewer data, since it only requires the <a href="#QTFNewmansApproximation">'diagonal' QTF data</a> that define the mean wave drift load. The Newman approximation then extrapolates the mean wave drift QTFs to approximate the off-diagonal QTF values, which allows calculation of the slowly-varying part of the wave drift load. The Newman method is also much less computationally intensive, meaning that the practicality of using full QTFs needs to be assessed on a per simulation basis: these <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFPerformance">guidance notes</a> may be of some help in this.</p>
+        <p>The Newman method is not appropriate for the sum frequency load: in this case, the full QTF data and calculation must always be used.</p>
+        <h2><a name="QTFOrigin"></a>QTF origin</h2>
+        <p>The QTF origin is the point on the vessel to which the QTFs apply. The second order wave load is applied at this point. <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#WaveDriftDampingTheory">Wave drift damping</a> (if <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included</a>) is calculated using the low frequency primary motion velocity of this point</p>
+        <p>The QTF origin is defined relative to the <a href="Vesseltheory,Framesofreference.htm#V">OrcaFlex vessel axes</a> (<i>not</i> the component directions given on the <a href="Vesseltypes,Conventions.htm">conventions page</a>).</p>
+        <h2><a name="FullQTFPhaseOrigin"></a>QTF phase origin</h2>
+        <p>The second order wave load is calculated based on the wave conditions at the instantaneous <a href="Vesselmodellingoverview.htm#IncludedEffectsMotionDependence">primary motion</a> position of the QTF phase origin.</p>
+        <p>Full QTF phases are defined relative to the time the wave passes this origin. For details see <a href="#FullQTFs">QTF data for full QTF method</a> below. This phase origin does not apply to wave drift QTFs which use Newman's approximation.</p>
+        <p>The phase origin is specified by giving its coordinates with respect to the <a href="Vesseltheory,Framesofreference.htm#V">OrcaFlex vessel axes</a> (<i>not</i> the component directions given on the <a href="Vesseltypes,Conventions.htm">conventions page</a>). It will often be at the same point as the QTF origin, in which case the phase origin coordinates can be set to '~', meaning 'same as QTF origin'.</p>
+        <h2><a name="QTFNewmansApproximation"></a><a name="QTFs"></a><a name="QTFDirection"></a><a name="QTFNumOfPeriodsOrFreqs"></a><a name="QTFInsertDeleteDirection"></a><a name="QTFPeriodOrFreq"></a><a name="QTFSelectedDirection"></a>QTF data for Newman's approximation method</h2>
+        <p>When Newman's method is used, you give only the diagonal terms of the full QTF matrix. These are the mean wave drift QTFs, and on theoretical grounds they must be real-valued (hence they have no phase). The effect of applying Newman's approximation is that the off-diagonal QTFs are approximated by the geometric means of the diagonal QTFs for the two directions and periods involved. For details see <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFNewmansApproximationTheory">vessel theory: Wave drift loads and sum frequency QTFs</a>.</p>
+        <p>The QTF data for Newman's approximation are entered in a similar way to <a href="Vesseltypes,RAOs.htm">RAO data</a>, as follows:</p>
+        <ul>
+            <li value="1">For each <a href="Vesseltypes.htm#VesselTypeDraughts">draught</a>, QTF tables are specified for each of a number of <a href="Directionconventions.htm">wave directions</a>. To insert a new table use the <b>insert direction</b> button and to delete a table select that table's page and then click the <b>delete direction</b> button. To change the direction associated with a table, select that table's page and then edit the <b>selected direction</b> value.</li>
+            <li value="2">The vessel type direction <a href="Vesseltypes,Conventions.htm">conventions</a> apply to the QTFs.</li>
+            <li value="3">If the vessel type has some symmetry (see the <a href="Vesseltypes,Conventions.htm">conventions page</a>) then OrcaFlex automatically generates QTF tables for all the reflected directions implied by that symmetry. You must provide QTF tables for enough directions for OrcaFlex to have data (either user-specified or generated based on symmetry) for directions that cover the wave directions the vessel will experience.</li>
+            <li value="4">Each QTF table consists of data for a range of wave periods or frequencies (depending on the <a href="Vesseltypes,Conventions.htm#VesselTypeWavesReferredToBy">convention</a> specified). You should provide data for periods that (after allowing for <a href="Vesseldata.htm#VesselDataLength">Froude scaling</a>) cover the wave periods the vessel will experience.</li>
+            <li value="5">The QTF data will be <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFInterpolation">interpolated</a> on direction and period as required.</li>
+        </ul>
+        <h2><a name="FullQTFs"></a>QTF data for full QTF method</h2>
+        <p>Full QTF data are entered in a single table. The rows in the table may be given in any order; each row contains the following data:</p>
+        <ul>
+            <li value="1">The first two columns contain the vessel-relative directions $\beta_1$ and $\beta_2$ of a pair of wave components. Directions can be positive or negative, so for example directions 270° and -90° are equivalent.</li>
+            <li value="2">The next two columns contain the periods $\tau_1$ and $\tau_2$ or the corresponding frequencies (in rad/s or Hz) of the pair of wave components, governed by the <b>waves referred to</b> <![CDATA[ ]]><a href="Vesseltypes,Conventions.htm">convention</a>.</li>
+            <li value="3">The remaining columns contain, for each of the six degrees of freedom, the amplitudes and phases of the QTF, $Q(\beta_1,\beta_2,\tau_1,\tau_2)$, that applies to a pair of wave components with those vessel-relative directions and periods, $(\beta_1,\tau_1)$ and $(\beta_2,\tau_2)$. These must be given in accordance with the <a href="Vesseltypes,Conventions.htm">vessel type conventions</a> for phase and directions.</li>
+        </ul>
+        <p>The QTF phase values specify the phase timing of the peak positive QTF load contribution in the positive direction given by the <a href="Vesseltypes,Conventions.htm">direction conventions</a>, relative to the time that the wave crest, trough or zero down- or up-crossing occurs at the <a href="Vesselmodellingoverview.htm#IncludedEffectsMotionDependence">primary motion position</a> of the <a href="#FullQTFPhaseOrigin">QTF phase origin</a>. Whether the phases are leads or lags, in degrees or radians, relative to trough, crest, zero down-crossing or zero up-crossing, are all determined by the <a href="Vesseltypes,Conventions.htm">phase conventions</a>. The resulting total QTF load is then applied at the <a href="#QTFOrigin">QTF origin</a> (which may, if necessary, differ from the QTF phase origin).</p>
+        <p>You should provide data for directions and periods that (after allowing for <a href="Vesseldata.htm#VesselDataLength">Froude scaling</a>) cover the wave periods the vessel will experience. The QTFs for wave component pairs with other directions and periods are obtained using linear interpolation on period and direction; for details see <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFInterpolation">vessel theory: Wave drift loads and sum frequency QTFs</a>.</p>
+        <p>The number of rows in the table can be altered by changing the <b>number of QTFs</b>. Specific rows can be removed by highlighting cells in the appropriate rows and pressing delete. The full QTF table will normally have a very large number of rows. If we denote by $\beta_i, i{=}1,\ldots,n_\beta$ the directions, and by $\tau_j, j{=}1,\ldots,n_\tau$ the periods given, then the complete full QTF data table for these directions and periods would have $n_\beta^2\,n_\tau^2$ rows. So for example, if $n_\beta{=}12$ (30° intervals covering the full 360°) and $n_\tau{=}26$ (1s intervals covering periods from 5s to 30s, say), then the complete full QTF table would have $12^2\,26^2{=}97344$ rows. This amount of data clearly cannot be typed in. It can however be <a href="#QTFImport">imported</a> or pasted into the table from a separate source, such as Excel.</p>
+        <p>However, the amount of data required will be reduced if it falls into one or more of the following three categories.</p>
+        <h3>1: Unidirectional data</h3>
+        <p>Some diffraction programs only output QTFs for pairs of wave components with the same direction, whereas others also output QTFs for pairs of wave components whose directions differ. We call these two types of QTF data <b>unidirectional</b> and <b>bidirectional</b>, respectively.</p>
+        <p>OrcaFlex allows you to enter QTF data of either type, and automatically detects whether you specify unidirectional or bidirectional data, as follows:</p>
+        <ul>
+            <li value="1">OrcaFlex will treat the QTF data as <b>bidirectional</b> if there are <i>any</i> rows in the full QTFs table with $\beta_1\neq\beta_2$. In this case you must provide data for <i>all</i> $n_\beta^2$ combinations of directions.</li>
+            <li value="2">OrcaFlex will treat the QTF data as <b>unidirectional</b> if <i>all</i> rows have $\beta_1=\beta_2$. In this case the QTFs are being specified only for the $n_\beta$ direction pairs $(\beta_i,\beta_i),\ i=1,\ldots,n_\beta$, so the number of rows in the full QTF table is reduced by a factor of $1/n_\beta$. But for any pair of wave components that have differing directions, $\beta_1\neq\beta_2$, OrcaFlex will now have to approximate, using $Q(\beta_1,\beta_2,\tau_1,\tau_2) \approx Q(\beta_\textrm{mean},\beta_\textrm{mean},\tau_1,\tau_2)$ for that pair, where $\beta_\textrm{mean}$ is the direction that is half way (modulo 360°) between $\beta_1$ and $\beta_2$. It is therefore preferable to provide bidirectional, rather than unidirectional, full QTF data when the sea state includes multiple wave directions.</li>
+        </ul>
+        <p>In both cases, OrcaFlex will use linear interpolation to obtain the QTFs for wave component directions not present in the table. This interpolation includes wrapping through 360°, so for example if the directions given are (-90°, -60°, -30°, 0°, 30°, 60°, 90°) then for direction 180° OrcaFlex will linearly interpolate between the QTFs given for directions 90° and -90°, since in the full circle of directions 180° lies halfway between those directions. The range of directions should therefore cover the range of wave component directions present in the sea state, and with a sufficiently small direction interval for the accuracy wanted.</p>
+        <h3><a name="FullQTFDirections"></a>2: Symmetric data</h3>
+        <p>OrcaFlex will use any <b>symmetry</b> specified by the vessel type <a href="Vesseltypes,Conventions.htm">conventions</a>.</p>
+        <p>For unidirectional QTF data <i>only</i>, this reduces the number of directions $n_\beta$ required, according to the symmetry convention as follows:</p>
+        <ul>
+            <li value="1"><b>xz plane</b>: the directions must all be on the same side of the xz plane. That is, either $0\degree\leq(\beta \bmod 360\degree)\leq180\degree$ for all directions $\beta$, or $180\degree\leq(\beta \bmod 360\degree)\leq360\degree$ for all $\beta$. The QTFs for the other half-plane will be derived using the symmetry condition.</li>
+            <li value="2"><b>yz plane</b>: the directions must all be on the same side of the yz plane. That is, either $-90\degree\leq(\beta \bmod 360\degree)\leq90\degree$ for all directions $\beta$, or $90\degree\leq(\beta \bmod 360\degree)\leq270\degree$ for all $\beta$. The QTFs for the other half-plane will be derived using the symmetry condition.</li>
+            <li value="3"><b>xz and yz planes</b>: the directions  must all be in the same quadrant. That is, one of the following must hold <i>for all</i> $\beta$: $0\degree\leq(\beta \bmod 360\degree)\leq90\degree$, or $90\degree\leq(\beta \bmod 360\degree)\leq180\degree$, or $180\degree\leq(\beta \bmod 360\degree)\leq270\degree$, or $270\degree\leq(\beta \bmod 360\degree)\leq360\degree$. The QTFs for the other quadrants will be derived using the symmetry condition.</li>
+            <li value="4"><b>Circular</b>: only one wave direction must be specified. The QTFs for all other directions will be derived using the symmetry condition.</li>
+        </ul>
+        <p>For bidirectional full QTFs, vessel symmetry results in more complicated relationships which do not lead to simple reductions in the number of QTF directions required. Bidirectional QTFs therefore require the QTFs for <i>all</i> direction combinations, and the directions <i>must</i> cover the full 360° range of directions.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>If the vessel type symmetry defined in the <a href="Vesseltypes,Conventions.htm">conventions</a> includes a plane of symmetry, then bidirectional full QTFs <b>must </b> cover the full 360° range of directions. It is <b>not</b> sufficient to only specify directions on one side of the symmetry plane in this case. And, of course, the QTF data should obey the defined symmetry.</td>
+            </tr>
+        </table>
+        <h3><a name="FullQTFUpperLowerOrBoth"></a>3: Upper or lower triangle only</h3>
+        <p>QTF theory shows that the complete complex-value sum frequency QTF matrix must be symmetric and the complete complex value wave drift (difference frequency) QTF matrix must be conjugate-symmetric. That is, for any $i,j$ we have the following symmetry equations for the complex-valued QTFs
+        \begin{equation}
+            \begin{aligned}
+                Q_\mathrm{d}(\beta_i,\beta_j,\tau_i,\tau_j) &amp;= Q_\mathrm{d}(\beta_j,\beta_i,\tau_j,\tau_i)^* \\
+                Q_\mathrm{s}(\beta_i,\beta_j,\tau_i,\tau_j) &amp;= Q_\mathrm{s}(\beta_j,\beta_i,\tau_j,\tau_i)
+            \end{aligned}  \label{symmetry}
+        \end{equation}
+        where $Q_\mathrm{d}$ is the wave drift QTF, $Q_\mathrm{s}$ is the sum frequency QTF, and superscript $^*$ denotes the complex conjugate. For details of the definition of these complex value QTFs see <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#FullQTFTheory">theory for full QTFs</a>.</p>
+        <p>OrcaFlex takes advantage of these symmetry relations, and allows you to choose which data you enter from the following:</p>
+        <ul>
+            <li value="1"><b>upper triangle only</b>: all period combinations with $\tau_2\geq\tau_1$</li>
+            <li value="2"><b>lower triangle only</b>: all period combinations with $\tau_2\leq\tau_1$</li>
+            <li value="3"><b>both upper and lower triangles</b>: the whole matrix; that is, all combinations of periods.</li>
+        </ul>
+        <p>If only the upper or lower triangle is given, not both, then  OrcaFlex will use the symmetry equations (\ref{symmetry}) to obtain the QTFs from the other triangle. This reduces the amount of data required by almost a factor of 2. OrcaFlex will also enforce the condition that difference frequency QTFs are real-valued when $i{=}j$. If the whole matrix is given, then OrcaFlex ensures that the symmetry conditions hold by using recalculated QTFs $\bar{Q}_\mathrm{d}$ and $\bar{Q}_\mathrm{s}$ defined as
+        \begin{equation}
+            \begin{aligned}
+                \bar{Q}_\mathrm{d}(\beta_i,\beta_j,\tau_i,\tau_j) &amp;= \tfrac12 [ Q_\mathrm{d}(\beta_i,\beta_j,\tau_i,\tau_j) +  Q_\mathrm{d}(\beta_j,\beta_i,\tau_j,\tau_i)^* ] \\
+                \bar{Q}_\mathrm{s}(\beta_i,\beta_j,\tau_i,\tau_j) &amp;= \tfrac12 [ Q_\mathrm{s}(\beta_i,\beta_j,\tau_i,\tau_j) +  Q_\mathrm{s}(\beta_j,\beta_i,\tau_j,\tau_i) ]
+            \end{aligned}
+        \end{equation}
+        </p>
+        <h3><a name="FullQTFCutoffPeriod"></a>QTF cutoff period</h3>
+        <p>The <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#SecondOrderLoadTheory">full QTF calculation</a> involves a double summation over all pairs of wave components in the sea state. This can be very time consuming, and many of the resulting QTF load contributions might have frequencies that are not significant in the situation being modelled. In this case, you can reduce the amount of computation by specifying a <b>cutoff period</b>. OrcaFlex will then omit QTF load contributions that are beyond that cutoff period, as follows:</p>
+        <ul>
+            <li value="1">For the wave drift QTF load, it is generally only the low frequency, long-period contributions that are significant, so OrcaFlex will suppress contributions whose periods are <b>less than</b> the wave drift cutoff period. To include the entire wave drift QTF load, set this cutoff period to zero.</li>
+            <li value="2">In the case of sum frequency QTFs, usually only the high frequency, short-period contributions are of interest, so OrcaFlex will suppress those whose periods are <b>greater than</b> the sum frequency cutoff period. To include the whole sum QTF load, set this cutoff period to infinity.</li>
+        </ul>
+        <p>Note that OrcaFlex tapers the cut off, by gradually scaling down (instead of suppressing completely) contributions whose periods are up to 10% beyond the specified cutoff period. This is necessary to avoid the QTF load being a discontinuous function of the wave component frequencies. The behaviour of the cut off is illustrated by the following figure:</p>
+        <p class="Figure">
+            <img src="../image/svg/QTFCutoffRampingSumFreq.svg"/>
+            <img src="../image/svg/QTFCutoffRampingDifferenceFreq.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>The application of the QTF cut off period</td>
+            </tr>
+        </table>
+        <h2><a name="QTFImport"></a>Obtaining QTF data</h2>
+        <p>All of the above data can generally be obtained from the results of a diffraction program. OrcaFlex can <a href="Importinghydrodynamicdata.htm">import these data</a> directly from the output files of OrcaWave, AQWA and WAMIT, and for Newman QTFs many other diffraction program output file formats can be imported if OrcaFlex-specific markers are first added to the file.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The settings on the conventions page apply to all draughts and they apply to both the vessel type's RAOs <b>and</b> to its wave drift and sum frequency QTFs. If your RAO and QTF data are in different files and use different conventions you will therefore need to take account of this, for example by defining the different convention systems for each in the files from which they are <a href="Importinghydrodynamicdata,Generictextfiles.htm#GenericQTFImport">imported</a>.</td>
+            </tr>
+        </table>
+        <p>OrcaFlex may modify the input QTFs before use, in order to make best <a href="Useofdiffractionanalysisdata.htm">use of diffraction analysis data</a>. There are specific settings on the conventions page which affect only this modification, the <a href="Vesseltypes,Conventions.htm#QTFDataSourceConventions">QTF data source conventions</a>. OrcaFlex will set some of the QTF data source conventions for import from a WAMIT input file, but not for import from AQWA.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

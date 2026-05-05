@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types: Checking RAOs</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types: Checking RAOs</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <b>check RAOs</b> button on the <a href="Vesseltypes.htm">vessel types</a> form allows a visual check on the RAO data for either displacement RAOs or wave load RAOs. For a given draught and wave direction, it displays graphs (one for each vessel degree of freedom) showing how the RAO and phase vary with wave period.</p>
+        <p>There are 3 types of graph available:</p>
+        <ul>
+            <li value="1">complex value</li>
+            <li value="2">amplitude</li>
+            <li value="3">phase</li>
+        </ul>
+        <p>The graphs initially show the RAOs for the currently selected draught and direction. You can switch to other draughts and directions, either by using the navigation buttons at the bottom of the form to step through the data or by selecting from the drop-down lists. You can change the scale of the graphs (double click on the graph and change the ranges of the axes).</p>
+        <h3>Amplitude and phase graphs</h3>
+        <p>These graphs provide a straightforward graphical representation of the RAO data as input on the vessel types data form for the given RAO origin. The amplitude or phase is represented on the $Y$ axis of the graph; on the $X$ axis you may choose period, frequency in rad/s or frequency in Hz.</p>
+        <h3>Complex value graphs</h3>
+        <p>The graphs represents RAOs as points in polar coordinates $(R,\phi)$, where</p>
+        <ul>
+            <li value="1">$R$ is the non-dimensional amplitude</li>
+            <li value="2">$\phi$ is the phase <i>lead</i>, from the time the wave crest passes the <a href="Vesseltypes,RAOs.htm#RAOPhaseOrigin">phase origin</a> until the maximum positive motion occurs.</li>
+        </ul>
+        <p class="Figure">
+            <img src="../image/drawings/RAOGraph.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Complex value RAO graph</td>
+            </tr>
+        </table>
+        <p>The graph depicts the RAO data for the given RAO origin, and has two parts:</p>
+        <ul>
+            <li value="1">A curve showing the user data as a series of points joined in order of increasing period. The curve starts from the short-wave response, which <a href="Vesseltheory,RAOqualitychecks.htm#InvalidShortWaveRAO">should have zero or very small amplitude</a>, so the curve should begin near the origin. Moving along the curve away from the origin corresponds to the wave period increasing from zero. For surge, sway and heave, the other end of the curve is the long-wave response for the longest period given (which may be infinite). For roll, pitch and yaw, the point on the curve for infinite period cannot be calculated, so instead we end their curves with the RAO data for the largest <i>finite</i> period given.</li>
+            <li value="2">A solid circle representing the <a href="Vesseltheory,RAOqualitychecks.htm">expected long-wave response limit</a> for a freely floating vessel.</li>
+        </ul>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The expected long-wave response limits calculated by OrcaFlex only apply to free-floating vessels. Also, the yaw response limit only applies to slender vessels that are long in their $x$-direction and narrow in their $y$-direction.</td>
+            </tr>
+        </table>
+        <p>The purpose of the complex-value graph is help you <a href="Vesseltypes,HowtocheckRAOs.htm">check your RAO data</a> – the curve should normally be reasonably smooth and tend towards the expected limit shown by the solid circle.</p>
+        <h3>Non-dimensional amplitudes</h3>
+        <p>For displacement RAOs, the non-dimensional values $R$ for surge, sway and heave are the vessel translation amplitudes divided by the wave amplitude. For roll, pitch and yaw displacement RAOs, $R$ is the rotational response normalised with respect to maximum wave slope – i.e. it is vessel rotation amplitude divided by the maximum wave slope.</p>
+        <p>For wave load RAOs, $R$ is found for both translation and rotation by normalising both the forces and moments applied to the vessel using wave amplitude.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The complex-value graphs are drawn using the standard OrcaFlex conventions:  positive surge is forward, positive sway is to port, positive heave is up, positive roll is starboard down, positive pitch is bow down and positive yaw is bow to port. These are not necessarily the same as the chosen vessel type RAO conventions.</td>
+            </tr>
+        </table>
+        <p>This polar coordinates way of representing RAOs is rather more helpful than drawing separate graphs of amplitude and phase, since it presents all the information on a single graph and also the resulting curves are smooth, whereas phase graphs frequently show phase jumps.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

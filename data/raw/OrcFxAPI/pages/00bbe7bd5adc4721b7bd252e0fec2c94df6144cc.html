@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TWindComponent</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TWindComponent</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TWindComponent</code> structure is used to store information about a single wind component. This information is returned from <code><a href="C_GetWindComponents.htm">C_GetWindComponents</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>double</b> Frequency;</p>
+                <p><b>double</b> FrequencyLowerBound;</p>
+                <p><b>double</b> FrequencyUpperBound;</p>
+                <p><b>double</b> Amplitude;</p>
+                <p><b>double</b> PhaseLagWrtWindTime;</p>
+                <p><b>double</b> PhaseLagWrtSimulationTime;</p>
+            </div>
+            <p>} TWindComponent;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Frequency</h3>
+        <p>The frequency of the wind component.</p>
+        <h3>FrequencyLowerBound, FrequencyUpperBound</h3>
+        <p>For a wind component in a random wind (e.g. wind defined by a frequency spectrum) the component represents a frequency interval. The <code>FrequencyLowerBound</code> and <code>FrequencyUpperBound</code> fields define this interval.</p>
+        <h3>Amplitude</h3>
+        <p>The amplitude of the wind component.</p>
+        <h3>PhaseLagWrtWindTime</h3>
+        <p>The phase lag of the wind component. This value is measured in degrees and is with respect to wind time origin.</p>
+        <h3>PhaseLagWrtSimulationTime</h3>
+        <p>The phase lag of the wind component. This value is measured in degrees and is with respect to simulation time.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetWindComponents.htm">C_GetWindComponents</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

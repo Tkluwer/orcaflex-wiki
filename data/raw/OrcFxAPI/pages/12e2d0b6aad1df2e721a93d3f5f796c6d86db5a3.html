@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB interface: Creating objects</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB interface: Creating objects</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>To create an empty OrcaFlex model, create an instance of the MATLAB interface class <code><a href="MATLABreference,ofxModel.htm">ofxModel</a></code> with no parameters:</p>
+        <div class="codesection">
+            <p>model = ofxModel</p>
+        </div>
+        <p>The empty model contains some objects created for you, including the environment and the general model objects. These can be accessed using the following code:</p>
+        <div class="codesection">
+            <p>general = model.general</p>
+            <p>environment = model.environment</p>
+        </div>
+        <p>If an existing model is opened then the model objects within can be accessed from the MATLAB model like this:</p>
+        <div class="codesection">
+            <p>line = model('LineName')</p>
+            <p>linetype = model('LineType1')</p>
+        </div>
+        <p>A cell array of all the objects existing in an OrcaFlex model is returned by calling:</p>
+        <div class="codesection">
+            <p>modelobjects = model.objects</p>
+            <br />
+            <p>modelobjects = </p>
+            <br />
+            <div class="indent">
+                <p>1×7 cell array</p>
+                <br />
+                <p>Columns 1 through 6</p>
+                <br />
+                <div class="indent">
+                    <p>{1×1 ofxObject}    {1×1 ofxObject}    {1×1 ofxObject}    {1×1 ofxObject}    {1×1 ofxObject}    {1×1 ofxObject}</p>
+                    <br />
+                </div>
+                <p>Column 7</p>
+                <br />
+                <div class="indent">
+                    <p>{1×1 ofxObject}</p>
+                    <br />
+                </div>
+            </div>
+            <p>modelobjects{2}.Name</p>
+            <br />
+            <p>ans =</p>
+            <br />
+            <div class="indent">
+                <p>'Environment'</p>
+            </div>
+        </div>
+        <p>These objects are instances of <code><a href="MATLABreference,ofxObject.htm">OrcaFlexObject</a></code> or one of its <a href="MATLABreference,ofxObject.htm">subclasses</a>, according to the object type requested.</p>
+        <p>The following code uses MATLAB's <a href="http://www.mathworks.com/access/helpdesk/help/techdoc/ref/cellfun.html" target="_blank">cellfun</a> function to build a cell array of object names:</p>
+        <div class="codesection">
+            <p>names = cellfun(@(obj) obj.Name, model.objects, 'UniformOutput', false)</p>
+            <br />
+            <p>names = </p>
+            <br />
+            <div class="indent">
+                <p>1×7 cell array</p>
+                <br />
+                <p>Columns 1 through 6</p>
+                <br />
+                <div class="indent">
+                    <p>{'General'}    {'Environment'}    {'Friction coeffi…'}    {'Line contact data'}    {'Code checks'}    {'SHEAR7 data'}</p>
+                    <br />
+                </div>
+                <p>Column 7</p>
+                <br />
+                <div class="indent">
+                    <p>{'VIVA data'}</p>
+                    <br />
+                </div>
+            </div>
+            <p>names{3}</p>
+            <br />
+            <p>ans =</p>
+            <br />
+            <div class="indent">
+                <p>'Friction coefficients'</p>
+            </div>
+        </div>
+        <p>To create new objects in the model, you need to call <code><a href="MATLABreference,ofxModel.htm#CreateObject">ofxModel.CreateObject</a></code> which itself calls the C API <code><a href="C_CreateObject.htm">C_CreateObject</a></code> function. The MATLAB interface <code>CreateObject</code> function also allows you to specify an object name in the same function call. For example, MATLAB code to create a line type, a line and a vessel is shown below:</p>
+        <div class="codesection">
+            <p>linetype = model.CreateObject(ofx.otLineType, 'Line type1')</p>
+            <p>line = model.CreateObject(ofx.otLine, 'Line1')</p>
+            <p>vessel = model.CreateObject(ofx.otVessel, 'FPSO1')</p>
+        </div>
+        <p>Objects can be deleted from the model using the following code (see <code><a href="MATLABreference,ofxModel.htm#DestroyObject">ofxModel.DestroyObject</a></code>):</p>
+        <div class="codesection">
+            <p>model.DestroyObject('Line1')</p>
+        </div>
+        <p>or, by object reference:</p>
+        <div class="codesection">
+            <p>model.DestroyObject(line)</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

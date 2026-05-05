@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line types: Contact data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line types: Contact data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="LineTypeOuterContactDiameter"></a>Outer contact diameter</h2>
+        <p>Contact between lines and the <a href="Environment,Seabeddata.htm">seabed</a>, <a href="Shapes.htm#ShapesElasticSolids">elastic solids</a> or <a href="Linetheory,Clashing.htm">clashing with other lines</a> takes full account of the diameter of the line: this value gives the diameter to be used in these contact calculations. If the value is '~', then the value given for the line <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">outer diameter</a> is used.</p>
+        <p>Contact diameter is also used in the calculation of <a href="Lineresults,Contact.htm#LineResultsClearance">line contact clearance</a> results and as the drawing diameter for <a href="3Dviews.htm#GraphicsMode">shaded graphics</a> views.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For contact between lines and the seabed or elastic solids, contact is modelled between a node and the contact surface. For a node at a line section boundary, we choose the contact diameter to be the <i>larger</i> of the contact diameters of the line types either side of the node. For line-to-line contact, the contact is between pairs of segments: since each segment has a single well-defined line type, there is no ambiguity over contact diameter.</td>
+            </tr>
+        </table>
+        <h2><a name="LineTypeInnerContactDiameter"></a>Inner contact diameter</h2>
+        <p>The <a href="Linecontact,Modelling.htm#LineContactInteractionModel">inside</a> or <a href="Linecontact,Modelling.htm#LineContactInteractionModel">around</a> types of <a href="Linecontact,Modelling.htm">line contact</a> both represent the placement of one line <i>within</i> another. For this contact model, an inner contact diameter is therefore required to describe the bore of the outermost line in the contact relationship. If the value is '~', then the value given for the line <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">inner diameter</a> is used.</p>
+        <p>At a line section boundary, for a node of the <a href="Linecontact,Data.htm#PenetratingAndSplinedLines">penetrating</a> line in a line contact relationship, we choose the inner contact diameter to be the smaller of the contact diameters of the line types either side of the node.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Although the contact diameters cannot be directly specified for <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe</a> category line types, both the inner and outer contact diameter presented for these line types will account for any <a href="Linetypes,Coatingsliningsdata.htm">coatings or linings</a> applied to the homogeneous pipe line type.</td>
+            </tr>
+        </table>
+        <h2><a name="LineTypeClashStiffness"></a><a name="LineTypeClashDamping"></a>Clash stiffness and clash damping</h2>
+        <p>The stiffness and damping values used by the <a href="Linetheory,Clashing.htm">clashing algorithm</a>. Damping is only included when using the <a href="Generaldata,Dynamics.htm#ExplicitIntegration">explicit integration scheme</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

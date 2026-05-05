@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Time domain models">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Time domain models</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Time domain models</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>There are four time domain VIV models, two being <a href="Wakeoscillatormodels.htm">wake oscillator models</a> and two being <a href="Vortextrackingmodels.htm">vortex tracking models</a>.</p>
+        <p>In all the time domain models, the vortex force applied in the static analysis is the standard <a href="Morison'sequation.htm">Morison drag force</a>. Then, during the <a href="Dynamicanalysis.htm#SimulationStages">build-up period</a> of the simulation, the <a href="Dynamicanalysis,Ramping.htm">ramping function</a> is used to smoothly change to the vortex force given by the VIV model.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This ramping is only applied for the components of vortex force which are calculated by the VIV model. For example, the wake oscillator models only provide transverse vortex force. So, for the wake oscillators, the ramping is done for the transverse component of force, but the inline component of force is calculated using the standard Morison drag formulation.</td>
+            </tr>
+        </table>
+        <p>The data described below are common to all the time domain models.</p>
+        <h2><a name="VIVWOTimeStepWarning"></a>Outer time step</h2>
+        <p><a name="StrouhalPeriod"></a>For all the time domain VIV models, it is important that the model-wide <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">outer time step</a> (on the general data form) is small compared with the Strouhal period. The Strouhal period $T\urm{s}$ is defined as $T\urm{s} = d\urm{n}/(St\,v\urm{n})$, where $d\urm{n}$ is line diameter, $St$ is Strouhal number and $v\urm{n}$ is the normal component of relative flow velocity.</p>
+        <p>With a Strouhal number of 0.2, the Strouhal period is given by $5\,d\urm{n}/v\urm{n}$. The outer time step needs to be a small fraction of this Strouhal period, the precise fraction to use depending on the VIV model, as follows.</p>
+        <h3>Wake oscillator models</h3>
+        <p>The <a href="Wakeoscillatormodels.htm">wake oscillator</a> calculations are done every outer time step, and experience so far suggests that the integration of the wake oscillator loses accuracy if this time step is greater than about 1/200th of the Strouhal period. At the start of the simulation, OrcaFlex checks and warns if the outer time step exceeds this limit at any node on lines that use a wake oscillator. Note that this check is against the Strouhal period for the flow velocity that applies in the static analysis, so it does not take into account changes in Strouhal period during the simulation.</p>
+        <h3>Vortex tracking (1) model</h3>
+        <p>The outer time step determines how often the fluid forces on the line are updated. The <a href="Vortextracking(1)model.htm">vortex tracking (1) model</a> performs its calculations using its own <a href="Vortextracking(1)model.htm">variable time step</a> (not to be confused with the more general, and irrelevant here, variable time step for implicit integration). The calculations done in this vortex-tracking time step are typically much more time-consuming than the all the other model calculations, so the model outer time step does not usually have much effect on the overall simulation speed. We therefore recommend that the outer time step is set to a very small value, preferably a lot less than the vortex tracking time step, giving the line a chance to react quickly to changes in fluid force.</p>
+        <h3>Vortex tracking (2) model</h3>
+        <p>The time step used by the <a href="Vortextracking(2)model.htm">vortex tracking (2) model</a> is the same as the outer time step. It should therefore be small enough to discretise the VIV sufficiently finely, but if it is too small then a lot of vortices must be tracked and this significantly slows the model. Based on our experience so far, we recommend an outer time step of around 1/100th to 1/200th of the Strouhal period.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The automated <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">recommended time step</a> feature in OrcaFlex implements the above recommendation for the wake oscillator models but <b>not</b> for the vortex tracking models.</td>
+            </tr>
+        </table>
+        <h2>Data for the whole line</h2>
+        <h3><a name="VIVFilterPeriod"></a>Filter period</h3>
+        <p>OrcaFlex uses a digital <a href="Timedomainfiltering.htm">filter</a>, with this filter cut-off period, to separate the mean motion of the node from the VIV motion. This is required, for instance, by the <a href="Wakeoscillatormodels.htm">wake oscillator models</a> to avoid VIV motion feeding back into the velocity used in the wake oscillator model: the filter selects only the non-VIV motion of the node to contribute to VIV.</p>
+        <p>In more detail, the node velocity vector is filtered and the resulting <i>non-VIV velocity</i> is subtracted from the fluid velocity to obtain a <i>non-VIV relative velocity</i> vector. Then,</p>
+        <ul>
+            <li value="1">for the <a href="Wakeoscillatormodels.htm">wake oscillator models</a>, the normal component of this non-VIV relative velocity vector is the velocity input to the wake oscillator model</li>
+            <li value="2">for all the time domain models, the <a href="#VIVDirections">inline and transverse</a> directions are based on the non-VIV relative velocity vector</li>
+            <li value="3">the node <i>position</i> vector is also filtered and the resulting <i>non-VIV position</i> is used in calculating the <a href="Lineresults,Positions.htm#LineResultsTransverseVIVOffset">transverse VIV offset</a></li>
+            <li value="4">for the Milan wake oscillator only, this non-VIV position is used for the <a href="Milanwakeoscillatormodel.htm#MilanWakeOscillatorMeanPosition">node mean position</a></li>
+        </ul>
+        <p>In VIV analysis, we use the filter to attenuate motion whose period is <i>below</i> the <b>filter period</b>. So a filter period of zero gives an all-pass filter – undesirable, since it allows VIV motion to feed back into the wake oscillator models and into the definitions of the inline and transverse directions. At the other extreme, a filter period of infinity gives a no-pass filter, which filters out all oscillatory motion of the line, leaving only any non-zero <a href="Generaldata,Statics.htm#StaticsDataStartingVelocity">starting velocity</a>.</p>
+        <p>The <a href="Timedomainfiltering.htm#FilterCutoffGraphs">filter cutoff</a> achieved is not very sharp so, in practice, the filter period should be set to be significantly above the period of any expected VIV (preferably by a factor of 10 or more). However it should also be significantly below (again by a factor of 10 or more) the period of any line motion (e.g. due to towing or vessel motion) that you want to contribute to VIV.</p>
+        <p>For simple cases where VIV is excited only by fluid flow and not by line motion, the filter period can be set to a large value that is at least 10 times the period of any expected VIV. For cases where line motion contributes to VIV it might be harder to achieve these factors of 10, in which case it will be necessary to compromise by setting the filter period to a value about half way between the two periods.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Note also that with the <a href="Milanwakeoscillatormodel.htm">Milan wake oscillator</a>, if you set the filter period to infinity or a very high value, then the <a href="Milanwakeoscillatormodel.htm#MilanWakeOscillatorMeanPosition">node mean position</a> used by the wake oscillator will remain at the node's starting position found by the static analysis. In that case it is important that the line uses <a href="Linedata,Statics.htm#LineStaticsStep2Method">full statics</a>, since otherwise that starting position might not be a sensible mean position for the Milan wake oscillator model to use.</td>
+            </tr>
+        </table>
+        <h2>Data for each section</h2>
+        <p>The following data can be set for each section of the line. A node at the junction between two sections uses the data for the higher numbered section.</p><a name="TimeDomainModelsVIVDiameter"></a>
+        <h3>VIV Diameter</h3>
+        <p>The VIV diameter specifies the diameter used by the VIV model. Separate values can be specified for each section. The value specified is used for all nodes in that section. For a node at the intersection of two sections the VIV diameter of the following section is used. The VIV Diameter can be set to '~', which is taken to mean <i>same as the section <a href="Linetypes,Dragliftdata.htm#LineTypeDragLiftDiameters">normal drag diameter</a></i>.</p>
+        <h3><a name="VIVEnabled"></a>VIV enabled</h3>
+        <p>You can control which sections of the line the VIV model is applied to. A time domain VIV model analyses a single point on the line: OrcaFlex must therefore create one instance of the VIV model for each node in each of the enabled sections.</p>
+        <p>You can use this switch to disable VIV modelling in regions of the line where you think VIV excitation is not significant, for instance</p>
+        <ul>
+            <li value="1">if the normal component of flow velocity is not significant, or the incidence angle is near to being tangential</li>
+            <li value="2">if there are VIV suppression devices (e.g. strakes, fairings) and you believe they will be effective</li>
+        </ul>
+        <p>The vortex tracking model, in particular, is computationally intensive, so you may well speed up your simulation by disabling VIV modelling where possible in this way.</p>
+        <h3><a name="InlineDragAmplificationFactor"></a>Inline drag amplification factor</h3>
+        <p>Only available for the <a href="Wakeoscillatormodels.htm">wake oscillator models</a>. The inline component of drag is multiplied by this value. The data can be specified as a <a href="Variabledata.htm">variable data item</a> which varies with <a href="Lineresults,Positions.htm#LineResultsTransverseAoverD">transverse A/D</a>, that is the amplitude of transverse oscillation divided by the VIV diameter.</p>
+        <p>This is not available for the <a href="Vortextrackingmodels.htm">vortex tracking models</a> since they already include the effect of inline drag amplification.</p>
+        <h3><a name="VIVVortexForceFactors"></a>Vortex force factors</h3>
+        <p>These factors allow you to scale the <a href="#VIVDirections">inline and transverse</a> components of the vortex force. Set them both to 1 to use the vortex force predicted by the VIV model, without adjustment.</p>
+        <p>If VIV suppression devices (e.g. strakes, fairings, shrouds) are fitted to a section of the line then you could allow for their VIV-reduction effect by setting the transverse force factor to a value less than 1. The device is also likely to affect the inline drag force, so you might also want to allow for this by adjusting the inline force factor. See <a href="Referencesandlinks.htm#Barltrop1991">Barltrop and Adams</a> page 372 for more on this topic.</p>
+        <p>The inline force factor is not available for wake oscillator models, instead you should use the <a href="#InlineDragAmplificationFactor">inline drag amplification factor</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The transverse force generated by the <a href="Milanwakeoscillatormodel.htm">Milan wake oscillator</a> model is not the whole of the transverse force, since the Milan model requires the transverse component of standard drag force to be added to give the total transverse force. The transverse vortex force factor is only applied to the force generated by the model, not to the transverse component of the standard drag force.</td>
+            </tr>
+        </table>
+        <h2>Sea surface and seabed</h2>
+        <p>The time domain VIV models (<a href="Wakeoscillatormodels.htm">wake oscillator</a> and <a href="Vortextrackingmodels.htm">vortex tracking</a>) make no allowance for surface-piercing or seabed contact effects. OrcaFlex therefore handles these effects as follows:</p>
+        <ul>
+            <li value="1">If a node comes completely out of the water, or comes into contact with the seabed, then the time domain wake model is reset. For the wake oscillator models this means that the wake degree of freedom is reset to zero; for the vortex tracking model all existing vortices are removed. If the node later comes back into the water, or breaks contact with the seabed, then the model starts again from that reset state.</li>
+            <li value="2">If the node is partially submerged (i.e. the length of line represented by the node is surface-piercing) then the time domain wake model continues to run but the forces it applies to the node are scaled by the node's <a href="Linetheory,Interactionwiththeseasurface.htm">proportion wet</a>.</li>
+        </ul>
+        <h2><a name="VIVDirections"></a>VIV directions</h2>
+        <p>For the time domain VIV models, OrcaFlex calculates the following directions:</p>
+        <ul>
+            <li value="1"><b>axial</b>: the local tangential direction, given by the node's <a href="Linetheory,Linelocalorientation.htm">local z-direction</a></li>
+            <li value="2"><b>transverse</b>: normal to the axial direction and normal to the <a href="#VIVFilterPeriod">non-VIV relative velocity vector</a></li>
+            <li value="3"><b>inline</b>: normal to the axial and transverse directions, and therefore normal to the line axis and in the plane defined by that axis and the relative flow direction. It is the direction of the normal component of the drag force (assuming <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">$\C{Dx} = \C{Dy}$</a>)</li>
+        </ul>
+        <p>These directions are used for three purposes:</p>
+        <ul>
+            <li value="1">The velocity input to the <a href="Wakeoscillatormodels.htm">wake oscillator models</a> is the inline component of the <a href="#VIVFilterPeriod">non-VIV relative velocity</a>.</li>
+            <li value="2">The transverse displacement input into the <a href="Milanwakeoscillatormodel.htm">Milan wake oscillator</a> model is the transverse component of the node position relative to its <a href="#VIVFilterPeriod">non-VIV node position</a>.</li>
+            <li value="3">The inline and transverse components of the <a href="Lineresults,Forces.htm#VIVVortexForce">vortex force</a> are available as results.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Shapes">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shapes: Drawing</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shapes: Drawing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Wire frame drawing</h2>
+        <h3><a name="SolidPens"></a>Pens and number of lines</h3>
+        <p>Each surface of a shape is drawn as a wire frame using one the specified pens. To aid visualisation, the <b>outside pen</b> is used if the surface is being viewed from the outside of the shape, and the <b>inside pen</b> is used if it is being viewed from the inside.</p>
+        <p>The <b>number of lines</b> determines how many lines are used in the wire frames – a larger value gives a more realistic picture, but one which takes a little longer to draw. Where it is necessary to keep the display simple you may set the number of lines to 2.</p>
+        <p>The number of lines drawn for a <a href="Shapes,Planes.htm">plane</a> shape is controlled by the <b>grid density</b>, which is given in terms of the length of the scale bar on the 3D view. A density of $d$ means that there are $d$ lines per scale bar length: higher density values give a finer grid, which may take longer to draw. Planes extend to infinity in all directions, but only a part of the infinite plane local to the <a href="Viewparameters.htm#ViewCentre">view centre</a> is drawn.</p>
+        <p>The number of lines is used only for the drawing of the shape. It does <i>not</i> have any affect on the calculations: these are performed with the precise geometry defined for the shape.</p>
+        <p>For <a href="Shapes,Wireframe.htm">wire frame shapes</a> the shape is drawn using the wire frame data.</p>
+        <p>For <a href="Shapes,Labels.htm">label shapes</a>, which have no surface to draw, you specify only the <b>axis pen colour</b> to be used with the <a href="Preferences.htm#Preferences3DViewAxes">draw local axes</a> option.</p>
+        <h2><a name="ShapeShadedDrawing"></a>Shaded drawing</h2>
+        <p>By default, for <a href="3Dviews.htm#GraphicsMode">shaded 3D views</a>, shapes are drawn as solid objects with their given geometry.</p>
+        <p>Alternatively the object can be represented by an <a href="Shadedgraphics.htm#ShadedGraphicsImporting3DModels">imported 3D model</a> by specifying the <b>shaded drawing file</b>. This can be one of the following formats:</p>
+        <ul>
+            <li value="1">Microsoft's DirectX .x file format</li>
+            <li value="2"><a href="Importing3Dmodels.htm#WavefrontOBJ">Wavefront .obj format</a>
+            </li>
+            <li value="3">Wamit .gdf, .fdf or .csf panel mesh</li>
+            <li value="4">Aqwa .dat panel mesh</li>
+            <li value="5">Hydrostar .hst panel mesh</li>
+            <li value="6">Sesam .fem panel mesh</li>
+            <li value="7">Nemoh .dat panel mesh</li>
+            <li value="8">Gmsh .msh panel mesh</li>
+        </ul>
+        <p>If you use a <a href="Relativepaths.htm">relative path</a> then the path will be taken as relative to the folder containing the OrcaFlex file.</p>
+        <p><b>Draw size</b> (.x, .obj) allows you to scale the drawing. All directions are scaled equally such that the longest side in the drawing is drawn to the given draw size. This longest side is calculated by fitting the smallest possible cuboid around the vertices of the shaded drawing, aligned with the shaded drawing's local axes. The longest side is the length of the longest side of this cuboid.</p>
+        <p>Set draw size to '~' to display the drawing using the absolute coordinates as specified in the drawing file.</p>
+        <p>If you use a value of '~' for draw size, then OrcaFlex uses the coordinates in the drawing file directly, taking them to be in the prevailing <a href="Generaldata.htm#GeneralDataUnits">OrcaFlex units</a>. If these coordinates use a different length unit from your OrcaFlex model, then you should define them in an auxiliary file called AdditionalInformation.txt. The file is a very simple YAML file, which looks like this:</p>
+        <p class="Monospace-Indented"><span class="YAML-identifier">Units</span>: m <span class="YAML-comment"># possible values m, mm, ft, in, km, cm</span></p>
+        <p>The <b>culling mode</b> (.x, .obj) option enables an optimisation that may provide a useful performance benefit. When enabled, only faces towards the viewer are drawn. The backward-facing faces are culled – they are not drawn. By culling these faces, less computation is required and performance is improved. In practice however, typical modern graphics cards are sufficiently powerful that you may not notice any benefit.</p>
+        <p>There are different conventions in common use regarding the specification of the outward facing direction, which we refer to as clockwise or anticlockwise. It is not always possible to detect programmatically which convention is in use, so we must pass the responsibility to you, the user, to do so. It is usually immediately apparent by trial and error which option is correct.</p>
+        <p>Culling requires that the faces defined in the drawing file have their outward-facing directions defined correctly. If this is not the case, then the object will not display correctly; typically, sections of the the object will be missing when it is drawn by OrcaFlex. This problem is usually resolved by disabling culling.</p>
+        <p>The <b>mirror in plane</b> (.x, .obj) option allows you to mirror the whole 3D model about the specified plane. Note that the axes refer to the 3D drawing axes rather than the OrcaFlex axes. This may be required if the original drawing axes convention does not match that assumed by OrcaFlex.</p>
+        <ul>
+            <li value="1">For .x files, OrcaFlex assumes that an imported drawing file uses a left-handed axis convention.</li>
+            <li value="2">For .obj files, OrcaFlex assumes that an imported drawing file uses a right-handed axis convention.</li>
+        </ul>
+        <p>These assumptions may not be appropriate for your mesh file, so this option allows you to adjust the rendering so the model appears correctly. When you choose to mirror in a plane, this has the effect of switching from a left-handed axis convention to a right-handed axis convention, and vice versa.</p>
+        <p>A common sign that the coordinate convention needs switching is if asymmetric features, or text on the model, appear mirrored in the shaded view.</p>
+        <p>For panel mesh files you must specify the <b>mesh length units</b> and the <b>mesh symmetry</b>. OrcaFlex uses length units to scale the mesh panels to match the units system of the OrcaFlex model. Mesh symmetry can be one of the following values: <b>none</b>, <b>xz plane</b>, <b>yz plane</b> or <b>xz and yz planes</b>. This is used to generate the additional panels that are implied by the symmetry.</p>
+        <p>For panel mesh files that support multiple bodies or structures, you must specify the <b>body number</b> to be imported. If the panel mesh file format does not support multiple bodies then this value is ignored.</p>
+        <p>For panel mesh files that define panels above the waterline (dry panels), you must specify whether to <b>import dry panels</b>. If the panel mesh file format does not support dry panels then this value is ignored.</p>
+        <p><b>Shaded drawing origin</b> is provided because the shaded drawing and the shape may have different origins. The shaded drawing origin defines the origin of the shaded drawing with respect to the shape's local axis system. Similarly <b>shaded drawing orientation</b> allows you to reorient the shaded drawing to match the shape's axis system.</p>
+        <h3>Shaded drawing plane translucency (only available for planes)</h3>
+        <p>Controls how translucent the <a href="Shapes,Planes.htm">plane</a> appears in the <a href="Shadedgraphics.htm#ViewShadedGraphics">shaded graphics</a> mode. A value of 0% gives an opaque surface: nothing behind the surface will be visible. A value of 100% specifies transparency and gives a completely see-through surface.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This value is not used if an imported 3D model is used to draw the shape.</td>
+            </tr>
+        </table>
+        <p>For <a href="Shapes,Wireframe.htm">wire frame shapes</a> the shape is drawn either using the wire frame data, or with the imported 3D model. If no imported 3D model is specified then the wire frame data is used in the same was as by other objects with wire frame data, e.g. vessels and 6D buoys.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="VesselName"></a><a href="Themodel.htm">Name</a>
+        </h3>
+        <p>Used to refer to the vessel.</p>
+        <h3><a name="VesselDataVesselType"></a>Type</h3>
+        <p>Specifies the <a href="Vesseltypes.htm">vessel type</a>. The <b>vessel types</b> button allows you to view and edit the vessel type data.</p>
+        <h3><a name="VesselDataDraught"></a>Draught</h3>
+        <p>Which <a href="Vesseltypes.htm#VesselTypeDraughts">draught</a> of the specified vessel type to use. Each <a href="Vesseltypes.htm">vessel type</a> can have data for a number of different draughts. The draught cannot be changed during a simulation.</p>
+        <h3><a name="VesselDataLength"></a>Length</h3>
+        <p>The length of this vessel. The default value ~ signifies that this value is the same as the <a href="Vesseltypes,Structure.htm#VesselTypeLength">vessel type length</a>. If the length differs from the vessel type length, then OrcaFlex will scale all the vessel type's data to allow for the scaling factor VesselLength/VesselTypeLength. This is useful if you have data for a 70m ship, for example, but want to use a 50m ship that is otherwise very similar.</p>
+        <p>The scaling is done using <b>Froude scaling</b> (see <a href="Referencesandlinks.htm#RawsonandTupper1984">Rawson and Tupper</a>). Froude scaling scales each item of data by a factor that depends on the units of that item. If $R$ is the ratio of vessel length to vessel type length, then the scaling factors are follows:</p>
+        <ul>
+            <li value="1">length is scaled by $R$</li>
+            <li value="2">mass (and added mass) is scaled by $R^3$</li>
+            <li value="3">time is scaled by $R^{1/2}$.</li>
+        </ul>
+        <p>Data with other units are scaled by writing the units in terms of the fundamental units of mass, length and time, and then applying these factors. For example, force data have units Mass x Length / Time<sup>2</sup> so are scaled by $R^3R/(R^{1/2})^2 = R^3$. Dimensionless items such as translational RAOs (surge, sway, heave) and phase angles are unchanged by the scaling process, but note that Froude scaling does apply to the periods (or frequencies) specified for RAO and QTF data. Note also that rotational RAOs (roll, pitch, yaw) may be given in dimensional terms (e.g. degrees per metre) and these also scale.</p>
+        <p>These scaling rules are the same as those used in deriving full scale ship performance from physical model tests, and are correct if the vessel is a perfect scaled replica of the vessel type in all respects.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Unless the vessel scales uniformly in all dimensions, then this type of scaling introduces errors and should not normally be used, and OrcaFlex issues a warning to this effect. Instead, accurate data specific to this vessel should be obtained.</td>
+            </tr>
+        </table>
+        <h3><a name="VesselConnection"></a>Connection</h3>
+        <p>A vessel can be <b>free</b>, <b>fixed</b>, <b>anchored</b> or <a href="Objectconnections.htm">connected to another object</a>. Typically, a vessel will be <b>free</b> and will have the full range of <a href="Vesseldata,Calculationdata.htm">calculation data</a> available. A vessel that is not <b>free</b> will either be fixed in position or connected as a child to a parent object, either of which will restrict the vessel's <a href="Vesseldata,Calculationdata.htm#ChildVessels">calculation options</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>A vessel can only be included in <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain dynamics</a> if its connection is <b>free</b>.</td>
+            </tr>
+        </table>
+        <h3><a name="VesselPositionAndOrientation"></a>Initial position and orientation</h3>
+        <p>The initial position is specified in terms of $x$, $y$ and $z$ <a href="Objectconnections.htm#ConnectionCoordinates">connection coordinates</a> of the vessel origin. Its initial orientation is specified by giving 3 angles, <b>heading</b>, <b>trim</b> and <b>heel</b>, which are successive rotations that define the orientation of the vessel axes, $\Vxyz$, relative to the <a href="Objectconnections.htm#ConnectionAxes">connection axes</a>, $\Cxyz$, as follows: first align $\Vxyz$ with $\Cxyz$; then apply the <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">heading</a> rotation about $V_\mathrm{z}$, then the trim rotation about the new $V_\mathrm{y}$ direction and finally the heel rotation about the new (and final) $V_\mathrm{x}$ direction.</p>
+        <p>If a <b>free</b> vessel is not included in the static analysis, then the initial position and orientation are taken to be the static position and orientation of the vessel. If the vessel is included in the static analysis, then the initial position and orientation are used as an initial estimate of the vessel position and orientation. However, the static analysis will translate and rotate the vessel from this position until an equilibrium position is found.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The vessel z coordinate of a <b>free</b> vessel can only be changed by editing the vessel data form. Dragging in the z-direction with the mouse is prevented.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>If you have included any vessel <a href="Vesseldata,Harmonicmotion.htm">harmonic motion</a>, then the phases of the harmonic motions will normally depend on the vessel initial position, so if you change the initial position you may need to change the harmonic motion phases accordingly.</td>
+            </tr>
+        </table>
+        <h3>Characteristic scales</h3>
+        <p>For some models it may be desirable to explicitly set a <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic length and characteristic force</a> for the vessel. These characteristic scales directly affect the convergence criteria of the iterative solvers employed in the analysis. The data does not appear on the vessel data form but can be found on the <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">all objects data form</a>.</p>
+        <h2>Further vessel data</h2>
+        <p>The remaining vessel data are specified on separate pages of the vessel data form. To save space, some of these pages will be hidden if they are not relevant: this depends on the choices you make on the <a href="Vesseldata,Calculationdata.htm">calculation page</a> for <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary</a> and <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed</a> motion (in the case of time domain analysis) or <a href="Vesseldata,Calculationdata.htm#VesselLowFrequencyMotion">low frequency</a> and <a href="Vesseldata,Calculationdata.htm#VesselWaveFrequencyMotion">wave frequency</a> motion (frequency domain analysis), as well as the <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SetCorrectExternalFileReferencesHandler</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SetCorrectExternalFileReferencesHandler</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SetCorrectExternalFileReferencesHandler</code> to set up an application-defined callback function to correct any out-of-date external file references in a simulation file. Examples of external file references include time history file names and external function DLL names.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SetCorrectExternalFileReferencesHandler(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>TCorrectExternalFileReferencesProc <a href="CorrectExternalFileReferencesProc.htm">CorrectExternalFileReferencesProc</a>,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>CorrectExternalFileReferencesProc (IN)</h3>
+        <p>The application-defined callback function. If you do not want to receive a callback pass <code>NULL</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>When a simulation file is loaded (e.g. by calling <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code>) OrcaFlex needs to load external files referenced by that simulation file. If those external files are not present then the simulation fails to load. Usually the solution is to restore the external files to the location referred to by the simulation files but sometimes this is not possible or is inconvenient. For example, if an absolute path has been used to specify the external file location then that external location may no longer exist, say due to a network volume being renamed.</p>
+        <p>If the external files cannot be restored to their original location then <code>C_SetCorrectExternalFileReferencesHandler</code> can be used to update the external file references. The procedure is as follows:</p>
+        <ul>
+            <li value="1">Define the callback procedure <code><a href="CorrectExternalFileReferencesProc.htm">CorrectExternalFileReferencesProc</a></code>.</li>
+            <li value="2">Call <code>C_SetCorrectExternalFileReferencesHandler</code> to register the callback.</li>
+            <li value="3">Call <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code> to load the simulation.</li>
+            <li value="4">During the call to <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code> your callback is called. At this point, from inside your callback, you can call <code><a href="C_SetDataString.htm">C_SetDataString</a></code> to correct the out-of-date external references.</li>
+            <li value="5">Once <code><a href="C_LoadSimulation.htm">C_LoadSimulation</a></code> returns you can call <code><a href="C_SaveSimulation.htm">C_SaveSimulation</a></code> to save the corrected simulation file so that any future loading of the file does not require this correction process.</li>
+        </ul>
+        <p>Please note that the callback function is called during the loading a simulation file. Because of this you are severely restricted in what you can do with the model at this point. You are permitted to modify data items which define references to external files. Any other calls to the API should be expected to result in catastrophic failure.</p>
+        <h2>See also</h2>
+        <p><code><a href="CorrectExternalFileReferencesProc.htm">CorrectExternalFileReferencesProc</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

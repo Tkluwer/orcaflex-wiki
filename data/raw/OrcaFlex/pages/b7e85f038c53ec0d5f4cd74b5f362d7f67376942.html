@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Turbines|Turbine data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine data: Blades</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine data: Blades</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="TurbineBladeCount"></a>Blade count</h3>
+        <p>The number of blades.</p>
+        <h3><a name="TurbinePrecone"></a>Pre-cone angle</h3>
+        <p>The angle the blade $z$-axis makes with the turbine frame xy-plane; a positive pre-cone rotates the blade $z$-axes <i>away from</i> the turbine frame $z$-axis.</p>
+        <h3><a name="TurbinePitchControlMode"></a>Pitch control mode</h3>
+        <p>One of the following values</p>
+        <ul>
+            <li value="1"><b>Common</b>: all blades share the same pitch value.</li>
+            <li value="2"><b>Individual</b>: each blade has an independent pitch value.</li>
+        </ul>
+        <h3><a name="TurbineInitialPitch"></a>Initial pitch</h3>
+        <p>The initial angle between the blade's <a href="Turbines.htm#DefiningATurbine">fitting frame</a>, which is fixed relative to the hub, and its <a href="Turbinetheory,Blades.htm">root frame</a>. This pitch angle can subsequently be altered by a <b>pitch controller</b> during the dynamics simulation.</p>
+        <p>For a conventional turbine, with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, a positive pitch rotates the root frame <i>anticlockwise</i> about the blade $z$-axis relative to its fitting frame.</p>
+        <p>For a turbine, with anticlockwise rotation sense, a positive pitch rotates the root frame <i>clockwise</i> about the blade $z$-axis relative to its fitting frame.</p>
+        <p>For common pitch control mode, the initial pitch is specified for the first blade, and all other blades use that value. For individual pitch control model, the initial pitch is specified for each blade.</p>
+        <h3><a name="TurbinePitchController"></a>Pitch controller</h3>
+        <p>Specifies the <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a> (if any) that controls the blade pitch in dynamics, by returning the pitch angle (in radians) and its first two derivatives. If <b>none</b>, then the pitch is constant and remains at the initial pitch throughout the simulation.</p>
+        <p>A guide to using external functions to model turbine controllers is available at <a href="https://github.com/Orcina-Ltd/turbine-controllers" target="_blank">https://github.com/Orcina-Ltd/turbine-controllers</a>. This includes example Python controllers and an example of using external functions to wrap a Bladed style control DLL.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>For a conventional turbine, with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, the sign convention for blade pitch, for which a positive value defines an <i>anticlockwise</i> rotation about the blade $z$-axis, looking from root to tip, is contrary to the <a href="Coordinatesystems.htm">usual OrcaFlex convention</a>. For a turbine with an anticlockwise rotation sense, the sign convention for blade pitch is consistent with the usual OrcaFlex convention.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>If the <a href="Turbinedata.htm#TurbineImposedMotionConsistentWithSolver">imposed motion consistent with solver</a> option is checked (<a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">implicit</a> integration scheme only), then the pitch controller need only return the pitch angle. The returned derivatives will be ignored and instead will be determined by the solver.</td>
+            </tr>
+        </table>
+        <h3><a name="TurbineBladeDOFs"></a>Blade DOFs</h3>
+        <p>Determines whether or not the <a href="Turbinetheory,Blades.htm">blade nodes</a> have calculated degrees of freedom (DOFs). If blade DOFs are <b>fixed</b>, each blade is represented by a rigid body. If they are <b>free</b>, then the calculation will include the six DOFs (three translational and three rotational) of each node, thus allowing the blades to deform. To model this deformation, you will need to specify the <a href="Turbinedata,Bladeprofile.htm">blade profile stiffness and inertia data</a>.</p>
+        <h3><a name="TurbineBladeDOFsSolvedIn"></a>DOFs solved in</h3>
+        <p>Determines which frame of reference the blade degrees of freedom are solved in. If the <b>rotating frame</b> is selected, then the solver uses a non-inertial reference frame that rotates with the turbine's hub. If the <b>inertial frame</b> is chosen, then the solver uses the fixed global reference frame. For a spinning turbine, the rotating frame offers a more natural choice; it will generally result in a more stable simulation and support a larger time step. Per solver iteration, solving in the inertial frame can be a little more efficient. However, the reduction in iteration count, and potential to use a larger time step, often makes solving in the rotating frame a more efficient choice. The methods are mathematically equivalent for a sufficiently small time step, and the physics will be independent of this choice. This data is not available when the blade DOFs are <b>fixed</b>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>If the turbine's <a href="Turbinedata,Hub.htm#TurbineInitialRotorAngle">initial rotor angular velocity</a> is non-zero, the blade degrees of freedom are always solved in the <b>rotating frame</b> in <a href="Staticanalysis.htm">statics</a>, irrespective of the frame chosen to <b>solve DOFs in</b>. In this case, it is recommended that the <b>rotating frame</b> be selected, to ensure consistency between statics and dynamics.</td>
+            </tr>
+        </table>
+        <h3><a name="TurbineBladeRayleighDampingCoefficients"></a>Rayleigh damping coefficients</h3>
+        <p>A named <a href="Rayleighdamping.htm#RayleighDampingData">Rayleigh damping coefficient</a> data set. This value may also be set to '(no damping)', in which case no Rayleigh damping will be applied to the blades.</p>
+        <p>This item is not available when the blade DOFs are <b>fixed</b>, nor when using the <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">explicit integration scheme</a>.</p>
+        <p>Mass proportional Rayleigh damping acts to damp out rigid body motions. Therefore, it is inappropriate for a turbine blade and the mass proportional coefficient must be set to zero.</p>
+        <h3><a name="TurbineBladeSections"></a>Blade section count</h3>
+        <p>The number of sections used to represent the blade. These are defined sequentially from root to tip, and the following data are given for each section.</p>
+        <h3><a name="TurbineBladeSectionLength"></a>Section length</h3>
+        <p>The unstretched length of the section.</p>
+        <h3><a name="TurbineBladeSectionSegmentation"></a>Target segment length, number of segments</h3>
+        <p>These determine the segmentation of the section.</p>
+        <p>If the target segment length is set to '~', then the number of segments in the section is set according to the <b>number of segments</b>.</p>
+        <p>Otherwise, the segmentation is based on the <b>target segment length</b>, and the number of segments value is not editable: it reports the actual number of segments used, calculated as (section length / target segment length) rounded to the nearest integer.</p>
+        <p>The properties of each segment are determined from linear interpolation of the <a href="Turbinedata,Bladeprofile.htm">blade profile</a>, evaluated at the mid-segment arc length.</p>
+        <h3><a name="TurbineWingType"></a>Wing type</h3>
+        <p>The <a href="Wingtypedata.htm">wing type</a> used to represent the aerofoil for this blade section. The lift, drag and moment coefficients used in <a href="Turbinetheory,Aerodynamicload.htm#TurbineWingLoads">calculating the aerodynamic load</a> on the segment are obtained by interpolating the wing type data.</p>
+        <h3><a name="TurbineCumulativeBladeSegmentationValues"></a>Cumulative length, cumulative segments</h3>
+        <p>These columns report the cumulative length and cumulative number of segments, counting from the first section. The values are for reporting purposes only and cannot be edited.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

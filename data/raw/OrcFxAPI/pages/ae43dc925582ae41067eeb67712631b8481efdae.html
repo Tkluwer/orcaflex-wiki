@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TVesselInstantaneousCalculationData</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TVesselInstantaneousCalculationData</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TVesselInstantaneousCalculationData</code> contains information about the <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">instantaneous state</a> of a vessel. This information is available for applied load <a href="Externalfunctions.htm">external functions</a> for vessels.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Position;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> Orientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Velocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> AngularVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> LFPosition;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> LFOrientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> LFVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> LFAngularVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> WFPosition;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> WFOrientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> WFVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> WFAngularVelocity;</p>
+            </div>
+            <p>} TVesselInstantaneousCalculationData;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure.</p>
+        <h3>Position, Orientation, Velocity, AngularVelocity</h3>
+        <p>These members give the position and velocity of the vessel origin due to all vessel motion (including superimposed motion if any is specified), as follows:</p>
+        <ul>
+            <li value="1"><b>Position</b> contains the <b>global axes</b> X,Y,Z coordinates of the position of the vessel origin relative to the global origin.</li>
+            <li value="2"><b>Orientation</b> is a matrix containing the orientation of the vessel, relative to <b>global axes</b>. The matrix is in row-major order, so the first 3 elements are the first row, the next 3 the second row and the last 3 the third row. These rows contain the global axes components of the unit vectors in the vessel local x-, y- and z-axes directions: the first 3 elements of the matrix (first row) are the global axes components of the vessel local x-direction, the next 3 elements (second row) are the global axes components of the vessel local y-direction, and the last 3 (third row) are the global axes components of the vessel local z-direction.</li>
+            <li value="3"><b>Velocity</b> contains the X,Y,Z components, in the <b>global axes</b> directions, of the velocity of the vessel origin relative to global.</li>
+            <li value="4"><code>AngularVelocity</code> contains the x,y,z components, in the <b>vessel axes</b> directions, of the angular velocity of the vessel relative to global.</li>
+            <table class="note">
+                <tr>
+                    <td class="caption">Note:</td>
+                    <td>This <code>AngularVelocity</code> vector is given in <b>vessel axes</b> components, <b>not global axes</b> components.</td>
+                </tr>
+            </table>
+        </ul>
+        <h3>LFPosition, LFOrientation, LFVelocity, LFAngularVelocity</h3>
+        <p>These are the same as <code>Position</code>, <code>Orientation</code>, <code>Velocity</code> and <code>AngularVelocity</code>, described above, except they only include the <b>low frequency</b> part of the <b>primary</b> motion. They are expressed as components in the same way as the total primary position and motion results, described above.</p>
+        <h3>WFPosition, WFOrientation, WFVelocity, WFAngularVelocity</h3>
+        <p>These are the same as <code>Position</code>, <code>Orientation</code>, <code>Velocity</code> and <code>AngularVelocity</code>, except they only include the <b>wave frequency</b> part of the <b>primary</b> motion, and they are relative to the low frequency position and orientation of the vessel. They therefore report the total primary motion position and velocity of the vessel, relative to its position and velocity after only the low frequency part of the primary motion has been applied. In particular:</p>
+        <ul>
+            <li value="1"><b>WFPosition</b> is the offset of the vessel origin due to the wave frequency part of the primary motion, relative to its position due to the low frequency primary motion. This offset is expressed as components in the directions of the vessel axes after only the low frequency part of the motion has been applied.</li>
+            <li value="2"><b>WFOrientation</b> is the orientation matrix for the wave frequency part of the primary motion. It is therefore the orientation matrix of the vessel axes directions after all primary motion has been applied, relative to their directions after only the low frequency motion has been applied. The rows of WFOrientation contain the unit vectors in the vessel local x-, y- and z-axes directions after all primary motion has been applied, expressed as components in the directions of the vessel axes after only the low frequency part of the motion has been applied.</li>
+            <li value="3"><b>WFVelocity</b> is the wave frequency part of the translational velocity of the vessel origin, expressed as components in the directions of the vessel axes after only the low frequency part of the primary motion has been applied.</li>
+            <li value="4"><b>WFAngularVelocity</b> is the wave frequency part of the angular velocity of the vessel, expressed as components in the directions of the vessel axes after <b>all</b> the primary motion has been applied.</li>
+            <table class="note">
+                <tr>
+                    <td class="caption">Note:</td>
+                    <td>This WFAngularVelocity vector is given as components in the vessel axes directions after <b>all primary motion</b> has been applied, <b>not</b> after only the low frequency motion has been applied.</td>
+                </tr>
+            </table>
+        </ul>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

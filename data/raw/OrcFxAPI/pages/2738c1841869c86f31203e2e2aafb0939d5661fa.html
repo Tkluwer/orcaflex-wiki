@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TUseCalculatedPositionsForStaticsParameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TUseCalculatedPositionsForStaticsParameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TUseCalculatedPositionsForStaticsParameters</code> structure is used to control the functionality of the <code><a href="C_UseCalculatedPositionsForStatics.htm">C_UseCalculatedPositionsForStatics</a></code> function.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p>BOOL SetLinesToUserSpecifiedStartingShape;</p>
+                <p><b>double</b> SimulationTime;</p>
+            </div>
+            <p>} TUseCalculatedPositionsForStaticsParameters;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TUseCalculatedPositionsForStaticsParameters)</code> before calling a function with a <code>TUseCalculatedPositionsForStaticsParameters</code> parameter.</p>
+        <h3>SetLinesToUserSpecifiedStartingShape</h3>
+        <ul>
+            <li value="1">If this member is set to <code>TRUE</code> then calling <code><a href="C_UseCalculatedPositionsForStatics.htm">C_UseCalculatedPositionsForStatics</a></code> is equivalent to the <b>Model | Use specified starting shape for lines</b> menu item in OrcaFlex.</li>
+            <li value="2">If this member is set to <code>FALSE</code> then calling <code><a href="C_UseCalculatedPositionsForStatics.htm">C_UseCalculatedPositionsForStatics</a></code> is equivalent to the <b>Model | Use calculated positions</b> menu item in OrcaFlex.</li>
+        </ul>
+        <p>For more details see the OrcaFlex documentation.</p>
+        <h3>SimulationTime</h3>
+        <ul>
+            <li value="1">If this member is set to <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code> then the calculated positions will be based on the static state, if the model is in statics completed state, or the latest calculated simulation time if a time domain dynamic simulation has been performed.</li>
+            <li value="2">Otherwise, the calculated positions will be based on the closest log sample to the specified simulation time value.</li>
+        </ul>
+        <h2>See Also</h2>
+        <p><code><a href="C_GetDefaultUseCalculatedPositionsForStaticsParameters.htm">C_GetDefaultUseCalculatedPositionsForStaticsParameters</a></code>, <code><a href="C_UseCalculatedPositionsForStatics.htm">C_UseCalculatedPositionsForStatics</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

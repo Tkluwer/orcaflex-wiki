@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment|Wave scatter conversion">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Wave scatter conversion: Introduction</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Wave scatter conversion: Introduction</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The wave scatter conversion tool converts a scatter table of sea states to a scatter table of regular (i.e. individual) waves. The conversion method uses the formula of <a href="Referencesandlinks.htm#LonguetHiggins1983">Longuet-Higgins, 1983</a>. This gives the joint probability density of individual waves in a random sea. This probability density is determined by the first 3 spectral moments $m_0$, $m_1$ and $m_2$ using the formula of <a href="Referencesandlinks.htm#LonguetHiggins1983">Longuet-Higgins, 1983</a>. Full details of the calculations involved are given in the <a href="Wavescatterconversion,Theory.htm">theory</a> section.</p>
+        <p>One of the most useful features of the tool is the ability to create <a href="Textdatafiles.htm">text data files</a>, <a href="Wavescatterconversion,Output.htm#WaveScatterConversionAutomation">batch scripts</a> and <a href="Wavescatterconversion,Output.htm#WaveScatterConversionFatigue">fatigue analysis files</a> corresponding to the calculated regular wave scatter table.</p>
+        <p>As an alternative you can enter the regular wave scatter table directly, allowing you to take advantage of the automatic export of text data files, batch scripts and fatigue analysis files.</p>
+        <p>The wave scatter conversion tool is run by selecting the <b>wave scatter conversion</b> command from the OrcaFlex <a href="Calculationmenu.htm">calculation</a> menu. It is essentially a self-contained sub-program within OrcaFlex, with its own menus, <a href="Wavescatterconversion,Data.htm">data</a> and <a href="Wavescatterconversion,Output.htm">output</a>. Any OrcaFlex process active in the main window is paused until the wave scatter form is closed. The wave scatter conversion tool has no effect on existing OrcaFlex data.</p>
+        <h2>File menu commands</h2>
+        <p>The commands on the file menu allow you to save, and then reload, the <a href="Wavescatterconversion,Data.htm">data</a> relating to the wave scatter conversion.</p>
+        <h3>
+            <img src="../image/175/New.png" width="22px" /> New</h3>
+        <p>Clears previously entered data and resets it to default values.</p>
+        <h3>
+            <img src="../image/175/Open.png" width="22px" /> Open</h3>
+        <p>Open a wave scatter file (<code>.sct</code>).</p>
+        <h3>
+            <img src="../image/175/Save.png" width="22px" /> Save</h3>
+        <p>Save the data to the currently selected file name (shown in title bar of the window).</p>
+        <h3>
+            <img src="../image/175/SaveAs.png" width="22px" /> Save As</h3>
+        <p>This is the same as save, but allows you to specify the file name to save to.</p>
+        <h3>Open containing folder</h3>
+        <p>Opens a file explorer window and selects the current file.</p>
+        <h3>Copy to clipboard</h3>
+        <p>Opens a sub-menu the allows you to copy the following text to the clipboard:</p>
+        <ul>
+            <li value="1"><b>File name</b>: the name of the current file, excluding any drive and directory components</li>
+            <li value="2"><b>Full path</b>: the full path of the current file</li>
+            <li value="3"><b>Directory</b>: the directory which contains the current file</li>
+        </ul>
+        <h3>Properties</h3>
+        <p>Displays the system file properties dialog for the current file. This is mainly intended to make it easier to find the full path for files with long names.</p>
+        <h3>Most recent files list</h3>
+        <p>List of the most recently used files. Selecting an item on the list causes the file to be loaded.</p>
+        <h3>Exit</h3>
+        <p>Closes the wave scatter form.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

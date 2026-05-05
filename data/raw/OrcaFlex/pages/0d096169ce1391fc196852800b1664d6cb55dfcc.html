@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Shapes">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shapes: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shapes: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Data common to all shapes</h2>
+        <h3><a name="SolidName"></a>Name</h3>
+        <p>Used to refer to the <a href="Shapes.htm">shape</a>.</p>
+        <h3><a name="SolidType"></a>Type</h3>
+        <p>One of <a href="Shapes.htm#ShapesElasticSolids">elastic solid</a>, <a href="Shapes.htm#ShapesTrappedWater">trapped water</a>, <a href="Shapes.htm#ShapesDrawing">drawing</a>, <a href="Shapes.htm#ShapesWireFrame">wire frame</a> or <a href="Shapes.htm#ShapesLabels">label</a>.</p>
+        <h3><a name="Shapesshape"></a>Shape</h3>
+        <p>One of <a href="Shapes,Blocks.htm">block</a>, <a href="Shapes,Cylinders.htm">cylinder</a>, <a href="Shapes,Curvedplates.htm">curved plate</a> or <a href="Shapes,Planes.htm">plane</a>.</p>
+        <h3><a name="SolidConnection"></a>Connection</h3>
+        <p>A shape can be <b>fixed</b>, <b>anchored</b> or <a href="Objectconnections.htm">connected to another object</a>.</p>
+        <h3><a name="ShapePosition"></a>Position</h3>
+        <p>Each shape has position and orientation data. The position is always that of the origin of the shape's local axes. For <a href="Shapes,Blocks.htm">blocks</a>, <a href="Shapes,Wireframe.htm">wire frame shapes</a> and <a href="Shapes,Labels.htm">label shapes</a> it is named <b>origin</b>; for <a href="Shapes,Cylinders.htm">cylinders</a> and <a href="Shapes,Curvedplates.htm">curved plates</a> it is named <b>end position</b>; and for <a href="Shapes,Planes.htm">planes</a> it is named <b>point on plane</b>. In all cases, the position is specified by $x$, $y$ and $z$ <a href="Objectconnections.htm#ConnectionCoordinates">connection coordinates</a>. The nature of the orientation data differs between different shapes; these data are described separately for each shape.</p>
+        <h2>Further data</h2>
+        <p>Each <b>shape</b> has further data specific to that shape, described under the corresponding topic: see <a href="Shapes,Blocks.htm">blocks</a>, <a href="Shapes,Cylinders.htm">cylinders</a>, <a href="Shapes,Curvedplates.htm">curved plates</a>, <a href="Shapes,Planes.htm">planes</a>, <a href="Shapes,Wireframe.htm">wire frame shapes</a> and <a href="Shapes,Labels.htm">label shapes</a>.</p>
+        <h2>Data for elastic solids</h2>
+        <p>The <a href="Shapes.htm#ShapesElasticSolids">elastic solid</a> <![CDATA[ ]]><b>type</b> (independent of <b>shape</b>) has additional data for its stiffness and damping properties which do not apply to any other type. They are not intended for detailed modelling of inter-object contact, so the precise values given are not usually important: it is more important that the overall behaviour of the interaction is reasonable. Their stiffness should, then, be sufficiently large to keep penetration small, but not so large as to introduce very short natural periods which in turn require very short simulation time steps.</p>
+        <h3><a name="SolidStiffness"></a>Normal stiffness</h3>
+        <p>Can be either linear or nonlinear. To specify a linear stiffness, enter a single stiffness value that is the reaction force that the solid applies per unit depth of penetration per unit area of contact. For nonlinear stiffness, use <a href="Variabledata.htm">variable data</a> to specify a table of reaction force per unit area of contact against depth of penetration.</p>
+        <h3><a name="SolidShearStiffness"></a>Shear stiffness</h3>
+        <p>The <b>shear stiffness</b> is used by the <a href="Frictiontheory.htm">friction calculation</a>. A value of 0 disables friction. A value of ~ tells OrcaFlex to use the normal stiffness value: if the normal stiffness is nonlinear, then the normal stiffness corresponding to zero penetration is used.</p>
+        <h3><a name="SolidDamping"></a>Damping</h3>
+        <p>The <a href="Shapetheory.htm">percentage of critical damping</a> for the elastic solid. Damping is only included when using the <a href="Generaldata,Dynamics.htm#ExplicitIntegration">explicit integration scheme</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

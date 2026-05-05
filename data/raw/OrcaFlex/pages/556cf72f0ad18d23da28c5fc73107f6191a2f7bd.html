@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Data forms">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Data forms</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Data forms</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Each object in the model has data items that define its properties. The data are examined and <a href="Dataformediting.htm">edited</a> on the object's <b>data form</b>, which can be accessed by various methods:</p>
+        <ul>
+            <li value="1">Use the <a href="Modelbrowser.htm">model browser</a>.</li>
+            <li value="2">Double-click the object in a <a href="3Dviews.htm">3D view</a>.</li>
+            <li value="3">Right-click the object in a 3D view and use the popup menu.</li>
+        </ul>
+        <p>If a simulation has proceeded <a href="Modelstates.htm">beyond the statics complete state</a>, then most data items cannot be changed since they affect the calculation, but you can change things like the object's colour.</p>
+        <h2>Control buttons</h2>
+        <h3>OK / Close</h3>
+        <p>Closes the form.</p>
+        <p>Note that this button is captioned <b>OK</b> when <a href="Preferences.htm#ModalDataForms">data forms</a> are modal, and <b>Close</b> when data forms are modeless.</p>
+        <h3>Cancel</h3>
+        <p>Cancels the data changes made and then closes the form. When <a href="Preferences.htm#ModalDataForms">data forms are modeless</a>, this button is not available.</p>
+        <h3><a name="DataFormNext"></a>Next</h3>
+        <p>Displays the next form in sequence. Holding the <span class="KeyPress">SHIFT</span> key down while clicking the <b>next</b> button displays the previous data form in sequence. You can also use the <a href="Mouseandkeyboardactions.htm">keyboard shortcuts</a> <![CDATA[ ]]><span class="KeyPress">F6</span> and <span class="KeyPress">SHIFT+F6</span> for next and previous, respectively.</p>
+        <h2><a name="DataFormPopupMenu"></a>Popup menu</h2>
+        <p>The popup menu on a data form provides various facilities:</p>
+        <ul>
+            <li value="1">The data form can be printed, copied to the clipboard or exported to a file.</li>
+            <li value="2">Access to the next and previous data form and to the <a href="Variabledata.htm">variable data</a> form.</li>
+            <li value="3">When <a href="Preferences.htm#ModalDataForms">data forms are modeless</a> you can close all other data forms. This can be useful to reduce clutter when many data forms are showing at once.</li>
+            <li value="4">The <a href="Batchscript,Obtainingdatanames.htm">data names</a> for the selected data items.</li>
+            <li value="5">The option to set data items to their default values.</li>
+            <li value="6">The option (for <a href="Variationmodels.htm">variation models</a> and <a href="Restartanalyses.htm">restart analyses</a> only) to <a href="Variationmodels.htm#VariationModelsChangeTracking">always mark selected data items as changed</a>.</li>
+            <li value="7">The option (for <a href="Variationmodels.htm">variation models</a> and <a href="Restartanalyses.htm">restart analyses</a> only) to  <a href="Variationmodels.htm#VariationModelsChangeTracking">restore selected data items to their original value</a> in the <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a>.</li>
+            <li value="8">The connections report, a <a href="Spreadsheets.htm">spreadsheet</a> listing information about other objects connected to this object. Note that the same information, but for all objects in the model, can be displayed using the <a href="Modelmenu.htm#MenuModelShowConnectionsReport">Model | Show connections report</a> menu item.</li>
+        </ul>
+        <h2><a name="DataFormProperties"></a>Object properties reports</h2>
+        <p>On data forms of some <a href="Themodel.htm">objects</a>, a report may be produced of the properties of that object. It can be opened from the popup menu or alternatively by pressing <span class="KeyPress">ALT+ENTER</span>. The report displays properties such as weight, buoyancy, submerged weight etc.</p>
+        <p>These reports are available for <a href="Generaldata,Propertiesreport.htm">general data</a>, <a href="3Dbuoys,Propertiesreport.htm">3D buoys</a>, <a href="6Dbuoys,Propertiesreport.htm">6D buoys</a>, <a href="Vesseldata,Propertiesreport.htm">vessels</a>, <a href="Constraints,Propertiesreport.htm">constraints</a>, <a href="Turbinedata,Propertiesreport.htm">turbines</a>, <a href="Linedata,Propertiesreport.htm">lines</a>, <a href="Linetypes,Propertiesreport.htm">line types</a>, <a href="Attachments,Clumptypepropertiesreport.htm">clump types</a>, <a href="Attachments,Dragchaintypepropertiesreport.htm">drag chain types</a> and <a href="Codechecks,Propertiesreport.htm">code checks</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><a href="Compoundobjectpropertiesreport.htm">Compound object properties</a> can also be reported for multiple objects, or for groups of objects. These compound object properties reports are invoked from the <a href="Modelbrowser.htm#ObjectProperties">model browser</a>.</td>
+            </tr>
+        </table>
+        <h2><a name="DataFormCalculator"></a>Calculator</h2>
+        <p>A simple calculator is available from any OrcaFlex data form. It can be opened from the popup menu or by pressing <span class="KeyPress">CTRL+F12</span>. Numbers can be transferred to and from it with standard Windows copy (<span class="KeyPress">CTRL+C</span>) and paste (<span class="KeyPress">CTRL+V</span>). The calculator can also be closed by pressing <span class="KeyPress">CTRL+F12</span> – if you do this then the value in the calculator is transferred to the active edit cell.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

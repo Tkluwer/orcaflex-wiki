@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions|Python external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external function examples: PID controller</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external function examples: PID controller</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Pythonexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/PythonExternalFunctionExamples.zip"><button>Download Python external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the Python external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>This example models a subsea template being lowered by a heave compensated winch from the stern of a handling vessel. The Python external function that implements the compensation system uses a generic PID controller (Proportional, Integral, Differential) that we have implemented in a fairly general manner, so that it could be used for other control purposes as well, with only small changes.</p>
+        <p>This example comprises OrcaFlex file <code>HeaveCompensatedWinch.dat</code> and Python script <code>PIDController.py</code>. There is also a Workspace file which is set to be the default file for the simulation file from our data file.</p>
+        <p>In OrcaFlex, open the model <code>HeaveCompensatedWinch.dat</code>. On the Control page of the Winch data form, the winch dynamics mode is set to pay out at a rate determined by <code>PIDWinchControl</code>, which is an external function variable data source that is specified, on the variable data form, to be the class <code>PIDController</code> in the Python module <code>PIDController.py</code>.</p>
+        <p>The winch tags (defined on the data form) contain text strings that specify various model-specific parameters for the controller. These are read by the external function and are used as parameters to the PID controller that controls the winch wire payout.</p>
+        <p>Run the simulation, and on the Workspace menu select <b>Use file default</b> workspace. This sets up windows showing time histories of the winch wire length paid out and resulting Template Z coordinate.</p>
+        <p>For the first part of the simulation the controller is not active, since the <code>ControlStartTime</code> is specified to be 20 seconds in the winch object tags. So, until simulation time t=20 seconds the winch has a constant length of wire paid out, and so the template rises and falls with the wave-induced vessel motion. At time t=20 seconds, the PID controller becomes active and after that the winch wire is paid out and controlled in order to lower the Template to a Z coordinate of -85m and then keep it steady at that depth.</p>
+        <h3>Controller Theory</h3>
+        <p>The PID controller has the following form:
+        \begin{equation*}
+\text{Winch payout rate} = k_0 + k_P e + k_I \int{e dt} + k_D \frac{de}{dt}
+        \end{equation*}
+        where</p>
+        <ul>
+            <li value="1">$e$ = error signal, which in this example is $e$ = TargetValue = Template Z</li>
+            <li value="2">$k_0$, $k_P$, $k_I$, and $k_D$ are control parameters of the PID controller, specified in the winch object tags.</li>
+        </ul>
+        <h3>Code details</h3>
+        <p><code>Initialise</code> sets up some object variables, <code>periodNow</code> and <code>ObjectExtra</code>, that will be needed in the <code>Calculate</code> method to ask OrcaFlex for the current value of the controlled variable.</p>
+        <p>It then gets the parameters, which are specified in winch object tags. If this is a new simulation then <code>info.StateData</code> will be <code>None</code>, so it initialises the controller. But if a saved simulation file is being opened then <code>info.StateData</code> will contain the state that the <code>StoreState</code> method saved, so that state is restored.</p>
+        <p><span><code>ObjectExtra</code></span> contains any extra information that is needed when a result value is requested. In this example the controlled variable is a buoy Z-coordinate, and this depends on the Position on the buoy, which is specified on the OrcaFlex results form when that result is requested. In Python this is defined by <code>ObjectExtra.RigidBodyPos</code> (this attribute of <code>ObjectExtra</code> is also used for vessels, which are also rigid bodies in OrcaFlex). Some OrcaFlex result values (e.g. winch tension) do not require any extra information, in which case <code>ObjectExtra</code> is not needed. But others require different extra information to define them e.g. winch Connection Force requires <code>ObjectExtra.WinchConnectionPoint</code> and many line results require <code>ObjectExtra</code> attributes such as <code>NodeNum</code> or <code>ArcLength</code> to be set, in order to define the point on the line at which the result value is wanted.</p>
+        <p>In the <code>Calculate</code> method the controller is not active until simulation time reaches the <code>ControlStartTime</code> specified in the winch object tags. Before this time the <code>Calculate</code> method does nothing, so the controlled value (winch payout rate) stays at the <i>initial value</i> that is specified on the variable data form in the OrcaFlex model, which is zero.</p>
+        <p>The OrcaFlex model can perform multiple calculations in a single time step e.g. if implicit integration is used, since then each time step is an iterative calculation. Because of this the <code>Calculate</code> method must be careful to only step forward when this is a new time step, which is indicated by <code>info.NewTimeStep</code>.</p>
+        <p>The Python code implements the controller theory given above. The controller needs to maintain calculation data from the previous time step, in order to calculate the integral and differential parts of the control. This is done using two instances (<code>self.prev</code> and <code>self.now</code>) of a <code>PIDstate</code> helper class. This is a simple class with no methods, and the two instances are created in the <code>Initialise</code> method and used to record data for the current and previous time step.</p>
+        <p>The <i>e.dt</i> and <i>de/dt</i> terms in the control equation cannot be calculated on the first time step of control, since no <code>self.prev</code> data is available. So for this first time step these terms are set to the <b>Initial e/D</b> and <b>Initial De</b> values specified in the winch object tags. These parameters are both set to zero, and that value is probably appropriate in almost all cases.</p>
+        <p>The time histories of Winch length and Template Z show that the controller does indeed lower the Template to the target depth and hold it there, by paying out or hauling in winch wire to compensate for the vessel heave motion.</p>
+        <p>The <code>StoreState</code> method is called if the simulation is saved to a file. It uses the Python <code>json</code> module to save the current state of the controller as a string in <code>info.StateData</code>, which OrcaFlex saves in the simulation file. When the simulation is re-loaded OrcaFlex calls the external function s <code>Initialise</code> method with this data put back into <code>info.StateData</code>, so that the <code>Initialise</code> method can restore the controller state to what it was when the simulation was saved.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

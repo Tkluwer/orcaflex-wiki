@@ -1,0 +1,312 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Turbine theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine theory: Aerodynamic load</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine theory: Aerodynamic load</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="AerodynamicLoading"></a>Aerodynamic loads</h2>
+        <p>The aerodynamic loads are calculated individually on each <a href="Turbinetheory,Blades.htm#SegmentFrames">blade mid-segment frame</a>, at the aerodynamic centre. The loads are due to the inflow $\vec{w}$ at incidence angle $\alpha$:</p>
+        <p class="Figure"><a name="InflowDirection"></a>
+            <img src="../image/drawings/BEM_R.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Inflow direction for clockwise rotation sense</td>
+            </tr>
+        </table>
+        <p>Most conventional turbines have a clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a> and the above figure applies. If the turbine has an anticlockwise rotation sense, then inflow is determined as shown in the below figure:</p>
+        <p class="Figure"><a name="InflowDirectionAnticlockwise"></a>
+            <img src="../image/drawings/BEM_L.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Inflow direction for anticlockwise rotation sense</td>
+            </tr>
+        </table>
+        <p>In these diagrams, we are looking from the blade tip towards the root so the $\vec{z}$ axis points out of the page towards the viewer.</p>
+        <p><a name="TurbineWingTypeIncidenceAngle"></a>The incidence angle or <i>angle of attack</i>, $\alpha$, is always in the range $-180\degree \le\alpha\le +180\degree$. The first and last angles in your table of <a href="Wingtypedata.htm#WingTypeDataProperties">coefficient data</a> must be -180° and +180° respectively, and (clearly, since these two angles represent the same direction) the two sets of coefficient values for these angles must coincide.</p>
+        <p><a name="TurbineWingLoads"></a>The lift force, for conventional turbines with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, is in the direction $\vec{w}{\times}\vec{z}$. For anticlockwise rotation sense, it is in the direction $-\vec{w}{\times}\vec{z}$. It is calculated as
+        \begin{equation}
+            f\urm{L} = \frac12 \rho\, A\, \C{l}(\alpha)\, \lvert\vec{w}\rvert^2
+        \end{equation}
+        The drag force, in the $\vec{w}$ direction, is
+        \begin{equation}
+            f\urm{D} = \frac12 \rho\, A\, \C{d}(\alpha)\, |\vec{w}|^2
+        \end{equation}
+        The pitching moment, for conventional turbines with clockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, is about the $z$-axis. For anticlockwise rotation sense, it is about the $-z$-axis. It is calculated as
+        \begin{equation}
+            m\urm{z} = \frac12 \rho\, A\, c\, \C{m}(\alpha)\, |\vec{w}|^2
+        \end{equation}
+        where</p>
+        <p class="Indented">$\rho$ is the air density</p>
+        <p class="Indented">$c$ is the <a href="Turbinedata,Bladeprofile.htm#TurbineBladeChord">chord</a></p>
+        <p class="Indented">$A$ is the element area, i.e. the product of the chord and the unstretched segment length</p>
+        <p class="Indented">$\C{l}(\alpha)$, $\C{d}(\alpha)$, $\C{m}(\alpha)$ are the lift, drag and moment coefficients respectively, obtained for angle of attack $\alpha$ by linear interpolation of the <a href="Wingtypedata.htm#WingTypeDataProperties">wing type data </a>. If a <a href="Turbinedata,BEMandUA.htm#UAModel">UA model</a> is active, the <a href="#UA">modified unsteady coefficients</a> are used.</p>
+        <h2><a name="BEM"></a><a name="InductionFactors"></a>Blade element momentum theory</h2>
+        <p>When <a href="Turbinedata,BEMandUA.htm">induction is not included</a>, the inflow $\vec{w}$ corresponds simply to the <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">disturbed wind field</a> at, and relative to, the segment's aerodynamic centre, $\vec{v}$, and we set
+        \begin{align}
+            w\urm{x} &amp;= v\urm{x} \\
+            w\urm{y} &amp;= v\urm{y} \\
+            w\urm{z} &amp;= 0
+        \end{align}
+        In this case, the inflow used does <i>not</i> account for the interaction with the rotor itself.</p>
+        <p>To account for induction effects from the rotor, we can apply blade element momentum (BEM) theory which combines momentum conservation principles with classical blade sectional theory. In this way we can <a href="#CalculatingTheInductionFactors">calculate</a> axial and tangential induction factors, $a$ and $a'$, relating the <i>quasi-steady</i> velocity induced by the rotor, $\vec{v}\urm{q}$, to the instantaneous <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">disturbed relative velocity</a>, $\vec{v}$, as
+        \begin{align}
+            v\urm{q,x} &amp;= - a  v\urm{x} \label{v_q} \\
+            v\urm{q,y} &amp;= + a' v\urm{y} \\
+            v\urm{q,z} &amp;=  0
+        \end{align}
+        Where <i>quasi-steady</i> refers to induction being calculated from the <i>instantaneous</i> flow conditions. If <a href="Turbinedata,BEMandUA.htm#DynamicInflowEnabled">dynamic inflow is not enabled</a>, the inflow, $\vec{w}$, is then simply the sum of the relative velocity and the quasi-steady induced velocity
+        \begin{equation}
+            \vec{w} = \vec{v} + \vec{v}\urm{q} \label{w_x}
+        \end{equation}
+        When dynamic inflow is enabled, the <a href="#DynamicInflow">Øye model is used</a> to approximate the <i>dynamic</i> induced velocity, $\vec{v}\urm{d}$, from the quasi-steady values. The inflow is then calculated as
+        \begin{equation}
+            \vec{w} = \vec{v} + \vec{v}\urm{d} \label{wd_x}
+        \end{equation}
+        In all cases (whether induction is included or not), the velocities are measured with respect to the nominal rotor plane frame, and the relative flow in the $z$ direction is taken as zero: i.e. we assume that there is no flow <i>along</i> the blade axis.</p>
+        <p>BEM is strictly speaking a 2D theory, framed in the rotor plane: for a simple 2D conventional clockwise rotor, subject to flow normal to the rotor-plane, the terms <i>axial</i> and <i>tangential</i> refer unambiguously to flow downwind and opposite to the rotational velocity respectively.</p>
+        <p>In OrcaFlex, however, the blades support pre-cone and deflection, so the blades need not be co-planar and each individual blade is not even constrained to a single plane. To generalise the BEM method to allow for this 3D geometry we define, for each blade segment, a <i>nominal rotor plane</i> frame of reference, and it is in this plane that we apply the BEM method. The <a href="#InflowDirection">figure above</a> is drawn in the nominal rotor plane.</p>
+        <h3><a name="NominalRotorPlane"></a>Nominal rotor plane</h3>
+        <p>For a conventional <a href="Turbinedata.htm#RotationSense">clockwise rotor</a>, the nominal rotor plane frame is best expressed in terms of the orientation of the segment's instantaneous <a href="Turbinedata,Bladeprofile.htm#TurbineBladeProfileFramesOfReference">geometry frame</a>. The geometry frame, relative to the instantaneous <a href="Turbines.htm">fitting frame</a> associated with that segment's blade, can be defined as three successive Euler angle rotations: $R\urm{x}$, $R\urm{y}$, and $R\urm{z}$. To recover the orientation of the geometry frame from the fitting frame, one would start from the fitting frame and rotate it by $R\urm{x}$ about its $x$-axis first, followed by $R\urm{y}$ about the <i>new</i> $y$-axis, and then finally by $R\urm{z}$ about the <i>new</i> $z$-axis. This final $R\urm{z}$ rotation is equal and opposite to the <b>effective twist</b>; for an undeformed blade the effective twist is the cumulative aerodynamic twist, plus any blade pitch, at the mid-segment arc length.</p>
+        <p>The orientation of the nominal rotor plane frame, then, is found from the fitting frame by applying only the first two of these Euler angle rotations and neglecting the final effective twist rotation. The result is a frame that has a $z$-axis along the blade segment and $x$ and $y$ axes in the cross-section of the aerofoil. The $x$-axis and $y$-axis define the axial and tangential directions respectively of the BEM calculation. The nominal rotor plane is essentially the geometry frame without aerodynamic twist or blade pitch.</p>
+        <p>For a rotor with an anticlockwise rotation sense, the nominal rotor plane is determined by following the same procedure. As shown in the above <a href="#InflowDirectionAnticlockwise">figure</a>, the nominal rotor plane frame's $y$-axis points in the direction of nominal rotation, and (in the case of no twist) is opposite to the geometry frame's $y$-axis.</p>
+        <h3><a name="CalculatingTheInductionFactors"></a>Calculating the induction factors</h3>
+        <p>We calculate the induction factors $a$ and $a'$ by reducing the problem to one dimension, the local inflow angle $\phi$, as proposed by <a href="Referencesandlinks.htm#Ning2015">Ning <i>et al.</i></a> and generalised by NREL in the implementation of <a href="Referencesandlinks.htm#AeroDyn">AeroDyn</a>. $\phi$ is the angle between $\vec{w}$ and the nominal rotor plane $y$-axis; below, we derive the residual function $\mathcal{R}(\phi)$ which we solve to obtain the induction factors.</p>
+        <p>We begin with the angle of attack, $\alpha$, calculated as
+        \begin{equation}
+            \alpha = \phi - \textrm{effective twist}
+        \end{equation}
+        For a conventional <a href="Turbinedata.htm#RotationSense">clockwise rotor</a>, the lift and drag coefficients can be re-expressed in the nominal rotor plane $x$ and $y$ directions as
+        \begin{align}
+            C\urm{x}(\alpha) &amp;= \C{l}(\alpha) \cos{\phi} + \C{d}(\alpha) \sin{\phi} \\
+            C\urm{y}(\alpha) &amp;= \C{d}(\alpha) \cos{\phi} - \C{l}(\alpha) \sin{\phi}
+        \end{align}
+        For an <a href="Turbinedata.htm#RotationSense">anticlockwise rotor</a>,
+        \begin{equation}
+            C\urm{y}(\alpha) = \C{l}(\alpha) \sin{\phi} - \C{d}(\alpha) \cos{\phi}
+        \end{equation}
+        Now, for convenience, we calculate two non-dimensional parameters $\kappa$ and $\kappa'$
+        \begin{equation}
+            \begin{aligned}
+                \kappa &amp;= \frac{\sigma\ C\urm{x}(\alpha)}{4 F {\sin^2}\phi} \\
+                \kappa' &amp;= -\frac{\sigma\ C\urm{y}(\alpha)}{4 F \sin{\phi} \cos{\phi}}
+            \end{aligned} \label{kappa}
+        \end{equation}
+        where $\sigma$ is the local blade solidity, defined as
+        \begin{equation}
+            \sigma = \frac{n\urm{B}\ c}{2\pi\ r}
+        \end{equation}
+        and</p>
+        <p class="Indented">$n\urm{B}$ is the blade count</p>
+        <p class="Indented">$c$ is the local chord</p>
+        <p class="Indented">$r$ is instantaneous radius, defined to be the displacement of the <a href="Turbinetheory,Blades.htm#SegmentFrames">mid-segment frame</a> from the turbine origin projected onto the turbine $xy$-plane</p>
+        <p><a name="PrandtlLosses"></a>The factor $F$ in equation (\ref{kappa}) accounts for Prandtl tip and hub loss and is calculated as follows
+        \begin{align}
+            f\urm{tip} &amp;= \frac12 n\urm{B} \frac{x\urm{b}-x}{(x+r\urm{hub}) \lvert\sin{\phi}\rvert} \\
+            F\urm{tip} &amp;= \frac{2}{\pi} \cos^{-1}\{\exp(-f\urm{tip})\} \\
+            f\urm{hub} &amp;= \frac12 n\urm{B} \frac{x}{r\urm{hub} \lvert\sin{\phi}\rvert} \\
+            F\urm{hub} &amp;= \frac{2}{\pi} \cos^{-1}\{\exp(-f\urm{hub})\} \\
+            F &amp;= F\urm{tip}\ F\urm{hub} \label{Flossfactor}
+        \end{align}
+        where</p>
+        <p class="Indented">$x\urm{b}$ is the total unstretched blade length</p>
+        <p class="Indented">$x$ is the unstretched mid-segment arc length</p>
+        <p>If <a href="Turbinedata,BEMandUA.htm#PrandtlLosses">tip loss is not enabled</a>, substitute $F\urm{tip}{=}1$ in (\ref{Flossfactor}); similarly, if hub loss is not enabled, substitute $F\urm{hub}{=}1$.</p>
+        <p>The induction factors are then calculated. First the <i>solution region</i> is identified. If $\phi\ v\urm{x} \gt 0$, the turbine is deemed to be operating in the <b>momentum/empirical</b> region and the axial induction factor is given by
+        \begin{equation}
+            a =
+            \begin{cases}
+                \dfrac{\kappa}{1+\kappa} &amp; \text{if $\kappa \leq \frac{2}{3}$} \\
+                \dfrac{\gamma_1-\sqrt{\gamma_2}}{\gamma_3} &amp; \text{otherwise}
+            \end{cases}
+        \end{equation}
+        where $\gamma_i$ are empirical coefficients given by <a href="Referencesandlinks.htm#Buhl2005">Glauert/Buhl</a> as
+        \begin{equation}
+            \begin{aligned}
+                \gamma_1 &amp;= 2 F\ \kappa - \left( \frac{10}{9} - F \right) \\
+                \gamma_2 &amp;= 2 F\ \kappa - F \left( \frac{4}{3} - F \right) \\
+                \gamma_3 &amp;= 2 F\ \kappa - \left( \frac{25}{9} - 2 F \right)
+            \end{aligned}
+        \end{equation}
+        If the turbine is <i>not</i> operating in the momentum/empirical region, it is deemed to be in the <b>propeller brake region</b> and the axial induction factor is given by
+        \begin{equation}
+            a = \frac{\kappa}{\kappa-1}
+        \end{equation}
+        In all regions the tangential induction factor is given by
+        \begin{equation}
+            a' =
+            \begin{cases}
+                \dfrac{\kappa'}{1-\kappa'} &amp; \text{if $v\urm{x} \gt 0$} \\
+                \dfrac{-\kappa'}{1+\kappa'} &amp; \text{otherwise}
+            \end{cases}
+        \end{equation}
+        Finally, we have the residual function
+        \begin{equation}
+            \mathcal{R}(\phi) =  \frac{\sin \phi}{1-a} - \frac{v\urm{x}}{v\urm{y}} (1-\kappa') \cos \phi
+        \end{equation}
+        We solve the equation $\mathcal{R}(\phi)=0$ iteratively for $\phi$, using a bracketed root finding algorithm subject to the <a href="Turbinedata,BEMandUA.htm">user-specified tolerance</a>, and the resulting induction factors are then used to determine the value of $\vec{w}$ used in the <a href="#AerodynamicLoading">aerodynamic loading calculation</a>.</p>
+        <p>If an induction factor is <a href="Turbinedata,BEMandUA.htm">not included</a>, its value is simply set to zero. If it is included, we impose a limit on its magnitude: the minimum value we apply in each case is -1; the maximum axial induction factor applied is 1.5; and the maximum tangential induction factor applied is 1. If neither is included, the BEM calculation is omitted completely.</p>
+        <p>The induction factors and aerodynamic loads are calculated for each blade segment, for every <a href="Dynamicanalysis,Timedomainsolution.htm">iteration of the solver</a>. If, in the final converged dynamic equilibrium, $\kappa{\lt}1$ and the turbine is in the propeller brake region, or $\kappa{\lt}{-}1$ and it is in the momentum/empirical region, the solution is invalid. In this case, or if the BEM method otherwise failed to converge, the induction factors are set to zero and (provided that the <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> exceeds the <a href="Turbinedata,BEMandUA.htm#MonitoringStartTime">monitoring start time</a>) a warning will be raised.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the tip speed ratio is too low, the BEM theory could be invalid and the induction factors might be subject to <a href="#TurbineInductionScaling">induction scaling</a> before being used in the aerodynamic load calculation.</td>
+            </tr>
+        </table>
+        <h3><a name="DynamicInflow"></a>Dynamic inflow</h3>
+        <p>Calculating the induced velocities from the instantaneous flow is known as the <i>equilibrium wake assumption</i>, i.e the wake is assumed to react instantaneously to a change in the conditions. The induced velocities determined under the equilibrium wake assumption are known as the quasi-steady values, $\vec{v}\urm{q}$. By default, these quasi-steady values are used when calculating the inflow velocity, as in equation (\ref{w_x}).</p>
+        <p>In reality, the wake takes time to respond to a change in the flow conditions. To capture the physics associated with the delayed wake response, the Øye dynamic inflow model can <a href="Turbinedata,BEMandUA.htm#DynamicInflowEnabled">optionally be enabled</a>. In this model, adapted from <a href="Referencesandlinks.htm#AeroDyn">AeroDyn</a>, a series of first order filters are applied to the quasi-steady induced velocities to approximate the dynamic values $\vec{v}\urm{d}$. Application of the first filter results in intermediate induced velocities, $\vec{v}\urm{int}$. This filter is written in the form of a state equation, as
+        \begin{equation}
+            \dot{\vec{v}}\urm{int} = \frac{1}{\tau} \vec{v}\urm{q} + 0.6 \dot{\vec{v}}\urm{q} - \frac{1}{\tau} \vec{v}\urm{int}
+        \end{equation}
+        where $\tau$ is either a <a href="Turbinedata,BEMandUA.htm">user-specified constant</a> or calculated as
+        \begin{equation}
+            \tau = \frac{1.1}{1-1.3\bar{a}}\frac{r\urm{x}}{\bar{v}\urm{a}}
+        \end{equation}
+        where</p>
+        <p class="Indented">$r\urm{x}$ is the maximum instantaneous radius. This is the largest nodal displacement from the turbine origin (projected onto the <a href="Turbines.htm#DefiningATurbine">turbine $xy$-plane</a>), evaluated over all blade nodes</p>
+        <p class="Indented">$\bar{v}\urm{a}$ is the mean <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">disturbed</a> flow velocity, normal to the turbine $xy$-plane, evaluated over all blade elements</p>
+        <p class="Indented">$\bar{a}$ is the mean axial induction, evaluated over all blade elements</p>
+        <p>To determine the dynamic induced velocities, the intermediate values are input into a second filter, which is dependent on the blade element's radial position, $r$. This filter is written in the form of a state equation, as
+        \begin{equation}
+            \dot{\vec{v}}\urm{d} = \frac{1}{\tau'} \left( \vec{v}\urm{int} - \vec{v}\urm{d} \right)
+        \end{equation}
+        where
+        \begin{equation}
+            \tau' = \left[0.39-0.26 \left( \frac{r}{r\urm{x}} \right)^2 \right] \tau
+        \end{equation}
+        The dynamic induced velocity is then used to calculate the inflow, using equation (\ref{wd_x}). When dynamic inflow is enabled, the induction factors are recalculated to relate the dynamic induced velocity to the instantaneous disturbed relative velocity, as
+        \begin{align}
+            a  = - \frac{v\urm{d,x}}{v\urm{x}} \qquad
+            a' = + \frac{v\urm{d,y}}{v\urm{y}}
+        \end{align}
+        These effective values are used for reporting the induction factors. The axial value is also input into the skewed wake correction calculation (discussed below), if that feature is enabled.</p>
+        <h3><a name="SkewedWakeCorrection"></a>Skewed wake correction</h3>
+        <p>The <a href="Referencesandlinks.htm#AeroDyn">Pitt and Peters</a> skewed wake correction, if <a href="Turbinedata,BEMandUA.htm#PrandtlLosses">enabled</a>, is applied to the <i>converged</i> axial induction factor $a$: it is applied retrospectively, and is not coupled to the BEM iterative solution process. The axial induction factor, or its effective value in the case of <a href="#DynamicInflow">dynamic inflow</a>, is modified
+        \begin{equation}
+            a\urm{skew} = a \left(1 + F_{s} \frac{r}{r\urm{x}} \tan{\frac{\chi}{2}} \sin{\psi} \right)
+        \end{equation}
+        where</p>
+        <p class="Indented">$\psi$ is a segment azimuth angle, defined below</p>
+        <p class="Indented">$\chi$ is the <i>wake skew angle</i></p>
+        <p class="Indented">$F_{s}$ is the <a href="Turbinedata,BEMandUA.htm">user-specified skewed wake factor</a>. If it is '~', it is calculated as</p>
+        <p>\begin{equation}
+            F_{s} = \frac{15 \pi}{32}
+        \end{equation}
+        </p>
+        <p>$\psi$ and $\chi$ are both functions of the mean <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">disturbed</a> flow direction, $\vec{\bar{v}}$. This is the mean direction of the disturbed relative flow, expressed with respect to the global frame, evaluated over all blade segments.</p>
+        <p>$\psi$ is found by first projecting the segment $z$-axis direction, $\vec{s\urm{z}}$, and $\vec{\bar{v}}$ onto the turbine $xy$-plane to get $\vec{s}\urm{xy}$ and $\vec{\bar{v}}\urm{xy}$ respectively. $\psi$ is then the angle between $\vec{s}\urm{xy}$ and $\vec{\bar{v}}\urm{xy} \times \vec{t\urm{z}}$, where $\vec{t\urm{z}}$ is the <a href="Turbines.htm">turbine frame</a> $z$-axis direction.</p>
+        <p>The wake skew angle is calculated as
+        \begin{equation}
+            \chi = (0.6a + 1)\chi_0
+        \end{equation}
+        where $\chi_0$ is the <i>skew angle</i>, defined to be the angle between $\vec{t\urm{z}}$ and $\vec{\bar{v}}$.</p>
+        <p>The magnitude of $\chi$ is limited to $\frac{\pi}{2}$ before being used to calculate the skewed wake correction.</p>
+        <p>Finally, having calculated the corrected induction factor $a\urm{skew}$, we apply this factor in place of the original factor $a$ in equation (\ref{v_q}).</p>
+        <h3><a name="TurbineInductionScaling"></a>Induction scaling</h3>
+        <p>In OrcaFlex, the tip speed ratio is defined as
+        \begin{equation}
+            TSR = \frac{\omega r\urm{x}}{\bar{v}\urm{a}}
+        \end{equation}
+        where</p>
+        <p class="Indented">$r\urm{x}$ is the maximum instantaneous radius. This is the largest nodal displacement from the turbine origin (projected onto the <a href="Turbines.htm#DefiningATurbine">turbine $xy$-plane</a>), evaluated over all blade nodes</p>
+        <p class="Indented">$\bar{v}\urm{a}$ is the mean <a href="Turbinetheory,Towerdisturbance.htm#TowerDisturbance">disturbed</a> flow velocity, normal to the turbine $xy$-plane, evaluated over all blade elements</p>
+        <p class="Indented">$\omega$ is the main shaft angular velocity</p>
+        <p>If the tip speed ratio is too low, the BEM could be operating in a regime for which the underlying theory is invalid. To account for this, the induction factors can optionally be smoothly scaled from zero to their full value as a function of TSR. An induction weight is calculated
+        \begin{equation}
+            w\urm{i} =
+            \begin{cases}
+                0 &amp; \text{if $|TSR| \leq TSR\urm{l}$} \\
+                1 &amp; \text{if $|TSR| \geq TSR\urm{u}$} \\
+                \frac12 \left(1 - \cos \pi\frac{|TSR| - TSR\urm{l}}{TSR\urm{u} - TSR\urm{l}} \right) &amp; \text{otherwise}
+            \end{cases}
+        \end{equation}
+        where
+        </p>
+        <p class="Indented">$TSR\urm{l}$ is the user-specified <a href="Turbinedata,BEMandUA.htm">lower TSR bound</a></p>
+        <p class="Indented">$TSR\urm{u}$ is the user-specified <a href="Turbinedata,BEMandUA.htm">upper TSR bound</a></p>
+        <p>The induction weight, $w\urm{i}$, then is used to scale the induction factors $a$, $a'$, and $a\urm{skew}$ before they are used to calculate the inflow, equation (\ref{w_x}). The TSR bounds can be set to zero to supress induction scaling.</p>
+        <p>If the induction weight is less than 1, a warning will be raised (provided that the <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> exceeds the <a href="Turbinedata,BEMandUA.htm#MonitoringStartTime">monitoring start time</a>).</p>
+        <h2><a name="UA"></a>Unsteady aerodynamics</h2>
+        <p>In a steady aerodynamic treatment, the static (i.e. steady) aerofoil coefficients, as specified in the <a href="Wingtypedata.htm#WingTypeCoefficients">wing type coefficient table</a>, are used directly. In reality, due to skewed/turbulent inflow, controller action, turbine motion etc., the angle of attack and inflow velocity are not steady, and unsteady flow effects can become important. Introducing rapid change, delay, and hysteresis of the aerodynamic load.</p>
+        <p>Two methods: <a href="Turbinedata,BEMandUA.htm#UAModel">González</a> and <a href="Turbinedata,BEMandUA.htm#UAModel">Minnema Pierce</a>, based on the semi-empirical <a href="Referencesandlinks.htm#Leishman1989">Beddoes-Leishman model</a>, are included to account for unsteady aerodynamic effects, including: unsteady attached flow, trailing-edge flow separation, dynamic stall, and flow reattachment. Both models act to modify the aerofoil coefficients, before they are used to <a href="#TurbineWingLoads">determine the aerodynamic loads</a>, as a function of the inflow conditions
+        \begin{equation}
+            \C{l,UA}, \C{d,UA}, \C{m,UA} = f \left(\vec{w}, \alpha, c, \C{l}, \C{d}, \C{m}, \textrm{UA data} \right) \\
+        \end{equation}
+        where</p>
+        <p class="Indented">$\vec{w}$ is the inflow velocity, equation (\ref{w_x}), accounting for dynamic inflow, skewed wake correction, and induction scaling</p>
+        <p class="Indented">$\alpha$ is the inflow incidence angle</p>
+        <p class="Indented">$c$ is the user-specified <a href="Environment,Winddata.htm#AirSpeedOfSound">air speed of sound</a></p>
+        <p class="Indented">$\C{l}, \C{d}, \C{m}$ are the steady aerofoil coefficients</p>
+        <p class="Indented">UA data, is the user-specified <a href="Wingtypedata.htm#WingTypeUA">wing type unsteady aerodynamics data</a> used to parametrise the UA models</p>
+        <p>The UA models are implemented based on those developed by NREL for <a href="Referencesandlinks.htm#AeroDyn">AeroDyn</a> and are documented in <a href="Referencesandlinks.htm#Damiani2019">Damiani and Hayman</a>. The modifications are made after the <a href="#CalculatingTheInductionFactors">induction factors are determined</a>, i.e. the steady aerofoil coefficients are used in the BEM calculation.</p>
+        <p>For large angles of attack, or low inflow velocities, the UA models might become invalid. If the magnitude of the angle of attack is within 5 degrees of the wing type UA <a href="Wingtypedata.htm#Cutout">cutout</a> angle, or the magnitude of the inflow velocity has fallen below 1 m/s, the steady and unsteady aerofoil coefficients will be blended
+        \begin{equation}
+            \begin{aligned}
+                \C{l,blend} &amp;= \gamma\urm{UA} \C{l,UA} + \left(1 - \gamma\urm{UA} \right) \C{l} \\
+                \C{d,blend} &amp;= \gamma\urm{UA} \C{d,UA} + \left(1 - \gamma\urm{UA} \right) \C{d} \\
+                \C{m,blend} &amp;= \gamma\urm{UA} \C{m,UA} + \left(1 - \gamma\urm{UA} \right) \C{m}
+            \end{aligned}
+        \end{equation}
+        where $\gamma\urm{UA}$ is the UA weight, calculated via
+        \begin{equation}
+            \gamma\urm{UA} = \gamma\urm{\alpha} \gamma\urm{w}
+        \end{equation}
+        where
+        \begin{equation}
+            \gamma\urm{\alpha} =
+            \begin{cases}
+                0 &amp; \text{if $|\alpha| \geq \alpha\urm{c}$} \\
+                1 &amp; \text{if $|\alpha| \leq \alpha\urm{c} - \delta\urm{\alpha}$} \\
+                1 - \frac12  \left(1 - \cos \pi\frac{|\alpha| - (\alpha\urm{c} - \delta\urm{\alpha})}{\delta\urm{\alpha}} \right) &amp; \text{otherwise}
+            \end{cases}
+        \end{equation}
+        and
+        \begin{equation}
+            \gamma\urm{w} =
+            \begin{cases}
+                0 &amp; \text{if $|\vec{w}| \leq w\urm{min}$} \\
+                1 &amp; \text{if $|\vec{w}| \geq w\urm{c}$} \\
+                \frac12 \left(1 - \cos \pi\frac{|\vec{w}| - w\urm{min}}{w\urm{c} - w\urm{min}} \right) &amp; \text{otherwise}
+            \end{cases}
+        \end{equation}
+        here
+        </p>
+        <p class="Indented">$\vec{w}$ is the inflow velocity, equation (\ref{w_x}), accounting for dynamic inflow and skewed wake correction</p>
+        <p class="Indented">$\alpha$ is the inflow incidence angle</p>
+        <p class="Indented">$\alpha\urm{c}$ is the user-specified UA <a href="Wingtypedata.htm#Cutout">cutout</a> angle</p>
+        <p class="Indented">$\delta\urm{\alpha}$, taken to be 5 degrees, is the size of the angle range over which the coefficients are blended</p>
+        <p class="Indented">$w\urm{c}$, taken to be 1 m/s, is the inflow velocity below which the coefficient are blended</p>
+        <p class="Indented">$w\urm{min}$ is taken to be 0.01 m/s</p>
+        <p>If blending, or the Mach number exceeds 0.3, OrcaFlex will display a warning, provided the <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> exceeds the <a href="Turbinedata,BEMandUA.htm#MonitoringStartTime">monitoring start time</a>. The Mach number is calculated
+        <a name="MachNumber"></a>\begin{equation}
+            M = \frac{\vec{w}}{c}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\vec{w}$ is the inflow velocity, equation (\ref{w_x}), accounting for dynamic inflow and skewed wake correction</p>
+        <p class="Indented">$c$ is the user-specified <a href="Environment,Winddata.htm#AirSpeedOfSound">air speed of sound</a></p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreateTimeHistorySummary2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreateTimeHistorySummary2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_CreateTimeHistorySummary2</code> is used in conjunction with <code><a href="C_GetTimeHistorySummaryValues.htm">C_GetTimeHistorySummaryValues</a></code> and <code><a href="C_DestroyTimeHistorySummary.htm">C_DestroyTimeHistorySummary</a></code> to obtain spectral density, empirical distribution and rainflow half cycle results.</p>
+        <p>Before calling these functions you must first extract some time history results using the <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>, <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code> and <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code> functions.</p>
+        <p>The result of the <code>C_GetNumOfSamples</code> function call is then used as the <code>NumOfSamples</code> parameter. The <code>lpTimes</code> parameter used in the call to <code>C_GetSampleTimes</code> is then used as the <code>lpTimes</code> parameter. The <code>lpValues</code> parameter used in the call to <code>C_GetTimeHistory2</code> is then used as the <code>lpValues</code> parameter.</p>
+        <p>The <code>C_CreateTimeHistorySummary2</code> function can then be called.</p>
+        <p>The next step is to call <code><a href="C_GetTimeHistorySummaryValues.htm">C_GetTimeHistorySummaryValues</a></code> to extract the time history summary values. Finally <code><a href="C_DestroyTimeHistorySummary.htm">C_DestroyTimeHistorySummary</a></code> is called to tidy up memory allocated by the call to <code>C_CreateTimeHistorySummary2</code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreateTimeHistorySummary2(</p>
+            <div class="indent">
+                <p><b>int</b> TimeHistorySummaryType,</p>
+                <p><b>int</b> NumOfSamples,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TTimeHistorySummarySpecification.htm">TTimeHistorySummarySpecification</a> *lpSpecification,</p>
+                <p><b>double</b> *lpTimes,</p>
+                <p><b>double</b> *lpValues,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpTimeHistorySummaryHandle,</p>
+                <p><b>int</b> *lpNumOfSummaryValues,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3><a name="C_CreateTimeHistorySummary2_TimeHistorySummaryType"></a>TimeHistorySummaryType (IN)</h3>
+        <p>This determines the type of time history summary that is calculated. The parameter must be one of the following: <code>thstSpectralDensity</code>, <code>thstEmpiricalDistribution</code>, <code>thstRainflowHalfCycles</code> or <code>thstRainflowAssociatedMean</code>.</p>
+        <h3><a name="C_CreateTimeHistorySummary2_NumOfSamples"></a>NumOfSamples (IN)</h3>
+        <p>The number of samples contained in the arrays referred to by the <code>lpSampleTimes</code> and <code>lpValues</code> parameters. This parameter should be set to the value returned by a call to <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>.</p>
+        <h3>lpSpecification (IN)</h3>
+        <p>Points to a <code><a href="TTimeHistorySummarySpecification.htm">TTimeHistorySummarySpecification</a></code> variable that specifies the calculation options.</p>
+        <p>You can pass <code>NULL</code> to request that default options are used.</p>
+        <h3><a name="C_CreateTimeHistorySummary2_lpTimes"></a>lpTimes (IN)</h3>
+        <p>Points to an array of <code>double</code> of length <code>NumOfSamples</code>. This parameter should be set to the <code>lpTimes</code> parameter which was used in a successful call to <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This parameter is only used if <code>TimeHistorySummaryType</code> is set to <code>thstSpectralDensity</code>. Otherwise it is ignored and can be set to <code>NULL</code>.</td>
+            </tr>
+        </table>
+        <h3><a name="C_CreateTimeHistorySummary2_lpValues"></a>lpValues (IN)</h3>
+        <p>Points to an array of <code>double</code> of length <code>NumOfSamples</code>. This parameter should be set to the <code>lpValues</code> parameter which was used in a successful call to <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <h3><a name="C_CreateTimeHistorySummary2_lpTimeHistorySummaryHandle"></a>lpTimeHistorySummaryHandle (OUT)</h3>
+        <p>Points to a variable in which the time history summary handle will be returned. This handle is needed for subsequent calls to <code><a href="C_GetTimeHistorySummaryValues.htm">C_GetTimeHistorySummaryValues</a></code> and <code><a href="C_DestroyTimeHistorySummary.htm">C_DestroyTimeHistorySummary</a></code>.</p>
+        <h3><a name="C_CreateTimeHistorySummary2_lpNumOfSummaryValues"></a>lpNumOfSummaryValues (OUT)</h3>
+        <p>Points to a variable in which the number of summary values will be returned. This is used when allocating the <code>lpX</code> and <code>lpY</code> parameters of <code><a href="C_GetTimeHistorySummaryValues.htm">C_GetTimeHistorySummaryValues</a></code>.</p>
+        <h3><a name="C_CreateTimeHistorySummary2_lpStatus"></a>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="TTimeHistorySummarySpecification.htm">TTimeHistorySummarySpecification</a></code>, <code><a href="C_CalculateRratio.htm">C_CalculateRratio</a></code>, <code><a href="C_DestroyTimeHistorySummary.htm">C_DestroyTimeHistorySummary</a></code>, <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code>, <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>, <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>, <code><a href="C_GetTimeHistorySummaryValues.htm">C_GetTimeHistorySummaryValues</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

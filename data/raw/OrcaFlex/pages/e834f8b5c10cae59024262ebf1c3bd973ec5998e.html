@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Turbines|Turbine data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine data: BEM and UA</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine data: BEM and UA</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Data to control and parametrise the <a href="Turbinetheory,Aerodynamicload.htm#UA">UA model</a> and <a href="Turbinetheory,Aerodynamicload.htm#BEM">BEM calculation</a>.</p>
+        <h3><a name="UAModel"></a>UA model</h3>
+        <p>The model used to account for <a href="Turbinetheory,Aerodynamicload.htm#UA">unsteady aerodynamics</a>. If <b>none</b>, then the static (i.e. steady) aerofoil coefficients, as specified by the <a href="Wingtypedata.htm#WingTypeCoefficients">wing type coefficients</a>, are used to determine the aerodynamic load. If <b>Gonzalez</b> or <b>Minnema Pierce</b>, the aerofoil coefficients are modified to account for unsteady effects, including dynamic stall.</p>
+        <p>You can choose whether <a href="Wingtypedata.htm#WingTypeUA">UA is enabled</a> for each wing type individually. By default, it will be disabled, so for the UA model to apply, UA must first be enabled for at least one wing type and the associated unsteady aerodynamics wing type data be populated.</p>
+        <h3><a name="IncludedInduction"></a>Included induction</h3>
+        <p>Determines the directions, if any, in which the <a href="Turbinetheory,Aerodynamicload.htm#InductionFactors">induction factors</a> will be calculated, using the BEM method, and applied.</p>
+        <p>If <b>none</b> is selected then no induction factors are calculated and the relative flow velocity is determined purely from geometrical considerations.</p>
+        <p>If <b>axial</b> or <b>axial and tangential</b> are selected then the blade element momentum method is applied to calculate the induction factors. These factors modify the relative velocity used to determine the aerodynamic loading. Axial means that the relative velocity perpendicular to the <a href="Turbinetheory,Aerodynamicload.htm#NominalRotorPlane">nominal rotor plane</a> is modified. Tangential means that the relative velocity is modified in the direction which is perpendicular to both the axial flow direction and the blade axis.</p>
+        <h3><a name="MonitoringStartTime"></a>Monitoring start time</h3>
+        <p>Warnings will be raised if the <a href="Turbinetheory,Aerodynamicload.htm#CalculatingTheInductionFactors">BEM method</a> fails to converge, or the <a href="Turbinetheory,Aerodynamicload.htm#UA">UA model</a> is operating in flow conditions for which it might not be valid, provided that the <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> exceeds the <b>monitoring start time</b>. If the monitoring start time is '~', then all BEM and UA warnings will be reported, regardless of simulation time. These warnings are more likely at the beginning of a simulation, when the rotor speed is low and the wind velocity is possibly being ramped up from zero. This early transient phase is often not of interest, and it is desirable to choose a monitoring start time that is sufficient to suppress BEM and UA warnings generated in this period.</p>
+        <h3>BEM tolerance</h3>
+        <p>A non-dimensional value which determines the accuracy to which the root of the residual function is found, when <a href="Turbinetheory,Aerodynamicload.htm#CalculatingTheInductionFactors">calculating the induction factors</a>. Should you choose to increase the tolerance from the default value, we recommend that you perform sensitivity studies to confirm the accuracy of your results. If included induction is <b>none</b>, the BEM method is not applied and this data will not be available to edit.</p>
+        <h3>BEM lower bound TSR and upper bound TSR</h3>
+        <p>Values of the non-dimensional tip speed ratio (TSR) between which the <a href="Turbinetheory,Aerodynamicload.htm#TurbineInductionScaling">induction factors are smoothly scaled</a> from zero to their full value. If the TSR is below the <b>lower bound TSR</b>, the induction factors will be set to zero; if the TSR is greater than the <b>upper bound TSR</b>, the induction factors are unmodified from the BEM calculation. The TSR bounds can be set to zero to supress induction scaling.</p>
+        <h3><a name="PrandtlLosses"></a>Tip loss enabled</h3>
+        <p>Enables the <a href="Turbinetheory,Aerodynamicload.htm#PrandtlLosses">Prandtl tip loss model</a> in the BEM calculation. If included induction is <b>none</b>, the BEM method is not applied and this data will not be available to edit.</p>
+        <h3>Hub loss enabled</h3>
+        <p>Enables the <a href="Turbinetheory,Aerodynamicload.htm#PrandtlLosses">Prandtl hub loss model</a> in the BEM calculation. If included induction is <b>none</b>, the BEM method is not applied and this data will not be available to edit.</p>
+        <h3>Skewed wake enabled</h3>
+        <p>Enables the <a href="Turbinetheory,Aerodynamicload.htm#SkewedWakeCorrection">Pitt and Peters skewed wake model</a> in the BEM calculation. If included induction is <b>none</b>, the BEM method is not applied and this data will not be available to edit.</p>
+        <h3>Skewed wake factor</h3>
+        <p>Constant used in the <a href="Turbinetheory,Aerodynamicload.htm#SkewedWakeCorrection">skewed wake correction</a>. If the skewed wake correction is not enabled, this data will not be available to edit. If it is '~', it is calculated as</p>
+        <p>\begin{equation}
+            F_{s} = \frac{15 \pi}{32}
+        \end{equation}
+        </p>
+        <h3><a name="DynamicInflowEnabled"></a>Dynamic inflow enabled</h3>
+        <p>Enables the <a href="Turbinetheory,Aerodynamicload.htm#DynamicInflow">Øye dynamic inflow model</a>. If included induction is <b>none</b>, the BEM method is not applied and this data will not be available to edit.</p>
+        <h3>Dynamic inflow τ</h3>
+        <p>Parametrises the dynamic inflow model. If it is '~', the value is time dependent and <a href="Turbinetheory,Aerodynamicload.htm#DynamicInflow">calculated at each time step</a>. If dynamic inflow is not enabled, this data will not be available to edit.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

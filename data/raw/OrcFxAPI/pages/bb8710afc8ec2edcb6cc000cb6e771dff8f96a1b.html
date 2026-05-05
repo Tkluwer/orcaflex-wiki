@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_FinaliseLibrary</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_FinaliseLibrary</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_FinaliseLibrary</code> to finalise internal state of the library.</p>
+        <div class="codesection">
+            <p><b>void</b> C_FinaliseLibrary(</p>
+            <div class="indent">
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>This function should be called before the library is unloaded. However, it is not necessary to call this function if the library is being unloaded because the process is terminating.</p>
+        <p>You must not call this function while inside a <code><a href="https://docs.microsoft.com/en-us/windows/win32/dlls/dllmain" target="_blank">DllMain</a></code> function.</p>
+        <p>After this function has been called, you must not make any further calls to the library.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

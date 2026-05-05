@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Results: Time history and XY graphs</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Results: Time history and XY graphs</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Ymin}{Y_\textrm{min}}$
+            $\newcommand{\Ymax}{Y_\textrm{max}}$
+            $\newcommand{\Ymean}{Y_\textrm{mean}}$
+            $\newcommand{\Yrange}{Y_\textrm{range}}$
+        </div>
+        <p>Time history graphs are of a single variable against time. XY graphs are of one time-dependent variable against another. These graphs are a natural result of <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain simulation</a>, but it is also possible to <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesise</a> them following <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain simulation</a>.</p>
+        <p>The <a href="Results,Producingresults.htm#ResultsPeriod">period</a> of simulation covered by the graph is chosen from a list.</p>
+        <h3>To obtain a time history or XY graph:</h3>
+        <ol>
+            <li value="1">Select the <b>time history</b> or <b>XY graph</b> <![CDATA[ ]]><a href="Results,Producingresults.htm#ResultType">result type</a>.</li>
+            <li value="2">Select the <a href="Results,Producingresults.htm#ResultsObject">object</a>.</li>
+            <li value="3">Select the <a href="Results,Producingresults.htm#ResultsPeriod">period</a>.</li>
+            <li value="4">For a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation at <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency, combined linearisation</a> solution frequencies, select the <a href="Results,Producingresults.htm#ResultsFrequencyDomainSolveType">frequency domain solve type</a>.</li>
+            <li value="5">Select the <a href="Results,Selectingresults.htm">variable</a>. More than one variable can be selected for time histories.</li>
+            <li value="6">Click the <b>show</b> button.</li>
+        </ol>
+        <p>For XY graphs the steps 2 and 3 need to be done for both axes. Do this by clicking on one of the options labelled <b>X-axis</b> or <b>Y-axis</b>, which are located at the bottom of the results form, and then repeating steps 2 and 3.</p>
+        <h3><a name="RangeJumpSuppression"></a>Range jump suppression</h3>
+        <p>For time histories of angles, OrcaFlex chooses the angle's range so that the time history is continuous.</p>
+        <p>For example consider <a href="Vesselresults.htm">vessel heading</a>, which is normally reported in the range -180° to +180°. If the vessel's heading passes through 180° then without range jump suppression the time history would be:</p>
+        <p>…, 179°, 180°, -179°, …</p>
+        <p>i.e. with a 360° jump. To avoid this jump OrcaFlex adds or subtracts multiples of 360° to give the best continuation of the previous value. So in this example it adds 360° to the -179° value and hence reports:</p>
+        <p>…, 179°, 180°, 181°, …</p>
+        <p>This addition is valid since 181° and -179° are of course identical headings.</p>
+        <p>Note that this means that angle time history results can go outside the range -360° to +360°.</p>
+        <h3><a name="GraphSpectralDensity"></a>Spectral density</h3>
+        <p>From any time history graph generated from time domain simulation, you can use the popup menu to obtain the spectral density graph for that time history. The curve shown on the graph is the one-sided power spectral density (PSD) per unit time of the sampled time history, obtained using the Fourier transform. The fundamental frequency is specified on the <a href="Generaldata,Results.htm#SpectralDensityFundamentalFrequency">general data form</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Using the Fourier transform to estimate the PSD inevitably introduces 'noise' or 'leakage' to the spectrum. To reduce the leakage the time history is partitioned into a number of overlapping periods. The PSDs are calculated for each period and then averaged to give the reported PSD which has the effect of <b>smoothing</b> the resulting PSD.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>This smoothing technique is only applied if the time history duration and the sample count are of sufficient size.</td>
+            </tr>
+        </table>
+        <h3><a name="GraphEmpiricalDistribution"></a>Empirical cumulative distribution</h3>
+        <p>From any time history graph you can use the popup menu to obtain the empirical cumulative distribution graph for that time history. This graph shows what proportion of the samples in the time history are less than or equal to a given value.</p>
+        <p>These graphs are sometimes referred to as <b>exceedence plots</b>, since they can sometimes be used to estimate the probability that the variable will exceed a given value.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The samples in a time history are not independent. They have what is called 'serial correlation', which often affects the accuracy of statistical results based on them.</td>
+            </tr>
+        </table>
+        <h3><a name="GraphRainflowHalfCycleEmpiricalCumulativeDistribution"></a>Rainflow half-cycle empirical cumulative distribution</h3>
+        <p>From any time history graph you can use the popup menu to obtain the rainflow half-cycle empirical cumulative distribution graph for that time history. The curve on this graph is produced in the following way:</p>
+        <ol>
+            <li value="1">The time history is analysed using the rainflow cycle-counting algorithm. For details of this algorithm see the paper by <a href="Referencesandlinks.htm#Rychlik1987">Rychlik</a>.</li>
+            <li value="2">The rainflow algorithm produces a list of half-cycles associated with the time history. The empirical cumulative distribution of these half-cycles is then plotted.</li>
+        </ol>
+        <h3><a name="GraphRainflowAssociatedMean"></a>Rainflow associated mean</h3>
+        <p>From any time history graph you can use the popup menu to obtain a table listing each rainflow half-cycle range, $\Yrange$, its associated mean value, $\Ymean$, and the corresponding R ratio, $R$.</p>
+        <p>The associated mean value is defined to be the mean of the two local turning points, $Y_1$ and $Y_2$, that were used to define the half-cycle range
+        \begin{equation}
+            \begin{aligned}
+                \Yrange &amp;= Y_2 - Y_1 \\
+                \Ymean &amp;= \frac{Y_1 + Y_2}{2} \\
+            \end{aligned}
+        \end{equation}
+        The R ratio is defined to be
+        \begin{equation}
+            R =
+                \begin{cases}
+                    \cfrac{\Ymin}{\Ymax} &amp; \text{if $\Ymax \neq 0$} \\
+                    0 &amp; \text{otherwise} \\
+                \end{cases}
+        \end{equation}
+        where
+        \begin{equation}
+            \begin{aligned}
+                \Ymin &amp;=
+                    \begin{cases}
+                        Y_1 &amp; \text{if $|Y_1| \lt |Y_2|$} \\
+                        Y_2 &amp; \text{otherwise} \\
+                    \end{cases} \\
+                \Ymax &amp;=
+                    \begin{cases}
+                        Y_2 &amp; \text{if $|Y_1| \lt |Y_2|$} \\
+                        Y_1 &amp; \text{otherwise} \\
+                    \end{cases} \\
+            \end{aligned}
+        \end{equation}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

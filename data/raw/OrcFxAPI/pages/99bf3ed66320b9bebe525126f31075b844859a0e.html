@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB interface: Introduction</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB interface: Introduction</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The MATLAB OrcaFlex interface is a set of M-files and a MATLAB Mex file that provide access to the OrcaFlex API from within the MATLAB environment. The MATLAB OrcaFlex interface offers the same features and advantages over the C API as does the Python OrcaFlex interface, see the <a href="Pythoninterface,Introduction.htm">Python introduction</a> for more information.</p>
+        <p>The MATLAB interface uses similar syntax and usage patterns as the Python interface but there are some differences, the main ones are:
+        <ul><li value="1">Indexed data items require () not [] brackets.</li><li value="2">Indexing is 1 based (the Python interface uses zero based indexing).</li><li value="3">Class names are prefixed with 'ofx' rather than 'OrcFxAPI'.</li><li value="4">OrcaFlex constants and global functions are contained in the static class ofx.</li></ul></p>
+        <p>The following example script adds a line to an empty model, sets its length, runs and saves the simulation, and then displays the maximum effective tension values occurring during the simulation:</p>
+        <div class="codesection">
+            <p>model = ofxModel; % Create a new model</p>
+            <p>line = model.CreateObject(ofx.otLine, 'MyLine'); % Create a line and give it a name</p>
+            <p>line.Length(1) = 125.0; % Set the length of the first section</p>
+            <p>model.RunSimulation;</p>
+            <p>model.SaveSimulation('Test.sim');</p>
+            <p>rangeResults = line.RangeGraph('Effective Tension'); </p>
+            <p>rangeResults.Max % display the range graph maximum values</p>
+        </div>
+        <p>See <a href="MATLABinterface,Anexample.htm">MATLAB interface: Example</a> for a more comprehensive example.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

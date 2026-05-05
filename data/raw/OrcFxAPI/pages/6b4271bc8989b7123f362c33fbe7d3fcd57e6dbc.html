@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_DisableModule</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_DisableModule</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The function has now been superseded by <code><a href="C_SetLibraryPolicy.htm">C_SetLibraryPolicy</a></code>.</td>
+            </tr>
+        </table>
+        <p>Call <code>C_DisableModule</code> to disable optional OrcaFlex calculation modules. By default the API will enable as many calculation modules as it can. The availability of calculation modules is controlled by the OrcaFlex dongle.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The function must be called before your first call to <code><a href="C_CreateModel.htm">C_CreateModel</a></code> or <code><a href="C_CreateModel2.htm">C_CreateModel2</a></code> – otherwise it will have no effect. The function can be called repeatedly to disable more than one module.</td>
+            </tr>
+        </table>
+        <p>For example you may have 2 OrcaFlex licences on a single dongle, one with just the statics module and the other with both statics and dynamics modules. If you are using the API for just static functions then it is better to disable dynamics when using the API. Doing this allows another user to use the dynamics module licence.</p>
+        <div class="codesection">
+            <p><b>void</b> C_DisableModule(</p>
+            <div class="indent">
+                <p><b>int</b> Module,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>Module (IN)</h3>
+        <p>Identifies the calculation module to be disabled. This can be one of the module constants defined in <code>OrcFxAPI.h</code>. For example, to disable the dynamics module pass <code>moduleDynamics</code> for this parameter.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateModel.htm">C_CreateModel</a></code>, <code><a href="C_CreateModel2.htm">C_CreateModel2</a></code>, <code><a href="C_ModuleEnabled.htm">C_ModuleEnabled</a></code>, <code><a href="C_SetLibraryPolicy.htm">C_SetLibraryPolicy</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

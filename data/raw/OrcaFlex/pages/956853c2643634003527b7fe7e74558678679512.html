@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel data: Time history</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel data: Time history</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Time history data allow you to define the vessel motion as a series of time-dependent positions. To do so, you set the <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> or <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a> calculation data (or, exceptionally, both) to <b>time history</b>, and then define the <a href="Timehistorydata.htm">time history data</a> on the primary motion or superimposed motion page (or both). These data define the vessel motion by specifying the six degrees of freedom of the vessel as a function of time.</p>
+        <ul>
+            <li value="1">For primary motion, the degrees of freedom are <b>X</b>, <b>Y</b>, <b>Z</b>, <b>rotation 1</b>, <b>rotation 2</b> and <b>rotation 3</b>. These are the positions of the <a href="Timehistorydata.htm#VesselTimeHistoryDatumPoint">datum point</a> measured relative to the <a href="Coordinatesystems.htm">global axes</a>.</li>
+            <li value="2">For superimposed motion, the degrees of freedom are <b>surge</b>, <b>sway</b>, <b>heave</b>, <b>roll</b>, <b>pitch </b>and <b>yaw</b>. These are the positions of the <a href="Timehistorydata.htm#VesselTimeHistoryDatumPoint">datum point</a> measured relative to the <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary position</a> of the vessel, in the <a href="Vesseltheory,Framesofreference.htm#P">primary frame</a> axes directions.</li>
+        </ul>
+        <p>For details of how rotations are applied, see <a href="Vesseltheory,Vesselrotations.htm#ApplicationofVesselRotations">order of application of rotations</a>.</p>
+        <p>Because the superimposed time history motion defines the position of the datum point, measured in the primary motion frame, your time history data for the surge, sway, and heave motion must be inclusive of the offset of the datum point from the vessel's local origin. That is, if your time history data are defined as the <i>displacement</i> of the datum point away from its initial position you need to add in the offset, of the datum point from the vessel's local origin, into your time history data.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The time values in a vessel time history need not be equally spaced.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>If there is any wave-generated motion present in a vessel's time history motion then the OrcaFlex <a href="Environment,Wavedata.htm">wave data</a> must match the wave that generated that motion. If you have suitable data for the wave elevation then you can use that to <a href="Environment,Datafortimehistorywaves.htm">specify the wave by time history</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The position and velocity specified by a time history for the start of the <a href="Dynamicanalysis.htm">simulation</a> will not, in general, match the static state from which OrcaFlex starts the simulation. To handle this OrcaFlex uses <a href="Dynamicanalysis,Ramping.htm">ramping</a> during the <a href="Dynamicanalysis.htm#SimulationStages">build-up period</a> to smooth the transition from the static state to the position and motion given in the time history.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Primary time history is always measured relative to global axes, and superimposed time history relative to primary axes. The <a href="Vesseltypes,Conventions.htm">vessel type conventions</a> do not have any effect on time history data.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

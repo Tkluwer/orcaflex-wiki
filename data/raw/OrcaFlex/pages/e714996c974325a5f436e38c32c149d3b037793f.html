@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Drawing</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Drawing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Nodes</h3>
+        <p>You can define the colour, line style and thickness of the pens used for drawing the nodes and sections of the line. For wire frame drawing, nodes are drawn as circular discs with diameter equal to the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>. For shaded drawing, they are drawn as spheres with diameter equal to the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>. In each case, you can turn the node drawing on or off completely.</p>
+        <h3><a name="LineDrawingContact"></a>Contact</h3>
+        <p>The contact pen is used when drawing nodes and segments which are in contact with the seabed, elastic solids and other lines. You can turn the drawing on or off completely with the <b>draw contact</b> check box.</p>
+        <h3><a name="LineSegmentPen"></a>Segments</h3>
+        <p>There is a choice for which pen is used to draw the segments:</p>
+        <ul>
+            <li value="1"><b>Line type pen</b>: the segments are drawn using the <a href="Linetypes,Drawing.htm#LineTypePen">line type pen</a> defined on the line types data form, allowing you to distinguish between sections of different line <i>types</i>.</li>
+            <li value="2"><b>Section pen</b>: the segments are drawn using the section pen defined on the line data form, allowing you to distinguish between line <i>sections</i>.</li>
+            <li value="3"><b>Whole line pen</b>: all segments of the line are drawn using the line pen, as defined on the line data form.</li>
+        </ul>
+        <h3><a name="LineDrawingCoveredSections"></a>Covered sections</h3>
+        <p>If the line has any <a href="Linedata,Seabed.htm#CoveredSections">covered sections</a>, then you can use the <b>draw covered sections</b> check box to control whether these should be <a href="Howobjectsaredrawn.htm">drawn</a>.</p>
+        <h3><a name="LineDrawAnalyticCatenarySolutionGrid"></a>Analytic catenary solution grid</h3>
+        <p>For lines that use the <a href="Lines,Analyticcatenary.htm">analytic catenary</a> representation, the <b>draw solution grid</b> check box can be used to display the <a href="Lines,Analyticcatenary.htm#SolutionGrid">grid points</a> at which analytic catenary solutions have been found. Each grid point is drawn at a fixed distance relative to the bottom end of the line (the anchor) in the vertical plane containing both line ends. The orientation of this plane may change if the top end of the line moves during a simulation.</p>
+        <h3><a name="LineDrawingNodeAxes"></a>Node axes colours</h3>
+        <p>Node axis directions $(x, y, z)$ can be given individual colours. This helps distinguish between $x$ and $y$ directions in particular, thus making component results easier to interpret. The node axes are drawn optionally and turned on or off by the <a href="Preferences.htm#PreferencesDrawNodeAxes">node axes</a> <![CDATA[ ]]><a href="Preferences.htm">preference</a> or the <span class="KeyPress">CTRL+ALT+Y</span> shortcut.</p>
+        <h3><a name="LineTrackPen"></a>Track / spline</h3>
+        <p>For lines with <a href="Linestatics,Prescribed.htm">prescribed</a> or <a href="Linedata,Splinestartingshape.htm">spline</a> starting shape, you can control the pen with which the prescribed track or spline is drawn. You can turn the drawing on or off completely with the <b>draw track/spline</b> check box.</p>
+        <h3><a name="LineDrawSlugs"></a>Slug flow</h3>
+        <p>For lines with <a href="Linedata,Contents.htm#SlugFlow">slug flow</a> contents method, you can control the pen with which the slugs within the line are drawn. You can turn the drawing on or off completely with the <b>draw slug flow</b> check box.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

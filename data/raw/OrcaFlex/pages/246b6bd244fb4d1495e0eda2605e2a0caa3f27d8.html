@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Time domain models|Vortex tracking models">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vortex tracking models: Data and results</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vortex tracking models: Data and results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Data</h2>
+        <p>The <a href="Vortextrackingmodels.htm">vortex tracking models</a> require the following data. See also the data <a href="Timedomainmodels.htm">common to all the time domain VIV models</a>.</p>
+        <h3><a name="VIVMaxNumVorticesLogged"></a>Maximum number of vortices logged</h3>
+        <p>The maximum number of vortices that will be displayed and logged, for <i>each side</i> of the line. This only affects the display of vortices and does <b>not</b> influence the actual calculation. Its purpose is to give you some control over the size of the simulation file and the speed of drawing the 3D view. It takes the following values.</p>
+        <ul>
+            <li value="1">0 is the default value: vortices will not be logged or drawn. The simulation file is then as small as possible, and the replay as fast as possible. However the drawback of doing this is that you will not see any vortices on the 3D view.</li>
+            <li value="2">'~' means 'log and draw all vortices'. There are typically up to several hundred vortices generated per node, and each vortex needs to log its position and strength so that it can be drawn on the 3D view, so this value can result in large simulation files and slow drawing.</li>
+            <li value="3">An intermediate value, 30 say, allows you to see the youngest 30 vortices per side of the line: as new vortices are generated at the separation points, you will see the oldest vortices (typically now downstream) disappear from view. They have <i>not</i> been destroyed and are still accounted for in the calculation, but their position and strength are no longer available to the 3D view.</li>
+        </ul>
+        <h3><a name="VTModelParameters"></a>Model parameters</h3>
+        <p>You can choose to use either the appropriate <b>default</b> set of values for these parameters or your own <b>specified</b> values. If you choose to specify the parameters, then you have complete control over their values.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The specified parameters option has been provided principally to allow calibration of the model against other experimental results. If you are not doing this then we strongly recommend that you use the defaults.</td>
+            </tr>
+        </table>
+        <h3><a name="VIVVortexSmearFactor"></a>Vortex smear factor</h3>
+        <p>This setting controls the degree to which vortices are smeared. The original <a href="Referencesandlinks.htm#Sarpkaya1979Paper">Sarpkaya and Shoaff</a> model used point vortices, i.e. the vorticity was concentrated at a single point. This is what arises in the formal mathematical solution of the inviscid Navier-Stokes equations (i.e. those ignoring fluid viscosity) but it means that each vortex is a singularity, since the vorticity density at the point itself is actually infinite. In reality, viscosity in the fluid spreads the vorticity to some extent, and we have found that the model is more stable if the vortices are smeared to reflect this.</p>
+        <p>The smear factor is non-dimensional. Very small values concentrate each vortex, while larger values spread the vorticity over a region surrounding the point. The default value is 0.1 and in our experience this gives reasonable performance; too high a value would be unrealistic. OrcaFlex will warn you if this value is more than 0.2.</p>
+        <h3><a name="VIVCreationClearance"></a>Creation clearance</h3>
+        <p>A non-dimensional value used only by <a href="Vortextracking(2)model.htm">model 2</a>. At each time step the model creates two new vortices, one at each of the two separation points: this value controls how close to the disc surface these newly-created vortices are placed. They are positioned at the separation angle determined by the boundary layer model, and at a distance $\lambda r$ from the disc surface, where $\lambda$ is the specified creation clearance and $r$ the disc radius (= half the <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">line outer diameter</a>).</p>
+        <p>Creation clearance can also be set to '~', in which case the new vortices are placed using the <a href="Vortextracking(1)model.htm">model 1</a> algorithm. This sets the value of $\lambda$ such that the tangential velocity contribution of the new vortex at the separation point just cancels out the previous tangential velocity at that point.</p>
+        <h3><a name="VIVCoalescingThresholds"></a>Coalesce same, coalesce opposite</h3>
+        <p>These are non-dimensional thresholds that are only used for coalescing in <a href="Vortextracking(2)model.htm">model 2</a>. They control how close to each other two vortices have to be before they are allowed to be <a href="Vortextracking(2)model.htm">coalesced into one combined vortex</a>.</p>
+        <p>There are separate threshold values for pairs of vortices with the same sign and opposite signs of vorticity. So if one of the two vortices is clockwise and the other is anti-clockwise, then the <b>coalesce opposite</b> threshold will be used; if they are both clockwise or both anti-clockwise, the <b>coalesce same</b> threshold is used.</p>
+        <p>Reducing the thresholds means that vortices will coalesce less often, so the model will have to keep track of more vortices and the simulation will therefore be slower. Conversely, increasing the thresholds makes the model coalesce more readily, so fewer vortices need to be tracked and the simulation is faster, but less accurate.</p>
+        <p>Our experience so far is that the default values of 0.04 for both thresholds gives a reasonable balance between performance and accuracy. If the mass ratio (= mass of line / mass of water displaced) is low then the fluid forces are more significant, and in these cases lower coalescing thresholds may be needed so that the fluid behaviour is more accurately modelled.</p>
+        <h3><a name="VTDecayConstantAndThresholds"></a>Vortex decay constant, vortex decay threshold 1, vortex decay threshold 2</h3>
+        <p>These set the rate of vortex strength decay in both vortex tracking models. The decay model is described below. It is as in <a href="Referencesandlinks.htm#Sarpkaya1979Report">Sarpkaya and Shoaff's report</a> (page 79) and the <a href="#VTModelParameters">default values</a> for these data are as given in that report. We therefore recommend that the default values be used unless you wish to experiment with other values, for example to calibrate the model.</p>
+        <p>Vortices are created with an initial strength determined by the tangential velocity at the separation point. The strength of each vortex then decays at a rate that depends on how far the vortex is away from the centre of the disc, in the relative flow direction.</p>
+        <p>Let $r$ be the disc radius (= half the line outer diameter) and $d$ be the distance, measured in the relative flow direction from the centre of the line to the vortex. In model 1, at each time step the vortex strength is scaled by a factor $\lambda$ which depends on $d$ as follows:</p>
+        <ul>
+            <li value="1">if $d \leq \text{DecayThreshold1}{\times}r \text{ then }\lambda = 1{-}\text{DecayConstant}$</li>
+            <li value="2">if $d \gt \text{DecayThreshold2}{\times}r \text{ then }\lambda = 1$</li>
+            <li value="3">if $\text{DecayThreshold1}{\times}r \lt d \lt \text{DecayThreshold2}{\times}r$ then $\lambda$ varies linearly with $d$, from $(1{-}\text{DecayConstant})$ to $1$</li>
+        </ul>
+        <p>The effect of this is that while the vortex is less than DecayThreshold1 radii downstream then the vortex loses proportion DecayConstant of its strength (e.g. DecayConstant=0.01 means 1% decay) per variable time step. While the vortex is between DecayThreshold1 and DecayThreshold2 radii downstream its rate of decay falls linearly (with $d$) to zero. And when the vortex is more than DecayThreshold2 radii downstream then there is no decay.</p>
+        <p>Clearly DecayConstant must be in the range 0 to 1, and DecayThreshold1 must be less than DecayThreshold2. Note that DecayThreshold1 and DecayThreshold2 can be set to infinity. If either of them is infinity then $\lambda$ = 1-DecayConstant always, so the vortices always lose DecayConstant of their strength per variable time step.</p>
+        <p>The same decay model is used in <a href="Vortextracking(2)model.htm">model 2</a>, except that the factor $\lambda$ is adjusted to allow for the fact that model 2 uses the outer time step instead of <a href="Vortextracking(1)model.htm">model 1</a>'s variable time step. The adjustment results in the same rate of decay per unit time.</p>
+        <h3>Drag coefficients</h3>
+        <p>The vortex tracking models include the drag effects in both the <a href="Timedomainmodels.htm#VIVDirections">transverse and inline directions</a>, but not in the axial direction. When either vortex tracking model is used, OrcaFlex therefore suppresses the components of the usual <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">Morison drag force</a> in the transverse and inline directions, but not in the axial direction. The drag coefficients for the normal directions are therefore not used, but the axial drag coefficient is used.</p>
+        <h2>Results</h2>
+        <p>The <a href="Lineresults,Forces.htm#VIVVortexForce">vortex force</a> is available as a line force result which reports the total lift and drag force. This is the sum of the force generated by the vortex tracking model (which is in the inline and transverse directions and already includes the drag force in those directions) and the standard Morison <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryDrag">drag force</a> in the axial direction.</p>
+        <p>The <a href="Lineresults,Angles.htm#VIVBoundaryLayerPointResults">stagnation and separation points</a> are available as line angle results and <a href="Lineresults,Positions.htm#LineResultsTransverseVIVOffset">transverse VIV offset</a> as a line position result.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

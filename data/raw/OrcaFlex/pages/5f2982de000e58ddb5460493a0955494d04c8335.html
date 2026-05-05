@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Overview</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Overview</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex uses a finite element model for a line as shown in the figure below.</p>
+        <p class="Figure">
+            <img src="../image/drawings/lineModelOverview.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>OrcaFlex line model</td>
+            </tr>
+        </table>
+        <p>The line is divided into a series of line segments which are then modelled by straight massless model segments with a <b>node </b>at each end.</p>
+        <p>The model segments only model the axial and torsional properties of the line. The other properties (mass, weight, buoyancy etc.) are all lumped to the nodes, as indicated by the arrows in the figure above.</p>
+        <p>Nodes and segments are numbered 1, 2, 3, … sequentially from end A of the line to end B. So segment $n$ joins nodes $n$ and $n{+}1$.</p>
+        <h3><a name="NodeOverview"></a>Nodes</h3>
+        <p>Each node is effectively a short straight rod that represents the two half-segments either side of the node. The exception to this is end nodes, which have only one half-segment next to them, and so represent just one half-segment.</p>
+        <p>Each line segment is divided into two halves and the properties (mass, weight, buoyancy, drag etc.) of each half-segment are lumped and assigned to the node at that end of the segment.</p>
+        <p>Forces and moments are applied at the nodes – with the exception that weight can be applied at an offset. Where a segment pierces the sea surface, all the fluid related forces (e.g. buoyancy, added mass, drag) are calculated allowing for the varying wetted length up to the instantaneous water surface level.</p>
+        <h3>Segments</h3>
+        <p>Each model segment is a straight massless element that models just the axial and torsional properties of the line. A segment can be thought of as being made up of two co-axial telescoping rods that are connected by axial and torsional spring-dampers.</p>
+        <p>The bending properties of the line are represented by rotational spring-dampers at each end of the segment, between the segment and the node. The line does not have to have axial symmetry, since different bend stiffness values can be specified for two orthogonal planes of bending.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

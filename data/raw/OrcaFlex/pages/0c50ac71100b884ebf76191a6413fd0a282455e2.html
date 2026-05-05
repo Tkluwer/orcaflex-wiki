@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Code checks">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Code checks: API RP 1111</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Code checks: API RP 1111</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\us}{_\textrm{stress}}$
+            $\newcommand{\IDs}{I\!D\us}$
+            $\newcommand{\ODs}{O\!D\us}$
+            $\newcommand{\SAF}{S\!A\!F}$
+        </div>
+        <h2>Data</h2>
+        <h3>Allowable load factor, $\boldsymbol{F_\mathrm{a}}$</h3>
+        <p>Not explicitly defined in the standard, this factor represents the value chosen for the right-hand side of the inequality used in the combined load design, see <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, section 4.3.1.2, equation 8.</p>
+        <h3>Collapse factor, $\boldsymbol{F_\mathrm{c}}$</h3>
+        <p>The collapse factor for use with combined bending and external pressure, see <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, section 4.3.2.2.</p>
+        <h3>Bending safety factor, $\boldsymbol{F_\mathrm{bs}}$</h3>
+        <p>Not uniquely defined in the standard, this is the bending safety factor for use with combined bending and external pressure. <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, section 4.3.2.2, defines $f_1$ for installation bending and $f_2$ for in-place bending.</p>
+        <h3>Strain amplification factor, $\boldsymbol{\SAF}$</h3>
+        <p>For use with combined bending and external pressure, see <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, section 4.3.2.2.</p>
+        <h3>Young's modulus, $\boldsymbol{E}$</h3>
+        <p>The modulus of elasticity, used in calculating the elastic collapse pressure, $P_\mathrm{c}$, see <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, section 4.3.2.1. Even if you have specified, separately, the <a href="Linetypes,Structuredata.htm#LineTypeYoungsModulus">line type Young's modulus</a>, you must also supply a (non-zero) value here.</p>
+        <h3>SMYS, $\boldsymbol{S}$</h3>
+        <p>The material minimum yield strength, used to determine the burst pressure $P_\mathrm{b}$, yield tension $T_\mathrm{y}$, and elastic collapse pressure $P_\mathrm{c}$. See <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, section 4.3</p>
+        <h3>SMTS, $\boldsymbol{U}$</h3>
+        <p>The specified minimum ultimate tensile strength of pipe, used in determining the burst pressure, $P_\mathrm{b}$, see <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, section 4.3.1.</p>
+        <h3>Ovality, $\boldsymbol{\delta}$</h3>
+        <p>Used in determining the collapse reduction factor, $g$, see <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, section 4.3.2.2.</p>
+        <h2><a name="Results"></a>Results</h2>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The effective tension, $T_\mathrm{e}$, is influenced by the <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factors</a> or by homogeneous pipe <a href="Linetypes,Structuredata.htm#HomogeneousPipeAdditionalBendStiffness">additional bending stiffness</a> before being used in the calculations below.</td>
+            </tr>
+        </table>
+        <h3>API RP 1111 LLD (longitudinal load design)</h3>
+        <p>This result represents equation 6, section 4.3.1.1, <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, rewritten as a unity check: inequality 6 in API RP 1111 is satisfied if the value reported is no greater than one. The value is
+        \begin{equation}
+            \frac{\max(T_\mathrm{e}, 0)}{0.6\,T_\mathrm{y}}
+        \end{equation}
+        where
+        \begin{eqnarray}
+            T_\mathrm{y} &amp; = &amp; SA \\
+            A &amp; = &amp; \frac{\pi}{4}\left(\ODs^2 - \IDs^2\right)
+        \end{eqnarray}
+        </p>
+        <h3>API RP 1111 CLD (combined load design)</h3>
+        <p>Equation 8, section 4.3.1.2, <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, in the form of a unity check. Inequality 8 in API RP 1111 is satisfied if the value reported is no greater than one. It is given by
+        \begin{equation}
+            \frac{\sqrt{\{(p_\mathrm{i} - p_\mathrm{o})/P_\mathrm{b}\}^2 + (T_\mathrm{e}/T_\mathrm{y})^2}}{F_\mathrm{a}}
+        \end{equation}
+        where
+        \begin{equation}
+            P_\mathrm{b} = 0.45\,(S + U) \log_e\left(\frac{\ODs}{\IDs}\right)
+        \end{equation}
+        </p>
+        <h3>API RP 1111 BEP (bending and external pressure)</h3>
+        <p>This result combines inequalities 13, 14, and 15, section 4.3.2.2, <a href="Referencesandlinks.htm#API-RP-1111">API RP 1111</a>, and casts them as a unity check. These inequalities in API RP 1111 are satisfied if the reported value is no greater than one. The result is
+        \begin{equation}
+            \frac{F_\mathrm{bs}\SAF\epsilon}{\epsilon_\mathrm{b}g} + \frac{\max(p_\mathrm{o} - p_\mathrm{i}, 0)}{F_\mathrm{c}P_\mathrm{c}g}
+        \end{equation}
+        where $\epsilon$ is the <a href="Lineresults,Stressstrain.htm#LineMaxBendingStrain">max bending strain</a> and
+        \begin{eqnarray}
+            \epsilon_\mathrm{b} &amp; = &amp; \frac{t}{2\,\ODs} \\
+            g &amp; = &amp; \frac{1}{1 + 20\delta} \\
+            P_\mathrm{c} &amp; = &amp; \frac{P_\mathrm{y}P_\mathrm{e}}{\sqrt{P_\mathrm{y}^2 + P_\mathrm{e}^2}} \\
+            P_\mathrm{y} &amp; = &amp; 2S\left(t/\ODs\right) \\
+            P_\mathrm{e} &amp; = &amp; 2E\frac{\left(t/\ODs\right)^3}{1-\nu^2} \\
+            \nu &amp; = &amp; \href{LineTypes,StructureData.htm#PoissonRatio}{\text{Poisson ratio}} \\
+            t &amp; = &amp; \frac{\ODs - \IDs}{2}
+        \end{eqnarray}
+        </p>
+        <h3>API RP 1111 max combined</h3>
+        <p>This combined result is calculated as the maximum value of the API RP 1111 LLD, CLD, and BEP code check results.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

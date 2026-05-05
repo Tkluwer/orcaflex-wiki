@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|3D views">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Importing 3D models</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Importing 3D models</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Detailed 3D models can be imported into OrcaFlex and used to represent the various model objects in <a href="Shadedgraphics.htm">shaded graphics</a>. Some examples of these are shown on the <a href="https://www.orcina.com/orcaflex/images/" target="_blank">OrcaFlex image gallery</a>; others, including the object data, can be found among the <a href="OrcaFlexexamples.htm">OrcaFlex examples</a>. Included with OrcaFlex installation is a collection of very basic, generic models which you are free to use. If, instead, you wish to use a detailed model of a project-specific vessel, buoy, template etc, you can import such models into OrcaFlex one of the following formats:</p>
+        <ul>
+            <li value="1">Microsoft's DirectX <code>.x</code> file format</li>
+            <li value="2"><a href="#WavefrontOBJ">Wavefront <code>.obj</code> format</a>
+            </li>
+            <li value="3">Wamit <code>.gdf</code>, <code>.fdf</code> or <code>.csf</code> panel mesh</li>
+            <li value="4">Aqwa <code>.dat</code> panel mesh</li>
+            <li value="5">Hydrostar <code>.hst</code> panel mesh</li>
+            <li value="6">Sesam <code>.fem</code> panel mesh</li>
+            <li value="7">Nemoh <code>.dat</code> panel mesh</li>
+            <li value="8">Gmsh <code>.msh</code> panel mesh</li>
+        </ul>
+        <p>These describe a surface mesh and, possibly, material (colour and texture) properties for such a model.</p>
+        <p>OrcaFlex displays 3D models using a <a href="https://en.wikipedia.org/wiki/Physically_based_rendering" target="_blank">Physically Based Rendering</a> (PBR) approach. This means that you can render a model that uses <a href="#Assimp">materials and textures</a> that define optical properties further than the base colour, to improve the photorealism of the render.</p>
+        <h2>3D modelling packages</h2>
+        <p>A number of 3D modelling packages are available which support export in <code>.x</code> or <code>.obj</code> format. An up-to-date list of these, both commercial and free or open source, with links to their respective websites, is maintained on our own website on the <a href="https://www.orcina.com/support/shadedgraphics/#ImportingModels" target="_blank">shaded graphics support page</a>.</p>
+        <h2><a name="Assimp"></a>Assimp</h2>
+        <p>OrcaFlex uses the <a href="https://github.com/assimp/assimp" target="_blank">Open Asset Importer Library</a> (Assimp) to import both DirectX and OBJ files. You should be able import these file types into OrcaFlex directly from the export of most 3D modelling packages.</p>
+        <p>To ensure that the 3D model is properly aligned with the <a href="Coordinatesystems.htm">OrcaFlex coordinate system</a>, you can either export it with the axes already aligned, or you can apply a translation and rotation to the 3D model within OrcaFlex.</p>
+        <p>The model can also be switched between the right or left-handed axis convention using the <b>mirror in plane</b> option (this also modifies the face normals and winding direction to preserve the lighting and culling characteristics).</p>
+        <p>Assimp imports 3D models from various file formats into common data structures, and OrcaFlex makes use of a subset of this information. Specifically, of the material properties listed in the <a href="https://documentation.help/assimp/materials.html" target="_blank">documentation</a>, OrcaFlex uses the following:</p>
+        <table class="leftAlign">
+            <col style="width:16em;" />
+            <col style="width:42em;" />
+            <tr>
+                <th>Assimp property</th>
+                <th>OrcaFlex usage</th>
+                <th>Valid range</th>
+            </tr>
+            <tr>
+                <td>COLOR_DIFFUSE</td>
+                <td>Base colour to render the object.</td>
+                <td>sRGB</td>
+            </tr>
+            <tr>
+                <td>COLOR_EMISSIVE</td>
+                <td>Emitted light (does not affect other objects).</td>
+                <td>sRGB</td>
+            </tr>
+            <tr>
+                <td>METALLIC_FACTOR</td>
+                <td>0 to treat the object as a dialectric, 1 to treat the object as a metal.</td>
+                <td>0 to 1</td>
+            </tr>
+            <tr>
+                <td>REFLECTIVITY</td>
+                <td>Modulate the specular highlights.</td>
+                <td>0 to 1</td>
+            </tr>
+            <tr>
+                <td>REFRACTI</td>
+                <td>Alternative method of modulating the specular highlights if REFLECTIVITY is omitted.</td>
+                <td>1 to 1.8</td>
+            </tr>
+            <tr>
+                <td>ROUGHNESS_FACTOR</td>
+                <td>Modulate from smooth to rough.</td>
+                <td>0 to 1</td>
+            </tr>
+            <tr>
+                <td>SHININESS</td>
+                <td>Alternative method of modulating rough to smooth, interpeted as <a href="https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_reflection_model" target="_blank">Blinn-Phong</a> power</td>
+                <td>&gt;= 0</td>
+            </tr>
+            <tr>
+                <td>ANISOTROPY_FACTOR</td>
+                <td>Modulate asymmetry in specular reflection.</td>
+                <td>0 to 1</td>
+            </tr>
+            <tr>
+                <td>SHEEN_COLOR_FACTOR</td>
+                <td>An additional grazing component.</td>
+                <td>0 to 1</td>
+            </tr>
+            <tr>
+                <td>CLEARCOAT_FACTOR</td>
+                <td>A second layer of specular reflection.</td>
+                <td>0 to 1</td>
+            </tr>
+            <tr>
+                <td>CLEARCOAT_ROUGHNESS_FACTOR</td>
+                <td>Modulate the glossiness of the clearcoat layer.</td>
+                <td>0 to 1</td>
+            </tr>
+            <tr>
+                <td>BUMPSCALING</td>
+                <td>Modulate the effect of the normal map texture.</td>
+                <td>0 to 1</td>
+            </tr>
+            <tr>
+                <td>OPACITY</td>
+                <td>Transparency.</td>
+                <td>0 to 1</td>
+            </tr>
+        </table>
+        <p>OrcaFlex also uses PBR textures associated with a material to provide per pixel detail. Specifically, OrcaFlex uses the following:</p>
+        <table class="leftAlign">
+            <col style="width:16em;" />
+            <tr>
+                <th>Assimp texture</th>
+                <th>OrcaFlex usage</th>
+            </tr>
+            <tr>
+                <td>DIFFUSE</td>
+                <td>Combined with the base colour (COLOR_DIFFUSE), defined in sRGB.</td>
+            </tr>
+            <tr>
+                <td>EMISSIVE</td>
+                <td>Overrides the emissive colour (COLOR_EMISSIVE), defined in sRGB.</td>
+            </tr>
+            <tr>
+                <td>DIFFUSE_ROUGHNESS</td>
+                <td>Combined with the roughness value (ROUGHNESS_FACTOR).</td>
+            </tr>
+            <tr>
+                <td>AMBIENT</td>
+                <td>Ambient occlusion – indirect shadowing.</td>
+            </tr>
+            <tr>
+                <td>SPECULAR</td>
+                <td>Combined with the specular value (REFLECTIVITY).</td>
+            </tr>
+            <tr>
+                <td>NORMALS</td>
+                <td>Normal map – sub vertex surface normals, defined in tangent space ($X$ left, $Y$ forward, $Z$ up).</td>
+            </tr>
+            <tr>
+                <td>METALNESS</td>
+                <td>Combined with the metallic value (METALLIC_FACTOR).</td>
+            </tr>
+            <tr>
+                <td>SHEEN</td>
+                <td>Combined with the sheen value (SHEEN_COLOR_FACTOR).</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Starting in OrcaFlex 11.6, texture coordinates of a 3D model are assumed to adhere to the standard convention that $(0,0)$ corresponds to the <b>bottom-left</b> corner of an image. Earlier versions of OrcaFlex assumed $(0,0)$ to be the <b>top-left</b>. Please <a href="Orcina.htm">contact us</a> if you need help adapting your existing 3D models to this convention.</td>
+            </tr>
+        </table>
+        <h2><a name="WavefrontOBJ"></a>Wavefront OBJ file format</h2>
+        <p>The Wavefront <code>.obj</code> file format and the associated material files (<code>.mtl</code>) is a commonly used interchange format for 3D meshes and their properties. A description of the file specifications are here: <a href="http://www.martinreddy.net/gfx/3d/OBJ.spec" target="_blank">OBJ specification</a> and here: <a href="http://paulbourke.net/dataformats/mtl/" target="_blank">MTL specification</a>.</p>
+        <p>The <code>.mtl</code> files are optional, if no material files are referenced by the <code>.obj</code> file, the object will be drawn in the pen colour defined by that object's drawing data in OrcaFlex.</p>
+        <h2>DirectX file format</h2>
+        <p>OrcaFlex assumes that DirectX models have a left-handed coordinate convention (with the $z$-axis positive into the screen, and the $x$ and $y$ axes in the plane of the screen), and thus automatically applies a transformation to the 3D model into the OrcaFlex coordinate system on import.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

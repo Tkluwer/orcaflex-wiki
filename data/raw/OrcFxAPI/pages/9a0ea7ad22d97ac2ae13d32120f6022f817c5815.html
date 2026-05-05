@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: CollatedResults</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: CollatedResults</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>CollatedResults</code> implements a <a href="https://docs.python.org/3/reference/datamodel.html#context-managers" target="_blank">with statement context manager</a> to support extraction of collated results from chains of restart analyses.</p>
+        <p>Collated results can be extracted individually:</p>
+        <div class="codesection">
+            <p>model = OrcFxAPI.Model("restart.sim")</p>
+            <p>riser = model["Riser1"]</p>
+            <p>period = OrcFxAPI.SpecifiedPeriod(10.0, 250.0)</p>
+            <p>Te = riser.TimeHistoryCollated("Effective tension", period, OrcFxAPI.oeEndA)</p>
+            <p>BM = riser.TimeHistoryCollated("Bend moment", period, OrcFxAPI.oeEndA)</p>
+            <p>TeRangeGraph = riser.RangeGraphCollated("Effective tension", period)</p>
+            <p>BMRangeGraph = riser.RangeGraphCollated("Bend moment", period)</p>
+        </div>
+        <p>Alternatively you can use the <code>CollatedResults</code> class to perform the same task:</p>
+        <div class="codesection">
+            <p>model = OrcFxAPI.Model("restart.sim")</p>
+            <p>riser = model["Riser1"]</p>
+            <p>with OrcFxAPI.CollatedResults(model, OrcFxAPI.SpecifiedPeriod(10.0, 250.0)) as collatedResults:</p>
+            <div class="indent">
+                <p>Te = collatedResults.TimeHistory(riser, "Effective tension", OrcFxAPI.oeEndA)</p>
+                <p>BM = collatedResults.TimeHistory(riser, "Bend moment", OrcFxAPI.oeEndA)</p>
+                <p>TeRangeGraph = collatedResults.RangeGraph(riser, "Effective tension")</p>
+                <p>BMRangeGraph = collatedResults.RangeGraph(riser, "Bend moment")</p>
+            </div>
+        </div>
+        <p>Individual calls to <code>TimeHistoryCollated</code>, <code>RangeGraphCollated</code>, etc. are implemented internally by creating a temporary instance of <code>CollatedResults</code>. Using <code>CollatedResults</code> explicitly allows you to share the same instance of <code>CollatedResults</code> between all extraction calls. Another advantage is that you need to specify <code>period</code> and <code>restartModels</code> once only.</p>
+        <h2>Construction</h2>
+        <div class="codesection">
+            <p>CollatedResults(model, period=None, restartModels=None)</p>
+        </div>
+        <p>The <code>model</code> argument is an instance of <code><a href="Pythonreference,Model.htm">Model</a></code> representing the latest model in the restart chain for which you want to extract results.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="Pythonreference,Period.htm">specified period</a>, a value of <code><a href="Pythonreference,OrcFxAPImodule.htm#SpecialValues">OrcinaDefaultReal()</a></code> for <code>FromTime</code> or <code>ToTime</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p>The <code>restartModels</code> argument is an iterable of integer indices specifying which models are to be included. You can use <code><a href="Pythonreference,Model.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <h2>Attributes and methods</h2>
+        <h3>sampleCount</h3>
+        <p>The number of samples in a time history, as determined by the <code>period</code> and <code>restartModels</code> arguments to the constructor.</p>
+        <h3>SampleTimes</h3>
+        <div class="codesection">
+            <p>SampleTimes()</p>
+        </div>
+        <p>Returns an array of the sample times falling within the specified period, collated for the specified restart models.</p>
+        <h3>TimeHistory</h3>
+        <div class="codesection">
+            <p>TimeHistory(obj, varNames, objectExtra=None)</p>
+        </div>
+        <p>Returns time histories for the specified variable name(s), that fall within the specified period, collated for the specified restart models.</p>
+        <p><code>obj</code> is an <code><a href="Pythonreference,OrcaFlexObject.htm">OrcaFlexObject</a></code> instance for which results will be extracted.</p>
+        <p><code>objectExtra</code> is only required for specific results, and is otherwise omitted.</p>
+        <h3>GetMultipleTimeHistories</h3>
+        <div class="codesection">
+            <p>GetMultipleTimeHistories(specification)</p>
+        </div>
+        <p>Returns time histories for the specified results variables, that fall within the specified period, collated for the specified restart models. Using this function is usually more efficient than making multiple calls to <code>TimeHistory</code>.</p>
+        <p><code>specification</code> is an iterable where each element is a time history specification obtained by calling <code><a href="Pythonreference,OrcFxAPImodule.htm#TimeHistorySpecification">TimeHistorySpecification</a></code>.</p>
+        <p>The function returns a 2D numpy array. The rows of the array correspond to the time axis, and each specified variable is a column in the array.</p>
+        <h3>RangeGraph</h3>
+        <div class="codesection">
+            <p>RangeGraph(obj, varName, objectExtra=None, arclengthRange=None)</p>
+        </div>
+        <p>Returns a range graph for the specified period, collated for the specified restart models.</p>
+        <p><code>obj</code> is an <code><a href="Pythonreference,OrcaFlexObject.htm">OrcaFlexObject</a></code> instance (representing either a line or a turbine), for which results will be extracted.</p>
+        <p>The <code>varName</code> parameter is the name of the result variable required.</p>
+        <p>For a line object, <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object that is only required for specific <code>varNames</code>, see <code><a href="C_GetRangeGraph4.htm">C_RangeGraph4</a></code>. If the parameter is not required it can be omitted or set to <code>None</code>.</p>
+        <p>For a turbine object, <code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object used to specify the blade index, and optionally the clearance line for line clearance results.</p>
+        <p><code>arclengthRange</code> is an <code><a href="Pythonreference,ArclengthRange.htm">ArclengthRange</a></code> object that is used to specfiy a sub-section of the line or turbine blade. If the parameter is omitted then the range graph for the entire line or turbine blade is returned.</p>
+        <p>The <code>restartModels</code> argument is an iterable of integer indices specifying which models are to be included. You can use <code><a href="Pythonreference,Model.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <p>The return value is the same as for <code><a href="Pythonreference,OrcaFlexLineObject.htm#RangeGraph">RangeGraph</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

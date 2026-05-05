@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Importing hydrodynamic data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Importing hydrodynamic data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Importing hydrodynamic data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <b>import</b> button on the vessel types form enables the import of data, in the form of results from common ship response calculation packages, into OrcaFlex. OrcaFlex can import directly data which have been output by <a href="https://www.orcina.com/webhelp/OrcaWave/" target="_blank">OrcaWave</a>, <a href="http://www.ansys.com/products/structures/ansys-aqwa" target="_blank">AQWA</a> and <a href="http://www.wamit.com/" target="_blank">WAMIT</a>. OrcaFlex can also import data from MOSES, Hydrostar/ARIANE and WADAM output files, as well as others, after the addition of some <a href="Importinghydrodynamicdata,Generictextfiles.htm">markup text</a>. Some packages (notably Hydrostar and WADAM) can also report their results in WAMIT format, in which case they can be imported easily and directly by OrcaFlex without the requirement for markup text.</p>
+        <p>In all cases, pressing the <b>import</b> button prompts you to select a file for import. When you do so, OrcaFlex will open the file and analyse its content to determine: what type of file it is (OrcaWave, AQWA, WAMIT, or generic), what bodies/structures it has data for, and what data it contains which OrcaFlex is capable of importing (any or all of: <a href="Vesseltypes,Conventions.htm#VesselTypeSymmetryConventions">symmetry</a>, <a href="Vesseltypes,RAOs.htm">displacement RAOs</a>, <a href="Vesseltypes,RAOs.htm">load RAOs</a>, <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">QTFs</a>, <a href="Vesseltypes,Stiffness,addedmassanddamping.htm">added mass and damping</a>, <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">hydrostatic stiffness</a>, <a href="Vesseltypes,Structure.htm#VesselTypeMass">structure</a>, <a href="Vesseltypes,Otherdamping.htm">other damping</a>, <a href="Vesseltypes,SeastatedisturbanceRAOs.htm">sea state RAOs</a>, <a href="Vesseltypes,Drawing.htm">drawing</a>). You will then see the import vessel data form, which is where you can choose the destination vessel types and draughts for the data to be imported and check or set reference origins (see below for <a href="#VesselTypeImportOrcaWaveAQWAAndWAMITData">OrcaWave/AQWA/WAMIT</a> and for <a href="#VesselTypeImportGenericTextData">generic text</a> files), and select which data you wish to import from the file:</p>
+        <p class="Figure">
+            <img src="../image/175/ImportAQWARequested.png" width="822px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Selecting data for import</td>
+            </tr>
+        </table>
+        <p>Data types in this list which are disabled (greyed out) are so because either they are not present in the file or their import from this type of file has not been implemented in OrcaFlex (or both). By default, all data types which are present in the file and eligible for import are selected for import at this point: simply deselect any which you do not wish to import. Having chosen your destination vessel types/draughts, checked or set up origins, and selected the data types you wish to import, click on the import button to begin the actual import procedure. The imported data are converted to match the prevailing vessel type <a href="Vesseltypes,Conventions.htm">conventions</a> (but see <a href="#QTFDataSourceConventions">QTF data source conventions</a> below) and scaled to match the <a href="Generaldata.htm#GeneralDataUnits">units of the OrcaFlex model</a>. The remaining OrcaFlex vessel type data are not typically calculated by diffraction programs, so will need to be obtained from another source. Any OrcaFlex data for which there are no corresponding data in the imported file will not be changed.</p>
+        <p>Following the import, a messages page will be created, which will indicate whether or not the import was successful (if not, the original vessel type data will be retained) and will list any errors or warnings raised during the process. You should take careful note of these, since they will have an impact on how the imported data have been interpreted by OrcaFlex.</p>
+        <h2><a name="VesselTypeImportOrcaWaveAQWAAndWAMITData"></a>Importing data from OrcaWave, AQWA and WAMIT</h2>
+        <p>The sources &amp; destinations page has mostly the same form for OrcaWave, AQWA and WAMIT files, with a few small differences. One difference is in the naming of the data sources: AQWA refers to <i>structures</i> and WAMIT to <i>bodies</i>; OrcaWave has bodies that are named by the user.</p>
+        <p class="Figure">
+            <img src="../image/175/ImportAQWASources.png" width="822px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>AQWA/WAMIT sources and destinations</td>
+            </tr>
+        </table>
+        <p>The table on this page will contain one row for each structure/body in the import file. Usually there will be only one, but OrcaFlex is able to import <a href="Vesseltypes,Multibodydata.htm">multibody data</a> where it is given. For each source, you must select a <b>vessel type</b> and <b>draught</b> destination to where the data for that source will be imported: each vessel type/draught combination in the table must be unique. Also given, though not editable here, are the <a href="Vesseltypes,Structure.htm#VesselTypeCofM">centre of mass</a> and the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum heel and trim angles</a> of the vessel type/draught, as a reminder that these data must be correct <i>before</i> import – this is so that the relation between the OrcaFlex vessel and the OrcaWave/AQWA/WAMIT origins and axes can be determined. These relationships are used during the import process to set the reference origins and mass/inertia matrix appropriately in OrcaFlex.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum heel and trim angles</a> are not shown when importing an OrcaWave file. These data will be read from the OrcaWave file directly and, if importing stiffness, added mass and damping data, set automatically during the import process.</td>
+            </tr>
+        </table>
+        <p>For more details on the import procedure, see the specific topics on <a href="Importinghydrodynamicdata,OrcaWave.htm">importing OrcaWave data</a>, <a href="Importinghydrodynamicdata,AQWA.htm">importing AQWA data</a> and <a href="Importinghydrodynamicdata,WAMIT.htm">importing WAMIT data</a>.</p>
+        <h3><a name="ClearExistingData"></a>Clearing existing data</h3>
+        <p>Checking the <b>clear existing data</b> check box will remove all existing diffraction data from the relevant destination bodies before importing.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <a href="Vesseltypes,Structure.htm#VesselTypeCofM">centre of mass</a> and the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum heel and trim angles</a> are never cleared. As discussed above, these are necessary to determine the relationship between the OrcaFlex coordinate system and those in the imported hydrodynamic file.</td>
+            </tr>
+        </table>
+        <h3><a name="ImportMultibody"></a>Multibody data</h3>
+        <p>If the OrcaWave, AQWA or WAMIT file contains multibody data, then you must also specify a <b>destination multibody group</b> which will contain all the vessel type/draught destinations in the list. This <a href="Vesseltypes,Multibodydata.htm#MultibodyGroupData">multibody group</a> does not need to exist beforehand: by default, OrcaFlex will create a new one. If you use an already-existing one, it will be emptied before the new data are imported into it. Multibody <a href="Vesseltypes,Multibodydata.htm#MultibodyStiffness">stiffness</a> and <a href="Vesseltypes,Multibodydata.htm#MultibodyAddedMassAndDamping">added mass and damping</a> data are imported for the members of the group.</p>
+        <p>When you import multibody data, the corresponding <i>independent</i> (i.e. non-multibody) data are also assigned as part of the import process. These independent data, on the vessel types form, are hidden for a vessel type/draught in a multibody group, as they are not used by OrcaFlex; if you delete a vessel type/draught from a multibody group, the independent data become visible and may be used. Specifically, these data are the same stiffness and buoyancy data and the diagonal $6{\times}6$ blocks of the whole group added mass and damping matrices.</p>
+        <p>If the import file contains data for a single body only, then the destination multibody group data will not be visible and no multibody data will be imported.</p>
+        <h3><a name="QTFDataSourceConventions"></a>QTF data source conventions</h3>
+        <p>With the exception of the <a href="Importinghydrodynamicdata,WAMIT.htm#WAMITRAORotationConvention">WAMIT RAO rotation conventions</a>, OrcaFlex is unable to take account of the <a href="Vesseltypes,Conventions.htm#QTFDataSourceConventions">QTF data source conventions</a> which were originally used by either AQWA or WAMIT to generate the imported QTF data (if any), so you must set these <a href="Vesseltypes,Conventions.htm">vessel type conventions</a> yourself. The necessary data do not appear to be output by either of these programs; you may need to obtain this information directly from their respective publishers. The <a href="Vesseltypes,Conventions.htm#QTFDataSourceConventions">QTF data source conventions</a> for OrcaWave are known and will be imported automatically.</p>
+        <h2><a name="VesselTypeImportGenericTextData"></a>Importing data from generic text files</h2>
+        <p>We use the term <a href="Importinghydrodynamicdata,Generictextfiles.htm">generic text files</a> to refer to output from other diffraction software packages which has been marked up with specific text that enables OrcaFlex to import the data. The following data may be imported from such files:</p>
+        <ul>
+            <li value="1">Displacement RAOs</li>
+            <li value="2">Load RAOs</li>
+            <li value="3">Newman QTFs</li>
+            <li value="4">Frequency-dependent added mass and damping matrices.</li>
+        </ul>
+        <p>Multibody data cannot be imported from these files. Hence only a single vessel type may be selected as the destination for these data and, though multiple draughts are allowed, <i>interacting</i> vessel data are not imported. Also, since OrcaFlex cannot determine the origin of vessel data in these files as it can for OrcaWave, AQWA and WAMIT, you must enter at the time of import the reference origins and phase origins, relative to the selected vessel type origin, in <a href="Generaldata.htm#GeneralDataUnits">OrcaFlex units</a> and with respect to <a href="Vesseltheory,Framesofreference.htm#V">OrcaFlex vessel axes</a>:</p>
+        <p class="Figure">
+            <img src="../image/175/ImportGenericSources.png" width="822px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Generic sources and destinations</td>
+            </tr>
+        </table>
+        <p>The values of these reference origins will be assigned to the reference origins for the imported <a href="Vesseltypes,RAOs.htm#VesselTypeRAOOrigin">RAO</a>, <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#QTFOrigin">QTF</a> and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">added mass and damping</a> data.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

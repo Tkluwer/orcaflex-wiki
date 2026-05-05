@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line with floats">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line with floats: Added mass coefficients</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line with floats: Added mass coefficients</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> sets up <a href="Linetypes,Addedmass,inertia,slamdata.htm#LineTypeAddedMass">normal and axial added mass coefficients</a> for a <a href="Linewithfloats.htm">line with floats</a> in much the same way as <a href="Linewithfloats,Normaldragcoefficient.htm">normal drag coefficients</a>.</p>
+        <h3>Normal added mass coefficient</h3>
+        <p>Applying a similar analysis to that for drag coefficients to the added mass per unit length in the $x$-direction of the derived line
+        \begin{equation}
+            A\!M_\mathrm{x} = \rho\, \frac{\pi}{4} O\!D^2 \C{ax}
+        \end{equation}
+        in which the reference volume is the volume of the derived line type and $\rho$ the density of seawater, we arrive at the corresponding formulae for added mass coefficients for the derived line type.</p>
+        <p>For a base line type of the <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe category</a>\begin{equation}
+            \begin{aligned}
+                \C{ax} &amp;=
+                    C_{\mathrm{an}f} \frac{d_f^2}{O\!D^2} \frac{l_f}{s_f}
+                    + C_{\mathrm{an}l} \frac{O\!D_l^2}{O\!D^2} \frac{s_f-l_f}{s_f} \\
+                \C{ay} &amp;=\ \sim
+            \end{aligned}
+        \end{equation}
+        For a <a href="Linetypes,Data.htm#LineTypeCategory">general category</a> base line type
+        \begin{equation}
+            \begin{aligned}
+                \C{ax} &amp;=
+                    C_{\mathrm{an}f} \frac{d_f^2}{O\!D^2} \frac{l_f}{s_f}
+                    + C_{\mathrm{ax}l} \frac{O\!D_l^2}{O\!D^2} \frac{s_f-l_f}{s_f} \\
+                \C{ay} &amp;=\begin{cases}
+                    \, \sim &amp; \text{if $C_{\mathrm{ay}l}=\, \sim$} \\
+                    C_{\mathrm{an}f} \cfrac{d_f^2}{O\!D^2} \cfrac{l_f}{s_f}
+                    + C_{\mathrm{ay}l} \cfrac{O\!D_l^2}{O\!D^2} \cfrac{s_f-l_f}{s_f} &amp; \text{otherwise}
+                \end{cases}
+            \end{aligned}
+        \end{equation}
+        </p>
+        <h3>Axial added mass coefficient</h3>
+        <p>The added mass coefficients follow in a similar way to $\C{ax}$ above. The reference volumes for the derived line type and for the floats and exposed part of the underlying base line are the same in axial flow as in normal flow, so we can simply take either of the above expressions for the added mass coefficient $\C{ax}$ in normal flow and replace the coefficients for normal flow with those for axial flow
+        \begin{equation}
+            \C{aa} =
+                C_{\mathrm{aa}f} \frac{d_f^2}{O\!D^2} \frac{l_f}{s_f}
+                + C_{\mathrm{aa}l} \frac{O\!D_l^2}{O\!D^2} \frac{s_f-l_f}{s_f}
+        \end{equation}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

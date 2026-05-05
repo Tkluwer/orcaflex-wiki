@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Properties report</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Properties report</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The 6D buoy properties report is available from the popup menu on the <a href="Dataforms.htm#DataFormProperties">data form</a>. It reports the following:</p>
+        <h3>Weight</h3>
+        <p>The force due to gravity acting on the buoy's mass.</p>
+        <h3>Buoyancy</h3>
+        <p>The weight of water displaced by the buoy's volume, based on a <a href="Environment,Seadensitydata.htm#NominalSeaDensity">nominal water density</a>.</p>
+        <h3>Submerged weight</h3>
+        <p>Weight $-$ buoyancy.</p>
+        <h3>Mass</h3>
+        <p>The buoy's mass.</p>
+        <h3>Displaced mass</h3>
+        <p>The mass of water displaced by the buoy's volume, based on a <a href="Environment,Seadensitydata.htm#NominalSeaDensity">nominal water density</a>.</p>
+        <h3>Submerged mass</h3>
+        <p>Mass $-$ displaced mass.</p>
+        <h3>Centre of mass</h3>
+        <p>The position, in local buoy axes, of the centre of mass.</p>
+        <h3>Volume</h3>
+        <p>The volume of the buoy.</p>
+        <h3>Centre of volume</h3>
+        <p>Position, in local buoy axes, of the centre of volume.</p>
+        <h3>Mass radius of gyration</h3>
+        <p>$\sqrt(\text{mass moment of inertia} / \text{mass})$.</p>
+        <h3>Total contact area</h3>
+        <p>The <a href="6Dbuoys,Commondata.htm#BuoyContactArea">total contact area</a> data: if a value of ~ is set on the data form, then the value reported here is the <a href="6Dbuoytheory,Contactforces.htm#6DBuoyDefaultContactArea">default value calculated by OrcaFlex</a>.</p>
+        <h3>Number of vertices</h3>
+        <p>The number of vertices in the wire frame drawing. <a href="6Dbuoytheory,Contactforces.htm">Contact is calculated</a> at each of these vertices.</p>
+        <h3>Contact area per vertex</h3>
+        <p>Total contact area / number of vertices.</p>
+        <h3><a name="6DBuoysStaticsAccuracies"></a>Statics force accuracy, statics moment accuracy</h3>
+        <p>These are only reported if the buoy is <a href="6Dbuoys,Commondata.htm#6DBuoysDOFinAnalysis">included in statics</a>.</p>
+        <p>The <a href="Buoyandvesselstatics.htm">static analysis</a> searches for an equilibrium position for the buoy – that is, a position for which the resultant force and moment on the buoy is zero. We refer to the resultant force and moment as the out-of-balance load. Because computers have limited numerical precision the <a href="Buoyandvesselstatics.htm">static analysis</a> cannot always find a configuration where the out-of-balance load is exactly zero. OrcaFlex accepts a position as a static equilibrium position if the largest out-of-balance load component is less than the statics accuracy.</p>
+        <p>The statics force accuracy is $\textit{tol} \times |\vec{f}_\textrm{char}|$ and the statics moment accuracy $\textit{tol} \times |\vec{m}_\textrm{char}|$, where $\textit{tol}$ is the <a href="Generaldata,Statics.htm#WholeSystemStaticsConvergenceParameters">whole system statics tolerance</a> and the <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic force</a>, $\vec{f}_\textrm{char}$, and <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic moment</a>, $\vec{m}_\textrm{char}$, are calculated internally based on the forces and moments applied by coupled objects.</p>
+        <p>Reducing the tolerance value will give a more accurate static equilibrium position, but will take more iterations. OrcaFlex may not be able to achieve the tolerance specified if it is too small, since the computer has finite numerical precision.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

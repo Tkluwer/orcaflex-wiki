@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TExtremeStatisticsQuery</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TExtremeStatisticsQuery</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>TExtremeStatisticsQuery</code> specifies the query parameters for a call to <code><a href="C_QueryExtremeStatistics.htm">C_QueryExtremeStatistics</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>double</b> StormDurationHours;</p>
+                <p><b>double</b> RiskFactor;</p>
+                <p><b>double</b> ConfidenceLevel;</p>
+            </div>
+            <p>} TExtremeStatisticsQuery;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TExtremeStatisticsQuery)</code> before calling a function with <code>TExtremeStatisticsQuery</code> as a parameter.</p>
+        <h3>StormDurationHours</h3>
+        <p>The storm duration, or return period, for which the return level, most probable extreme value etc. are reported.</p>
+        <h3>RiskFactor</h3>
+        <p>Specifies the risk factor, as a percentage. The risk factor is the probability of exceeding (or falling below, for lower tail) the estimated extreme value. The risk factor is used to determine the <code>ExtremeValueWithRiskFactor</code> member of <code><a href="TExtremeStatisticsOutput.htm">TExtremeStatisticsOutput</a></code>.</p>
+        <p>Only used for the <code>evdRayleigh</code> distribution.</p>
+        <h3>ConfidenceLevel</h3>
+        <p>Specifies the confidence level, as a percentage, for the confidence interval. The confidence level is used to detemined the <code>ConfidenceInterval</code> member of <code><a href="TExtremeStatisticsOutput.htm">TExtremeStatisticsOutput</a></code>.</p>
+        <p>Only used for the <code>evdWeibull</code> and <code>evdGPD</code> distributions.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtremeStatisticsOutput.htm">TExtremeStatisticsOutput</a></code>, <code><a href="C_QueryExtremeStatistics.htm">C_QueryExtremeStatistics</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

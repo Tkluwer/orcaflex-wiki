@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxVesselObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxVesselObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ofxVesselObject</code> is the MATLAB interface representation of an OrcaFlex vessel. This class subclasses <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> so offers the same attributes and methods, with the addition of vessel specific methods described here.</p>
+        <h2>Construction</h2>
+        <p>A new <code>ofxVesselObject</code> is created from a <code><a href="MATLABreference,ofxModel.htm">Model</a></code> object like this:</p>
+        <div class="codesection">
+            <p>model = ofxModel</p>
+            <p>vessel = model.CreateObject(ofx.otVessel, 'vessel2') % Create a new vessel object called 'vessel2'</p>
+        </div>
+        <p>Or, where the OrcaFlex vessel already exists, like this:</p>
+        <div class="codesection">
+            <p>vessel = model('vessel2')</p>
+        </div>
+        <h2>Properties and functions</h2>
+        <h3>SaveDisplacementRAOsSpreadsheet, SaveSpectralResponseSpreadsheet</h3>
+        <div class="codesection">
+            <p>vessel.SaveDisplacementRAOsSpreadsheet(filename)</p>
+            <p>vessel.SaveSpectralResponseSpreadsheet(filename)</p>
+        </div>
+        <p>Saves displacement RAO or spectral response reports to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveSupportGeometryTable</h3>
+        <div class="codesection">
+            <p>vessel.SaveSupportGeometryTable(filename)</p>
+        </div>
+        <p>Saves the support geometry report to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveAirGapReport</h3>
+        <div class="codesection">
+            <p>vessel.SaveAirGapReport(filename[, period])</p>
+        </div>
+        <p>Saves the air gap report spreadsheet for the specified <code>period</code> to <code>filename</code>. If no period is specified the whole simulation period is used. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>AirGapPointsSpecifications</h3>
+        <div class="codesection">
+            <p>vessel.AirGapPointsSpecifications</p>
+        </div>
+        <p>Returns a structure array of time history specifications corresponding to the user-defined air gap reporting point data for the vessel. These specifications can be passed to <code><a href="MATLABreference,ofx.htm#GetMultipleTimeHistories">GetMultipleTimeHistories</a></code></p>
+        <h3><a name="PanelPressureTimeHistory"></a>PanelPressureTimeHistory</h3>
+        <div class="codesection">
+            <p>PanelPressureTimeHistory(diffraction[, resultPanels][, period][, parameters])</p>
+        </div>
+        <p>Calculates <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltheory,Timedomainpanelpressure.htm" target="_blank">time domain panel pressure</a> results for this vessel. This method is implemented by calling <code><a href="C_GetPanelPressureTimeHistory.htm">C_GetPanelPressureTimeHistory</a></code>.</p>
+        <p>The vessel must belong to a <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Dynamicanalysis.htm#TimeDomainDynamicAnalysis" target="_blank">time domain</a> OrcaFlex model. The OrcaFlex simulation must be complete – you can call <code><a href="MATLABreference,ofxModel.htm#RunSimulation">RunSimulation</a></code> to perform the simulation or call <code><a href="MATLABreference,ofxModel.htm#LoadSimulation">LoadSimulation</a></code> to open an existing results file.</p>
+        <p><code>diffraction</code> is an <code><a href="MATLABreference,ofxDiffraction.htm">ofxDiffraction</a></code> object of an OrcaWave model that includes the same vessel. The <code>diffraction</code> object must represent a completed calculation – you can call the <a href="MATLABreference,ofxDiffraction.htm#Calculate">Calculate</a> method to perform the calculation or call <code><a href="MATLABreference,ofxDiffraction.htm#LoadResults">LoadResults</a></code> to open an existing results file. The <code>diffraction</code> object must include the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm#OutputOptions" target="_blank">output option for intermediate results</a>.</p>
+        <p><code>resultPanels</code> is an array of 1-based integer indices specifying the panels for which pressure time history is to be calculated:</p>
+        <ul>
+            <li value="1">Each index must be in the range 1 to <code>PanelCount</code> inclusive, where <code>PanelCount</code> is the number of panels for which OrcaWave <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,Panelresults.htm" target="_blank">panel results</a> are available. <code>PanelCount</code> can be obtained from the length of the <code><a href="MATLABreference,ofxDiffraction.htm#ExtractingResults">panelGeometry</a></code> attribute of <code>diffraction</code>.</li>
+            <li value="2">Each index must specify a panel that belongs to this vessel. If <code>diffraction</code> contains more than one body, or a <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm#ResonanceDampingLid" target="_blank">damping lid</a>, you may need to identify the owner of each panel. Do this using the <code>ObjectId</code> member of the <code><a href="TDiffractionPanelGeometry.htm">TDiffractionPanelGeometry</a></code> structure.</li>
+        </ul>
+        <p><code>period</code> is a structure returned by the static function <code><a href="MATLABreference,ofx.htm#Period">ofx.Period</a></code> that specifies the period of the simulation over which results are to be calculated. If <code>period</code> is omitted then the default value is the whole simulation.</p>
+        <p><code>parameters</code> is a structure returned by the static function <code><a href="MATLABreference,ofx.htm#PanelPressureParameters">PanelPressureParameters</a></code> that specifies the components of water pressure to be included in the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltheory,Timedomainpanelpressure.htm" target="_blank">panel pressure calculation</a>. If <code>parameters</code> is omitted then the default value is <code>PanelPressureParameters(True, True, True)</code>.</p>
+        <p>If you include the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltheory,Timedomainpanelpressure.htm#ComponentsDefinition" target="_blank">diffraction</a> component of panel pressure, the following requirement applies:</p>
+        <ul>
+            <li value="1">The calculation will include a non-zero contribution only if <b>wave load (1<sup>st</sup> order)</b> is in the vessel's <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseldata,Calculationdata.htm#VesselIncludedEffects" target="_blank">included effects</a>.</li>
+        </ul>
+        <p>If you include the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltheory,Timedomainpanelpressure.htm#ComponentsDefinition" target="_blank">radiation</a> component of panel pressure, the following requirements apply:</p>
+        <ul>
+            <li value="1">The calculation will include a non-zero contribution only if <b>added mass and damping</b> is in the vessel's <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseldata,Calculationdata.htm#VesselIncludedEffects" target="_blank">included effects</a>.</li>
+            <li value="2">The <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Logging.htm" target="_blank">logging sample interval</a> must equal the appropriate time step, i.e. the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Implicitintegration.htm#ImplicitIntegrationTimeStep" target="_blank">implicit integration time step</a> or the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Explicitintegration.htm#GeneralTimeSteps" target="_blank">explicit integration outer time step</a>.</li>
+            <li value="3">If the vessel belongs to a <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Vesseltypes,Multibodydata.htm" target="_blank">multibody group</a>, the multibody group must include <b>all</b> the diffraction bodies from the OrcaWave model <b>and</b> in the same order.</li>
+            <li value="4">If the OrcaWave model is multibody but you wish to neglect multibody effects in the OrcaFlex simulation, you must remove the vessel from its multibody group before running the simulation.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Tip:</td>
+                <td>Calculating the radiation component is particularly expensive. Use the <code><a href="MATLABreference,ofxModel.htm#threadCount">threadCount</a></code> property to set the number of processing threads, in order to calculate pressure results in parallel for different panels. Use the <code><a href="MATLABreference,ofxModel.htm#ProgressHandlers">progressHandler</a></code> property to set up a handler for progress notifications.</td>
+            </tr>
+        </table>
+        <p>This method returns an array with size <code>[N<sub>t</sub>, N<sub>rp</sub>]</code>, where <code>N<sub>t</sub></code> is the number of samples in the specified period and <code>N<sub>rp</sub></code> is the number of <code>resultPanels</code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

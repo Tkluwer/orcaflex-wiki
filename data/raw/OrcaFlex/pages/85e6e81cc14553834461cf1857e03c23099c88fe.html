@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Workspaces</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Workspaces</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>It is common to have many windows (<a href="3Dviews.htm">3D views</a>, <a href="Graphs.htm">graphs</a>, <a href="Spreadsheets.htm">spreadsheets</a>) open within OrcaFlex. The workspace facility is designed to help manage these windows.</p>
+        <h3>Workspace files</h3>
+        <p>A collection of view, graph or spreadsheet windows can be saved using the <a href="Workspacemenu.htm#MenuSaveWorkspace">Workspace | Save workspace</a> menu item. This creates a text file with the <code>.wrk</code> file extension containing a specification of the current window layout. The workspace can be restored at any time with the <a href="Workspacemenu.htm#MenuOpenWorkspace">Workspace | Open workspace</a> menu item. This can give significant time savings if you wish to look at a number of different results windows for a large number of OrcaFlex models.</p>
+        <p>Note that the contents of the windows are not saved to the workspace file, just a logical description of the window. For example, suppose you save a workspace containing a graph of effective tension of a line called riser. If you then load a different simulation file and open that workspace then you would see the effective tension of the line called riser in the new simulation file and not results from the simulation which was open when the workspace was saved. This means that you can look at the same collection of results for any number of simulation files.</p>
+        <h3><a name="DefaultWorkspace"></a>Default workspaces</h3>
+        <p>As an alternative to loading a workspace by using the <a href="Workspacemenu.htm">workspace menu</a>, you can associate default workspaces with either individual simulation files or with entire directories.</p>
+        <ul>
+            <li value="1">If you define a default workspace for a <b>simulation file</b> then the workspace is restored whenever you open that same simulation file.</li>
+            <li value="2">If you define a default workspace for a <b>directory</b> then the workspace is restored whenever you open any simulation file in that directory.</li>
+        </ul>
+        <h3>Getting the most out of workspaces</h3>
+        <p>We recommend that you save your workspace files in the same directory as the OrcaFlex files. If you do so then the workspace file will appear in the <a href="Workspacemenu.htm#MenuMostRecentWorkspaces">most recent files</a> list on the workspace menu.</p>
+        <p>Workspace files can be very useful if you are sending simulation files to another person. By including a workspace file with the results of interest you can be sure that they will view the correct information. This can be particularly valuable when sending files to someone who is not an experienced OrcaFlex user. This can even be useful when sending files to <a href="Orcina.htm">Orcina</a> for software support because they contain a precise specification of the results you are interested in.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Post-processing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Post-processing: Range graph commands</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Post-processing: Range graph commands</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="ResultsSpreadsheetRangeGraphCommand"></a>Range graph, Range graph summary, Range graph min, Range graph max</h3>
+        <p>These commands apply to <a href="Lines.htm">line</a> and <a href="Turbines.htm">turbine</a> blade results and, for the specified variable, output tables containing <a href="Results,Rangegraphs.htm">range graph</a> results.</p>
+        <p>The <b>Range graph</b> command produces a table of 7 columns, containing arc length, minimum, maximum, mean, standard deviation, upper limit, and lower limit. For each point on the line or turbine blade a row is generated in the table containing the statistics of the values that occurred at that point during the specified simulation period.</p>
+        <p>You can elect to output only a subset of the columns, by listing the required columns in the <a href="Post-processing,Instructionformat.htm#Results_Spreadsheet_Additional_Data">additional data</a> column. This is most easily done using the <a href="Post-processing,Instructionswizard.htm">instructions wizard</a>.</p>
+        <p>The <b>Range graph summary</b> command produces a table with two rows, one for the overall minimum and one for the overall maximum. Each row has 4 cells; two are label cells and the other two contain the overall minimum (or maximum) value that occurred at any point on the line or turbine blade during the specified simulation period, and the arc length at which it occurred.</p>
+        <p>The <b>Range graph min</b> and <b>Range graph max</b> commands output just the overall minimum or maximum value respectively.</p>
+        <p>If you have loaded a simulation file then you must specify, in the <a href="Post-processing,Instructionformat.htm#Results_Spreadsheet_Period_Column">simulation period</a> column of the instruction, the period of simulation for which you want results. If you have loaded a data file, you should leave this column blank; the results for the static configuration will be reported. For a frequency domain simulation the output is calculated from <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesised time history</a> results, for which you need to define a <b>specified period</b>.</p>
+        <p>If the <a href="Post-processing,Instructionformat.htm#Results_Spreadsheet_Additional_Data">additional data</a> column in the instruction is left blank then the results will apply to the whole line or turbine blade. Alternatively, you can give a range of arc lengths, e.g. "20 to 50", and the table will then only include results for points whose arc length is within that range. You can also use ranges such as "&lt;35" or "&gt;60" to specify all arc lengths less than a point or all arc lengths greater than a point. The length units used must be the same as those used in the OrcaFlex simulation file. You may instead specify a section number in the additional data column to restrict results to that section.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

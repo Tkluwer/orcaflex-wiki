@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB interface: Installation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB interface: Installation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Requirements</h3>
+        <p>The OrcaFlex interface to MATLAB requires MATLAB version R2017b or later.</p>
+        <h3>Installing the MATLAB interface to OrcaFlex</h3>
+        <p>The MATLAB OrcaFlex interface files are included on the OrcaFlex installation CD and are installed when OrcaFlex is installed. The MATLAB OrcaFlex interface files are installed into a folder named OrcFxAPI/MATLAB inside the OrcaFlex installation directory.</p>
+        <h3>Configuration within MATLAB</h3>
+        <p>The MATLAB OrcaFlex interface files should be added to the MATLAB search path in order for MATLAB to find them. This is done as follows:</p>
+        <div class="codesection">
+            <p>addpath 'C:\Program Files (x86)\Orcina\OrcaFlex\&lt;version&gt;\OrcFxAPI\MATLAB'</p>
+        </div>
+        <p>If the files are installed in a different location on your system you will need to use the appropriate path.</p>
+        <p>This only adds the path for the current MATLAB session. To include the path for every session you must include this addpath command in a 'startup.m' file which MATLAB always runs when it is started. See the <a href="http://uk.mathworks.com/help/matlab/matlab_env/startup-options.html?searchHighlight=startup.m" target="_blank">MATLAB documentation for startup.m</a>.</p>
+        <p>Once you have added the location of the MATLAB OrcaFlex interface to the MATLAB search path you are ready to start. Create a model as a test:</p>
+        <div class="codesection">
+            <p>model = ofxModel</p>
+        </div>
+        <p>This should result in the following output (the handle number will differ):</p>
+        <div class="codesection">
+            <p>model = ofxModel</p>
+            <p>ofxModel: handle = 12345678</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

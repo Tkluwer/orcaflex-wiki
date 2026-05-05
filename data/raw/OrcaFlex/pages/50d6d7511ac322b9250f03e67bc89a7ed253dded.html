@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment|Wave scatter conversion">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Wave scatter conversion: Theory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Wave scatter conversion: Theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\low}{{^\textrm{lower}}}$
+            $\newcommand{\upp}{{^\textrm{upper}}}$
+            $\newcommand{\Bij}{B_{ij}}$
+            $\newcommand{\Hrms}{H_\mathrm{rms}}$
+            $\newcommand{\Tm}{T\urm{m}}$
+        </div>
+        <h3>Notation</h3>
+        <p>Let the list of sea state spectra and associated durations be denoted $Z_l$ and $D_l$ respectively, for $l = 1,\ldots,k$ where $k$ is the number of sea states.</p>
+        <p>Note that the sea state duration is only used to determine the distribution of sea states. The probability of occurrence of sea state $q$ is given by
+        \begin{equation}
+            P(Z_q) = \frac{D_q}{\displaystyle \sum_l D_l}
+        \end{equation}
+        The absolute values of $D_l$ are not important here, only their relative values.</p>
+        <p>The specified <a href="Wavescatterconversion,Data.htm#WaveScatterConversionRegularWaves">regular wave heights and periods</a> are denoted $H_i,\ i=1,\ldots,m$ and $T_j,\ j=1,\ldots,n$, respectively. These wave heights and periods are ordered to be strictly increasing.</p>
+        <h3>Regular wave bins</h3>
+        <p>The wave height bins are denoted by $[H_i\low,H_i\upp]$ for $i=1,\ldots,m$. The first bin is taken to be
+        \begin{equation}
+            [H_1\low,H_1\upp] = [0,\ \tfrac12(H_1+H_2)]
+        \end{equation}
+        It is clearly important that 0 is contained in the bin. Doing so, however, means that $H_1$ might not fall in the middle of the bin. This should not matter provided that the bin is small enough. The last bin is taken to be
+        \begin{equation}
+            [H_m\low,H_m\upp] = [\tfrac12(H_{m-1}+H_m),\ H_m+\tfrac12(H_m-H_{m-1})]
+        \end{equation}
+        so that $H_m$ falls in the middle of the last bin.</p>
+        <p>Finally the intermediate bins are chosen to be
+        \begin{equation}
+            [H_i\low,H_i\upp] = [\tfrac12(H_{i-1}+H_i),\ \tfrac12(H_i+H_{i+1})]
+        \end{equation}
+        for $i = 2,\ldots,m-1$.</p>
+        <p>The wave period bins $[T_j\low, T_j\upp]$ for $j=1,\ldots,n$, are chosen in an analogous fashion.</p>
+        <p>We now have $m{\times}n$ individual wave height and period bins which we denote by $\Bij$ for $i=1,\ldots,m$ and $j=1,\ldots,n$. Each bin $\Bij$ represents individual waves whose heights and periods fall in the ranges $[H_i\low,H_i\upp]$ and $[T_j\low,T_j\upp]$ respectively.</p>
+        <h3>Joint probability for individual waves</h3>
+        <p>This section is based on <a href="Referencesandlinks.htm#Barltrop1991">Barltrop and Adams</a> section 6.6.3. Following their lead, we use the formula of <a href="Referencesandlinks.htm#LonguetHiggins1983">Longuet-Higgins, 1983</a>, giving the joint probability density $p(R,S,Z)$ of individual waves in a given random sea state as
+        \begin{equation}
+            p(R,S,Z) = L(\nu)\ \exp\left[-R^2\left(1+\frac{(1-1/S)^2}{\nu^2}\right)\right]\ \frac{2R^2}{S^2\nu\sqrt\pi}
+        \end{equation}
+        where</p>
+        <p class="Indented">$Z =$ spectrum of given random sea state</p>
+        <p class="Indented">$m_i =\ i$<sup>th</sup> <![CDATA[ ]]><a href="Environment,Dataforrandomwaves.htm#SpectralMoments">spectral moment</a> of $Z$</p>
+        <p class="Indented">$\Tm = m_0/m_1$</p>
+        <p class="Indented">$\Tz = (m_0/m_2)^{1/2}$</p>
+        <p class="Indented">$S = T/\Tm$</p>
+        <p class="Indented">$\Hrms = \Hs/\sqrt{2}$</p>
+        <p class="Indented">$R = H/\Hrms$</p>
+        <p class="Indented">$\nu = (\Tm^2/\Tz^2 - 1)^{1/2}$</p>
+        <p class="Indented">$L(\nu) = 2 / (1 + (1+\nu^2)^{-1/2})$</p>
+        <h3>Individual wave scatter</h3>
+        <p>For each sea state $Z_l$ we can calculate the probability of occurrence of each individual wave height and period bin, denoted by $P(\Bij\vert Z_l)$, as
+        \begin{equation}
+            P(\Bij\vert Z_l) = \iint p(R,S,Z_l)\,dS\,dR
+        \end{equation}
+        where</p>
+        <p class="Indented">the double integral is evaluated over the region $R_i\low \leq R \leq R_i\upp$, $S_j\low \leq S \leq S_j\upp$</p>
+        <p class="Indented">$R_i\low = H_i\low / \Hrms$</p>
+        <p class="Indented">$R_i\upp = H_i\upp / \Hrms$</p>
+        <p class="Indented">$S_j\low = T_j\low / \Tm$</p>
+        <p class="Indented">$S_j\upp = T_j\upp / \Tm$</p>
+        <p>Thus, the probability of occurrence $P(\Bij)$ of each individual wave height and period bin is calculated as
+        \begin{equation}
+            P(\Bij) = \sum_{l=1}^k P(Z_l) P(\Bij\vert Z_l)
+        \end{equation}
+        OrcaFlex does not report these probabilities directly; rather, it reports the total <i>number of occurrences</i> $O_{ij}$ for each bin $\Bij$, given by
+        \begin{equation}
+            O_{ij} = P(\Bij)\ \frac{D_\textrm{total}}{T_j}
+        \end{equation}
+        where $D_\textrm{total}$ is the <a href="Wavescatterconversion,Data.htm#WaveScatterConversionTotalDuration">total duration</a> as given on the regular waves page.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

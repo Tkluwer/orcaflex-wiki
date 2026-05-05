@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Object tags</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Object tags</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Objects in an OrcaFlex model maintain a set of name/value pairs known as <b>tags</b>. These tags are user-defined and are ignored by the built-in calculation routines. Tags are intended to be used by external functions, post calculation actions, post-processing scripts etc. However, it is entirely up to you to decide if and how to use them.</p>
+        <h2>Editing tags</h2>
+        <p>Each object that supports tags has a tags data page on the object <a href="Dataforms.htm">data form</a> where tags can be viewed and edited.</p>
+        <p class="Figure">
+            <img src="../image/175/EditingTags.png" width="680px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>User interface for editing tag data</td>
+            </tr>
+        </table>
+        <p>The names must be unique because tags are referred to by name. Names are not case-sensitive. The value can be a multi-line string, although it may be more convenient to split multi-line values into separate tags with single line values.</p>
+        <p>Tags can be exported and imported as YAML files. This is useful if you want to use the same tags with a number of objects, or if you want to copy tags between models. Selected tags can also be copied using the standard <span class="KeyPress">CTRL+C</span> and <span class="KeyPress">CTRL+V</span> keyboard actions.</p>
+        <h2>Using tags</h2>
+        <p>As stated above, the built-in OrcaFlex calculation code does not refer to tags. It is typically your code which would refer to them. For instance, given the tags above, taken from a PID controller example, the Python code to read the PID constants might look something like this:</p>
+        <div class="codesection">k0 = float(obj.tags.k0)<br />kP = float(obj.tags.kP)<br />kI = float(obj.tags.kI)<br />kD = float(obj.tags.kD)</div>
+        <p>where <code>obj</code> refers to the model object that owns the tags.</p>
+        <p>Tags can be modified by <a href="Batchscript,Examplesofsettingdata.htm#ObjectTags">batch script</a> and in <a href="Textdatafiles,Examplesofsettingdata.htm#ObjectTags">text data files</a>.</p>
+        <p>Detailed examples demonstrating the use of tags from code can be found in the <a href="Externalfunctions.htm#ExternalFunctionExamples">external function examples</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

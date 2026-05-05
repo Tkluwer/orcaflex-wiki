@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TCompoundProperties</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TCompoundProperties</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TCompoundProperties</code> structure represents the compound properties of a collection of objects.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>double</b> Mass;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> CentreOfMass;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> MassMomentOfInertia;</p>
+                <p><b>double</b> Volume;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> CentreOfVolume;</p>
+                <p><b>double</b> WettedVolume;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> CentreOfWettedVolume;</p>
+            </div>
+            <p>} TCompoundProperties;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TCompoundProperties)</code> before calling a function with a <code>TCompoundProperties</code> parameter.</p>
+        <h3>Mass</h3>
+        <p>The total mass of the objects.</p>
+        <h3>CentreOfMass</h3>
+        <p>The centre of mass of the objects, with respect to the axes of the reference object.</p>
+        <h3>MassMomentOfInertia</h3>
+        <p>The mass moment of inertia of the objects, reported as a tensor, with respect to the axes of the reference object, through the centre of mass.</p>
+        <h3>Volume</h3>
+        <p>The total volume of the objects.</p>
+        <h3>CentreOfVolume</h3>
+        <p>The centre of volume of the objects, with respect to the axes of the reference object.</p>
+        <h3>WettedVolume</h3>
+        <p>The total volume of the objects.</p>
+        <h3>CentreOfWettedVolume</h3>
+        <p>The centre of wetted volume of the objects, with respect to the axes of the reference object.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetCompoundProperties.htm">C_GetCompoundProperties</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

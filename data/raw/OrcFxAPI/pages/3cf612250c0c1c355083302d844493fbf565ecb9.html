@@ -1,0 +1,429 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Diffraction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetDiffractionOutput</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetDiffractionOutput</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none"><a href="#OutputTable">dummy link for benefit of anchor linked from external source</a>
+        </div>
+        <p>Call <code>C_GetDiffractionOutput</code> to obtain the results of a diffraction calculation.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetDiffractionOutput(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> DiffractionHandle,</p>
+                <p><b>int</b> OutputType,</p>
+                <p><b>int</b> *lpOutputSize,</p>
+                <p><b>void</b> *lpOutput,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>DiffractionHandle (IN)</h3>
+        <p>The diffraction handle returned by <code><a href="C_CreateDiffraction.htm">C_CreateDiffraction</a></code>.</p>
+        <h3>OutputType (IN)</h3>
+        <p>Specifies which type of output is obtained. The available output types are listed below.</p>
+        <h3>lpOutputSize (IN/OUT)</h3>
+        <p>Points to a variable containing the output buffer size. On input this must be set to the size of output buffer provided by the caller in <code>lpOutput</code>. On output the function sets this variable to the required size of the output buffer.</p>
+        <p>If the results are not available, usually because the calculation data meant they have not been calculated, the output size is set to 0.</p>
+        <h3>lpOutput (OUT)</h3>
+        <p>Pointer to the output buffer, which is allocated by the caller. To determine the required size of the output buffer, make two calls <code>C_GetDiffractionOutput</code>:</p>
+        <div class="codesection">
+            <p>int OutputSize = 0;</p>
+            <p>int Status;</p>
+            <p>C_GetDiffractionOutput(DiffractionHandle, OutputType, &amp;OutputSize, NULL, &amp;Status);</p>
+            <p>unsigned char *lpOutput = new unsigned char[OutputSize];</p>
+            <p>C_GetDiffractionOutput(DiffractionHandle, OutputType, &amp;OutputSize, lpOutput, &amp;Status);</p>
+            <p>// use lpOutput</p>
+            <p>delete[] lpOutput;</p>
+        </div>
+        <p>Note that, for the sake of brevity, error checking has been omitted from the above code.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <h3>Output format</h3>
+        <p>The output is a multidimensional array, in row-major order. Each output type is listed in the table below, together with the array base type and dimensions.</p>
+        <table class="leftAlign"><a name="OutputTable"></a>
+            <tr>
+                <th>Output type</th>
+                <th>Base type</th>
+                <th>Dimensions&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</th> <![CDATA[ ]]><!-- nbsp to pad out the column because otherwise we get line breaks in the cells, and &nbsp; there can't defeat line breaking by mathjax --><th>Description / notes</th></tr>
+            <tr>
+                <td><code>dotHeadings</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_h$</td>
+                <td>The wave headings as specified in the environment data. $N_h$, the number of wave headings, can be obtained using the <code>"NumberOfWaveHeadings"</code> data name.</td>
+            </tr>
+            <tr>
+                <td><code>dotFrequencies</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_f$</td>
+                <td>The wave frequencies as specified in the environment data. $N_f$, the number of wave periods or frequencies, can be obtained using the <code>"NumberOfPeriodsOrFrequencies"</code> data name.</td>
+            </tr>
+            <tr>
+                <td><code>dotAngularFrequencies</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_f$</td>
+                <td>The same information as <code>dotFrequencies</code>, but reported as angular frequencies.</td>
+            </tr>
+            <tr>
+                <td><code>dotPeriods</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_f$</td>
+                <td>The same information as <code>dotFrequencies</code>, but reported as periods.</td>
+            </tr>
+            <tr>
+                <td><code>dotPeriodsOrFrequencies</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_f$</td>
+                <td>The same information as <code>dotFrequencies</code>, but reported as periods, frequencies or angular frequencies. Whether the values are periods, frequencies or angular frequencies is determined by the environment data <b>waves are referred to by</b>.</td>
+            </tr>
+            <tr>
+                <td><code>dotHydrostaticResults</code>
+                </td>
+                <td><code><a href="TDiffractionBodyHydrostaticInfo.htm">TDiffractionBodyHydrostaticInfo</a></code>
+                </td>
+                <td>$N_b$</td>
+                <td>The values are the hydrostatic results for each included body. $N_b$ is the number of included bodies specified in the body data. This can be obtained using the <code>"NumberOfIncludedBodies"</code> data name.</td>
+            </tr>
+            <tr>
+                <td><code>dotAddedMass</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_f$, $N_\textrm{dof}$, $N_\textrm{dof}$</td>
+                <td>The frequency dependent added mass matrices. $N_\textrm{dof}$ is the total number of degrees of freedom, equal to 6$N_b$.</td>
+            </tr>
+            <tr>
+                <td><code>dotInfiniteFrequencyAddedMass</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_\textrm{dof}$, $N_\textrm{dof}$</td>
+                <td>The infinite frequency added mass matrix.</td>
+            </tr>
+            <tr>
+                <td><code>dotDamping</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_f$, $N_\textrm{dof}$, $N_\textrm{dof}$</td>
+                <td>The frequency dependent damping matrices.</td>
+            </tr>
+            <tr>
+                <td><code>dotLoadRAOsHaskind</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_\textrm{dof}$</td>
+                <td>The load RAOs calculated by the Haskind method.</td>
+            </tr>
+            <tr>
+                <td><code>dotLoadRAOsDiffraction</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_\textrm{dof}$</td>
+                <td>The load RAOs calculated by the diffraction method.</td>
+            </tr>
+            <tr>
+                <td><code>dotDisplacementRAOs</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_\textrm{dof}$</td>
+                <td>The displacement RAOs</td>
+            </tr>
+            <tr>
+                <td><code>dotMeanDriftHeadingPairs</code>
+                </td>
+                <td><code>double[2]</code>
+                </td>
+                <td>$N_{mh}$</td>
+                <td>The pairs of headings for which mean drift results are reported. The value of $N_{mh}$ can be inferred from the required size of the output, see below.</td>
+            </tr>
+            <tr>
+                <td><code>dotQTFHeadingPairs</code>
+                </td>
+                <td><code>double[2]</code>
+                </td>
+                <td>$N_{qh}$</td>
+                <td>The pairs of headings for which QTF results are reported. The value of $N_{qh}$ can be inferred from the required size of the output, see below.</td>
+            </tr>
+            <tr>
+                <td><code>dotQTFFrequencies</code>
+                </td>
+                <td><code>double[3]</code>
+                </td>
+                <td>$N_{qf}$</td>
+                <td>The frequencies at which QTF results are reported. The first two values are a pair of wave frequencies. The third value is either the difference frequency or the sum frequency associated with the first two values. $N_{qf}$ can be inferred from the required size of the output, see below.</td>
+            </tr>
+            <tr>
+                <td><code>dotQTFAngularFrequencies</code>
+                </td>
+                <td><code>double[3]</code>
+                </td>
+                <td>$N_{qf}$</td>
+                <td>The same information as <code>dotQTFFrequencies</code>, but reported as angular frequencies.</td>
+            </tr>
+            <tr>
+                <td><code>dotQTFPeriods</code>
+                </td>
+                <td><code>double[3]</code>
+                </td>
+                <td>$N_{qf}$</td>
+                <td>The same information as <code>dotQTFFrequencies</code>, but reported as periods.</td>
+            </tr>
+            <tr>
+                <td><code>dotQTFPeriodsOrFrequencies</code>
+                </td>
+                <td><code>double[3]</code>
+                </td>
+                <td>$N_{qf}$</td>
+                <td>The same information as <code>dotQTFFrequencies</code>, but reported as periods, frequencies or angular frequencies. Whether the values are periods, frequencies or angular frequencies is determined by the environment data <b>waves are referred to by</b>.</td>
+            </tr>
+            <tr>
+                <td><code>dotMeanDriftLoadPressureIntegration</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_{mh}$, $N_f$, $N_\textrm{dof}$</td>
+                <td>The mean drift loads, calculated by the pressure integration method.</td>
+            </tr>
+            <tr>
+                <td><code>dotMeanDriftLoadControlSurface</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_{mh}$, $N_f$, $N_\textrm{dof}$</td>
+                <td>The mean drift loads, calculated by the control surface method.</td>
+            </tr>
+            <tr>
+                <td><code>dotMeanDriftLoadMomentumConservation</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_{mh}$, $N_f$, 6</td>
+                <td>The mean drift loads, calculated by the momentum conservation method.</td>
+            </tr>
+            <tr>
+                <td><code>dotFieldPointPressure</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_{fp}$</td>
+                <td>The field point pressures. $N_{fp}$, the number of field points, can be obtained using the <code>"NumberOfFieldPoints"</code> data name.</td>
+            </tr>
+            <tr>
+                <td><code>dotFieldPointRAO</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_{fp}$</td>
+                <td>The field point RAOs.</td>
+            </tr>
+            <tr>
+                <td><code>dotFieldPointVelocity</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex[3]</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_{fp}$</td>
+                <td>The field point velocities.</td>
+            </tr>
+            <tr>
+                <td><code>dotFieldPointRAOGradient</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex[3]</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_{fp}$</td>
+                <td>The field point RAO gradients.</td>
+            </tr>
+            <tr>
+                <td><code>dotPanelCount</code>
+                </td>
+                <td><code>int</code>
+                </td>
+                <td>1</td>
+                <td>The number of panels, $N_p$, for which <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,Panelresults.htm" target="_blank">panel results</a> are available.</td>
+            </tr>
+            <tr>
+                <td><code>dotPanelGeometry</code>
+                </td>
+                <td><code><a href="TDiffractionPanelGeometry.htm">TDiffractionPanelGeometry</a></code>
+                </td>
+                <td>$N_p$</td>
+                <td>The panel geometry information of the panels for which <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,Panelresults.htm" target="_blank">panel results</a> are available. $N_p$ is the number of panels, obtained using the <code>dotPanelCount</code> output type.</td>
+            </tr>
+            <tr>
+                <td><code>dotPanelPressure</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_p$</td>
+                <td>The panel pressures.</td>
+            </tr>
+            <tr>
+                <td><code>dotPanelPressureDiffraction</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_p$</td>
+                <td>The contributions from the diffraction potential to panel pressure.</td>
+            </tr>
+            <tr>
+                <td><code>dotPanelPressureRadiation</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_\textrm{dof}$, $N_f$, $N_p$</td>
+                <td>The contributions from the radiation potentials to panel pressure.</td>
+            </tr>
+            <tr>
+                <td><code>dotPanelVelocity</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex[3]</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_p$</td>
+                <td>The panel velocities.</td>
+            </tr>
+            <tr>
+                <td><code>dotPanelVelocityDiffraction</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex[3]</a></code>
+                </td>
+                <td>$N_h$, $N_f$, $N_p$</td>
+                <td>The contributions from the diffraction potential to panel velocity.</td>
+            </tr>
+            <tr>
+                <td><code>dotPanelVelocityRadiation</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex[3]</a></code>
+                </td>
+                <td>$N_\textrm{dof}$, $N_f$, $N_p$</td>
+                <td>The contributions from the radiation potentials to panel velocity.</td>
+            </tr>
+            <tr>
+                <td><code>dotPanelPotentialInfiniteFrequencyRadiation</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_\textrm{dof}$, $N_p$</td>
+                <td>The velocity potential, per panel, of the infinite-frequency radiation potentials.</td>
+            </tr>
+            <tr>
+                <td><code>dotQuadraticLoadFromPressureIntegration</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_{qh}$, $N_{qf}$, $N_\textrm{dof}$</td>
+                <td>The quadratic load results calculated by the pressure integration method.</td>
+            </tr>
+            <tr>
+                <td><code>dotQuadraticLoadFromControlSurface</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_{qh}$, $N_{qf}$, $N_\textrm{dof}$</td>
+                <td>The quadratic load results calculated by the control surface method.</td>
+            </tr>
+            <tr>
+                <td><code>dotDirectPotentialLoad</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_{qh}$, $N_{qf}$, $N_\textrm{dof}$</td>
+                <td>The potential load results calculated by the direct method.</td>
+            </tr>
+            <tr>
+                <td><code>dotIndirectPotentialLoad</code>
+                </td>
+                <td><code><a href="TComplex.htm">TComplex</a></code>
+                </td>
+                <td>$N_{qh}$, $N_{qf}$, $N_\textrm{dof}$</td>
+                <td>The potential load results calculated by the indirect method.</td>
+            </tr>
+            <tr>
+                <td><code>dotExtraRollDamping</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_b$</td>
+                <td>The extra roll damping calculated to meet a target percentage of critical.</td>
+            </tr>
+            <tr>
+                <td><code>dotRollDampingPercentCritical</code>
+                </td>
+                <td><code>double</code>
+                </td>
+                <td>$N_f$, $N_b$</td>
+                <td>The total roll damping expressed as a percentage of the critical damping coefficient.</td>
+            </tr>
+        </table>
+        <h3>Dimensions</h3>
+        <p>Unless an alternative method is documented above, the dimensions should be inferred from the required array size. For example, consider the <code>dotMeanDriftHeadingPairs</code> output type. The value of $N_{mh}$ can be inferred like this:</p>
+        <div class="codesection">
+            <p>int OutputSize = 0;</p>
+            <p>int Status;</p>
+            <p>C_GetDiffractionOutput(DiffractionHandle, dotMeanDriftHeadingPairs, &amp;OutputSize, NULL, &amp;Status);</p>
+            <p>int Nmh = OutputSize / sizeof(double[2]);</p>
+        </div>
+        <p>Note that, for the sake of brevity, error checking has been omitted from the above code.</p>
+        <h3>Dimensions for output types with struct base types</h3>
+        <p>Output types that are arrays of struct require special consideration. Because these structs may be extended in future release, your code should account for that possibility if it is to be compatible with future releases of the OrcFxAPI DLL.</p>
+        <p>The output types that are subject to such considerations are <code>dotHydrostaticResults</code> and <code>dotPanelGeometry</code>. For these output types you must find the array length ($N$) as documented in the output format table, and the required array size ($S$). The struct size can then be determined as $S / N$. For example (again with error checking omitted):</p>
+        <div class="codesection">
+            <p>int OutputSize = 0;</p>
+            <p>int Status;</p>
+            <p>C_GetDiffractionOutput(DiffractionHandle, dotHydrostaticResults, &amp;OutputSize, NULL, &amp;Status);</p>
+            <p>int Nb;</p>
+            <p>C_GetDataInteger(DiffractionHandle, L"NumberOfIncludedBodies", -1, &amp;Nb, &amp;Status);</p>
+            <p>int StructSize = OutputSize / Nb;</p>
+            <p>if (StructSize &lt; sizeof(TDiffractionBodyHydrostaticInfo))</p>
+            <div class="indent">
+                <p>// incompatible version, handle error</p>
+            </div>
+            <p>&#160;</p>
+            <p>unsigned char *lpOutput = new unsigned char[OutputSize];</p>
+            <p>C_GetDiffractionOutput(DiffractionHandle, dotHydrostaticResults, &amp;OutputSize, lpOutput, &amp;Status);</p>
+            <p>for (int i = 0; i &lt; Nb; i++) {</p>
+            <div class="indent">
+                <p>TDiffractionBodyHydrostaticInfo* lpItem = static_cast&lt;TDiffractionBodyHydrostaticInfo*&gt;(lpOutput[i * StructSize]);</p>
+                <p>// use *lpItem</p>
+            </div>
+            <p>}</p>
+            <p>delete[] lpOutput;</p>
+        </div>
+        <h2>See also</h2>
+        <p><code><a href="C_TranslateDiffractionOutput.htm">C_TranslateDiffractionOutput</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

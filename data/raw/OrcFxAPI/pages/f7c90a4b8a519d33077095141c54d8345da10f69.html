@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external functions: ExternalFunctionInfo</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external functions: ExternalFunctionInfo</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This class is a Python equivalent of the C external function type <code><a href="TExtFnInfo.htm">TExtFnInfo</a></code> although it omits some fields of the C type and adds others useful to Python programmers. OrcaFlex itself creates this type in the Python namespace and passes an instance of this class as a parameter to the Python external function methods.</p>
+        <h2>Construction</h2>
+        <p>Instances of this class are created by OrcaFlex.</p>
+        <h2>Attributes and methods</h2>
+        <h3>DataName</h3>
+        <p>This is the name of the data item being calculated. Data items for table data (e.g. globally applied loads) will be post-fixed with the table row number in square brackets. The data name will be one of the variable data name constants listed in the OrcFxAPI.py module (these constant names are prefixed with <code>vdn</code>). See <code>lpDataName</code> in <code><a href="TExtFnInfo.htm#lpDataName">TExtFnInfo</a></code>.</p>
+        <h3>DataSourceName</h3>
+        <p>The name of the variable datasource using this external function, defined in the variable data form in OrcaFlex. Equivalent to <code>lpDataSourceName</code> in <code><a href="TExtFnInfo.htm#lpDataSourceName">TExtFnInfo</a></code>.</p>
+        <h3><a name="ExternalResults"></a>ExternalResults</h3>
+        <p>Custom results calculated by the external function are registered with OrcaFlex by setting this attribute in the <code><a href="Pythonexternalfunctions.htm#RegisterResults">RegisterResults()</a></code> method. The value returned should be a Python array of dictionaries, with one dictionary per external result. The dictionary should contain 3 items – <code>"ID"</code>, <code>"Name"</code> and <code>"Units"</code>. The <code>"ID"</code> item is an Integer value which uniquely identifies a custom result, OrcaFlex passes this value to the <code><a href="Pythonexternalfunctions.htm#DeriveResult">DeriveResult()</a></code> method to specify which result value is required. The <code>"Name"</code> item is the name of the result that will appear in the OrcaFlex Select Results form, and the name used to refer to the result through the Python API. The <code>"Units"</code> item is displayed with the result name in the result's graph or table, this item can be a custom string or a coded string which will be substituted with the appropriate unit text by OrcaFlex. The unit codes are:</p>
+        <div class="indent">
+            <table style="width:21em;">
+                <col style="width:9em;" />
+                <tr>
+                    <td>
+                    </td>
+                    <td colspan="2"><b>OrcaFlex Display</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>String Code</b>
+                    </td>
+                    <td><b>SI Units</b>
+                    </td>
+                    <td><b>US Units</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td>$E – Energy</td>
+                    <td>kJ</td>
+                    <td>kpf.ft</td>
+                </tr>
+                <tr>
+                    <td>FF – Force</td>
+                    <td>kN</td>
+                    <td>kpf</td>
+                </tr>
+                <tr>
+                    <td>LL – Length</td>
+                    <td>m</td>
+                    <td>ft</td>
+                </tr>
+                <tr>
+                    <td>MM – Mass</td>
+                    <td>te</td>
+                    <td>kp</td>
+                </tr>
+                <tr>
+                    <td>$S – Stress</td>
+                    <td>kPa</td>
+                    <td>kpf/ft^2</td>
+                </tr>
+                <tr>
+                    <td>TT – Time</td>
+                    <td>s</td>
+                    <td>s</td>
+                </tr>
+                <tr>
+                    <td>1/TT – Frequency</td>
+                    <td>Hz</td>
+                    <td>Hz</td>
+                </tr>
+                <tr>
+                    <td>°T – Temperature</td>
+                    <td>°C</td>
+                    <td>°F</td>
+                </tr>
+                <tr>
+                    <td>$P – Power</td>
+                    <td>kW</td>
+                    <td>kpf.ft/s</td>
+                </tr>
+            </table>
+        </div>
+        <p>The base units above can be combined, for example for velocity use "LL/TT" which OrcaFlex will display as "m/s" in SI units. See <code><a href="TExtFnResultInfo.htm">TExtFnResultInfo</a></code> for details of the C API structure.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the units string is <code>"deg"</code> then <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression" target="_blank">range jump suppression</a> will be performed for the result.</td>
+            </tr>
+        </table>
+        <h3>InstantaneousCalculationData</h3>
+        <p>A Python object that provides additional information on an object's instantaneous state, see <a href="Pythonexternalfunctions,InstantaneousCalculationData.htm">Instantaneous Calculation Data</a>. Not all model objects provide this information, in which case this attribute will be <code>None</code>. See <code>lpInstantaneousCalculationData</code> in <code><a href="TExtFnInfo.htm#TExtFnInfo.lpInstantaneousCalculationData">TExtFnInfo</a></code>.</p>
+        <h3>LogData</h3>
+        <p>This attribute holds external result calculation data stored in the simulation file. Data to be logged by the external function class is returned to OrcaFlex as a string in this attribute when OrcaFlex calls the <code><a href="Pythonexternalfunctions.htm#LogResult">LogResult()</a></code> method. Logged data from the simulation file is passed to the external function's <code><a href="Pythonexternalfunctions.htm#DeriveResult">DeriveResult()</a></code> method as a string when an external result is requested. See <code>lpLogData</code> in <code><a href="TExtFnInfo.htm#lpLogData">TExtFnInfo</a></code>.</p>
+        <h3>Model</h3>
+        <p>This is a Python OrcaFlex interface <code><a href="Pythonreference,Model.htm">Model</a></code> instance representing the currently running model.</p>
+        <h3>ModelFileName</h3>
+        <p>This attribute contains the name of the latest OrcaFlex file (<code>.dat</code>, <code>.yml</code> or <code>.sim</code>) that was opened or saved. If the model has not yet been saved then this attribute will be the empty string. See <code>lpModelFileName</code> in <code><a href="TExtFnInfo.htm#lpModelFileName">TExtFnInfo</a></code>.</p>
+        <h3>ModelDirectory</h3>
+        <p>This attribute contains the directory of the currently running model. If the model is not yet saved then this attribute will be the empty string. See <code>lpModelDirectory</code> in <code><a href="TExtFnInfo.htm#lpModelDirectory">TExtFnInfo</a></code>.</p>
+        <h3>ModelObject</h3>
+        <p>This is a Python OrcaFlex interface <code><a href="Pythonreference,OrcaFlexObject.htm">OrcaFlexObject</a></code> instance representing the model object calling the external function.</p>
+        <h3>DataModelObject</h3>
+        <p>This attribute usually refers to the same object as <code>ModelObject</code>. However, externally calculated <a href="Externallycalculatedaxialstiffness.htm">axial stiffness</a>, <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a> or <a href="Externallycalculatedtorsionalstiffness.htm">torsional stiffness</a> functions are handled slightly differently. The data for the external function is specified for <b>line type</b> objects, but the external function is called for nodes on OrcaFlex <b>line</b> objects. For such functions this attribute refers to the line type object used to define the line properties.</p>
+        <h3>NewTimeStep</h3>
+        <p>This attribute is <code>True</code> when OrcaFlex is starting a new time step when using implicit integration. For more details see <code>NewTimeStep</code> in <code><a href="TExtFnInfo.htm#TExtFnInfo.NewTimeStep">TExtFnInfo</a></code>.</p>
+        <h3>ObjectExtra</h3>
+        <p>This is a Python OrcaFlex interface <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> instance providing additional information on a model object, for instance a wing name for a 6D buoy. If no additional information is required then this attribute will be <code>None</code>.</p>
+        <h3>ObjectParameters</h3>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It is usually more convenient to use <a href="Pythonreference,OrcaFlexObject.htm#tags">object tags</a> rather than the <code>ObjectParameters</code> attribute to pass object specific data to an external function.</td>
+            </tr>
+        </table>
+        <p>If the model object has a tag named <code>ExternalFunctionParameters</code> this attribute will contain a Python object representing the tag's value, otherwise this attribute will be <code>None</code>. Parameters can be in plain text or YAML format. The plain text form needs to be in the following format:</p>
+        <div class="codesection">
+            <p># Comments are prefixed with # or //</p>
+            <p>//Comments and blank lines are ignored</p>
+            <p>name1 = value1 # name value pair delimited by =</p>
+            <p>name2: value2  # or an equivalent, alternative form</p>
+        </div>
+        <p>There should be no more than one name/value pair per line. Each name/value pair is added as an entry to a Python <code>dict</code>, the values are added as strings. If the data begins with a brace or square bracket ("{" or "[") then the string will be assumed to be in <a href="http://docs.python.org/library/json.html" target="_blank">JSON (Javascript Object Notation)</a> format and passed as a Python string for the external function to convert.</p>
+        <p>The parameter data can also be represented in YAML format (this is the same format that OrcaFlex uses for its text data file). To take advantage of this, you will need to have the <a href="http://pyyaml.org/" target="_blank">YAML Python module</a> in your Python library. This data format is a convenient way of passing more complex parameter data. The first line of the parameter data must be <code>%YAML x.x</code> where <code>x.x</code> is the yaml version number. For example:</p>
+        <div class="codesection">
+            <p>%YAML 1.1</p>
+            <p>---</p>
+            <p>dataset1: [x, y, x]</p>
+            <p>...</p>
+        </div>
+        <p>The parameter data must be formatted according to YAML rules. The <code>ObjectParameters</code> attribute will again be a Python <code>dict</code> but can have a richer structure than the plain text format. In this YAML example, <code>ObjectParameters</code> contains a single item named <code>dataset1</code> with a value that is a Python <code>list</code> containing three string items.</p>
+        <p>Parameter data that does not follow one of these formats will be passed as a simple Python string.</p>
+        <h3>ResultID</h3>
+        <p>The integer result id of a registered external result passed to the <code><a href="Pythonexternalfunctions.htm#DeriveResult">DeriveResult()</a></code> method. This result id will have been registered with OrcaFlex in a call to the external function's <code><a href="Pythonexternalfunctions.htm#RegisterResults">RegisterResults()</a></code> method.</p>
+        <h3>SimulationTime</h3>
+        <p>The current simulation time in the OrcaFlex model.</p>
+        <h3>StateData</h3>
+        <p>If a simulation is saved then this attribute can be used to store the state of the external function in a call to the <code><a href="Pythonexternalfunctions.htm#StoreState">StoreState()</a></code> method. The data should be a Python string or byte data, this can be in any format but we recommend using Python's <code>json</code> module as the most efficient way to do this. If a simulation file is reloaded containing saved state data then this attribute can be read and the state restored in the external function's <code><a href="Pythonexternalfunctions.htm#Initialise">Initialise()</a></code> method.</p>
+        <h3>StructValue</h3>
+        <p>Some external functions return more than a single value and do so using this attribute instead of the <code>Value</code> attribute.</p>
+        <p>The types of external function that use this attribute are:</p>
+        <ul>
+            <li value="1">Vessel primary motion and constraint imposed motion. For such external functions, this attribute contains an <code><a href="Pythonexternalfunctions,ExternallyCalculatedImposedMotion.htm">ExternallyCalculatedImposedMotion</a></code> instance which is used to return motion data.</li>
+            <li value="2">Turbine generator motion. For such external functions, this attribute contains an <code><a href="Pythonexternalfunctions,ExternallyCalculatedScalarImposedMotion.htm">ExternallyCalculatedScalarImposedMotion</a></code> instance which is used to return motion data.</li>
+            <li value="3">Turbine blade pitch motion. If common pitch control mode is active, this attribute contains an <code><a href="Pythonexternalfunctions,ExternallyCalculatedScalarImposedMotion.htm">ExternallyCalculatedScalarImposedMotion</a></code> instance which is used to return pitch motion data. If individual pitch control mode is active, this attribute contains a list of <code><a href="Pythonexternalfunctions,ExternallyCalculatedScalarImposedMotion.htm">ExternallyCalculatedScalarImposedMotion</a></code> instances which are used to return pitch motion data. This list contains one item per turbine blade.</li>
+        </ul>
+        <p>Otherwise the attribute is set to <code>None</code>.</p>
+        <h3>UpdateDuringStatics</h3>
+        <p>This attribute indicates whether the external function will be updated during statics, see the <code>UpdateDuringStatics</code> member of <code><a href="TExtFnInfo.htm#TExtFnInfo.UpdateDuringStatics">TExtFnInfo</a></code>.</p>
+        <div style="display:none"><a href="#CanResumeSimulation">suppress check for dead internal links, OrcaFlex help file links to this target</a>
+        </div>
+        <h3><a name="CanResumeSimulation"></a>CanResumeSimulation</h3>
+        <p>This attribute is <code>True</code> by default. If the external function does not support resuming partially run simulation files, then is should set the value to <code>False</code> in the external function's <code><a href="Pythonexternalfunctions.htm#Initialise">Initialise()</a></code> method.</p>
+        <p>If possible, external functions should be coded to support resuming partially run simulation files. Typically this will involve saving state in the <code><a href="Pythonexternalfunctions.htm#StoreState">StoreState()</a></code> method, and restoring that state in the <code><a href="Pythonexternalfunctions.htm#Initialise">Initialise()</a></code> method. However, this is not always possible, for example when the state is held by an external DLL that does not provide access to it.</p>
+        <h3>Value</h3>
+        <p>This is the value of the variable data item. When calling the external function's <code><a href="Pythonexternalfunctions.htm#Initialise">Initialise()</a></code> method this will contain the <b>initial value</b> as specified in the variable data form for the external function. When calling the external function's <code><a href="Pythonexternalfunctions.htm#Calculate">Calculate()</a></code> method, this attribute will contain the value set by the previous call. Modify this attribute with the new value for the variable data item calculated in the external function. This attribute is also used to return the result value from a call to <code><a href="Pythonexternalfunctions.htm#DeriveResult">DeriveResult()</a></code>. See the <code>Value</code> member of <code><a href="TExtFnInfo.htm#TExtFnInfo.Value">TExtFnInfo</a></code>.</p>
+        <h3>Workspace</h3>
+        <p>This attribute is a Python dictionary for sharing working data between external function instances. This dictionary is shared model wide but is private to the model. Entries need to be keyed with an appropriate identifier to prevent unintended overwriting by other external functions in the same model.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <code><a href="TExtFnResultInfo.htm">TExtFnResultInfo</a></code>, <a href="Pythonexternalfunctions,InstantaneousCalculationData.htm">Instantaneous Calculation Data</a>, <code><a href="Pythonexternalfunctions,ExternallyCalculatedImposedMotion.htm">ExternallyCalculatedImposedMotion</a></code> and
+        <code><a href="Pythonexternalfunctions,ExternallyCalculatedScalarImposedMotion.htm">ExternallyCalculatedScalarImposedMotion</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

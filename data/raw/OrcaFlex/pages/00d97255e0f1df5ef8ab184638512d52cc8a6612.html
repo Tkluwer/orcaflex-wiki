@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Other uses</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Other uses</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Historically, 6D buoys have often found uses other than their obvious intended purpose. For example, they have been used to connect two <a href="Lines.htm">line</a> ends together in a way that accounts for the <a href="Objectconnections.htm#LinesConnectedToLines">moment transfer between the lines</a> without either of the lines needing to <a href="Linedata.htm#IncludeTorsion">include torsion</a>. Sometimes they were used simply to provide a convenient frame of reference, where the physical properties are provided by various other model objects (usually single segment lines) connected to the buoy.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Such tasks are usually more appropriately performed by <a href="Constraints.htm">constraint</a> objects, which were developed specifically for these sort of applications (amongst others), and which have largely superseded 6D buoys for these tasks. You may, however, come across OrcaFlex models which still use buoys in this way.</td>
+            </tr>
+        </table>
+        <p><a name="6DBuoyNegligibleProperties"></a>For these sort of uses, the 6D buoy commonly needs negligible structural and hydrodynamic properties; hence the <b>give buoy negligible properties</b> button on the 6D buoy data form, which</p>
+        <ul>
+            <li value="1">sets the buoy type to lumped buoy</li>
+            <li value="2">does not change height, since it cannot be zero (its value is not significant anyway, since the other properties are negligible)</li>
+            <li value="3">sets all other lumped buoy properties to zero</li>
+            <li value="4">does not modify any existing wing, applied load or drawing data</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

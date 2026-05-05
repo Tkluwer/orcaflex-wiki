@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxWizardObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxWizardObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ofxWizardObject</code> is the MATLAB interface representation of a line type object or a bending stiffness variable data source object. The reason for its existence is purely to provide access to the C API function <code><a href="C_InvokeWizard.htm">C_InvokeWizard</a></code> which operates on these two object types.</p>
+        <p>This class subclasses <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> so offers the same Properties and functions, with the addition of the wizard specific function described here.</p>
+        <h2>Construction</h2>
+        <p>A new <code>ofxWizardObject</code> is created from an <code><a href="MATLABreference,ofxModel.htm">ofxModel</a></code> object like this:</p>
+        <div class="codesection">
+            <p>linetype = model.CreateObject(ofx.otLineType, 'lt 1') % Create a new line type object called 'lt 1'</p>
+        </div>
+        <p>Where the OrcaFlex line type already exists, you use the following syntax:</p>
+        <div class="codesection">
+            <p>linetype = model('lt 1')</p>
+        </div>
+        <p>For a bending stiffness variable data item these calls become:</p>
+        <div class="codesection">
+            <p>bs1 = model.CreateObject(ofx.otBendingStiffness, 'Bending Stiffness1') % Create a new bending stiffness object</p>
+            <p>bs2 = model('Bending Stiffness2') % refer to an existing object</p>
+        </div>
+        <h2>Properties and functions</h2>
+        <h3>InvokeWizard (for a line type)</h3>
+        <div class="codesection">
+            <p>linetype.InvokeWizard</p>
+        </div>
+        <p>This function invokes the line type wizard in OrcaFlex. Before calling this function the line type wizard data items need to be set. For example to create a rope/wire line type:</p>
+        <div class="codesection">
+            <p>linetype = model.CreateObject(ofx.otLineType) % create a new line type with a default name</p>
+            <p>linetype.WizardCalculation = 'Rope/wire'</p>
+            <p>linetype.RopeNominalDiameter = 0.03</p>
+            <p>linetype.RopeConstruction = '6x19 wire with fibre core'</p>
+            <p>linetype.InvokeWizard</p>
+        </div>
+        <h3>InvokeWizard (for a bending stiffness variable data source)</h3>
+        <div class="codesection">
+            <p>bendingstiffness.InvokeWizard</p>
+        </div>
+        <p>This function invokes the plasticity wizard in OrcaFlex. Before calling this function the appropriate data items need to be set. For example:</p>
+        <div class="codesection">
+            <p>bs = model.CreateObject(ofx.otBendingStiffness, 'Bending Stiffness1')</p>
+            <p>bs.StressOD = 0.30</p>
+            <p>bs.StressID = 0.27</p>
+            <p>bs.Type = 'Stress-strain table'</p>
+            <p>bs.Strain = [0, 1, 5]</p>
+            <p>bs.Stress = [0, 380000, 400000]</p>
+            <p>bs.InvokeWizard</p>
+            <p>bs.Hysteretic = 'No'</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TModeLoad</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TModeLoad</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TModeLoad</code> structure describes the model load at a single mode load output point. An array of <code>TModeLoad</code> structures is returned from a call to <code><a href="C_GetModeLoad.htm">C_GetModeLoad</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><a href="TVector,TMatrix.htm">TVector</a> Force;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Moment;</p>
+            </div>
+            <p>} TModeLoad;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Force</h3>
+        <p>The three components of translational mode load, x-shear, y-shear and tension.</p>
+        <h3>Moment</h3>
+        <p>The three components of rotational mode load, x-bend moment, y-bend moment and torque.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetModeLoad.htm">C_GetModeLoad</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

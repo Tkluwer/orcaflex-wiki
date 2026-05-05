@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|6D buoy theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoy theory: Lumped buoy added mass, damping and drag</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoy theory: Lumped buoy added mass, damping and drag</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\ab}{a\urm{b}}$
+            $\newcommand{\ac}{a\urm{c}}$
+            $\newcommand{\af}{a\urm{f}}$
+            $\newcommand{\ar}{a\urm{r}}$
+            $\newcommand{\DI}{\Delta\urm{I}}$
+            $\newcommand{\DM}{\Delta\urm{M}}$
+            $\newcommand{\DMx}{\Delta\urm{Mx}}$
+            $\newcommand{\DMy}{\Delta\urm{My}}$
+            $\newcommand{\DMz}{\Delta\urm{Mz}}$
+        </div>
+        <h2>Added mass and inertia</h2>
+        <p>The added mass and fluid inertia loads on a <a href="6Dbuoys,Lumpedbuoyproperties.htm">lumped buoy</a> can be modelled in two different ways, either by supplying <a href="6Dbuoys,Lumpedbuoyproperties.htm#Full6x6AddedMassInertia">full 6×6 added mass and inertia matrices</a> or by giving <a href="6Dbuoys,Lumpedbuoyproperties.htm#DiagonalAddedMassInertia">only the diagonal values</a> of each. The complete matrices allow a fully general model, while to use only the diagonal data is a simplified view which does not allow for interaction between the different direction components.</p>
+        <h3>Specified by diagonal values</h3>
+        <p>The added mass load $f_\mathrm{A}$ for each translational component follows the inertial part of <a href="Morison'sequation.htm">Morison's equation</a>. Writing $\ab$ for the buoy acceleration relative to earth in the component direction, we have the general form
+        \begin{equation} \label{fAdiagonal}
+            f_\mathrm{A} = (\DM + \Ca^\mathrm{t}\DM)\af - \Ca^\mathrm{t}\DM\ \ab
+        \end{equation}
+        where</p>
+        <p class="Indented">$\DM$ is the instantaneous reference mass, given by $\PW M_\textrm{ref}$</p>
+        <p class="Indented">$\PW$ is the <a href="6Dbuoytheory,Overview.htm#6DBuoyProportionWet">proportion wet</a> of the buoy</p>
+        <p class="Indented">$M_\textrm{ref}$ is the reference <a href="6Dbuoys,Lumpedbuoyproperties.htm#DiagonalAddedMassInertia">hydrodynamic mass</a> for this component, given on the data form</p>
+        <p class="Indented">$\Ca^\mathrm{t}$ is the translational <a href="6Dbuoys,Lumpedbuoyproperties.htm#DiagonalAddedMassInertia">added mass coefficient</a> for this component, given on the data form</p>
+        <p class="Indented">$\af$ is the component of fluid acceleration, relative to earth</p>
+        <p class="Indented">$\ab=\af-\ar$, where $\ar$ is the component of fluid acceleration relative to the buoy.</p>
+        <p>The first term in expression (\ref{fAdiagonal}) can also be written as $(1{+}\Ca^\mathrm{t})\DM \af$, and this is the form which is used when the <a href="6Dbuoys,Lumpedbuoyproperties.htm#DiagonalAddedMassInertia">added inertia coefficient</a> $\Cm$ is assigned the value '~'. The $1$ in $(1{+}\Ca)$ represents what is known as the Froude-Krylov force; the $\Ca$ term gives rise to the added mass force.</p>
+        <p>$\Cm$ may also take a numerical value, and so the more general form for the added mass load on the buoy is
+        \begin{equation} \label{fADiagonal}
+            f_\mathrm{A} = \Cm \DM\ \af - \Ca^\mathrm{t} \DM\ \ab
+        \end{equation}
+        where ~ for $\Cm$ is understood to mean the usual $(1{+}\Ca^\mathrm{t})$ form.</p>
+        <p>Thus far, we have only considered translational added mass and inertia. The rotational effects are simpler: since we deem the fluid to be irrotational, the rotational fluid acceleration is zero and there is no rotational analogue of the $\Cm\DM\af$ term. We are left with an added moment of inertia $m_\mathrm{A}$ due to the buoy's angular acceleration
+        \begin{equation} \label{mADiagonal}
+            m_\mathrm{A} = -\Ca^r\ \DI\ \vec{\omega}_\mathrm{b}'
+        \end{equation}
+        where</p>
+        <p class="Indented">$\DI$ is the instantaneous reference inertia, given by $\PW I_\textrm{ref}$</p>
+        <p class="Indented">$I_\textrm{ref}$ is the reference <a href="6Dbuoys,Lumpedbuoyproperties.htm#DiagonalAddedMassInertia">hydrodynamic inertia</a> for this component, given on the data form (so $\PW I_\textrm{ref}$ is the instantaneous reference inertia)</p>
+        <p class="Indented">$\Ca^r$ is the rotational <a href="6Dbuoys,Lumpedbuoyproperties.htm#DiagonalAddedMassInertia">added mass coefficient</a> for this component, given on the data form</p>
+        <p class="Indented">$\vec{\omega}_\mathrm{b}'$ is the buoy angular acceleration (relative to earth).</p>
+        <p>Writing out equations (\ref{fADiagonal}} and (\ref{mADiagonal}) in full in local axes directions then, the forces and moments due to added mass are
+        \begin{equation}
+            \begin{aligned}
+                f_\mathrm{Ax} &amp;= \C{mx} \DMx\ a_\mathrm{fx}
+                    - \C{ax}^t \DMx\ a_\mathrm{bx} \\
+                f_\mathrm{Ay} &amp;= \C{my} \DMy\ a_\mathrm{fy}
+                    - \C{ay}^t \DMy\ a_\mathrm{by} \\
+                f_\mathrm{Az} &amp;= \C{mz} \DMz\ a_\mathrm{fz}
+                    - \C{az}^t \DMz\ a_\mathrm{bz} \\
+                m_\mathrm{Ax} &amp;= -\C{ax}^r \Delta_\mathrm{Ix} \vec{\omega}_\mathrm{bx}' \\
+                m_\mathrm{Ay} &amp;= -\C{ay}^r \Delta_\mathrm{Iy} \vec{\omega}_\mathrm{by}' \\
+                m_\mathrm{Az} &amp;= -\C{az}^r \Delta_\mathrm{Iz} \vec{\omega}_\mathrm{bz}'
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\DMx = \PW M_\textrm{ref,x}$ and similarly for $y$ and $z$</p>
+        <p class="Indented">$\Delta_\mathrm{Ix} = \PW I_\textrm{ref,x}$ and similarly for $y$ and $z$.</p>
+        <h3>Specified by full matrices</h3>
+        <p>When you specify the <a href="6Dbuoys,Lumpedbuoyproperties.htm#Full6x6AddedMassInertia">full 6×6 added mass and damping matrices</a>, the given added mass matrix is simply scaled by the proportion wet and added into the buoy's inertia (also known as the virtual mass matrix). This inertia matrix is considered with respect to local axes and is applied at the centre of wetted volume of the buoy.</p>
+        <p>The fluid inertia load, considered with respect to local axes and applied at the centre of wetted volume, is given by the matrix equation
+        \begin{equation}
+            \begin{bmatrix}\vec{f}_\mathrm{A}\\ \vec{m}_\mathrm{A}\end{bmatrix}
+                = \PW\ \mat{I} \begin{bmatrix}\vec{\af}\\ \vec{0}\end{bmatrix}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\vec{f}_\mathrm{A} = [f_\mathrm{Ax},f_\mathrm{Ay},f_\mathrm{Az}]^T$, $\vec{m}_\mathrm{A} = [m_\mathrm{Ax},m_\mathrm{Ay},m_\mathrm{Az}]^T=$ the resulting fluid inertia force and moment, in local buoy axes directions</p>
+        <p class="Indented">$\mat{I}=$ the full $6{\times}6$ fluid inertia matrix</p>
+        <p class="Indented">$\vec{a}_\mathrm{f} = [a_\mathrm{fx},a_\mathrm{fy},a_\mathrm{fz}]^T=$ components, in local buoy axes directions, of the water particle acceleration relative to the earth</p>
+        <p class="Indented">$\vec{0}$ represents the fluid angular acceleration components, which are taken to be zero since the fluid is treated as irrotational.</p>
+        <h2><a name="hcLumpedBuoyDamping"></a>Damping</h2>
+        <p>The damping force applied in each local axis direction is given by
+        \begin{equation}
+            \begin{aligned}
+                f_\mathrm{Dx} &amp;= -\PW\ U\!D\!F_\mathrm{x}\ v_\mathrm{x} \\
+                f_\mathrm{Dy} &amp;= -\PW\ U\!D\!F_\mathrm{y}\ v_\mathrm{y} \\
+                f_\mathrm{Dz} &amp;= -\PW\ U\!D\!F_\mathrm{z}\ v_\mathrm{z} \\
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$U\!D\!F=$ specified <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyDamping">unit damping force</a> for each component direction</p>
+        <p class="Indented">$\vec{v}=$ buoy velocity, either <a href="6Dbuoys,Commondata.htm#BuoyDampingRelativeTo">relative to the earth or relative to the fluid velocity</a> as given in the buoy data</p>
+        <p>The damping moment applied in each local axis direction is given by
+        \begin{equation}
+            \begin{aligned}
+                m_\mathrm{Dx} &amp;= -\PW\ U\!D\!M_\mathrm{x}\ \omega_\mathrm{x} \\
+                m_\mathrm{Dy} &amp;= -\PW\ U\!D\!M_\mathrm{y}\ \omega_\mathrm{y} \\
+                m_\mathrm{Dz} &amp;= -\PW\ U\!D\!M_\mathrm{z}\ \omega_\mathrm{z}
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$U\!D\!M=$ specified <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyDamping">unit damping moment</a> for each component direction</p>
+        <p class="Indented">$\vec{\omega}=$ angular velocity of the buoy. Note that $\vec{\omega}$ does not include any contribution from fluid angular velocity: the fluid is treated as irrotational so has zero angular velocity.</p>
+        <h2><a name="Drag"></a>Drag</h2>
+        <p>Hydrodynamic and aerodynamic drag forces, represented by the drag term in <a href="Morison'sequation.htm">Morison's equation</a>, are applied to the buoy. The same drag formulation is used for hydrodynamic and aerodynamic drag forces.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Aerodynamic drag is only included if the <a href="Environment,Winddata.htm#WindLoadsIncluded">include wind loads on 6D buoys</a> option is enabled in the environment data.</td>
+            </tr>
+        </table>
+        <p>The drag force applied in each local axis direction is given by
+        \begin{equation}
+            \begin{aligned}
+                f_\mathrm{Rx} &amp;=
+                    -\tfrac12\ p\ \rho\ \C{Dx}^\mathrm{t} A_\mathrm{x} v_\mathrm{x} \lvert \vec{v} \rvert \\
+                f_\mathrm{Ry} &amp;=
+                    -\tfrac12\ p\ \rho\ \C{Dy}^\mathrm{t} A_\mathrm{y} v_\mathrm{y} \lvert \vec{v} \rvert \\
+                f_\mathrm{Rz} &amp;=
+                    -\tfrac12\ p\ \rho\ \C{Dz}^\mathrm{t} A_\mathrm{z} v_\mathrm{z} \lvert \vec{v} \rvert \\
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$p=$ <a href="6Dbuoytheory,Overview.htm#6DBuoyProportionWet">proportion wet</a> $\PW$ for hydrodynamics, or proportion dry ($= 1 - \PW$) for aerodynamics, as appropriate</p>
+        <p class="Indented">$\rho=$ fluid density</p>
+        <p class="Indented">$\CD^\mathrm{t}=$ the given translational <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyDrag">drag coefficient</a> for each component</p>
+        <p class="Indented">$A=$ the given <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyDrag">drag area</a> for each component</p>
+        <p class="Indented">$\vec{v}=$ buoy velocity relative to the fluid velocity.</p>
+        <p>The drag moment applied about each local axis direction is given by
+        \begin{equation}
+            \begin{aligned}
+                m_\mathrm{Rx} &amp;=
+                    -\tfrac12\ p\ \rho\ \C{Dx}^\mathrm{r} A\!M_\mathrm{x}\ \omega_\mathrm{x} \lvert \vec{\omega} \rvert \\
+                m_\mathrm{Ry} &amp;=
+                    -\tfrac12\ p\ \rho\ \C{Dy}^\mathrm{r} A\!M_\mathrm{y}\ \omega_\mathrm{y} \lvert \vec{\omega} \rvert \\
+                m_\mathrm{Rz} &amp;=
+                    -\tfrac12\ p\ \rho\ \C{Dz}^\mathrm{r} A\!M_\mathrm{z}\ \omega_\mathrm{z} \lvert \vec{\omega} \rvert \\
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\CD^\mathrm{r}=$ the given rotational <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyDrag">drag coefficient</a> for each component</p>
+        <p class="Indented">$A\!M=$ the given <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyDrag">drag area moment</a> for each component</p>
+        <p class="Indented">$\vec{\omega}=$ buoy angular velocity. Note that $\vec{\omega}$ does not include any contribution from fluid angular velocity: the fluid is treated as irrotational so has zero angular velocity.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

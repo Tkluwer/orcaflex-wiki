@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_BeginDataChange</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_BeginDataChange</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_BeginDataChange</code> and <code>C_EndDataChange</code> are used to optimise performance when setting large amounts of data. Setting a data item results in the model being reset and internal derived data being re-calculated. This re-calculation can be expensive and can become a performance problem if you are setting a large number of data items. This performance problem can be alleviated by postponing the re-calculation of derived data until all data has been set, by calling <code>C_BeginDataChange</code> and <code>C_EndDataChange</code>.</p>
+        <p>The sequence of calls is as follows:</p>
+        <ol>
+            <li value="1">Call <code>C_BeginDataChange</code>.</li>
+            <li value="2">Make repeated calls to set data using, for example, <code>C_SetDataRowCount</code>, <code>C_SetDataDouble</code> etc. Derived data will not be re-calculated.</li>
+            <li value="3">Call <code>C_EndDataChange</code>. The postponed re-calculation of internal derived data will now be performed.</li>
+        </ol>
+        <p>In between a pair of calls to <code>C_BeginDataChange</code> and <code>C_EndDataChange</code>, you may only call functions that set data.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It is essential that each call to <code>C_BeginDataChange</code> is paired with a subsequent call to <code>C_EndDataChange</code>. If you are programming in a language that uses exceptions then you must ensure that <code>C_EndDataChange</code> is called, even if an exception is raised after having called <code>C_BeginDataChange</code>.</td>
+            </tr>
+        </table>
+        <div class="codesection">
+            <p><b>void</b> C_BeginDataChange(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object which owns the data.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_EndDataChange.htm">C_EndDataChange</a></code>, <code><a href="C_SetDataRowCount.htm">C_SetDataRowCount</a></code>, <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code>, <code><a href="C_SetDataString.htm">C_SetDataString</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

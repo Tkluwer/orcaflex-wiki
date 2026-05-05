@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetBinaryFileType</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetBinaryFileType</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetBinaryFileType</code> to find more information about the contents of a data or simulation file. Typically this function is called to distinguish between static state simulation files and dynamic simulation files which both commonly use the same <code>.sim</code> file extension.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetBinaryFileType(</p>
+            <div class="indent">
+                <p>LPCTSTR lpFileName,</p>
+                <p><b>int</b> *lpFileType,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>lpFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of a data file or simulation file.</p>
+        <h3>lpFileType (OUT)</h3>
+        <p>Points to a variable in which the file type will be returned. This will be one of the following constants which are defined in <code>OrcFxAPI.h</code>:</p>
+        <ul>
+            <li value="1"><code>ftDataFile</code>
+            </li>
+            <li value="2"><code>ftStaticStateSimulationFile</code>
+            </li>
+            <li value="3"><code>ftDynamicSimulationFile</code>
+            </li>
+        </ul>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetBinaryFileTypeW</code> and the ANSI function name is <code>C_GetBinaryFileTypeA</code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

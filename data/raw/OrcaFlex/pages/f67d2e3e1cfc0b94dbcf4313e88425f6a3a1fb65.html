@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Code checks">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Code checks: API RP 2RD</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Code checks: API RP 2RD</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\us}{_\textrm{stress}}$
+            $\newcommand{\IDs}{I\!D\us}$
+            $\newcommand{\ODs}{O\!D\us}$
+        </div>
+        <h2><a name="APIRP2RDData"></a>Data</h2>
+        <h3>Design case factor, $\boldsymbol{C_\mathrm{f}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#APIRP2RD">API RP 2RD</a>, section 4.4, table 2 and section 5.2.3.1.</p>
+        <h3><a name="CorrosionThickness"></a>Corrosion thickness, $\boldsymbol{t_\mathrm{corr}}$</h3>
+        <p>Used to determine the minimum thickness, $t_\textrm{min}$, using the equation
+        \begin{equation}
+            t_\textrm{min} = t_\textrm{nom} - t_\textrm{corr}
+        \end{equation}
+        where $t_\textrm{nom}$ is the nominal thickness
+        \begin{equation}
+            t_\textrm{nom} = \frac{\ODs - \IDs}{2}
+        \end{equation}
+        </p>
+        <h3>SMYS, $\boldsymbol{\sigma_\mathrm{y}}$</h3>
+        <p>The material minimum yield strength (SMYS), denoted $\sigma_\mathrm{y}$ in <a href="Referencesandlinks.htm#APIRP2RD">API RP 2RD</a>, section 5.2.3.1.</p>
+        <h2><a name="Results"></a>Results</h2>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The wall tension, $T_\mathrm{w}$, and bend moment magnitude, $M$, are influenced by the <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factors</a> or by homogeneous pipe <a href="Linetypes,Structuredata.htm#HomogeneousPipeAdditionalBendStiffness">additional bending stiffness</a> before being used in the calculations below.</td>
+            </tr>
+        </table>
+        <p><b>API RP 2RD stress</b>, $\sigma_\textrm{API}$, is a von Mises type stress defined in section 5.2 of <a href="Referencesandlinks.htm#APIRP2RD">API RP 2RD</a> as
+        \begin{equation} \label{sigma_API}
+            \sigma_\textrm{API} = \max \sqrt{\frac{\left(\sigma_\mathrm{pr}-\sigma_\mathrm{p\theta}\right)^2 + \left(\sigma_\mathrm{p\theta}-\sigma_\mathrm{pz}\right)^2 + \left(\sigma_\mathrm{pz}-\sigma_\mathrm{pr}\right)^2}{2}}
+        \end{equation}
+        where
+        \begin{align}
+            \sigma_\mathrm{pr} &amp;= - \frac{p_\mathrm{o}\ODs + p_\mathrm{i}\IDs}{\ODs + \IDs} \\
+            \sigma_\mathrm{p\theta} &amp;= \frac{(p_\mathrm{i} - p_\mathrm{o})\ODs}{2t_\textrm{min}} - p_\mathrm{i} \\
+            \sigma_\mathrm{pz} &amp;= \frac{T_\mathrm{w}}{A} \pm \frac{M}{2I}\left(\ODs - t_\textrm{nom}\right) \label{sigma_pz} \\
+            A &amp;= \frac{\pi}{4} \left(\ODs^2 - \IDs^2\right) \\
+            I &amp;= \frac{\pi}{64}\left(\ODs^4 - \IDs^4\right)
+        \end{align}
+        The max in equation (\ref{sigma_API}) for $\sigma_\textrm{API}$ is to account for the fact that $\sigma_\mathrm{pz}$ is double-valued, due to the $\pm$ sign in (\ref{sigma_pz}).</p>
+        <p><b>API RP 2RD utilisation</b>, $U_\textrm{API}$, is defined as
+        \begin{equation}
+            U_\textrm{API} = \frac{\sigma_\textrm{API}}{C_\mathrm{f}C_\mathrm{a}\sigma_\mathrm{y}}
+        \end{equation}
+        where $C_\mathrm{a} = 2/3$. The strength check for API RP 2RD then corresponds to the test $U_\textrm{API} \leq 1$.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

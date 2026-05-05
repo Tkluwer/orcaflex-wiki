@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetModeLoadOutputPoints</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetModeLoadOutputPoints</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetModeLoadOutputPoints</code> to obtain an array describing the mode load output points.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetModeLoadOutputPoints(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModesHandle,</p>
+                <p><b>int</b> *lpOutputPointCount,</p>
+                <p><a href="TModeLoadOutputPoint.htm">TModeLoadOutputPoint</a> *lpLoadOutputPoints,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModesHandle (IN)</h3>
+        <p>Handle to the modal analysis which was created by the call to <code><a href="C_CreateModes.htm">C_CreateModes</a></code>.</p>
+        <h3>lpOutputPointCount (OUT)</h3>
+        <p>Points to a variable in which the number of mode load output points will be returned. If the number of mode load output points is not required then <code>NULL</code> should be passed.</p>
+        <h3>lpLoadOutputPoints (OUT)</h3>
+        <p>Points to an array of <code>TModeLoadOutputPoint</code> of length <code>OutputPointCount</code>, where <code>OutputPointCount</code> is the number of output points. The function populates the supplied memory block with details of the mode load output points. If the output point details are not required, then <code>NULL</code> should be passed.</p>
+        <p>The output array is indexed in exactly the same way as the array returned by <code><a href="C_GetModeLoad.htm">C_GetModeLoad</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateModes.htm">C_CreateModes</a></code>, <code><a href="C_GetModeLoad.htm">C_GetModeLoad</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

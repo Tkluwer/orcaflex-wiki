@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreateModes</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreateModes</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_CreateModes</code> to perform a modal analysis. After performing the modal analysis, results are extracted by calls to <code><a href="C_GetModeDegreeOfFreedomDetails.htm">C_GetModeDegreeOfFreedomDetails</a></code>, <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code> and <code><a href="C_GetModeSummary.htm">C_GetModeSummary</a></code>. After all results have been extracted you must call <code><a href="C_DestroyModes.htm">C_DestroyModes</a></code> to free memory allocated by <code>C_CreateModes</code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreateModes(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TModalAnalysisSpecification.htm">TModalAnalysisSpecification</a> *lpSpecification,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpModesHandle,</p>
+                <p><b>int</b> *lpDegreeOfFreedomCount,</p>
+                <p><b>int</b> *lpModeCount,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object on which to perform modal analysis. This must be the handle of a line (for single line analysis) or a model (for whole system analysis).</p>
+        <h3>lpSpecification (IN)</h3>
+        <p>Points to a structure holding the specification of the modal analysis to be performed. This parameter allows you to determine which modes are extracted and whether or not mode shapes are calculated. See <code><a href="TModalAnalysisSpecification.htm">TModalAnalysisSpecification</a></code> for details.</p>
+        <p>If <code>NULL</code> is passed then mode shapes will be calculated and all modes will be extracted.</p>
+        <h3>lpModesHandle (OUT)</h3>
+        <p>Points to a variable in which a handle to the modal analysis will be returned. You must store this value since it is needed when calling <code><a href="C_GetModeDegreeOfFreedomDetails.htm">C_GetModeDegreeOfFreedomDetails</a></code>, <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code> and <code><a href="C_GetModeSummary.htm">C_GetModeSummary</a></code>. When you have finished using the handle you must call <code><a href="C_DestroyModes.htm">C_DestroyModes</a></code>.</p>
+        <h3>lpDegreeOfFreedomCount (OUT)</h3>
+        <p>Points to a variable in which the number of degrees of freedom is returned. This is typically used to allocate memory for the mode shape arrays in <code><a href="TModeDetails.htm">TModeDetails</a></code> and the arrays returned by <code><a href="C_GetModeDegreeOfFreedomDetails.htm">C_GetModeDegreeOfFreedomDetails</a></code>.</p>
+        <h3>lpModeCount (OUT)</h3>
+        <p>Points to a variable in which the number of modes extracted by the modal analysis is returned. This is typically used to allocate memory for the arrays returned by <code><a href="C_GetModeSummary.htm">C_GetModeSummary</a></code>. It is also used to determine the range of allowable indices for calls to <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code>.</p>
+        <p>This parameter can be <code>NULL</code> if you do not need to know the number of modes extracted.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_DestroyModes.htm">C_DestroyModes</a></code>, <code><a href="C_GetModeDegreeOfFreedomDetails.htm">C_GetModeDegreeOfFreedomDetails</a></code>, <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code>, <code><a href="C_GetModeSummary.htm">C_GetModeSummary</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

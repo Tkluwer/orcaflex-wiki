@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Static analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Buoy and vessel statics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Buoy and vessel statics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Each buoy and vessel is either included in or excluded from the static analysis, according to the value of <b>included in static analysis</b> for each object.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>You can also use <a href="Generaldata,Statics.htm#StaticsDataBuoyDOFsIncluded">buoy degrees of freedom included in static analysis</a>, on the general data form, to include or exclude all buoys with a single setting.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Also, for 6D buoys, you can include only the translational <a href="6Dbuoys,Commondata.htm#6DBuoysDOFinAnalysis">degrees of freedom</a> (X,Y,Z) and exclude the rotational degrees of freedom. This is sometimes useful as an aid to convergence.</td>
+            </tr>
+        </table>
+        <p>If a buoy is excluded from the static analysis, then when the static analysis is performed OrcaFlex will simply place the buoy in the initial position given on the buoy data form. This will not, in general, be the equilibrium position. Vessels, similarly, are placed in their initial position if excluded from statics.</p>
+        <p>For buoys and vessels are included in the static analysis, the static analysis finds their equilibrium position using an iterative procedure.</p>
+        <p>This iterative procedure usually converges successfully, but in some cases can experience difficulties. For ease of convergence, you should try to give good estimates of the true equilibrium positions for the buoy and vessel initial positions. You can often obtain these by running static analyses of a simplified model, and then using the resulting positions as the initial positions in the original, more complex model. The <a href="Modelmenu.htm#StaticsDataUseCalculatedPositions">use calculated positions</a> command can be used to automate this procedure.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>As a visual aid to help you follow a static analysis, the out-of-balance forces on buoys and vessels can be <a href="Preferences.htm#PreferencesDrawOutOfBalanceForces">drawn</a> on the 3D view.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

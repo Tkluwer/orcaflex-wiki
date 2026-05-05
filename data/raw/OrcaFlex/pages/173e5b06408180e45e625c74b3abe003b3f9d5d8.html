@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Variable data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>External functions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="ExternalFunctionVariableData"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>External functions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><b>External function data sources</b> are yet another variety of <a href="Variabledata.htm#EditingVariableData">variable data source</a>. These allow data to be specified by a user-defined function, provided in an external DLL or a Python script. We refer to these two types of external functions as native code external functions and Python external functions, respectively. This function is called repeatedly during the OrcaFlex simulation and is passed the current value of the variable data item. The function must then recalculate and update the value of the variable data item.</p>
+        <p>The following are required to specify an external function data source:</p>
+        <h3>Source</h3>
+        <p>Specifies whether the external function is <b>embedded</b> directly in the data (Python external functions only), or defined in an <b>external file</b>.</p>
+        <h3>Script (embedded scripts only)</h3>
+        <p>The external function code.</p>
+        <h3>File name (external files only)</h3>
+        <p>The file containing the external function. This is the name of a DLL for a native code external function, or the name of a Python script for a Python external function.</p>
+        <p>The file name may use a <a href="Relativepaths.htm">relative path</a>, in which case it is relative to the folder containing the latest OrcaFlex file which has been opened or saved. If there is no such file (for example, you are working on a new model which has not yet been saved) then the file name is relative to the value of the working directory when OrcaFlex started.</p>
+        <p>For native code external functions given by a relative path, if the named DLL is not found relative to the directory containing the latest OrcaFlex file, then the <a href="http://msdn.microsoft.com/en-us/library/ms682586.aspx" target="_blank">system DLL search order</a> is used.</p>
+        <h3>Function name</h3>
+        <p>The name of the external function. For a native code external function this is the name of a function exported by the external DLL. For a Python external function this is the name of a class defined in the Python script. In either case, OrcaFlex will list the available function names in the drop-down list: you can select one from the list, or type a name directly into this field.</p>
+        <p>For details on how to implement external functions please refer to the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Externalfunctions.htm" target="_blank">OrcaFlex programming interface documentation</a>.</p>
+        <h3>Initial value</h3>
+        <p>When OrcaFlex calls the external function for the first time it passes this value to the function. The function may use this value as its starting value; equally, it can ignore this value and substitute a different one.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This value is used by OrcaFlex when drawing the model in <a href="Modelstates.htm#ModelStatesReset">reset state</a>.</td>
+            </tr>
+        </table>
+        <h3>Time step</h3>
+        <p>This specifies the frequency with which OrcaFlex calls the external function to update the value of the variable data item. You can use the <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">inner time step</a>, the <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">outer time step</a>, or a user-specified time step. If you choose user-specified, then you must also supply a <i>target</i> time step; OrcaFlex will use the nearest whole multiple of the <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">inner time step</a>, and will report this value as the (non-editable) <i>actual</i> specified time step.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>When using implicit integration, this data item is ignored and the external function is called on each iteration of each time step.</td>
+            </tr>
+        </table>
+        <h2>32 and 64 bit environments</h2>
+        <p>The bitness of OrcaFlex and compiled native external functions must match: to call native external functions from <a href="RunningOrcaFlex.htm#Executable64bit">64 bit OrcaFlex</a>, they must be compiled as 64 bit; and to call native external functions from <a href="RunningOrcaFlex.htm#Executable64bit">32 bit OrcaFlex</a>, they must be compiled as 32 bit. You can, if you need your external function to work with both 32 and 64 bit versions of OrcaFlex, compile both 32 bit and 64 bit versions of your external function: these should be located in the same folder, and the file name root of the 64 bit version given the suffix '64'. For example, if the 32 bit external function DLL is named <code>ExtFn.dll</code> then the 64 bit DLL must be named <code>ExtFn64.dll</code>. If you follow this naming convention, then OrcaFlex will automatically load which of the two external function DLLs it requires. Please refer to the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Nativeexternalfunctions.htm" target="_blank">OrcFxAPI documentation</a> for full details.</p>
+        <p>Likewise, the bitness of OrcaFlex and Python must match: to call Python external functions from 64 bit OrcaFlex, you must have a 64 bit version of Python; and to call Python external functions from 32 bit OrcaFlex, you must have a 32 bit version of Python. You may, if you wish, have both 32 and 64 bit versions of Python installed simultaneously; you will, by default, have both <a href="RunningOrcaFlex.htm#Executable64bit">32 and 64 bit versions of OrcaFlex</a> installed. See <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Installation.htm" target="_blank">Python Interface: Installation</a> for more information on installing Python, and on the embedded Python distribution that can be automatically installed as part of the OrcaFlex installation process.</p>
+        <h2>External function parameters</h2>
+        <p><a href="Objecttags.htm">Object tags</a> can be used to pass parameters to external functions. They have the advantage that model-specific data can then be defined together with the OrcaFlex data, rather than being hard-coded into the external function.</p>
+        <p>The <a href="#ExternalFunctionExamples">external function examples</a> demonstrate how to pass parameters to external functions in this way.</p>
+        <h2>Data which can be controlled by external functions</h2>
+        <p>The following data items can be controlled by external functions:</p>
+        <ul>
+            <li value="1">Applied loads on <a href="Vesseldata,Appliedloads.htm">vessels</a>, <a href="6Dbuoys,Appliedloads.htm">6D buoys</a>, <a href="Constraints,CalculatedDOFs.htm">constraints</a>, and <a href="Linedata,Appliedloads.htm">lines</a></li>
+            <li value="2"><a href="6Dbuoys,Wingdata.htm#WingDataOrientation">Wing</a> orientation angles</li>
+            <li value="3">Winch <a href="Winches,Control.htm#WholeSimulation">tension and payout rate</a></li>
+            <li value="4">Current <a href="Environment,Variationschemecurrentdata.htm#SeaCurrentSpeedDirection">reference speed</a> and <a href="Environment,Variationschemecurrentdata.htm#SeaCurrentSpeedDirection">reference direction</a></li>
+            <li value="5"><a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">Axial stiffness</a>, <a href="Linetypes,Structuredata.htm#LineTypeBendStiffness">bend stiffness</a> and <a href="Linetypes,Structuredata.htm#LineTypeTorsionalStiffness">torsional stiffness</a> for line types</li>
+            <li value="6">Vessel <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a>.</li>
+            <li value="7">Constraint <a href="Constraints,Imposedmotion.htm">imposed motion</a>.</li>
+            <li value="8">Turbine <a href="Turbinedata,Generator.htm">generator motion or torque</a> and <a href="Turbinedata,Blades.htm">blade pitch</a>.</li>
+        </ul>
+        <h2><a name="ExternalFunctionExamples"></a>External function examples</h2>
+        <p>A selection of example external functions are included within the OrcFxAPI documentation. Both <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonexternalfunctionexamples,Introduction.htm" target="_blank">Python examples</a> and <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Nativeexternalfunctions.htm" target="_blank">native examples</a> are available. The native external function examples are written using C++.</p>
+        <p>A guide to using external functions to model turbine controllers is available at <a href="https://github.com/Orcina-Ltd/turbine-controllers" target="_blank">https://github.com/Orcina-Ltd/turbine-controllers</a>. This includes example Python controllers and an example of using external functions to wrap a Bladed style control DLL.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

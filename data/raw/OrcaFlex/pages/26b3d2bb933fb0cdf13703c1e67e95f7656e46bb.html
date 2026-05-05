@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Friction coefficients data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="FrictionCoefficientsData"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Friction coefficients data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>These data are the <a href="Frictiontheory.htm">friction coefficients</a> for contact with either <a href="Shapes.htm#ShapesElasticSolids">elastic solids</a> or <a href="Supports,Modelling.htm">supports</a>. Contact interactions are many-to-many; each elastic solid can come into contact with any number of lines and buoys, and vice versa. The situation with supports is similar, supports can have multiple <a href="Supports,Data.htm#SupportedLines">supported lines</a>, and a line can be supported by many supports. As a result, the specification of these data is more complex than that for seabed friction coefficients.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Friction for contact with elastic solids or with supports is only included during the dynamic simulation, and not in statics.</td>
+            </tr>
+        </table>
+        <p>The data comprise friction coefficients defined in the following tables:</p>
+        <ul>
+            <li value="1"><b>line types</b> for contact between lines and elastic solids</li>
+            <li value="2"><b>6D buoys</b> for contact between 6D buoys and elastic solids</li>
+            <li value="3"><b>3D buoys</b> for contact between 3D buoys and elastic solids</li>
+            <li value="4"><b>support types</b> for contact between supports and supported lines</li>
+        </ul>
+        <h2>Line types table</h2>
+        <p>The table contains a user-defined number of rows, each containing the following data:</p>
+        <h3>Line type, shape</h3>
+        <p>The given friction coefficients will be used for contact between the specified shape and any node which uses the specified line type.</p>
+        <p>The line type name can also be '(all line types)'. In this case, any node in the model, irrespective of the line type it is based on, will use the given friction coefficients when in contact with the specified shape.</p>
+        <p>Similarly, and independently of the line type setting, the shape can be '(all shapes)'.</p>
+        <h3>Friction coefficients</h3>
+        <p>Lateral and axial friction coefficients. If the axial coefficient is set to ~ then the lateral friction coefficient is used for all directions of motion.</p>
+        <h2>6D buoys table and 3D buoys table</h2>
+        <p>These tables are entirely analogous to the line types table. Instead of line types, you specify 3D buoys or 6D buoys, and there is only a single friction coefficient, because buoy friction in OrcaFlex is isotropic.</p>
+        <h2>Support types table</h2>
+        <p>This table contains a user-defined number of rows, each containing the following data:</p>
+        <h3>Support type, line</h3>
+        <p>The given friction coefficients will be used for contact between the specified line and any support which uses the specified support type. Note that <i>lines</i> are listed in this table, whereas line <i>types</i> are used in the specification of friction with elastic solids.</p>
+        <p>In much the same way as the line types table above, you can give friction coefficients for '(all support types)' and/or '(all lines)'.</p>
+        <h3>Friction coefficients</h3>
+        <p>Lateral and axial friction coefficients. If the axial coefficient is set to ~ then the lateral friction coefficient is used for all directions of motion.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Friction between lines and elastic solids or between lines and the seabed defines axial and lateral directions using the <a href="Frictiontheory.htm">line nodes</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The axial and lateral directions for friction between lines and supports are defined by the <a href="Supports,Modelling.htm#SupportsAndSupportCylinders">support cylinders</a>. Axial friction resists sliding motion along a support cylinder axis, while lateral friction resists sliding motion that would drag a line over or around a support.</td>
+            </tr>
+        </table>
+        <h2>How the data are interpreted</h2>
+        <p>For the most part it should be clear how the data are interpreted. The exception is when multiple rows specify friction coefficients for the same elastic solid and contacting object. For example consider the table below:</p>
+        <p class="Figure">
+            <img src="../image/175/SolidFrictionCoefficients1.png" width="620px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Friction coefficient data for line types</td>
+            </tr>
+        </table>
+        <p>If a node using 'Line type1' comes into contact with 'Shape1' then OrcaFlex has two choices for friction coefficient since this particular contact matches both rows of the table. OrcaFlex deals with this ambiguity with the rule that the more specific combination is chosen; in this case, that is the second row which specifies 'Line type1".</p>
+        <p>A row with named line type and named shape is the most specific combination and the friction coefficients from such an entry will always be chosen over any other entries.</p>
+        <p>A row with '(all line types)' and '(all shapes)' is the least specific combination and other entries will always be chosen over this.</p>
+        <p>The other possibilities are:</p>
+        <ol>
+            <li value="1">Rows with '(all line types)' and a named shape</li>
+            <li value="2">Rows with a named line type and '(all shapes)'</li>
+        </ol>
+        <p>OrcaFlex regards such rows as equally specific and, to avoid ambiguity, does not allow you to mix rows of type 1 and 2 in the same table. If you do so, OrcaFlex will report the error when you try to run the simulation.</p>
+        <p>Similarly for multiple rows with identical line type and shape entries, the friction coefficients are not well-defined and OrcaFlex will again report an error.</p>
+        <p>If no friction coefficients are specified for a particular combination of line type and shape then no friction will be applied to that case. For example, with the data as in the figure above, contact between nodes and any shape other than 'Shape1' will not include friction effects.</p>
+        <p>The data in the remaining tables for 6D buoys, 3D buoys and support types are interpreted in exactly the same way.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

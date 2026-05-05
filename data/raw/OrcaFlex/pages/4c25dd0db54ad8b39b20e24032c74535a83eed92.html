@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Variation scheme current data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Variation scheme current data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The variation scheme allows current velocity to be set based on separate horizontal and vertical schema.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The current acceleration is assumed to always be zero in the variation scheme – even when <a href="Environment,Currentdata.htm#SeaCurrentRamp">current ramping</a> or time-varying <a href="#SeaCurrentSpeedDirection">speed and direction</a> are in use. Non-zero accelerations can be specified using the <a href="Environment,Tabularcurrentdata.htm">tabular</a> current model.</td>
+            </tr>
+        </table>
+        <h2><a name="SeaCurrentHorizontalVariation"></a>Horizontal current variation</h2>
+        <p>Current speed is allowed to vary with horizontal position. The variation is given as a dimensionless multiplicative factor. If it is used in conjunction with variation of current speed with depth, the factor will be applied at all depths.</p>
+        <p>A value of '~' means that there is no horizontal current variation. A numeric value (e.g. 0.5) allows you to apply a scaling factor to the vertical current speed profile.</p>
+        <p>To model current speed variation with horizontal position you must define a <a href="Variabledata.htm#HorizontalVariationFactorVariableData">horizontal variation factor variable data source</a>. The horizontal variation factor is assumed to be constant in the direction normal to the given axis.</p>
+        <p>Negative factors can be used which allow you to model reversing currents.</p>
+        <h2>Vertical current variation</h2>
+        <h3><a name="SeaCurrentVerticalVariationMethod"></a>Current method</h3>
+        <p>Can be interpolated or power law. The interpolated method uses a full depth profile with variable speed and direction. The power law method uses an <a href="Currenttheory.htm#PowerLawCurrentMethod">exponential decay formula</a>.</p>
+        <h2><a name="SeaCurrentDataInterpolated"></a>Data for interpolated method</h2>
+        <h3><a name="SeaCurrentSpeedDirection"></a><a name="SeaRefCurrentDirection"></a>Speed and direction</h3>
+        <p>The magnitude and <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a> of a reference current (generally taken as the surface current). The actual current at a given Z level is then defined relative to this reference current by a current profile.</p>
+        <p>The direction is the direction in which the current is progressing – for example, 0° and 90° mean currents flowing in the $X$ and $Y$ directions, respectively.</p>
+        <p>The speed and direction can be fixed, <a href="Variabledata.htm">vary</a> with <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> or be given by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a>.</p>
+        <h3><a name="SeaCurrentProfile"></a>Profile</h3>
+        <p>A current profile is defined by specifying multiplicative factors and rotations at various depths, relative to the reference current. At each <b>depth</b> in the table the current speed is the reference current speed multiplied by the <b>factor</b> for that depth; the direction is the reference direction plus the <b>rotation</b> specified. Current speed and direction are interpolated linearly between the given depths. The current at the greatest depth given is applied to any depth below this. Similarly, the current at the least depth given is applied to any depth above this.</p>
+        <p>Negative factors may be used to model reversing currents.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>OrcaFlex interpolates rotations over the shortest route. For example if consecutive rows in the table specify rotations of 350° and 10° then OrcaFlex interpolates passing through 355°, 0° and 5°.</td>
+            </tr>
+        </table>
+        <p>If you prefer to enter current speeds and directions directly, rather than using a reference current and reference-relative profile, simply set the reference current speed to 1 and the reference direction to 0.</p>
+        <h2><a name="SeaCurrentDataPowerLaw"></a>Data for power law method</h2>
+        <h3><a name="SeaCurrentPowerLawSpeeds"></a>Speed at surface and at seabed</h3>
+        <p>The current speed at the still water level and at the seabed. These limiting values are applied at all horizontal positions, with exponential decay between these limits as <a href="Currenttheory.htm#PowerLawCurrentMethod">described by the theory</a>. As a result, <a href="Currenttheory.htm#VerticalStretching">vertical stretching</a> is always applied for power law currents.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The current speed at the seabed cannot be greater than that at the surface.</td>
+            </tr>
+        </table>
+        <h3><a name="SeaCurrentPowerLawDirection"></a>Direction</h3>
+        <p>The current direction is the same at all levels. The <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a> specified is that in which the current is progressing – for example, 0° and 90° mean currents flowing in the $X$ and $Y$ directions, respectively.</p>
+        <h3><a name="SeaCurrentPowerLawExponent"></a>Exponent</h3>
+        <p>This determines <a href="Currenttheory.htm#PowerLawCurrentMethod">how the current decays</a>. With a smaller value, the decay is spread more evenly across the water depth. With a higher value, the decay mostly occurs close to the seabed.</p>
+        <h2><a name="SeaCurrentVerticalVariationGraphView"></a>View vertical profile graph, view vertical profile 3D view</h2>
+        <p>The vertical profile graph plots Z against current speed, which can be useful to help visualise and check your vertical current speed variation.</p>
+        <p>The vertical profile 3D view displays a 3D view with a number of arrows showing the current velocity vectors at a range of depths. These vectors are non-dimensionalised: they do not show absolute current speeds, but they enable comparison of current speeds at varying depths. This view is particularly useful for visualising and checking current profile rotation data.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The vertical profile graph and 3D view can only be drawn if the current speed and direction have fixed values (i.e. they are not <a href="Variabledata.htm">variable data</a> items).</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

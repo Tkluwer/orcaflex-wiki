@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Data for JONSWAP and ISSC spectra</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="SeaSpectralDataJONSWAPISSC"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Data for JONSWAP and ISSC spectra</h1>
+                    </td>
+                </tr>
+            </table>
+        </div><a name="WaveTrainFm"></a><a name="WaveTrainSigma"></a><a name="WaveTrainTp"></a>
+        <h2>Setting the data</h2>
+        <p>The <a href="Waves,Wavespectra.htm#ISSC">ISSC spectrum</a> is defined by giving $\Hs$ and one of the linked parameters $\{\Tz,\Tp,\fm\}$. The remaining spectral parameters are not editable: OrcaFlex calculates them automatically.</p>
+        <p><a name="JONSWAPSpectralParameters"></a>For the <a href="Waves,Wavespectra.htm#JONSWAP">JONSWAP spectrum</a> you have a number of options for setting the spectral parameters.</p>
+        <ul>
+            <li value="1"><b>Automatic</b>. You define $\Hs$ and $\Tz$, and OrcaFlex calculates all the other parameters.</li>
+            <li value="2"><b>Partially specified</b>. You define $\Hs$, one of the linked parameters $\{\Tz,\Tp,\fm\}$, and $\gamma$, and OrcaFlex calculates the remaining parameters.</li>
+            <li value="3"><b>Fully specified</b>. You define all the spectral parameters ($\gamma$, $\alpha$, $\sigma_1$, $\sigma_2$, and either $\Tp$ or $\fm$); OrcaFlex calculates $\Hs$ and $\Tz$.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For the partially specified option, when $\gamma$ is modified OrcaFlex does not change $\Tz$ but updates $\Tp$ (and $\fm = 1/\Tp$). This means that if you wish to specify the spectrum using $\gamma$ and $\Tp$, you must first specify $\gamma$, and then $\Tp$.</td>
+            </tr>
+        </table>
+        <h2>Spectral parameters</h2>
+        <p>The various spectral parameters are as follows.</p>
+        <h3>H<sub>s</sub>, T<sub>z</sub>, f<sub>m</sub>, T<sub>p</sub></h3>
+        <p>$\Hs$ is the significant wave height. $\Tz$ is the zero crossing period. $\Tp$ and $\fm\ ({=}1/\Tp)$ are the spectral peak period and peak frequency, i.e. those with largest spectral energy.</p>
+        <p>For the ISSC spectrum, $\Tz,\Tp,\text{ and }\fm$ are interdependent: setting the value of any one of them sets the other two to match.</p>
+        <p>For the JONSWAP spectrum,</p>
+        <ul>
+            <li value="1">automatic parameters mean that you set $\Hs$ and $\Tz$, and OrcaFlex calculates $\Tp\text{ and }\fm$.</li>
+            <li value="2">with partially-specified parameters, $\Tz,\Tp,\text{ and }\fm$ are interdependent, so setting any one of them sets the other two accordingly. You must also set the (independent) value of $\Hs$.</li>
+            <li value="3">fully-specified parameters require that you set one of the interdependent values $\Tp\text{ and }\fm$, from which OrcaFlex calculates $\Hs\text{ and }\Tz$.</li>
+        </ul>
+        <h3>Peak enhancement factor (γ)</h3>
+        <p>For the ISSC spectrum, $\gamma{=}1$ always.</p>
+        <p>For the JONSWAP spectrum, if automatic parameters are chosen, $\gamma$ is calculated using formulae given by <a href="Referencesandlinks.htm#Isherwood1987">Isherwood, 1987</a>; otherwise you can choose the value yourself.</p>
+        <p>If you use partially-specified parameters, you must take care with the order in which you set parameters. The relationship between $\Tz\text{ and }\Tp$ (or $\fm$) depends on $\gamma$, so if you change the value of $\gamma$ OrcaFlex must update either $\Tz$ or both of $\{\Tp,\fm\}$. We choose the latter, keeping the value of $\Tz$ constant. Consequently, you must set $\gamma$ before setting either $\Tp\text{ or }\fm$.</p>
+        <h3>Spectral width parameters (σ<sub>1</sub>, σ<sub>2</sub>)</h3>
+        <p>These only apply to the JONSWAP spectrum. With the fully-specified parameters option, you can choose these values; otherwise, they are fixed at the standard values of $\sigma_1{=}0.07$, $\sigma_2{=}0.09$.</p>
+        <h3>Spectral energy parameter (α)</h3>
+        <p>For the ISSC spectrum $\alpha$ is calculated to give a sea state with the given $\Hs$ and $\Tz$.</p>
+        <p>For the JONSWAP spectrum, with the fully-specified parameters option, you can define $\alpha$ and OrcaFlex will report the corresponding $\Hs$; otherwise, OrcaFlex calculates $\alpha$ to give a sea state with the specified $\Hs$ and $\Tz$.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

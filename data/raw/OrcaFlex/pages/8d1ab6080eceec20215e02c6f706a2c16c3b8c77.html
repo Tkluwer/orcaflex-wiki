@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Supports">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Supports: Support type data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Supports: Support type data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <b>support type data</b> define the geometry and physical properties of the <a href="Supports,Modelling.htm#SupportsAndSupportCylinders">support cylinders</a>.</p>
+        <h3><a name="SupportTypeNormalStiffness"></a>Normal stiffness</h3>
+        <p>Can be either linear or nonlinear. For linear stiffness, enter a single stiffness value that is the reaction force per unit depth of penetration. For nonlinear stiffness, use <a href="Variabledata.htm">variable data</a> to define a table of reaction force against depth of penetration.</p>
+        <h3>Shear stiffness</h3>
+        <p>The shear stiffness is used by the <a href="Frictiontheory.htm">friction calculation</a>. A value of 0 disables friction. A value of ~ tells OrcaFlex to use the value for normal stiffness: if the normal stiffness is nonlinear, then the value corresponding to zero penetration is used.</p>
+        <p>In order to enable friction for this contact, you must enter values on the <a href="Frictioncoefficientsdata.htm">friction coefficients</a> data form.</p>
+        <p>The support cylinders define the axial and normal friction directions: axial friction resists sliding motion along a support cylinder axis, while normal friction resists sliding motion that would drag a line over or around a support.</p>
+        <h3><a name="SupportTypeDiameter"></a>Diameter</h3>
+        <p>The contact diameter of the support cylinders. Circles of this diameter will be drawn at the cylinder ends if <b>draw ends in wire frame view</b> is selected.</p>
+        <h3><a name="SupportTypeGeometry"></a>Geometry</h3>
+        <p>Support cylinder geometry takes one of the following forms:</p>
+        <ul>
+            <li value="1"><b>Flat</b>, a single support cylinder along the support $y$-axis direction.</li>
+            <li value="2"><b>V shaped</b>, two support cylinders in a V configuration. The angle of the "V" is twice the angle the support cylinders make with the support $y$-axis direction.</li>
+            <li value="3"><b>U shaped</b>, three support cylinders in a U configuration, with a single cylinder along the support $y$-axis direction and two cylinders along the support $z$-axis direction.</li>
+            <li value="4"><b>User specified</b>, with an arbitrary number of support cylinders. The support cylinder positions are defined sequentially, by the individual cylinder lengths and the angle change between consecutive cylinders.</li>
+        </ul>
+        <p>The following figures illustrate the possible support geometry options. The support cylinder axes, shown here in blue, can optionally be drawn in the 3D view, controlled by the <a href="Preferences.htm#PreferencesDrawSupportCylinderAxes">support axes</a> preference.</p>
+        <p class="Figure">
+            <img src="../image/drawings/supportTypeFlat.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>An example flat support.</td>
+            </tr>
+        </table>
+        <p class="Figure">
+            <img src="../image/drawings/supportTypeV.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>An example V-shaped support.</td>
+            </tr>
+        </table>
+        <p class="Figure">
+            <img src="../image/drawings/supportTypeU.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>An example U-shaped support.</td>
+            </tr>
+        </table>
+        <p class="Figure">
+            <img src="../image/drawings/supportTypeUserSpecified.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>An example user-specified support.</td>
+            </tr>
+        </table>
+        <h2>Flat data</h2>
+        <h3>Length</h3>
+        <p>The length of the support cylinder.</p>
+        <h2>V-shaped data</h2>
+        <h3>Length</h3>
+        <p>The length of the support cylinders.</p>
+        <h3>Angle</h3>
+        <p>The angle between the support cylinders' axes and the support $y$-axis.</p>
+        <h2>U-shaped data</h2>
+        <h3>Horizontal length</h3>
+        <p>The length of the horizontal support cylinder in the support $y$-axis direction. This defines the separation, in the support $y$-axis direction, between the $z$-axes of the two vertical cylinders.</p>
+        <h3>Vertical length</h3>
+        <p>The length of the vertical support cylinders in the support $z$-axis direction.</p>
+        <h2>User-Specified data</h2>
+        <h3>Support segments</h3>
+        <p>For each segment in the table, <b>length</b> defines the length of the cylinder and the point at which the next segment will start, and <b>angle change</b> the change in direction, in the support $yz$-plane, between this cylinder and the next. The first support segment in the table represents a single horizontal support cylinder in the support $y$-axis direction. Each subsequent segment represent a pair of support cylinders, placed symmetrically about the support $z$-axis.</p>
+        <p>Support segments of length zero have no support cylinders so, if you do not want a horizontal support as the base of your support shape, set the length of the first segment to zero.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

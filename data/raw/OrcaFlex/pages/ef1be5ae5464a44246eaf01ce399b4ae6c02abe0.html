@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Dynamics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Dynamics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="DynamicsSolutionMethod"></a>Solution method</h2>
+        <p>OrcaFlex offers the following solution methods:</p>
+        <ul>
+            <li value="1"><a href="Dynamicanalysis,Timedomainsolution.htm#Explicit">explicit time domain</a> integration</li>
+            <li value="2"><a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">implicit time domain</a> integration</li>
+            <li value="3"><a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain</a> solution.</li>
+        </ul>
+        <p>The time domain and frequency domain solution methods are used to solve for the <a href="Dynamicanalysis.htm">dynamic response of the system</a>.</p>
+        <h3><a name="ExplicitIntegration"></a>Explicit time domain integration</h3>
+        <p>The explicit scheme used by OrcaFlex is semi-implicit Euler. Like all explicit schemes, this is conditionally stable. In practice this means that, in order to achieve stability, the <a href="Generaldata,Explicitintegration.htm#GeneralTimeSteps">time step</a> must be small compared to the shortest natural nodal period. By default OrcaFlex will <a href="Generaldata,Explicitintegration.htm#AlwaysUseRecommendedTimeSteps">automatically set the time step</a>.</p>
+        <h3><a name="ImplicitIntegration"></a>Implicit time domain integration</h3>
+        <p>For implicit integration OrcaFlex uses the <a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">generalised-α</a> integration scheme, which is unconditionally stable for linear systems. <a href="Generaldata,Implicitintegration.htm#ImplicitIntegrationParameters">Constant and variable time step</a> options are available. OrcaFlex provides two results, <a href="Generaldata,Results.htm">implicit solver iteration count</a> and <a href="Generaldata,Results.htm">implicit solver time step</a>, which can be used to track the performance of the implicit integration scheme.</p>
+        <h3><a name="LimitationsOfImplicitIntegration"></a>Limitations of implicit integration</h3>
+        <p>Some of OrcaFlex's features have not been adapted for the implicit scheme. Consequently, implicit integration cannot be used with models that use any of the following features:</p>
+        <ul>
+            <li value="1">Vessels using calculated (3 DOF) or calculated (6 DOF) <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> when some <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a> is also applied. Note that implicit integration <i>can</i> be used with vessels using calculated primary motion (3 DOF or 6 DOF) when no superimposed motion is applied.</li>
+            <li value="2">Tension-controlled detailed <a href="Winches.htm">winches</a> with non-zero inertia.</li>
+            <li value="3"><a href="Timedomainmodels.htm">Time domain VIV models</a>.</li>
+        </ul>
+        <h3>Advantages and disadvantages of time domain schemes</h3>
+        <p>The explicit scheme is extremely robust and flexible. Its main drawback is that the stability requirements can result in very short time steps and correspondingly long computation times. This tends to be more significant for stiff systems, or for systems with fine segmentation. For such systems the implicit scheme can be faster, sometimes by orders of magnitude.</p>
+        <p>It is essential to consider accuracy as well as computation time. For the explicit scheme, if the simulation is stable then, in our experience, it is rare for the results to be inaccurate. We recommend that you conduct time step sensitivity studies to confirm this.</p>
+        <p>Implicit schemes, on the other hand, can quite easily achieve stability and yet produce inaccurate results. For rapidly-varying physical phenomena (e.g. snatch loads, impact, sudden <a href="Linetheory,Clashing.htm">line on line clashing</a> etc.) results accuracy is likely to be an issue. We recommend that time step sensitivity studies are carried out to ensure accuracy of results. Comparisons with the explicit scheme are particularly useful for this purpose.</p>
+        <h3>Frequency domain solution</h3>
+        <p>In frequency domain analysis, the dynamic response of a <a href="Dynamicanalysis,Frequencydomainsolution.htm#Linearisation">linearised representation of the system</a> is solved at discrete <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">user-specified solution frequencies</a>.</p>
+        <h3>Advantages and disadvantages of frequency domain analysis</h3>
+        <p>The advantage of conducting the solution in the frequency domain is that it can be significantly quicker than doing so in the time domain. However, the <a href="Dynamicanalysis,Frequencydomainsolution.htm">theory that underpins</a> the frequency domain method essentially assumes that both the dynamic loading and the system's response are <i>linearly</i> related to some underlying stochastic process (e.g. the wave elevation) and also that they are stationary (i.e. the statistics do not change over time). If the case being studied is well-approximated as a linear stationary system, then the frequency domain solver should offer an accurate and efficient solution method. If there are significant nonlinearities present in the model, then the accuracy of the dynamic solution found by the frequency domain solve will be impaired. Therefore, caution and engineering judgment should be exercised when interpreting frequency domain results.</p>
+        <h3><a name="LimitationsOfFrequencyDomain"></a>Limitations of frequency domain analysis</h3>
+        <p>Some of OrcaFlex's features have not been adapted for the frequency domain solver. These as-yet unsupported features include (but are not limited to):</p>
+        <ul>
+            <li value="1">vessel <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#FullQTFs">full QTFs</a></li>
+            <li value="2"><a href="Environment,Winddata.htm">wind loading</a> on objects other than vessels</li>
+            <li value="3">variable drag coefficients (on various model objects)</li>
+            <li value="4">updated mean loads and responses in steady current due to drag nonlinearity</li>
+            <li value="5"><a href="Linecontact,Modelling.htm#LineContactContainmentScaling">line contact with containment</a> (line contact without containment <i>is</i> supported)</li>
+            <li value="6">the <a href="Turbines.htm">turbine object</a>.</li>
+        </ul>
+        <p>If you attempt to use any of these features in a frequency domain analysis, OrcaFlex will report an error. We intend to remove these limitations, where possible, in future releases. Some features are inherently incompatible with the frequency domain and can never be supported. These unsupported features include</p>
+        <ul>
+            <li value="1">any time-varying or externally-derived variables, e.g. vessel motion prescribed by a time history</li>
+            <li value="2"><a href="Waves,Nonlinearwavetheories.htm">nonlinear waves</a>, e.g. Dean stream wave.</li>
+        </ul>
+        <p>Again, if you attempt to use such features in a frequency domain analysis, OrcaFlex reports an error.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

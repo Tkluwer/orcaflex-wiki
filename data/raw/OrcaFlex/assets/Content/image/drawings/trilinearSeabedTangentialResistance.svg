@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="2837.000" height="345.564" viewbox="0 0 2837.000 345.564">
+  <!--Original dimensions (w,h) 2837.000 2122.000
+Desired dimensions 462.000 345.564-->
+  <ns0:defs>
+    <ns0:clipPath id="clip0">
+      <ns0:rect x="4803" y="68" width="2837" height="2122" />
+    </ns0:clipPath>
+  </ns0:defs>
+  <ns0:g clip-path="url(#clip0)" transform="scale(0.163) translate(-4803 -68)">
+    <ns0:rect x="4804" y="69.0001" width="2834" height="2119" fill="#FFFFFF" />
+    <ns0:g>
+      <ns0:rect x="5009" y="119" width="2579" height="1929" fill="#FFFFFF" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M0 0 0.000360892 1929" stroke="#868686" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 5008.5 2048.5)" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M5008.5 2048.5 7587.5 2048.5" stroke="#868686" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:path d="M5009 2048 5745.19 395 6482.21 1221.04 7588 1221.04" stroke="#0070C0" stroke-width="10.3125" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+    </ns0:g>
+    <ns0:g>
+      <ns0:g>
+        <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 4868.58 1107)">μ(Δ)</ns0:text>
+      </ns0:g>
+    </ns0:g>
+    <ns0:g>
+      <ns0:text font-family="Cambria Math,Cambria Math_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 6279.17 2116)">Δ</ns0:text>
+    </ns0:g>
+    <ns0:rect x="4804.5" y="69.4999" width="2834" height="2119" stroke="#868686" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" />
+  </ns0:g>
+</ns0:svg>

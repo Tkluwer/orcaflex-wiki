@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Replays">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Replays</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Replays</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A <b>replay</b> is a sequence of <a href="3Dviews.htm">3D views</a> shown one after another to give an animation. A replay is therefore like a short length of film, with each frame of the film being a snapshot of a model as it was at a given time. There are various <a href="Replaycontrol.htm">controls</a> and <a href="Replayparameters.htm">parameters</a> that allow you to control a replay. Replays are a natural result of <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain simulation</a>, but it is also possible to <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesise replays</a> following <a href="Dynamicanalysis,Frequencydomainsolution.htm">frequency domain simulation</a>.</p>
+        <h3>Replay type</h3>
+        <ul>
+            <li value="1"><b>Active simulation replays</b> show the currently active simulation over a specified continuous time period at regularly spaced intervals. For time domain analyses, this type of replay can only cover the period that has already been simulated. If you have a time history graph window open when the replay is run, and the simulation was conducted in the time domain, then the replay time is indicated on the graph.</li>
+            <li value="2"><b><a href="Customreplays.htm">Custom replays</a></b> are those where you have complete control over frames which make up the replay. This means that, for example, you are not restricted to regularly spaced times; you can have frames from different simulation files in the same replay; you can include frames showing the static configuration of a model; you may vary the view size, view angles and view centre to achieve panning, rotating and zooming effects. Custom replays were originally introduced to help visualise series of static snapshots, for example during a lowering operation. However, the facility is very powerful and you are certainly not restricted to this application.</li>
+            <li value="3"><b>Restarts replays</b> show frames from the current model's chain of <a href="Restartanalyses.htm">restarts</a>. You must select which restart parent models you wish to include. Only models further up the chain can be selected, so typically you would load the simulation file of the final child model. Each selected parent model is considered in turn, and frames are shown for simulation times that fall within the specified period.</li>
+        </ul>
+        <h3>Active simulation replay times</h3>
+        <p>There are two options for specifying the times used for an active simulation replay:</p>
+        <ul>
+            <li value="1"><b>Regularly spaced</b>, where the times used for the replay are at regular spaced intervals and cover a range determined by the period specified on the replay form.</li>
+            <li value="2"><b>Snapshots</b>, where the times are specified explicitly in a list.</li>
+        </ul>
+        <h3><a name="ReplaysExportVideo"></a>Export video</h3>
+        <p>Replays can be exported as either AVI files or as PDF files, using the export video button on the replay parameters form. The generated file uses the view parameters of the most recently selected 3D view window. For PDF output you can specify how many replay frames are output on each page of the exported PDF document.</p>
+        <p>When you export a video clip you will be asked to select a file name for the video using the standard <i>save file</i> dialog. If the <a href="Preferences.htm#PreferencesOutput">add program/file details to output</a> preference is enabled, then each frame in the video has details of that frame (e.g. simulation time) written in the top left-hand corner of the frame.</p>
+        <p>AVI is a standard video format, so the file can then be imported into other applications, for example to be shown in a <a href="Results,PresentingOrcaFlexresults.htm">presentation</a>. Note however, that AVI is what is known as a <i>container</i> format. So whilst the AVI container format is well known and understood, the video stream inside the container is compressed using a codec. Different AVI files can use different codecs and so it is possible for a machine to be able to play some AVI files and not others, depending on which codecs are installed on the machine. In order to play the AVI file you will need to ensure that the codec used to generate the video file has been installed on the target playback machine. The codec used for generating the video file can be set on the <a href="Preferences.htm#PreferencesVideo">preferences</a> form.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>AVI files can be very large if the window size is large or there are a lot of frames in the replay. Also, resizing video clips (after pasting into your presentation) will introduce aliasing (digitisation errors), so it is often best to set the 3D view <a href="Viewparameters.htm#ViewWindowSize">window size</a> to the required size <b>before</b> you export the video.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

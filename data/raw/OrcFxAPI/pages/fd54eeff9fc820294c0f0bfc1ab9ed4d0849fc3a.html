@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Wave scatter">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetWaveScatterTable</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetWaveScatterTable</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_GetWaveScatterTable</code> obtains the regular wave scatter table.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetWaveScatterTable(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> WaveScatterHandle,</p>
+                <p><a href="TWaveScatterBin.htm">TWaveScatterBin</a> *lpTbins,</p>
+                <p><a href="TWaveScatterBin.htm">TWaveScatterBin</a> *lpHbins,</p>
+                <p><b>double</b> *lpOccurrences,</p>
+                <p><b>double</b> *lpTotalProbability,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>WaveScatterHandle (IN)</h3>
+        <p>The wave scatter handle returned by <code><a href="C_CreateWaveScatter.htm">C_CreateWaveScatter</a></code>.</p>
+        <h3>lpTbins (OUT)</h3>
+        <p>Points to an array of <code><a href="TWaveScatterBin.htm">TWaveScatterBin</a></code> of length <code>TbinCount</code>, the number of period bins specified in the data. The function populates the array with details of each period bin.</p>
+        <h3>lpHbins (OUT)</h3>
+        <p>Points to an array of <code><a href="TWaveScatterBin.htm">TWaveScatterBin</a></code> of length <code>HbinCount</code>, the number of height bins specified in the data. The function populates the array with details of each height bin.</p>
+        <h3>lpOccurrences (OUT)</h3>
+        <p>Points to an array of <code>double</code> of length <code>TbinCount*HbinCount</code>. The function populates the array with the number of occurrences for each bin. The array has period as the major index. The bin with period index <code>i</code> and height index <code>j</code> therefore has linear index <code>i*HbinCount + j</code>.</p>
+        <h3>lpTotalProbability (OUT)</h3>
+        <p>Points to a variable in which the total probability covered by the regular wave bins will be returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_SaveWaveScatterAutomationFiles.htm">C_SaveWaveScatterAutomationFiles</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

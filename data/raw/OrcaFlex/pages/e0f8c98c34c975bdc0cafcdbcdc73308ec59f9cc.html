@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Attachments</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Attachments</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A number of attachments may be added to each line. Each attachment may be either one of the predefined <a href="Attachmenttypes.htm">attachment types</a> or a clone of a specified <a href="6Dbuoys.htm">6D buoy</a>.</p>
+        <h3><a name="LineAttachmentsAttachmentType"></a>Attachment type</h3>
+        <p>This may be a <a href="Attachments,Clumps.htm">clump type</a>, a <a href="Attachments,Dragchains.htm">drag chain type</a>, a <a href="Attachments,Flexjoints.htm">flex joint type</a>, a <a href="Attachments,Stiffeners.htm">stiffener type</a> or an existing <a href="6Dbuoys.htm">6D buoy</a>.</p>
+        <p>If you select a 6D buoy as the attachment type, then the attachment is a clone of that 6D buoy: changing the properties of the 6D buoy will change the properties of the attachment in the same way. The 6D buoy from which the attachment is cloned cannot be deleted without first deleting all the attachments that are clones of it.</p>
+        <p>6D buoy attachments are especially useful when you want a number of identical 6D buoys attached to a line. For example, to attach 20 identical buoys to a line, you would create the first buoy separately from the line and then connect it to the line by setting its <a href="6Dbuoys,Commondata.htm#Buoy6DConnection">connection</a> data item. This first buoy acts as the parent from which all the other attachment buoys are cloned. Then, on the line data form, specify 19 attachments and set their attachment type to be the first 6D buoy.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>6D buoy attachments can only be used when the line includes <a href="Linedata.htm#IncludeTorsion">torsion</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="LineAttachmentsPosition"></a>Position, <a name="LineAttachmentRelativeTo"></a>z relative to</h3>
+        <p>The $x$, $y$ and $z$ coordinates define the position of the attachment relative to the line.</p>
+        <p>The attachment is connected to the node whose <a href="Lineresults,Positions.htm#ReferenceArclength">reference arc length</a> is closest to the specified $z$-coordinate, measured relative to either end A or end B as specified.</p>
+        <ul>
+            <li value="1"><a href="Attachments,Clumps.htm">Clumps</a>, <a href="Attachments,Dragchains.htm">drag chains</a>, <a href="Attachments,Flexjoints.htm">flex joints</a> and <a href="Attachments,Stiffeners.htm">stiffeners</a> have $x$ and $y$ coordinates zero and not editable. Their $z$-coordinate is the arc length; they are attached at the node nearest to this arc length.</li>
+            <li value="2">For <a href="Attachments,Stiffeners.htm">stiffeners</a> in particular, the $z$-coordinate specifies the arc length on the protected line of the <a href="Attachments,Stiffeners.htm#StiffenerConnectionArclength">stiffener connection point</a>.</li>
+            <li value="3">For <a href="6Dbuoys.htm">6D buoy</a> attachments, the $z$ coordinate defines the arc length at which the buoy should be attached to the line. The buoy will be connected to the nearest node to that arc length, at an offset (relative to the node axes) given by the buoy's <a href="6Dbuoys,Commondata.htm#Buoy6DInitialPosAtt">initial (x,y) position</a>.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Clump attachments are also offset vertically from the node by the <b>offset</b> distance given by the clump type data, with the convention that the offset is positive upwards.</td>
+            </tr>
+        </table>
+        <h3>Node arc length</h3>
+        <p>The <a href="Lineresults,Positions.htm#ReferenceArclength">reference arc length</a> of the node where the attachment is connected.</p>
+        <h3><a name="LineAttachmentsOrientation"></a>Orientation</h3>
+        <p>Available to 6D buoy attachments only, rotation 1, rotation 2 and rotation 3 determine the <a href="6Dbuoys,Commondata.htm#Buoy6DInitialPosAtt">initial attitude</a> of the attached buoy.</p>
+        <h3><a name="LineAttachmentsName"></a>Name</h3>
+        <p>The name of the attached object may be used to select <a href="Results,Producingresults.htm">results</a> for that object. This is not available for clump types, since results are not available for individual clump attachments.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

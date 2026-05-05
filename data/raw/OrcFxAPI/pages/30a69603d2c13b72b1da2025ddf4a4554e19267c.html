@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: Diffraction</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: Diffraction</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none"><a href="#SettingDataItems">dummy link for benefit of anchor linked from external source</a><a href="#SaveSymmetrisedBodyMesh">dummy link for benefit of anchor linked from external source</a><a href="#ResultsRelativeTo">dummy link for benefit of anchor linked from external source</a>
+        </div>
+        <p>The class <b>Diffraction</b> is the Python interface to the OrcaWave diffraction analysis. It encapsulates the following functions from the C API:</p>
+        <ul>
+            <li value="1"><code><a href="C_CreateDiffraction.htm">C_CreateDiffraction</a></code>
+            </li>
+            <li value="2"><code><a href="C_LoadDiffractionData.htm">C_LoadDiffractionData</a></code>
+            </li>
+            <li value="3"><code><a href="C_LoadDiffractionResults.htm">C_LoadDiffractionResults</a></code>
+            </li>
+            <li value="4"><code><a href="C_SaveDiffractionData.htm">C_SaveDiffractionData</a></code>
+            </li>
+            <li value="5"><code><a href="C_SaveDiffractionResults.htm">C_SaveDiffractionResults</a></code>
+            </li>
+            <li value="6"><code><a href="C_ClearDiffraction.htm">C_ClearDiffraction</a></code>
+            </li>
+            <li value="7"><code><a href="C_ResetDiffraction.htm">C_ResetDiffraction</a></code>
+            </li>
+            <li value="8"><code><a href="C_CalculateDiffraction.htm">C_CalculateDiffraction</a></code>
+            </li>
+            <li value="9"><code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code>
+            </li>
+            <li value="10"><code><a href="C_TranslateDiffractionOutput.htm">C_TranslateDiffractionOutput</a></code>
+            </li>
+            <li value="11"><code><a href="C_GetDiffractionState.htm">C_GetDiffractionState</a></code>
+            </li>
+            <li value="12"><code><a href="C_DestroyDiffraction.htm">C_DestroyDiffraction</a></code>
+            </li>
+        </ul>
+        <p>To perform a diffraction analysis through the Python interface a <code>Diffraction</code> object must first be created by calling the constructor. An existing <code>OrcaData</code> data file can be loaded, either during construction or by calling <code>LoadData()</code>. Likewise the data can be saved by calling <code>SaveData()</code>. Calculations are performed by calling <code>Calculate()</code>. Results files can be loaded and saved with <code>LoadResults()</code> and <code>SaveResults()</code>. Results can be extracted as numpy arrays.</p>
+        <p><a name="SettingDataItems"></a>The data items are set in the same way as data items are set for model objects, this is described under <a href="Pythoninterface,Objectdata.htm">Python interface: Object data</a>. The data item names are obtained from the OrcaWave GUI by selecting the data item of interest and pressing F7 or opening the popup menu and clicking <b>data names</b>.</p>
+        <h2>Construction</h2>
+        <div class="codesection">
+            <p>Diffraction(filename=None, threadCount=None)</p>
+        </div>
+        <p>The constructor creates a new diffraction object by calling the C API function <code><a href="C_CreateDiffraction.htm">C_CreateDiffraction</a></code>.</p>
+        <p>If the optional <code>filename</code> parameter is specified then the constructor will open this file after creating the diffraction object.</p>
+        <p>The optional <code>threadCount</code> parameter specifies the number of processing threads used for calculations, if omitted then the default is the number of processing cores of the computer.</p>
+        <h2>Attributes and methods</h2>
+        <h3>state</h3>
+        <p>Identifies the current state of the diffraction object, returned by <code><a href="C_GetDiffractionState.htm">C_GetDiffractionState</a></code>.</p>
+        <h3>latestFileName</h3>
+        <p>The name of file that was most recently loaded or saved.</p>
+        <p>This property can also be assigned to. This is sometimes necessary when loading memory files in order to provide a root for relative paths.</p>
+        <h3>type</h3>
+        <p>The model type, one of the following: <code>ModelType.Standard</code>, <code>ModelType.Variation</code> or <code>ModelType.Restart</code>.</p>
+        <p>It is possible to set this property to <code>ModelType.Standard</code>, but attempts to assign a value of <code>ModelType.Variation</code> or <code>ModelType.Restart</code> are not allowed. In order to create new variation models or restart analysis models, use <code><a href="#NewVariationModel">NewVariationModel()</a></code> or <code><a href="#NewRestartAnalysis">NewRestartAnalysis()</a></code>.</p>
+        <h3>threadCount</h3>
+        <p>The <code>threadCount</code> property gets and sets the number of processing threads the used for calculation. See <code><a href="C_GetModelThreadCount.htm">C_GetModelThreadCount</a></code> and <code><a href="C_SetModelThreadCount.htm">C_SetModelThreadCount</a></code>.</p>
+        <h3>progressHandler</h3>
+        <p>A progress function can be assigned to this property to receive progress callbacks during file operations. The progress handler function must match the following function signature:</p>
+        <div class="codesection">
+            <p>def FileProgress(diffraction, percent)</p>
+        </div>
+        <p>Where the <code>diffraction</code> parameter is a Python <code>Diffraction</code> object, the <b>percent</b> parameter is an integer indicating the current state of progress. A value of 0 means the operation has just begun; values between 1 and 100 indicate the percentage progress; a value of -1 indicates that the operation has finished.</p>
+        <p>The progress handler function should return <code>False</code> to continue processing or <code>True</code> to cancel the operation.</p>
+        <h3>calculationProgressHandler</h3>
+        <p>A progress function can be assigned to this property to receive progress callbacks during the calculation. The progress handler function must match the following function signature:</p>
+        <div class="codesection">
+            <p>def CalculationProgress(diffraction, progress)</p>
+        </div>
+        <p>Where the <code>diffraction</code> parameter is a Python <code>Diffraction</code> object, the <code>progress</code> parameter is a string indicating the current state of progress.</p>
+        <p>The progress handler function should return <code>False</code> to continue processing or <code>True</code> to cancel the operation.</p>
+        <h3><a name="waveComponents"></a>waveComponents</h3>
+        <p>This property returns a list of <code><a href="Pythonreference,DiffractionWaveComponent.htm">DiffractionWaveComponent</a></code> objects. See <code><a href="C_GetDiffractionWaveComponents.htm">C_GetDiffractionWaveComponents</a></code>.</p>
+        <h3>LoadData</h3>
+        <div class="codesection">
+            <p>LoadData(filename)</p>
+        </div>
+        <p>This function loads an existing OrcaWave data file named <code>filename</code>.</p>
+        <h3>LoadDataMem</h3>
+        <div class="codesection">
+            <p>LoadDataMem(buffer, dataFileType=DataFileType.Binary)</p>
+        </div>
+        <p>Load data from <code>buffer</code> which should be a <code>bytes</code> or <code>bytearray</code> instance.</p>
+        <h3><a name="LoadResults"></a>LoadResults</h3>
+        <div class="codesection">
+            <p>LoadResults(filename)</p>
+        </div>
+        <p>This function loads an existing OrcaWave results file named <code>filename</code>.</p>
+        <h3>LoadResultsMem</h3>
+        <div class="codesection">
+            <p>LoadResultsMem(buffer)</p>
+        </div>
+        <p>Load results from <code>buffer</code> which should be a <code>bytes</code> or <code>bytearray</code> instance.</p>
+        <h3>SaveData</h3>
+        <div class="codesection">
+            <p>SaveData(filename)</p>
+        </div>
+        <p>Saves the data to an OrcaWave data file named <code>filename</code>.</p>
+        <h3>SaveDataMem</h3>
+        <div class="codesection">
+            <p>SaveDataMem(dataFileType=DataFileType.Binary)</p>
+        </div>
+        <p>Saves the data returning it as a <code>bytearray</code> object. The <code>dataFileType</code> parameter can be either <code>DataFileType.Binary</code> or <code>DataFileType.Text</code> to specify the data format.</p>
+        <h3>SaveResults</h3>
+        <div class="codesection">
+            <p>SaveResults(filename)</p>
+        </div>
+        <p>Saves the results to an OrcaWave results file named <code>filename</code>.</p>
+        <h3>SaveResultsMem</h3>
+        <div class="codesection">
+            <p>SaveResultsMem()</p>
+        </div>
+        <p>Saves the results returning it as a <code>bytearray</code> object.</p>
+        <h3><a name="Calculate"></a>Calculate</h3>
+        <div class="codesection">
+            <p>Calculate()</p>
+        </div>
+        <p>Performs the diffraction calculation.</p>
+        <h3>Reset</h3>
+        <div class="codesection">
+            <p>Reset()</p>
+        </div>
+        <p>Discards any active calculation and returns the diffraction object to the reset state.</p>
+        <h3>Clear</h3>
+        <div class="codesection">
+            <p>Clear()</p>
+        </div>
+        <p>Returns all data to their default values. This is equivalent to selecting <b>File | New</b> from OrcaWave .</p>
+        <h3><a name="NewVariationModel"></a>NewVariationModel</h3>
+        <div class="codesection">
+            <p>NewVariationModel(parentFileName)</p>
+        </div>
+        <p>Returns all data to their default values and sets the model to be a variation model based on the specified <code>parentFileName</code>.</p>
+        <h3><a name="NewRestartAnalysis"></a>NewRestartAnalysis</h3>
+        <div class="codesection">
+            <p>NewRestartAnalysis(parentFileName)</p>
+        </div>
+        <p>Returns all data to their default values and sets the model to be a restart analysis based on the specified <code>parentFileName</code>.</p>
+        <h3>SaveMeshDetailsSpreadsheet</h3>
+        <div class="codesection">
+            <p>SaveMeshDetailsSpreadsheet(filename)</p>
+        </div>
+        <p>Saves the diffraction mesh details spreadsheet to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveMeshDetailsSpreadsheetMem</h3>
+        <div class="codesection">
+            <p>SaveMeshDetailsSpreadsheetMem(spreadsheetFileType=SpreadsheetFileType.Xlsx)</p>
+        </div>
+        <p>Saves the diffraction mesh details spreadsheet, returning it as a <code>bytearray</code> object. The <code>spreadsheetFileType</code> parameter can be either <code>SpreadsheetFileType.Csv</code>, <code>SpreadsheetFileType.Tab</code> or <code>SpreadsheetFileType.Xlsx</code> to specify the spreadsheet format. This method is implemented by calling <code><a href="C_SaveSpreadsheetMem.htm">C_SaveSpreadsheetMem</a></code>.</p>
+        <h3>SaveAutoGeneratedControlSurfaceMesh</h3>
+        <div class="codesection">
+            <p>SaveAutoGeneratedControlSurfaceMesh(filename)</p>
+        </div>
+        <p>Saves the automatically generated control surface mesh for the selected body as a WAMIT <code>.gdf</code> file named <code>filename</code>.</p>
+        <h3>SaveAutoGeneratedFreeSurfacePanelledZoneMesh</h3>
+        <div class="codesection">
+            <p>SaveAutoGeneratedFreeSurfacePanelledZoneMesh(filename)</p>
+        </div>
+        <p>Saves the automatically generated free surface panelled zone mesh as a WAMIT <code>.gdf</code> file named <code>filename</code>.</p>
+        <h3><a name="SaveSymmetrisedBodyMesh"></a>SaveSymmetrisedBodyMesh</h3>
+        <div class="codesection">
+            <p>SaveSymmetrisedBodyMesh(symmetry, clippingTolerance, filename)</p>
+        </div>
+        <p>Saves a symmetrised body mesh file for the selected body as a WAMIT <code>.gdf</code> file named <code>filename</code>. The <code>symmetry</code> parameter, which must be one of <code>PanelMeshSymmetry.XZ</code>, <code>PanelMeshSymmetry.YZ</code> or <code>PanelMeshSymmetry.XZYZ</code>, specifies the symmetry plane(s) to be created.</p>
+        <p>Specifically, this method takes the contents of the body's original mesh file and <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Bodies.htm#MeshClipping" target="_blank">clips</a> them along the symmetry plane(s) of the <code>symmetry</code> parameter. That is, panels on the negative side of the plane are removed and any panels which straddle the plane are clipped to remove the portion on the negative side. The <code>clippingTolerance</code> parameter, which must be positive, specifies a length that is used by this method in the same way that <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm#CalculationTolerances" target="_blank">waterline Z tolerance</a> is used when OrcaWave <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Bodies.htm#MeshClipping" target="_blank">clips</a> a body mesh along the free surface.</p>
+        <h3>SaveResultsSpreadsheet</h3>
+        <div class="codesection">
+            <p>SaveResultsSpreadsheet(filename)</p>
+        </div>
+        <p>Saves the diffraction results tables to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveResultsSpreadsheetMem</h3>
+        <div class="codesection">
+            <p>SaveResultsSpreadsheetMem(spreadsheetFileType=SpreadsheetFileType.Xlsx)</p>
+        </div>
+        <p>Saves the diffraction results tables, returning them as a <code>bytearray</code> object. The <code>spreadsheetFileType</code> parameter can be either <code>SpreadsheetFileType.Csv</code>, <code>SpreadsheetFileType.Tab</code> or <code>SpreadsheetFileType.Xlsx</code> to specify the spreadsheet format. This method is implemented by calling <code><a href="C_SaveSpreadsheetMem.htm">C_SaveSpreadsheetMem</a></code>.</p>
+        <h3>ValidationInformationText, ValidationErrorText, ValidationWarningText</h3>
+        <p>These properties return the same text as shown on the validation page in the OrcaWave GUI.</p>
+        <h3><a name="ExtractingResults"></a>headings<br />frequencies<br />angularFrequencies<br />periods<br />periodsOrFrequencies<br />hydrostaticResults<br />addedMass<br />infiniteFrequencyAddedMass<br />damping<br />loadRAOsHaskind<br />loadRAOsDiffraction<br />displacementRAOs<br />meanDriftHeadingPairs<br />QTFHeadingPairs<br />QTFFrequencies<br />QTFAngularFrequencies<br />QTFPeriods<br />QTFPeriodsOrFrequencies<br />meanDriftLoadPressureIntegration<br />meanDriftLoadControlSurface<br />meanDriftLoadMomentumConservation<br />fieldPointPressure<br />fieldPointRAO<br />fieldPointVelocity<br />fieldPointRAOGradient<br />panelGeometry<br />panelPressure<br />panelPressureDiffraction<br />panelPressureRadiation<br />panelVelocity<br />panelVelocityDiffraction<br />panelVelocityRadiation<br />panelPotentialInfiniteFrequencyRadiation<br />quadraticLoadFromPressureIntegration<br />quadraticLoadFromControlSurface<br />directPotentialLoad<br />indirectPotentialLoad<br />extraRollDamping<br />rollDampingPercentCritical</h3>
+        <p>These properties return the diffraction calculation output as numpy arrays. If the results are not available, usually because the calculation data meant they have not been calculated, an empty array is returned.</p>
+        <p>For more details on the structure and dimensions of these arrays, refer to the C API function <code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code>.</p>
+        <h3><a name="ResultsRelativeTo"></a>addedMassRelativeTo<br />infiniteFrequencyAddedMassRelativeTo<br />dampingRelativeTo<br />loadRAOsHaskindRelativeTo<br />loadRAOsDiffractionRelativeTo<br />displacementRAOsRelativeTo</h3>
+        <p>These methods are passed reporting origins (one origin per included body) and return the corresponding results relative to the specified origins. For example:</p>
+        <div class="codesection">
+            <p>addedMassRelativeTo(reportingOrigins)</p>
+        </div>
+        <p>This function returns the added mass results expressed with respect to axes through the specified reporting origins and parallel to the body axes. The origins are passed in the rows of <code>reportingOrigins</code>. Therefore <code>reportingOrigins</code> should be a numpy array with shape <code>[N<sub>b</sub>, 3]</code>, where <code>N<sub>b</sub></code> is the number of bodies included in the calculation. Each origin should be given in the body coordinates of the corresponding body. See <code><a href="C_TranslateDiffractionOutput.htm">C_TranslateDiffractionOutput</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

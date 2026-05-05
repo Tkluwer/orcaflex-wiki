@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Code checks">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Code checks: DNV OS F201</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Code checks: DNV OS F201</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\us}{_\textrm{stress}}$
+            $\newcommand{\IDs}{I\!D\us}$
+            $\newcommand{\ODs}{O\!D\us}$
+        </div>
+        <h2>Data</h2>
+        <h3>Functional load specified by</h3>
+        <p>To allow the environmental load to be separated from the function load, you must nominate a functional load case. You do this on the <a href="Codechecks,DNVfunctionalload.htm#DNVFunctionalLoadSpecifiedBy">DNV functional load</a> page.</p>
+        <p>The following data are specified on the DNV OS F201 <b>properties</b> and <b>factors</b> pages.</p>
+        <h2>Properties</h2>
+        <h3>$\boldsymbol{P_\mathrm{min}}$</h3>
+        <p>The minimum internal pressure that can be sustained. The default value ~ tells OrcaFlex to use the actual internal pressure, $p_\mathrm{i}$, of the line at the arc length for which we are calculating results; see <a href="Linetheory,Linepressureeffects.htm">line pressure effects</a> for details. A value other than the default will be applied at all arc lengths which use this line type.</p>
+        <h3>$\boldsymbol{t_\mathrm{2}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, section 5, C 203. The default value ~ means that $t_\mathrm{2}$ will be calculated as $(\ODs - \IDs)/2$.</p>
+        <h3>$\boldsymbol{f_\mathrm{y}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, table 5-5.</p>
+        <h3>$\boldsymbol{f_\mathrm{u}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, table 5-5.</p>
+        <h3>Young's modulus, $\boldsymbol{E}$</h3>
+        <p>The modulus of elasticity. Even if you have specified, separately, the <a href="Linetypes,Structuredata.htm#LineTypeYoungsModulus">line type Young's modulus</a>, you must also supply a (non-zero) value here.</p>
+        <h3>Out of roundness, $\boldsymbol{f_\mathrm{0}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, section 5, G 201.</p>
+        <h2>Load factors</h2>
+        <h3>Functional, $\boldsymbol{\gamma_\mathrm{F}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, table 5-2.</p>
+        <h3>Environmental, $\boldsymbol{\gamma_\mathrm{E}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, table 5-2.</p>
+        <h3>Condition, $\boldsymbol{\gamma_\mathrm{c}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, table 5-11.</p>
+        <h3>Moment condition, $\boldsymbol{\gamma_\mathrm{cm}}$</h3>
+        <p><a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, section 5, D 707 states that, if the bending moment can be assumed secondary, the bending moment used in the code checks may be multiplied by a condition factor. It is not, however, included explicitly in the DNV equations. We have implemented this by applying the condition factor, $\gamma_\mathrm{cm}$, to the bend moment contributions to the results in equations (\ref{LRFD}) and (\ref{WSD}) below.</p>
+        <h3>Reduced functional, $\boldsymbol{\gamma_\mathrm{RF}}$</h3>
+        <p>Defines an alternative, smaller functional load factor to satisfy the requirement (<a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, table 5-2) that, if the functional load effect reduces the combined load effect, a smaller functional load factor shall be used.</p>
+        <h3>Reduced environmental, $\boldsymbol{\gamma_\mathrm{RE}}$</h3>
+        <p>Defines an alternative, smaller <i>environmental</i> load factor to satisfy the requirement (<a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, table 5-2) that, if the environmental load effect reduces the combined load effect, a smaller environmental load factor shall be used.</p>
+        <h2>Line type factors</h2>
+        <h3>Safety class factor, $\boldsymbol{\gamma_\mathrm{SC}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, table 5-3.</p>
+        <h3>Material resistance, $\boldsymbol{\gamma_\mathrm{m}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, table 5-4.</p>
+        <h3>Fabrication factor, $\boldsymbol{\alpha_\mathrm{fab}}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F101">DNV OS F201</a>, table 5-7.</p>
+        <h3>WSD usage, $\boldsymbol{\eta}$</h3>
+        <p>See <a href="Referencesandlinks.htm#DNV-OS-F101">DNV OS F201</a>, table 5-8.</p>
+        <h2><a name="Results"></a>Results</h2>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The effective tension, $T_\mathrm{e}$, and bend moment, $M$, are influenced by the <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factors</a> or by homogeneous pipe <a href="Linetypes,Structuredata.htm#HomogeneousPipeAdditionalBendStiffness">additional bending stiffness</a> before being used in the calculations below.</td>
+            </tr>
+        </table>
+        <p>In order to calculate the results, derived values for burst resistance pressure and collapse pressure are required. These are calculated as follows.</p>
+        <p>The burst resistance pressure, $p_\mathrm{b}$, is used when the internal pressure is greater than the external pressure, and is calculated as
+        \begin{equation}
+            p_\mathrm{b} = \frac{2}{\sqrt{3}} \frac{2t_\mathrm{2}}{\ODs-t_\mathrm{2}} \min\left(f_\mathrm{y}, \frac{f_\mathrm{u}}{1.15}\right)
+        \end{equation}
+        The collapse pressure, $p_\mathrm{c}$, is used when the external pressure is greater than the internal pressure, and requires the solution of the third degree polynomial
+        \begin{equation}
+            \left(p_\mathrm{c}-p_\mathrm{el}\right) \left(p_\mathrm{c}^2 - p_\mathrm{p}^2\right) = p_\mathrm{c}p_\mathrm{el}p_\mathrm{p}f_\mathrm{0}\frac{\ODs}{t_\mathrm{2}}
+        \end{equation}
+        where
+        \begin{align}
+            p_\mathrm{p} &amp;= 2f_\mathrm{y}\alpha_\textrm{fab}(t_\mathrm{2}/\ODs) \\
+            p_\mathrm{el} &amp;= 2E\frac{(t_\mathrm{2}/\ODs)^3}{1-\nu^2} \\
+            \nu &amp;= \href{LineTypes,StructureData.htm#PoissonRatio}{\text{Poisson ratio}}
+        \end{align}
+        The analytical solution to this polynomial is given in section 13, D 700, <a href="Referencesandlinks.htm#DNV-OS-F101">DNV OS F101</a> and is reproduced here in <a href="Codechecks,DNVSTF101.htm#PolySolution">code checks: DNV ST F101</a>.</p>
+        <p>Two different formats are defined by <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, section 5: Load and resistance factor design, LRFD (in D 500), and the simpler working stress design, WSD (in D 600). These are implemented in OrcaFlex as separate results.</p>
+        <h3>DNV OS F201 LRFD format</h3>
+        <p>Here, the environmental load is separated from the functional load obtained from the <a href="Codechecks,DNVfunctionalload.htm#DNVFunctionalLoadSpecifiedBy">functional load case</a>. The load at time $t$ in the currently active model is taken to be the combined load, $L(t)$, which can be treated (see appendix C in <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>) as a linear superposition of the environmental load, $L_\mathrm{E}(t)$, and the functional load, $L_\mathrm{F}$. The loads can then be separated
+        \begin{align}
+            M_\mathrm{x,E}(t) &amp;= M_\mathrm{x}(t) - M_\mathrm{x,F} \\
+            M_\mathrm{y,E}(t) &amp;= M_\mathrm{y}(t) - M_\mathrm{y,F} \\
+            T_\mathrm{e,E}(t) &amp;= T_\mathrm{e}(t) - T_\mathrm{e,F}
+        \end{align}
+        Note that the DNV OS F201 LRFD result, when the model is in the static state and the functional load is specified by the current model, will therefore have no environmental load contribution.</p>
+        <p>The required design load effects $T_\mathrm{e,d}$ and $|M_\mathrm{d}|$ are given by
+        \begin{align}
+            T_\mathrm{e,d} &amp;= \gamma_\mathrm{F}T_\mathrm{e,F} + \gamma_\mathrm{E}T_\mathrm{e,E} \\
+            M_\mathrm{x,d} &amp;= \gamma_\mathrm{F}M_\mathrm{x,F} + \gamma_\mathrm{E}M_\mathrm{x,E} \\
+            M_\mathrm{y,d} &amp;= \gamma_\mathrm{F}M_\mathrm{y,F} + \gamma_\mathrm{E}M_\mathrm{y,E} \\
+            |M_\mathrm{d}| &amp;= \sqrt{M_\mathrm{x,d}^2 + M_\mathrm{y,d}^2}
+        \end{align}
+        To account for the reduced environmental and functional load factors, each load effect is evaluated four times, using all the different permutations of the load factors ($\gamma_\mathrm{F}$ and $\gamma_\mathrm{E}, \gamma_\mathrm{RF}$ and $\gamma_\mathrm{RE}, \gamma_\mathrm{RF}$ and $\gamma_\mathrm{E}$, and $\gamma_\mathrm{F}$ and $\gamma_\mathrm{RE}$), and the combination yielding the largest magnitude is used in each case. This means that a different combination of factors might be used for the tension and the moment.</p>
+        <p>The LRFD code check result is calculated as
+        \begin{equation} \label{LRFD}
+            \begin{cases}
+                \gamma_\mathrm{c}\gamma_\mathrm{m}\gamma_\mathrm{SC}\left[\gamma_\mathrm{cm}\cfrac{|M_\mathrm{d}|}{M_\mathrm{k}}\sqrt{1-\left(\cfrac{p_\mathrm{i} - p_\mathrm{o}}{p_\mathrm{b}}\right)^2} + \left(\cfrac{T_\mathrm{e,d}}{T_\mathrm{k}}\right)^2\right] + \left(\cfrac{p_\mathrm{i} - p_\mathrm{o}}{p_\mathrm{b}}\right)^2
+                &amp; \text{if $p_\mathrm{i} \gt p_\mathrm{o}$ and $p_\mathrm{i}-p_\mathrm{o} \lt p_\mathrm{b}$} \\
+                \gamma_\mathrm{c}\gamma_\mathrm{m}\gamma_\mathrm{SC}\left(\cfrac{T_\mathrm{e,d}}{T_\mathrm{k}}\right)^2 + \left(\cfrac{p_\mathrm{i} - p_\mathrm{o}}{p_\mathrm{b}}\right)^2
+                &amp; \text{if $p_\mathrm{i} \gt p_\mathrm{o}$ and $p_\mathrm{i}-p_\mathrm{o} \geq p_\mathrm{b}$} \\
+                (\gamma_\mathrm{c}\gamma_\mathrm{m}\gamma_\mathrm{SC})^2\left[\gamma_\mathrm{cm}\cfrac{|M_\mathrm{d}|}{M_\mathrm{k}} + \left(\cfrac{T_\mathrm{e,d}}{T_\mathrm{k}}\right)^2\right]^2 + (\gamma_\mathrm{c}\gamma_\mathrm{m}\gamma_\mathrm{SC})^2\left(\cfrac{p_\mathrm{o} - P_\textrm{min}}{p_\mathrm{c}}\right)^2
+                &amp; \text{otherwise ($p_\mathrm{i} \leq p_\mathrm{o}$)}
+            \end{cases}
+        \end{equation}
+        where
+        \begin{align}
+            M_\mathrm{k} &amp;= f_\mathrm{y}\alpha_\mathrm{c}(\ODs - t_\mathrm{2})^2t_\mathrm{2} \\
+            T_\mathrm{k} &amp;= f_\mathrm{y}\alpha_\mathrm{c}\pi(\ODs - t_\mathrm{2})t_\mathrm{2} \\
+            \alpha_\mathrm{c} &amp;= \min\left\{1.2, (1 - \beta) + \beta\frac{f_\mathrm{u}}{f_\mathrm{y}}\right\} \\
+            \beta &amp;=
+                \begin{cases}
+                    0.4 + q_\mathrm{h} &amp; \text{if $\ODs/t_\mathrm{2} \lt 15$} \\
+                    (0.4 + q_\mathrm{h})(60 - \ODs/t_\mathrm{2})/45 &amp; \text{if $15 \leq \ODs/t_\mathrm{2} \lt 60$} \\
+                    0 &amp; \text{otherwise ($\ODs/t_\mathrm{2} \geq 60$)}
+                \end{cases} \\
+            q_\mathrm{h} &amp;= \frac{2}{\sqrt{3}} \frac{\max(p_\mathrm{i} - p_\mathrm{o}, 0)}{p_\mathrm{b}}
+        \end{align}
+        </p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This analysis excludes the terms associated with accidental loads. Under <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a>, accidental loads are not usually considered simultaneously with functional and environmental loads in global analyses. However, when conducting an SLS or ALS assessment, as per DNV OS F201, the environmental load effect factor, $\gamma_\mathrm{E}$, and the accidental load effect factor, $\gamma_\mathrm{A}$, both take the value 1.0, so the accidental loading could in principle be included in the OrcaFlex model alongside the environmental loading.</td>
+            </tr>
+        </table>
+        <h3>DNV OS F201 WSD format</h3>
+        <p>The WSD code check result is calculated as
+        \begin{equation} \label{WSD}
+            \begin{cases}
+                \cfrac{\gamma_\mathrm{cm}\cfrac{|M|}{M_\mathrm{k}}\sqrt{1-\left(\cfrac{p_\mathrm{i} - p_\mathrm{o}}{p_\mathrm{b}}\right)^2} + \left(\cfrac{T_\mathrm{e}}{T_\mathrm{k}}\right)^2 + \left(\cfrac{p_\mathrm{i} - p_\mathrm{o}}{p_\mathrm{b}}\right)^2}{\eta^2}
+                &amp; \text{if $p_\mathrm{i} \gt p_\mathrm{o}$ and $p_\mathrm{i}-p_\mathrm{o} \lt p_\mathrm{b}$} \\
+
+                \cfrac{\left(\cfrac{T_\mathrm{e}}{T_\mathrm{k}}\right)^2 + \left(\cfrac{p_\mathrm{i} - p_\mathrm{o}}{p_\mathrm{b}}\right)^2}{\eta^2}
+                &amp; \text{if $p_\mathrm{i} \gt p_\mathrm{o}$ and $p_\mathrm{i}-p_\mathrm{o} \geq p_\mathrm{b}$} \\
+
+                \cfrac{\left[\gamma_\mathrm{cm}\cfrac{|M|}{M_\mathrm{k}} + \left(\cfrac{T_\mathrm{e}}{T_\mathrm{k}}\right)^2\right]^2 + \left(\cfrac{p_\mathrm{o} - P_\textrm{min}}{p_\mathrm{c}}\right)^2}{\eta^4}
+                &amp; \text{otherwise ($p_\mathrm{i} \leq p_\mathrm{o}$)}
+            \end{cases}
+        \end{equation}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

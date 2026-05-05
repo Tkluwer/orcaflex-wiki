@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Compound object properties report</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Compound object properties report</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The compound object properties report is available from the popup menu on the <a href="Modelbrowser.htm#ObjectProperties">model browser</a>, and reports properties for the selected objects or groups. In addition, the report is included in the <a href="Linedata,Propertiesreport.htm">properties report</a> for an individual line.</p>
+        <p>The reported properties are based on an assumption that the objects are connected together in such a way as to move as a single rigid body. No attempt is made by OrcaFlex to verify whether or not that assumption is valid. It is your responsibility to ensure that the selected objects are appropriately chosen.</p>
+        <p>A number of object types do not have mass or volume: <a href="Links.htm">links</a>, <a href="Winches.htm">winches</a> and <a href="Constraints.htm">constraints</a>. These objects can be included in the compound object properties report, but contribute nothing to the properties. <a href="Shapes.htm">Shape</a> objects also have no mass, but do have well-defined volume. However, since that volume is never used to generate a buoyancy force, shape objects also contribute nothing to the reported compound properties.</p>
+        <p><a href="Vessels.htm">Vessel</a> objects have well-defined mass, but their buoyancy is treated somewhat differently from other object types. Consequently, compound properties are not reported if a vessel is included in the selected objects. <a href="Attachments,Stiffeners.htm">Line stiffeners</a> are implemented in a way that makes it difficult to calculate compound properties so, again, compound properties are not reported if a line stiffener is included in the selected objects.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Centre of mass and mass moments of inertia are reported using the instantaneous object positions (in the current model state). These instantaneous positions can change from reset state, to static state, and during dynamics, and the values reported here reflect those changes.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Wetted volume properties are also reported using instantaneous positions, and can account for partial submergence. However, other properties that are related to volume and buoyancy are reported assuming complete submergence.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Inertia contributions due to flooding of spar buoy or towed fish hollow cylinders are not accounted for in these values.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Compression due to bulk modulus effects is not accounted for in these values.</td>
+            </tr>
+        </table>
+        <p>The following properties are reported:</p>
+        <h3>Weight</h3>
+        <p>The force due to gravity acting on the mass of the objects.</p>
+        <h3>Buoyancy</h3>
+        <p>The weight of water displaced by the volume of the objects, based on a <a href="Environment,Seadensitydata.htm#NominalSeaDensity">nominal water density</a>.</p>
+        <h3>Submerged weight</h3>
+        <p>Weight $-$ buoyancy.</p>
+        <h3>Mass</h3>
+        <p>The total mass of the objects.</p>
+        <h3>Displaced mass</h3>
+        <p>The mass of water displaced by the volume of the objects, based on a <a href="Environment,Seadensitydata.htm#NominalSeaDensity">nominal water density</a>.</p>
+        <h3>Submerged mass</h3>
+        <p>Mass $-$ displaced mass.</p>
+        <h3>Centre of mass</h3>
+        <p>The centre of mass of the objects, calculated as
+        \begin{equation}
+            \frac{\displaystyle \sum_i m_i \vec{p}^\mathrm{m}_i}{\displaystyle \sum_i m_i}
+        \end{equation}
+        where $m_i$ and $\vec{p}^\mathrm{m}_i$ are the masses and centres of mass of the objects, respectively.</p>
+        <p>The centre of mass is reported with respect to the axes of an object selected on the properties form.</p>
+        <h3>Mass moments of inertia</h3>
+        <p>The total rotational inertia of the objects, acting about the compound centre of mass. This is reported as a tensor with respect to the axes of the selected object.</p>
+        <h3>Volume</h3>
+        <p>The total volume of the objects.</p>
+        <h3>Centre of volume</h3>
+        <p>The centre of volume of the objects, calculated as
+        \begin{equation}
+            \frac{\displaystyle \sum_i v_i \vec{p}^\mathrm{v}_i}{\displaystyle \sum_i v_i}
+        \end{equation}
+        where $v_i$ and $\vec{p}^\mathrm{v}_i$ are the volumes and centres of volume of the objects, respectively.</p>
+        <p>The centre of volume is reported with respect to the axes of an object selected on the properties form.</p>
+        <h3>Wetted volume</h3>
+        <p>The total wetted volume of the objects.</p>
+        <h3>Centre of wetted volume</h3>
+        <p>The centre of wetted volume of the objects, calculated as
+        \begin{equation}
+            \frac{\displaystyle \sum_i \bar{v}_i \bar{\vec{p}}^\mathrm{v}_i}{\displaystyle \sum_i \bar{v}_i}
+        \end{equation}
+        where $\bar{v}_i$ and $\bar{\vec{p}}^\mathrm{v}_i$ are the wetted volumes and centres of wetted volume of the objects, respectively.</p>
+        <p>The centre of wetted volume is reported with respect to the axes of an object selected on the properties form.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

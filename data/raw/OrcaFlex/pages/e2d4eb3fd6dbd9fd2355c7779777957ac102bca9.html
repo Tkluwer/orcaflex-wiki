@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types: RAO data checklist</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types: RAO data checklist</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a href="Vesseltypes,RAOs.htm">RAO</a> data are notoriously error-prone and difficult to check. It is essential that you know what <a href="Vesseltypes,Conventions.htm">conventions</a> apply to your data; these may be documented with the data, but sometimes you may have to deduce what they are. You should have answers to all the following questions:</p>
+        <h3>To what point on the vessel do the data apply?</h3>
+        <p>This is the <a href="Vesseltypes,RAOs.htm#VesselTypeRAOOrigin">RAO origin</a> and is often the vessel centre of mass, but you need to be sure. If it is not specified check with your data supplier.</p>
+        <h3>To what point on the vessel are the phases relative?</h3>
+        <p>This is the <a href="Vesseltypes,RAOs.htm#RAOPhaseOrigin">RAO phase origin</a> and is usually, but not always, the same as the RAO origin.</p>
+        <h3>Are the responses in dimensional or RAO form?</h3>
+        <p>RAO form (i.e. for unit wave amplitude) is the most common; data giving dimensional form would have to also give the associated wave amplitudes/heights. OrcaFlex will <i>only</i> accept RAO form.</p>
+        <h3>In what form are the rotational roll, pitch and yaw RAOs?</h3>
+        <p>Units such as degrees/m or radians/m (<a href="Vesseltheory,RAOsandphases.htm#VesselTypeDisplacementRAOs">displacement</a> RAOs), or kN.m/m (<a href="Vesseltheory,RAOsandphases.htm#VesselTypeWaveLoadRAOs">wave load</a> RAOs), almost always mean the rotational motions are relative to waves of unit amplitude.</p>
+        <p>Very rarely, rotational RAO amplitudes are given per unit wave height (i.e. double amplitude) – check your data source. In this case you will have to multiply the RAOs by 2 manually, before entry to OrcaFlex.</p>
+        <p>Units such as degrees/degree, radians/radian, or no units (displacement RAOs), or kN.m/radian (wave load RAOs), imply rotational RAOs relative to waves of unit steepness or maximum slope.</p>
+        <p>For long wave periods in deep water, the rotational <i>displacement</i> RAOs in the wave plane (e.g. pitch in head or stern seas) should tend to 1 for RAOs relative to unit maximum slope, or to $\pi$ for RAOs relative to unit steepness.</p>
+        <h3>Are the phases in degrees or radians?</h3>
+        <p>Unless you only have a small amount of data, this should be obvious from the range of phase values.</p>
+        <h3>What directions are positive for surge, sway, heave, roll, pitch and yaw?</h3>
+        <p>Often they are surge positive forward, sway positive to port, heave positive up, but some authors use heave positive downwards. Roll, pitch and yaw are usually positive when clockwise about the positive surge, sway and heave directions.</p>
+        <p>Most data sources use right-handed axes, but not all. OrcaFlex allows complete generality in its data input, but you must find out how your data are defined.</p>
+        <h3>To what phase time origin are the phases relative?</h3>
+        <p>OrcaFlex allows you to specify that the phases are relative to the time the wave <a href="Vesseltypes,Conventions.htm#VesselTypePhaseConvention">crest, trough, zero up-crossing or zero down-crossing</a> passes the <a href="Vesseltypes,RAOs.htm#RAOPhaseOrigin">phase origin</a>. The passage of the crest past the <a href="Vesseltypes,RAOs.htm#VesselTypeRAOOrigin">RAO origin</a> is the most common phase time origin, but you need to check and tell OrcaFlex – see also phase leads/lags below.</p>
+        <h3>Are the phases leads or lags?</h3>
+        <p>Phase conventions are sometimes documented by giving the formula used to represent the harmonic motion. Commonly used ones are:</p>
+        <ul>
+            <li value="1">$A\,\cos(\omega t - \phi)$ or $A\,\cos(\phi - \omega t)$ imply that phase $\phi$ is a lag.</li>
+            <li value="2">$A\,\cos(\omega t + \phi)$ implies that phase $\phi$ is a lead.</li>
+        </ul>
+        <p>Sine rather than cosine may be used in these formulae, with no effect on whether the phases are leads or lags.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

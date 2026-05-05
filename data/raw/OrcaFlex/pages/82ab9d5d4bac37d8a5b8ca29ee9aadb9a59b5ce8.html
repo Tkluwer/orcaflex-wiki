@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Post-processing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Post-processing: Instruction format</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Post-processing: Instruction format</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The easiest way to learn about the instruction format is by using the <a href="Post-processing,Instructionswizard.htm">instructions wizard</a> which allows you to create instructions in an interactive manner.</p>
+        <p>In the <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a>, each instruction consists of the following cells.</p>
+        <h3><a name="InstructionFormatSheet"></a>Sheet name</h3>
+        <p>The name of the worksheet in which cells are to be written. If a worksheet with this name already exists, then the specified <b>label</b> and <b>output</b> cells will be overwritten but other cells will be left unchanged. If no sheet of that name exists then one will be created.</p>
+        <h3><a name="InstructionFormatLabelCell"></a>Label cell</h3>
+        <p>The cell in the <b>sheet name</b> worksheet to which the <b>label</b> (if not empty) will be written.</p>
+        <h3><a name="InstructionFormatLabel"></a>Label</h3>
+        <p>The string to be written to the <b>label cell</b>. This cell can be left empty, in which case the label cell is ignored.</p>
+        <h3><a name="InstructionFormatOutputCell"></a>Output cell</h3>
+        <p>The cell in the <b>sheet name</b> worksheet to which results or data should be written. Some commands specify multiple-value output – for example a time history consists of a column of results. In this case the <b>output cell</b> specifies the top left cell of the block of cells to be written.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The output cell (or label cell) can be specified directly, e.g. B7, but can also be specified indirectly using standard Excel formulae.</td>
+            </tr>
+        </table>
+        <h3>Command</h3>
+        <p>This should be either one of the <a href="Post-processing,Pre-definedcommands.htm">pre-defined commands</a> or empty. If this cell is empty, then the <b>output cell</b> is ignored and just the label is output.</p>
+        <h3>Object name</h3>
+        <p>The <a href="Themodel.htm">name</a> of the OrcaFlex object whose results or data are output.</p>
+        <h3><a name="Results_Spreadsheet_Additional_Data"></a>Additional data</h3>
+        <p>This column is used when outputting results for certain types of OrcaFlex object, as follows.</p>
+        <p>For the <b>environment</b> object you need to specify the global X,Y,Z coordinates of the point for which you want results – the coordinates must be separated by the ';' character. If no point is specified then (0,0,0) will be assumed. If the result requires a disturbance vessel, this is specified after the coordinates, e.g. "0;0;0; DisturbanceVesselName=Vessel1".</p>
+        <p>For <b>vessel</b> objects, some results require the local x,y,z coordinates of the point for which you want results. The coordinates must be separated by the ';' character. Leave this cell blank to use the vessel origin.</p>
+        <p>For <b>6D buoy</b> objects, you must specify the <b>wing name</b> if you are requesting a wing result, or a point in local x,y,z buoy coordinates for some other results – the coordinates must be separated by the ';' character, or left blank to use the buoy origin.</p>
+        <p>For supports results offered by <b>vessel</b> and <b>6D buoy</b> objects you need to specify the support index and, if applicable, a supported line name, e.g. "SupportIndex=3" and "SupportIndex=4; SupportedLineName=Line1".</p>
+        <p>For Morison element results offered by <b>vessel</b> and <b>6D buoy</b> objects you need to specify the element index and, if applicable, the arc length, e.g. "ElementIndex=2" and "ElementIndex=1; Arclength 25.0".</p>
+        <p>For <b>winch</b> objects you may need to specify the winch connection number.</p>
+        <p>For <b>line</b> objects you must give the position on the line for which results are wanted. There are a variety of ways to do this:</p>
+        <ul>
+            <li value="1">The position can be specified by arc length, e.g. "Arclength 25.0".</li>
+            <li value="2">The node number can be specified, e.g. "Node 4".</li>
+            <li value="3">One of the line ends can be specified, e.g. "End A", "End B" or more concisely "A" or "B".</li>
+            <li value="4">The touchdown position can be used: "Touchdown".</li>
+            <li value="5">For stress results you must also give the position of the point within the cross section through the specified arc length. You do this by specifying <a href="Lineresults.htm#CrossSectionRTheta">radial position and theta</a> values, e.g. "Inner", "Outer", "Mid", "SpecifiedR 0.2", "Theta 270.0" etc.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>You must specify an arc length together with both R and Theta separated by the ';' character, e.g. "Arclength 20.0; Inner; Theta 270.0", "End A; Outer; Theta -45.0", "Node 7; Outer; Theta 17.8", "Arclength 20.0; SpecifiedR 0.2; Theta 270.0" etc.</td>
+            </tr>
+        </table>
+        <ul>
+            <li value="1"><a name="Post_processing_Instruction_Format_Clearance_Line_Name"></a><a href="Lineresults,Contact.htm#LineResultsClearance">Clearance results</a> can be reported either as clearances from this line to all other lines or from this line to a specified other line. You can choose this other line by adding its name after the position, e.g. "Arclength 35; Line2", "Node 4; Riser"; "End B; Hose" etc. If you do not specify another line (e.g. "Arclength 35") then clearances will be reported from this line to <i>all</i> other lines.</li>
+        </ul>
+        <p>The results are given for the nearest appropriate <a href="Lineresults.htm#LineResultsSpecifyingPosition">result point</a>.</p>
+        <p>For <b>turbine</b> objects, some results require the local x,y,z coordinates of the point for which you want results. The coordinates must be separated by the ';' character. Leave this cell blank to use the turbine origin.</p>
+        <p>For turbine <b>blade</b> results you must specify the blade index, e.g. "BladeIndex=1". For blade results that also depend on the position along the blade you must specify that position. For example:</p>
+        <ul>
+            <li value="1">The position can be specified by arc length, e.g. "Arclength 25.0".</li>
+            <li value="2">One of the ends can be specified, e.g. "End A", "End B" or more concisely "A" or "B".</li>
+        </ul>
+        <p>The results are given for the nearest appropriate result point.</p>
+        <p>When specifying both blade index and position, these are separated by the ';' character, e.g. "BladeIndex=2; End A" or "BladeIndex=1; Arclength 25.0".</p>
+        <p><a name="Results_Spreadsheet_Additional_Data_Range_Graphs"></a>For the <a href="Post-processing,Rangegraphcommands.htm#ResultsSpreadsheetRangeGraphCommand">range graph commands</a> you can specify a range of arc lengths, e.g. "20 to 50". You can also use ranges such as "&lt;35" or "&gt;60" to specify all arc lengths less than or greater than that given.</p>
+        <p>For the <a href="Post-processing,Timehistoryandrelatedcommands.htm#RayleighExtremes">Rayleigh extremes</a> instruction you can specify the <a href="Post-processing,Timehistoryandrelatedcommands.htm#RayleighExtremes">parameters</a> for the extreme value statistics analysis.</p>
+        <p>For the <a href="Post-processing,Frequencydomaincommands.htm">frequency domain</a> instructions you can specify the storm duration used to calculate the most probable maximum.</p>
+        <p>For the <a href="Post-processing,Timehistoryandrelatedcommands.htm#Results_Spreadsheet_Cycle_Histogram_Command">cycle histogram</a> instruction you can specify the bin size and how the bin quantity is reported (as a count or percentage).</p>
+        <p>For the <a href="Post-processing,Basiccommands.htm#ResultsSpreadsheetDuplicateSheetCommand">duplicate sheet</a> instruction, the source worksheet is specified in this column.</p>
+        <p>For the <a href="Post-processing,Basiccommands.htm#Results_Spreadsheet_Clear_Command">clear</a> instruction, the range to be cleared is specified in this column. If the value in this column is left empty then the entire sheet is cleared.</p>
+        <p><a name="ExternalResultText"></a>For externally calculated results defined in an <a href="Externalfunctions.htm">external function</a>, you can specify the external result text to be passed to the external function in the form "externalResultText=your text".</p>
+        <h3><a name="Results_Spreadsheet_Period_Column"></a>Simulation period</h3>
+        <p>The period of simulation for which results are wanted. This can be <b>Whole simulation</b>, <b>Latest wave</b>, <b>Static state</b>, <b>Build up</b> or a stage number (0 for the build-up, 1 for stage 1 etc.).</p>
+        <p>It can also be a <b>Specified Period</b> of simulation, given in the form "$t_1 \text{ to } t_2$" where $t_1$ and $t_2$ are numeric time values that are in the simulation and $\text{simulation start time} \leq t_1 \leq t_2 \leq \text{simulation end time}$. For example "20 to 30" or "-12.5 to +35.7". The time values $t_1$ and $t_2$ can be specified as ~ which is interpreted as simulation start time and simulation finish time respectively.</p>
+        <p>For <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesised</a> time history and range graph results in a frequency domain simulation there is no simulation start and end time to limit the specified period.</p>
+        <p>To include <a href="Results,Producingresults.htm#ResultsIncludeRestartParentModels">restart parent models</a>, use a specified period of the form "$t_1 \text{ to } t_2 \text{ collated}$".</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If you use the static state period then a single value will be reported – the value of the variable at the very beginning of the simulation.</td>
+            </tr>
+        </table>
+        <p>This cell should be left empty for the <a href="Post-processing,Datacommands.htm">data commands</a>, and when outputting static state results using <a href="Post-processing,Timehistoryandrelatedcommands.htm#Results_Spreadsheet_Static_Result_Command">Static result</a> and the <a href="Post-processing,Rangegraphcommands.htm#ResultsSpreadsheetRangeGraphCommand">range graph commands</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This specified period format can be used to extract results at a single time point; for example the period "27.4 to 27.4" will give the results at the nearest log sample to time 27.4.</td>
+            </tr>
+        </table>
+        <h3>Variable</h3>
+        <p>The name of the output variable.</p>
+        <p>If the command is a results command (e.g. <a href="Post-processing,Timehistoryandrelatedcommands.htm#ResultsSpreadsheetTimeHistoryCommand">Time history</a>, <a href="Post-processing,Rangegraphcommands.htm#ResultsSpreadsheetRangeGraphCommand">Range graph</a>, <a href="Post-processing,Timehistoryandrelatedcommands.htm#Results_Spreadsheet_Linked_Statistics_Command">Linked statistics</a>, <a href="Post-processing,Timehistoryandrelatedcommands.htm#Results_Spreadsheet_Min_Max_Mean_SD_Command">Min</a> etc.) this should be set to the same name as is used for the result in OrcaFlex. For example <b>effective tension</b>, <b>curvature</b>, <b>surge</b>, etc.</p>
+        <p>If the command is <a href="Post-processing,Datacommands.htm">Get data</a> then this is the <a href="Batchscript,Obtainingdatanames.htm">data name</a> of the data item.</p>
+        <p>If the command is <a href="Post-processing,Datacommands.htm">Set data</a> then this is <b>name = value</b> where name is the <a href="Batchscript,Obtainingdatanames.htm">data name</a> of the data item and value is its new value.</p>
+        <p>If the command is <a href="Post-processing,Datacommands.htm">Select</a> then this is the wave train, draught, RAO direction or QTF direction to be selected.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

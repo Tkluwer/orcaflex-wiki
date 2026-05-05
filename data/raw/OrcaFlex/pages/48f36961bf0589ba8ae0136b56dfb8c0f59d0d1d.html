@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Results: Extreme value statistics results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Results: Extreme value statistics results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>There is often a requirement to predict the extreme responses of a system, for example to determine the likelihood of a load exceeding a critical value that may lead to failure. Such values are needed when using standards such as <a href="Referencesandlinks.htm#DNV-OS-F201">DNV OS F201</a> and <a href="Referencesandlinks.htm#APIRP2SK">API RP 2SK</a>.</p>
+        <p>OrcaFlex can estimate extreme values for any given <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> <![CDATA[ ]]><a href="Results,Selectingresults.htm">result</a> by analysing the simulated time history of the variable using extreme value statistical methods. You may, for instance, perform a mooring analysis in an irregular sea-state and then estimate the maximum mooring line tension for a 3-hour storm.</p>
+        <p>The statistical theory for this estimation is well-established and is described in the <a href="Extremevaluestatisticstheory.htm">theory section</a>. The procedure is essentially this:</p>
+        <ul>
+            <li value="1">You select the statistical distribution to be used to model the distribution of extremes.</li>
+            <li value="2">OrcaFlex estimates the distribution model parameters that best fit the simulation time history of the variable.</li>
+            <li value="3">OrcaFlex uses the fitted distribution to estimate and report the required extreme statistic (e.g. return level), for a specified period of exposure.</li>
+            <li value="4">OrcaFlex provides <a href="#ExtremeStatisticsDiagnosticGraphsPage">diagnostic graphs</a> that you should use to judge the reliability of the results.</li>
+        </ul>
+        <p>The extreme value statistics results form is designed to lead you through this process.</p>
+        <p>When you open the extreme value statistics results form, for a <a href="Results,Selectingresults.htm">selected result</a>, you will come first to the <a href="#ExtremeStatisticsDataPage"><b>data</b></a> page, where you will select the distribution. Moving then to either of the other pages (<b>results</b> or <b>diagnostic graphs</b>) will cause OrcaFlex to carry out the estimation part of the procedure. The <a href="#ExtremeStatisticsDiagnosticGraphsPage">diagnostic graphs</a> assist in testing the model. The <a href="#ExtremeStatisticsResultsPage">results</a> page reports the estimated statistics, e.g. the return value for the specified period, the estimation uncertainty inherent in that value etc.</p>
+        <h2><a name="ExtremeStatisticsDataPage"></a>Data</h2>
+        <p>For convenience, the time history result graph is reproduced on the data page. The data required for the fitting of the model are entered on this page, and are as follows.</p>
+        <h3><a name="ExtremeStatisticsDistribution"></a>Distributions</h3>
+        <p>These fall into two groups, according to the statistical method with which they are applied. For details see the <a href="Extremevaluestatisticstheory.htm">extreme value statistics theory</a> section.</p>
+        <ul>
+            <li value="1"><b>Rayleigh</b> distribution. This method assumes that the variable is a stationary Gaussian process. This is perhaps a reasonable assumption for waves, particularly in deep water, and for responses which are approximately linear with respect to wave height. However, for many other variables of interest, the Gaussian assumption is invalid and leads to poor estimates of extreme values.</li>
+            <li value="2"><b>Weibull and generalised Pareto (GPD)</b> distributions. These distributions are both fitted using the <a href="Extremevaluestatisticstheory.htm#ExtremeStatisticsMaximumLikelihood">maximum likelihood method</a>. Historically, the Weibull distribution has often been used for marine systems, but the generalised Pareto is preferred by the extreme value statistics community because of its sound mathematical foundations.</li>
+        </ul>
+        <h3>Extremes to analyse</h3>
+        <p>Specifies whether maxima (<b>upper tail</b>) or minima (<b>lower tail</b>) are to be analysed.</p>
+        <h3><a name="ExtremeStatisticsThreshold"></a><a name="ExtremeStatisticsDeclusterPeriod"></a>Threshold and decluster period</h3>
+        <p>These data are only required when using the Weibull and GPD distributions, which are fitted to extremes of the time history, and those extremes are selected using the <a href="Extremevaluestatisticstheory.htm#ExtremeStatisticsPeaksOverThreshold">peaks-over-threshold</a> method with (optional) <a href="Extremevaluestatisticstheory.htm#ExtremeStatisticsDeclustering">declustering</a>.</p>
+        <p>The <b>threshold</b> controls the <a href="Extremevaluestatisticstheory.htm#ExtremeStatisticsPeaksOverThreshold">peaks-over-threshold method</a>. This allows you to control the extent to which the analysis is based on only the extreme values in the data (the tail of the distribution).</p>
+        <p>The <b>decluster period</b> controls the <a href="Extremevaluestatisticstheory.htm#ExtremeStatisticsDeclustering">declustering</a>. This helps avoid or reduce any statistical dependence between the extreme data values used in the analysis. It can be set to one of the following:</p>
+        <ul>
+            <li value="1">Zero, in which case no declustering will be done, and all values above the specified threshold will be included. This is generally not recommended since the values are unlikely to be independent.</li>
+            <li value="2">A positive value. In this case OrcaFlex will break the sequence of time history values into clusters of successive values that stay above the threshold. It will then <i>decluster</i> by merging successive clusters that are separated by periods (during which the variable is less than the threshold) that last no longer than the specified decluster period. The most extreme value of each of the resulting merged clusters will then be included in the analysis.</li>
+            <li value="3">'~'. This special value may be used to tell OrcaFlex to take the clusters to be the groups of values between successive up-crossings of the mean value (or down-crossings if analysing lower tail). The most extreme value of each such cluster will then be included in the analysis, but ignoring any that do not exceed the threshold.</li>
+        </ul>
+        <p>The threshold is drawn on the time history graph, to help visualise its value relative to the extremes of the data. The number of data points that will be included in the analysis (after the threshold and declustering have been done) is also displayed. This helps with setting the threshold and decluster period.</p>
+        <p>The best value for the threshold is one that strikes a balance between a not-extreme-enough value (which will increase the number of data points fitted but may give biased fitting by allowing less extreme values to influence the fitting too much), and a too-extreme value (which will fit to only the more relevant extreme data points, but may give very wide confidence intervals if there are too few such extremes in the data).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>OrcaFlex provides a default value for threshold. This is calculated as $\mu + 3\sigma$ where $\mu$ and $\sigma$ are the mean and standard deviation, respectively, of the time history. This value is provided because OrcaFlex needs to have an initial value. However, there is no reason to believe that this initial value will be an appropriate threshold value and so we do not recommend that you use this value in your analysis.</td>
+            </tr>
+        </table>
+        <h2><a name="ExtremeStatisticsResultsPage"></a>Results</h2>
+        <p>The following data items, found on the results page, do not affect the fitting of the statistical model. Rather, they are applied to the fitted model to obtain the reported results.</p>
+        <h3>Rayleigh</h3>
+        <p><a name="ExtremeStatisticsStormDuration"></a><b>Storm duration</b> is the return period for which the return level is reported. The length of the simulation, relative to this duration, will determine the accuracy of the estimate for the return level.</p>
+        <p><b>Risk factor</b> is the probability of exceeding (or falling below, for lower tail) the estimated extreme value. For example, you may ask for the 3-hour extreme value that is exceeded with a probability of 0.01 (i.e. a risk factor of 1%).</p>
+        <h3>Weibull and GPD</h3>
+        <p><b>Storm duration</b> is defined as for the Rayleigh distribution.</p>
+        <p>The <a href="Extremevaluestatisticstheory.htm#ExtremeStatisticsMaximumLikelihood">maximum likelihood</a> fitting procedure used for these distributions allows the estimation of a <b>confidence interval</b> for the return level, for a specified <b>confidence level</b>. OrcaFlex reports this estimated confidence interval in addition to the estimated return level.</p>
+        <p>The reported <b>return level</b> is defined to be the level whose expected number of exceedences in the specified storm duration is one. The fitted values of the model parameters and corresponding standard errors are also reported.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For some values of storm duration (usually small values) it might not be possible to calculate the return level. This is indicated by the value 'N/A' (meaning 'not available'). Similarly, for some combinations of storm duration and confidence level, the calculation may fail to determine the confidence limits, and again these are then denoted by 'N/A'.</td>
+            </tr>
+        </table>
+        <h2><a name="ExtremeStatisticsDiagnosticGraphsPage"></a>Diagnostic graphs</h2>
+        <p>The diagnostic graphs will help you to assess the goodness-of-fit of the model, and how appropriate or not the fitted distribution is. They should be interpreted together,  not in isolation, as follows.</p>
+        <ul>
+            <li value="1">The <b>quantile plot</b> displays quantiles of the empirical data plotted against model quantiles. If the model is a good fit, then the points should lie close to the superimposed diagonal line, and any significant departure from this (for example a systematic trend away from the diagonal) indicates poor model fit. The vertical lines are pointwise 95% <b>tolerance intervals</b> and may be used as a guide to deciding whether any departure from the diagonal is statistically significant. If all the points are contained within their associated tolerance intervals, then the modelled values are probably sufficiently close to the empirical value for the model fit not to be of concern. If, however, a significant number of the points fall outside their associated tolerance intervals, then that may raise concerns about the validity of the fitted model.</li>
+            <li value="2">The <b>return level plot</b> shows return level against return period (i.e. <a href="#ExtremeStatisticsStormDuration">storm duration</a>), with the latter on a logarithmic scale to highlight the effect of extrapolation. The central line on the graph is the return level for the fitted model, and the pair of outer lines the corresponding pointwise 95% confidence limits. The points are the empirical return levels, based upon the data, and should lie between the confidence limits if the model fits the data well. As with the quantile plot, a significant number of points contravening these limits indicates poor model fit. Again, OrcaFlex may sometimes be unable to determine the confidence limits for some return periods – this may result in gaps in the confidence limit lines, or even in their not appearing at all.</li>
+        </ul>
+        <p>An example of diagnostics graphs indicating a good model fit is shown below:</p>
+        <p class="Figure">
+            <img src="../image/175/ExtremeStatisticsDiagnostics.png" width="875px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Diagnostics graphs for a good model fit</td>
+            </tr>
+        </table>
+        <p>If either of these graphs indicates a poor model fit, then you should reconsider the entries on the data page:</p>
+        <ul>
+            <li value="1"><a href="#ExtremeStatisticsDistribution">Distribution</a>. The distribution may be inappropriate – the data may simply not conform to the selected distribution.</li>
+            <li value="2"><a href="#ExtremeStatisticsThreshold">Threshold</a>. The threshold may be too low, hence including too many points which are not in the tail of the distribution; or too high, resulting in too few data points for the analysis and consequent large variation in the results.</li>
+            <li value="3"><a href="#ExtremeStatisticsDeclusterPeriod">Decluster period</a>. This may be too long (so too few data points), or too short (so successive data points might not be independent).</li>
+        </ul>
+        <h2><a name="Automation"></a>Automation</h2>
+        <p>The extreme value statistics capabilities can be automated in a number of different ways.</p>
+        <h3>OrcaFlex spreadsheet</h3>
+        <p>The <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a> post-processing facility supports analysis using the Rayleigh distribution via the <a href="Post-processing,Timehistoryandrelatedcommands.htm#RayleighExtremes">Rayleigh extremes</a> command. The Weibull and GPD distributions are not available in the current version due to the complexity of threshold selection.</p>
+        <h3>OrcaFlex programming interface</h3>
+        <p>The C/C++, Delphi, Python and MATLAB <a href="Automation,Introduction.htm#OrcFxAPI">programming interfaces</a> to OrcaFlex all support automation of extreme value statistics. As with all other functionality, the Python and MATLAB interfaces are the easiest to use.</p>
+        <p>The full analysis capability is available via the programming interface. That is, in contrast to the OrcaFlex spreadsheet, analysis using the Weibull and GPD distributions is available.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

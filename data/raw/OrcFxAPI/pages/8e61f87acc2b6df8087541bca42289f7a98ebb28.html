@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions|Native external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Native external function examples: Introduction</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Native external function examples: Introduction</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Writing external functions can be a complex task with a steep learning curve. We provide a number of examples of external functions which are intended to make the learning process more accessible:</p>
+        <p><a href="../resources/NativeExternalFunctionExamples.zip"><button>Download native external function examples</button></a>
+        </p>
+        <p>Each example is contained in a separate directory. Initially you should start with the <a href="Nativeexternalfunctionexamples,Winganglefunctions.htm">wing angle function examples</a>. These start with the simplest possible example of an external function, and progressively introduce more functionality. The remaining examples cover more complex aspects of external function coding.</p>
+        <p>The ZIP file contains the code for all of the examples. Each individual example, or collection of related examples, is described in one of the following topics in this section:</p>
+        <ul>
+            <li value="1"><a href="Nativeexternalfunctionexamples,Winganglefunctions.htm">Wing angle functions</a>
+            </li>
+            <li value="2"><a href="Nativeexternalfunctionexamples,Linetypebendstiffness.htm">Line type bend stiffness</a>
+            </li>
+            <li value="3"><a href="Nativeexternalfunctionexamples,Linestressexternalresult.htm">Line stress external results</a>
+            </li>
+            <li value="4"><a href="Nativeexternalfunctionexamples,Dynamicpositioningsystem.htm">Dynamic positioning system</a>
+            </li>
+            <li value="5"><a href="Nativeexternalfunctionexamples,PIDcontroller.htm">PID controller</a>
+            </li>
+        </ul>
+        <h3>Common source files</h3>
+        <p>Your OrcaFlex installation provides source code files that define the C/C++ API and source files that support you in writing your own external functions. We have used these files in our external function examples - all of the topic folders have these in common.</p>
+        <p>The following source files are used in each of the external function examples:</p>
+        <ul>
+            <li value="1"><code>OrcFxAPI.h</code>
+            </li>
+            <li value="2"><code>OrcFxAPI_wrapper.cpp</code> and <code>OrcFxAPI_wrapper.hpp</code></li>
+            <li value="3"><code>OrcFxAPIExplicitLink.c</code> and <code>OrcFxAPIExplicitLink.h</code></li>
+            <li value="4"><code>RegisterCapabilities.cpp</code>
+            </li>
+            <li value="5"><code>Utils.cpp</code> and <code>Utils.hpp</code></li>
+        </ul>
+        <p>The use of <code>OrcFxAPI_wrapper</code> source files in your own functions is optional. It is possible to directly access functions in <code>OrcFxAPI.h</code> instead, but the wrapper is intended to allow you to write more readable code, and we recommend its use.</p>
+        <h2>Compiling the examples</h2>
+        <p>Each example is provided with a pre-built DLL containing the compiled external function. When you come to write your own external functions you will need to compile them, and we now describe how to do that. You can use this as a template for how to build your own external function code.</p>
+        <p>We have developed the examples using C++ and the <a href="https://cmake.org/" target="_blank">CMake build system</a>. Compiling and linking C++ code in a structured and maintainable manner is a notoriously complex task. Using CMake shields us from a lot of that complexity, and makes it easy to build the code using a variety of tool chains. We have supplied CMake projects designed for use with either Visual Studio or MinGW/g++ on msys2. You could use these CMake projects as a good starting point to use with other tools if necessary.</p>
+        <p>We will describe the build process using the <code>WingAngleFromTime</code> example, but the same principles will apply for all of the examples.</p>
+        <h3>Visual Studio</h3>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>We have developed and tested the CMake projects using Visual Studio 2022.</td>
+            </tr>
+        </table>
+        <p>There are two ways to <a href="https://learn.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio" target="_blank">work with and build CMake based projects using Visual Studio</a>: from the GUI or the command line.</p>
+        <p>From the GUI you need to use the <b>open folder</b> action to select and then open the folder containing the <code>CMakeLists.txt</code>. For the <code>WingAngleFromTime</code> example, this folder is named <code>WingAngleFromTime</code> and the other examples follow the same pattern.</p>
+        <p>Once you open the folder, Visual Studio will execute the appropriate CMake commands to prepare the project for compilation in your environment. The <a href="https://learn.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio" target="_blank">Visual Studio documentation</a> contains more detail on the Visual Studio integration with CMake.</p>
+        <p>You can also build the examples from the command line with the same tool chain. First of all you need to <a href="https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line" target="_blank">open a developer command prompt</a>. Change to the directory of the example which you wish to compile and issue the following commands:</p>
+        <p class="Code">cmake -B .vs -A x64<br />cmake --build .vs --config Release</p>
+        <p>The output looks like this:</p><pre>C:\&gt;cd NativeExternalFunctionExamples\WingAngleFromTime
+
+C:\NativeExternalFunctionExamples\WingAngleFromTime&gt;cmake -B .vs -A x64
+-- Building for: Visual Studio 17 2022
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.19045.
+-- The C compiler identification is MSVC 19.44.35217.0
+-- The CXX compiler identification is MSVC 19.44.35217.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/Professional/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Professional/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- MSVC detected
+-- Configuring done (10.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: C:/NativeExternalFunctionExamples/WingAngleFromTime/.vs
+
+C:\NativeExternalFunctionExamples\WingAngleFromTime&gt;cmake --build .vs --config Release
+MSBuild version 17.14.23+b0019275e for .NET Framework
+
+  1&gt;Checking Build System
+  Building Custom Rule C:/NativeExternalFunctionExamples/WingAngleFromTime/CMakeLists.txt
+  OrcFxAPI_wrapper.cpp
+  Utils.cpp
+  WingAngleFromTime.cpp
+  Generating Code...
+  OrcFxAPIExplicitLink.c
+  RegisterCapabilities.c
+  Generating Code...
+     Creating library C:/NativeExternalFunctionExamples/WingAngleFromTime/.vs/Release/WingAngleFromTime.lib and object C:/NativeExternalFunctionExamples/WingAngleFromTime/.vs/Release/WingAngleFromTime.exp
+  WingAngleFromTime.vcxproj -&gt; C:\NativeExternalFunctionExamples\WingAngleFromTime\.vs\Release\WingAngleFromTime.dll
+  Building Custom Rule C:/NativeExternalFunctionExamples/WingAngleFromTime/CMakeLists.txt</pre>
+        <h3>MinGW/g++ on msys2</h3>
+        <p>The <a href="https://gcc.gnu.org/" target="_blank">GNU Compiler Collection (GCC)</a> is an open source project containing a number of compilers for a range of languages. There are many different ways to use GCC on Windows, but we have found the <a href="https://www.msys2.org/" target="_blank">msys2</a> environment to be a very simple and effective way to do this. We will therefore use msys2 to demonstrate compilation with GCC.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><a href="https://www.mingw-w64.org/" target="_blank">MinGW</a> is a Windows port of GCC which is supported under msys2. Within the broader GCC collection of compilers, the C++ compiler is named g++. So we will be compiling with MinGW/g++ on msys2.</td>
+            </tr>
+        </table>
+        <p>You can download the msys2 installer from the front page of their website: <a href="https://www.msys2.org/" target="_blank">https://www.msys2.org/</a>.</p>
+        <p>Once you have installed the basic msys2 environment, we next need to install the necessary packages to build our code with MinGW/g++. The msys2 environment provides a number of different command prompts, each one targeted for a specific activity. The prompts that we will use are MSYS and MinGW 64-bit. These are found in your start menu:</p>
+        <p class="Figure">
+            <img src="../image/175/MSYS2prompts.png" width="164px" />
+        </p>
+        <p>When performing package installation and maintenance, we use the MSYS2 prompt. When compiling we use the MinGW prompt with the appropriate bitness.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Clipboard shortcuts in MSYS2 prompts are non-standard. You cannot use <span class="KeyPress">CTRL+C</span> and <span class="KeyPress">CTRL+V</span>. Instead you must use <span class="KeyPress">CTRL+INSERT</span> and <span class="KeyPress">SHIFT+INSERT</span> to copy and paste, respectively.</td>
+            </tr>
+        </table>
+        <p>To install the packages we need, open an MSYS2 prompt and issue the following command:</p>
+        <p class="Code">pacman -Syu</p>
+        <p>This updates the system and packages, which is recommended before adding new packages.</p>
+        <p>To install the necessary packages for our needs, issue this command:</p>
+        <p class="Code">pacman -S --needed base-devel mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja</p>
+        <p>Now that MSYS2 and MinGW are installed, we can build the code. Open a MinGW 64-bit command prompt. Change to the directory of the example which you wish to compile and issue the following commands:</p>
+        <p class="Code">cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -B .mingw64<br />cmake --build .mingw64</p>
+        <p>The output looks like this:</p><pre>user@machine MINGW64 ~
+$ cd /c/NativeExternalFunctionExamples/WingAngleFromTime/
+
+user@machine MINGW64 /c/NativeExternalFunctionExamples/WingAngleFromTime
+$ cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -B .mingw64
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Users/heff/msys64/mingw64/bin/cc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Users/heff/msys64/mingw64/bin/c++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- MSYS2 environment: MINGW64
+-- Configuring done (4.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: C:/NativeExternalFunctionExamples/WingAngleFromTime/.mingw64
+
+user@machine MINGW64 /c/NativeExternalFunctionExamples/WingAngleFromTime
+$ cmake --build .mingw64
+[6/6] Linking CXX shared library WingAngleFromTime.dll</pre>
+        <p>Should you ever need to compile for 32-bit executables you would need to install the corresponding 32-bit packages:</p>
+        <p class="Code">pacman -S --needed base-devel mingw-w64-i686-toolchain mingw-w64-i686-cmake mingw-w64-i686-ninja</p>
+        <p>Then to compile for 32-bit targets you open a MinGW 32-bit command prompt. Change to the directory of the example which you wish to compile and issue the following commands:</p>
+        <p class="Code">cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -B .mingw32<br />cmake --build .mingw32</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Modern MSYS2 installations do not by default create a shortcut for the MinGW 32-bit command prompt. You can create one yourself by making a shortcut to <code>C:\msys64\mingw32.exe</code>, where <code>C:\msys64\</code> is the default installation location for MSYS2.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

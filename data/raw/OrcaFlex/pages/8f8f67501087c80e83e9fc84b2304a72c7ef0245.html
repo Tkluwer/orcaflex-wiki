@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Imposed motion</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Imposed motion</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="ConstraintImposedMotionModelType"></a>Model type</h3>
+        <p>Determines whether the imposed motion of the out-frame, relative to the in-frame, is to be specified by time history data or <a href="Constraints,Externallycalculatedimposedmotion.htm">externally calculated</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It is also possible to use a <a href="Constraints,Curvilinearexamples.htm#ImposedMotionMappings">curvilinear constraint</a> to impose the motion of the out-frame as a prescribed function of time.</td>
+            </tr>
+        </table>
+        <h3><a name="ConstraintImposedMotionConsistentWithSolver"></a>Imposed motion consistent with solver</h3>
+        <p>Determines whether OrcaFlex should modify the imposed velocity and acceleration values to be <a href="Dynamicanalysis,Timedomainsolution.htm#ImplicitIntegrationAndImposedMotion">consistent with the implicit integration scheme</a>. This choice is only available for constraints solved with the <a href="Constraints,Solutionmethod.htm#DirectSolutionMethod">direct</a> solution method; constraints solved with the <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect</a> solution method are automatically consistent with the solver, by construction.</p>
+        <h2>Time history data</h2>
+        <p>The out-frame's displacement (both translational and rotational), relative to the in-frame, is specified by <a href="Timehistorydata.htm">time history data</a>.</p>
+        <ul>
+            <li value="1">The translational displacement is defined in the $x,y,z$ directions, relative to the in-frame.</li>
+            <li value="2">The rotational displacement is defined by $R\urm{x},R\urm{y},R\urm{z}$ angles, relative to the in-frame. Considered as a vector, $\vec{v}=(R\urm{x},R\urm{y},R\urm{z})$, these angles define the rotation from the in-frame to the out-frame. The rotation is about the direction of  $\vec{v}$ and has magnitude $|\vec{v}|$.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The time values in an imposed motion time history need not be equally spaced.</td>
+            </tr>
+        </table>
+        <h2><a name="ConstraintImposedMotionRamping"></a>Ramping</h2>
+        <p>The specified time history can be ramped during the <a href="Dynamicanalysis.htm#SimulationStages">build-up period</a> to smooth the transition between statics and dynamics. The <b>ramping mode</b> determines how that ramping is applied.</p>
+        <h3>Full ramping mode</h3>
+        <p>The displacement $P$ at time $t$ is given by
+        \begin{equation}
+            P(t) = R\,p(t)
+        \end{equation}
+        where</p>
+        <p class="Indented">$R$ is the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a></p>
+        <p class="Indented">$p(t)$ is the displacement, as given by the time history data interpolated at time t</p>
+        <p>Because $R=0$ at the beginning of the simulation, $P$ will be zero at that time. $P$ must also be zero in the static state, to maintain continuity between statics and dynamics.</p>
+        <h3>Partial ramping mode</h3>
+        <p>If you select the partial ramping mode, you must also provide the <b>initial value</b> of the displacement, $p\urm{i}$. $P$ is then given by
+        \begin{equation}
+            P(t) = p(t) + (1{-}R) (p\urm{i} - p(t_0))
+        \end{equation}
+        where $t_0$ is the time at the start of the simulation.</p>
+        <p>At the beginning of the simulation $R=$0 and $t=t_0$, so $P(t_0) = p\urm{i}$. Again, to maintain continuity between statics and dynamics, $P$ takes the initial value $p\urm{i}$ in statics.</p>
+        <h3>Comparison of ramping modes</h3>
+        <p>In <b>full ramping</b> mode, the displacement is ramped smoothly from zero to its full value during the build-up period. At the end of the build-up period there is no further ramping and the given time history is applied directly. The <a href="Dynamicanalysis,Ramping.htm">ramping function</a> $R$ has been chosen such that its first and second derivatives are zero both at the start of the simulation, and at the end of the build-up. So, displacement, velocity and acceleration all ramp smoothly from zero during the build-up. These properties, with a sufficiently long build-up, help to avoid the introduction of unwanted transient loading.</p>
+        <p>Full ramping is usually appropriate in scenarios where the time history oscillates about zero (or a value close to zero), or where the time history values are close to zero at the start of the simulation and then diverge.</p>
+        <p>The <b>partial ramping</b> mode differs in that it ramps away any <i>discrepancy</i> between the time history data and the specified initial value. A consequence of this is that if you arrange for the initial value to match the time history data at the start of the simulation, then there is no discrepancy, and the time history data are used directly, without ramping.</p>
+        <p>Partial ramping, with a suitable initial value, is likely to be more effective in cases where your time history data are <i>not</i> close to zero. It allows you to avoid the large displacement otherwise required to move from zero to the time history values and the consequential necessity for a long build-up period.</p>
+        <p>One consequence of partial ramping is that it can result in a velocity discontinuity between statics and dynamics. Suppose that you have arranged that $p\urm{i}=p(t_0)$, as described above: the time history data may specify non-zero velocity at time $t_0$, but velocity is taken to be zero in statics, hence the discontinuity. Such discontinuities can lead to unwanted transients.</p>
+        <p>Another way to handle time history data which are not close to zero is to shift the time history data so that they become close to zero and shift the constraint position correspondingly in the opposite direction: you may then use full ramping. For example, consider a time history of $x$ that oscillates about $x{=}50$. Modify the time history by subtracting $50$ from all the $x$ values so that they now oscillate about zero, and offset the constraint initial $x$ position by $+50$ to compensate. Full ramping will then result in a smooth build-up, continuous in velocity, etc. The only real downsides are that it may be laborious to have to modify the data in this way, or it may be inconvenient to have to view the time history data shifted in this manner.</p>
+        <h3>Examples</h3>
+        <p>To illustrate some of these points, consider the following time history data, to be interpolated linearly. For simplicity we consider just a single degree of freedom.</p>
+        <table>
+            <col style="width:3.0em;" />
+            <col style="width:5.0em;" />
+            <tr>
+                <td class="rightAlign"><b>Time</b>
+                </td>
+                <td class="rightAlign"><b>Position</b>
+                </td>
+                <td />
+            </tr>
+            <tr>
+                <td class="rightAlign">-10.0</td>
+                <td class="rightAlign">10.0</td>
+            </tr>
+            <tr>
+                <td class="rightAlign">10.0</td>
+                <td class="rightAlign">20.0</td>
+            </tr>
+        </table>
+        <p>The resulting position and velocity, for the two ramping modes (partial ramping using initial value of 10), are:</p>
+        <p class="Figure">
+            <img src="../image/svg/ImposedMotionConstraintRampingMode1Position.svg"/>
+        </p>
+        <p class="Figure">
+            <img src="../image/svg/ImposedMotionConstraintRampingMode1Velocity.svg"/>
+        </p>
+        <p>It can clearly be seen that full ramping has a very significant impact during the build-up period. Note however that the velocity is continuous and smooth, in contrast to that for partial ramping. Because the initial value matches the time history data for the start of the simulation, the <i>position</i> is unramped, but the <i>velocity</i> is discontinuous at the start of the simulation.</p>
+        <p>Now consider the same data, but shifted by -10 so that the time history starts from zero.</p>
+        <table>
+            <col style="width:3.0em;" />
+            <col style="width:5.0em;" />
+            <tr>
+                <td class="rightAlign"><b>Time</b>
+                </td>
+                <td class="rightAlign"><b>Position</b>
+                </td>
+                <td />
+            </tr>
+            <tr>
+                <td class="rightAlign">-10.0</td>
+                <td class="rightAlign">0.0</td>
+            </tr>
+            <tr>
+                <td class="rightAlign">10.0</td>
+                <td class="rightAlign">10.0</td>
+            </tr>
+        </table>
+        <p>The resulting position and velocity, for the two ramping modes (partial ramping using initial value of 0), are:</p>
+        <p class="Figure">
+            <img src="../image/svg/ImposedMotionConstraintRampingMode2Position.svg"/>
+        </p>
+        <p class="Figure">
+            <img src="../image/svg/ImposedMotionConstraintRampingMode2Velocity.svg"/>
+        </p>
+        <p>The impact of full ramping is less significant here, in comparison to partial ramping, because the time history data starts from zero. The discontinuity in velocity is still present for partial ramping.</p>
+        <p>Exactly which ramping method to use, and whether or not to shift the time history data so that it starts from zero, is very much dependent on the situation being modelled. If you are unsure how best to proceed then you should experiment with the various options and thereby get a better feel for their pros and cons and the tradeoffs involved.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

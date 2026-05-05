@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Vessel theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel theory: Vessel rotations</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel theory: Vessel rotations</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\GZ}{G_\mathrm{Z}}$
+        </div>
+        <p>The orientation of a <a href="Vessels.htm">vessel</a> is specified by 3 rotation angles, called Euler angles. There are various different ways of defining Euler angles and the conventions used by OrcaFlex are documented below. In all cases positive rotation angle means rotating clockwise about the relevant axis direction.</p>
+        <h2>General rotation conventions</h2>
+        <h3><a name="OrderOfApplicationOfRotations"></a>Order of application of rotations</h3>
+        <p>When provided with a set of rotation angles, the orientation that they define is affected by the order in which the elemental rotations are applied.</p>
+        <p>Given rotations roll, pitch and yaw, they define elemental rotations which are about x, y and z axes respectively and which we denote <b>Rx</b>, <b>Ry</b>, <b>Rz</b> respectively. These rotations can be represented by simple rotation matrices $M\!x$, $M\!y$, $M\!z$, which are multiplied together to obtain a final orientation matrix $M$. Matrix multiplication is not, however, commutative, so the product $M\!x M\!y M\!z$ is <i>not</i> equal to $M\!y M\!x M\!z$. It is this property that makes defining the order of application (and thus the order of multiplication) for rotations so important.</p>
+        <h3><a name="SuccessiveRotationsAxes"></a>Successive rotations' axes</h3>
+        <p>When applying any rotation angle, an axis of rotation is defined. When applying multiple rotations, a starting frame of reference is available, and a final frame of reference is obtained once all the rotations have been applied. Moreover, there are also intermediate frames of reference.</p>
+        <p>Once the first rotation has been applied, the starting frame is still defined, and a rotated frame is also defined, but that rotated frame is not yet the final frame, because there are further rotations to make. Should the next rotation be applied about the appropriate axis of the intermediate frame, or of the starting frame?</p>
+        <p>In fact, both conventions are valid, but they will yield different final orientations. We label these conventions as using</p>
+        <ul>
+            <li value="1"><b>Rotated</b> axes when each successive rotation is applied using the appropriate axis from the intermediate frame defined by the previous rotations.</li>
+            <li value="2"><b>Original</b> axes when each successive rotation is applied using the appropriate axis from the starting frame.</li>
+        </ul>
+        <p>To fully specify a 3D rotation, as well as the given rotation angles the associated convention used (rotated or original) must also be known.</p>
+        <h2>OrcaFlex conventions</h2>
+        <h3>Naming of OrcaFlex vessel rotation angles</h3>
+        <p>To provide flexibility, a vessel in OrcaFlex can be given two types of motion, <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary</a> and <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed</a>. In many cases only one of the two types is needed. The total motion of the vessel is the combination of the two. To distinguish between the primary, superimposed and total motion, different names are used for the 3 rotation angles as follows:</p>
+        <ul>
+            <li value="1">For <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> the rotation angles are called <b>primary rotation 1</b>, <b>primary rotation 2</b> and <b>primary rotation 3</b>. The <a href="Vesseldata.htm#VesselPositionAndOrientation">initial orientation</a> of the vessel specifies the initial values of the primary rotation angles, and these are called the <b>initial heel</b>, <b>trim</b> and <b>heading</b>.</li>
+            <li value="2">For <a href="Vesseltypes,RAOs.htm">displacement RAOs</a> and <a href="Vesseldata,Harmonicmotion.htm">harmonic motion</a> they are called <b>roll</b>, <b>pitch</b> and <b>yaw</b>.</li>
+            <li value="3">The <a href="Vesselresults.htm#VesselMotionResults">total motion results</a> report the combination of the primary and superimposed motion. For this the angles are called <b>rotation 1</b>, <b>rotation 2</b> and <b>rotation 3</b>.</li>
+        </ul>
+        <h3><a name="ApplicationofVesselRotations"></a>Vessel rotations</h3>
+        <p>For each set of vessel rotation angles listed above, the rotations are applied in the reverse order about rotated axes. That is, the rotation about the $z$-axis is done first, followed by the rotation about the <i>new</i> $y$-axis, and then finally the rotation about the <i>new</i> $x$-axis.</p>
+        <p>Here is more detail of how the vessel rotations are applied.</p>
+        <p>The rotations start with the <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a> $V_\mathrm{x}$, $V_\mathrm{y}$, $V_\mathrm{z}$ aligned with the <a href="Coordinatesystems.htm">global axes directions</a> $G_\mathrm{X}$, $G_\mathrm{Y}$, $\GZ$.</p>
+        <p>The <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> rotation angles are applied first, in reverse order. That is, primary rotation 3 is applied about the initial $V_\mathrm{z}$-direction (= global $\GZ$ direction), then primary rotation 2 is applied about the resulting <i>new</i> $V_\mathrm{y}$ direction, and finally primary rotation 1 is applied about the resulting <i>new</i> $V_\mathrm{x}$ direction.</p>
+        <p>The <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a> is then applied. For superimposed <a href="Vesseltypes,RAOs.htm">displacement RAOs</a> and <a href="Vesseldata,Harmonicmotion.htm">harmonic motion</a> the superimposed motion rotations are called roll, pitch and yaw. These rotations are applied starting from the <a href="Vesseltheory,Framesofreference.htm#PLFH">primary low frequency heading</a> frame, which is the vessel orientation resulting from only the primary low frequency yaw. The reverse order of application is used, so first the yaw rotation is applied as a rotation about the frame $z$-direction (= vertically upwards direction = global $\GZ$ direction), then the pitch rotation is applied as a rotation about the frame's new $y$-axis direction, and finally the roll is applied as a rotation about the frame's new $x$-axis direction.</p>
+        <p>For <a href="Vesseldata,Timehistory.htm">superimposed time history motion</a> the rotations are applied about the <a href="Vesseltheory,Framesofreference.htm#P">primary</a> frame axes. Once again, the reverse order of application is used.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The order of application of rotations is not significant when all the angles are small. However for vessels the heading angle rotation about z can be large, in which case the order of application of the rotations is more significant.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The reverse order of application of rotations described above is the most commonly used convention for vessel motions. It has the advantage that the z rotation, which is most likely to be large, is always applied about a vertical axis.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

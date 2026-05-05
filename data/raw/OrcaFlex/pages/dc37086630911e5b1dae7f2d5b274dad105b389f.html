@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Environment theory|Waves">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Waves: Ranges of applicability</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Waves: Ranges of applicability</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Regular wave trains are specified in OrcaFlex by water depth, wave height and wave period. Which wave theory should one choose for any given wave train? For a close-to-idealised infinitesimal wave in deep water, Airy wave theory is accurate. For less ideal waves, a nonlinear theory should be used – but which one? Our advice is that you won't go far wrong with <a href="Waves,Deanstreamfunctiontheory.htm">Dean's stream function theory</a>. As a numerical best-fit method, it does not suffer from the possible truncation problems of the <a href="Waves,Stokes'5th.htm">Stokes' 5th</a> and <a href="Waves,Cnoidaltheory.htm">cnoidal</a> theories which depend on finite power series expansions. The stream function method is robust: in all circumstances it will, if it converges, give sensible results. By contrast, the other two methods may, if misapplied, give misleading results.</p>
+        <p>If you do wish to use either the Stokes' 5th or cnoidal method, you should check its validity by calculating the Ursell number $U$ given by
+        \begin{equation}
+            U = \frac{H L^2}{d^3}
+        \end{equation}
+        where $H$ is wave height, $L$ is wavelength and $d$ is the <a href="Environment,Seabeddata.htm#NominalDepth">nominal depth</a>.</p>
+        <p>If $U{\lt}40$, then the waves are said to be short and <a href="Waves,Stokes'5th.htm#Stokes_5th_accuracy">Stokes' 5th</a> may be used. For $U{\gt}40$, you have long waves and the <a href="Waves,Cnoidaltheory.htm">cnoidal</a> theory is appropriate. The <a href="Waves,Deanstreamfunctiontheory.htm">stream function theory</a> is applicable for any wave. The boundary value 40 should not be considered a hard and fast rule. In fact, for Ursell number close to 40. both Stokes' 5th theory and the cnoidal theory have inaccuracies and Dean's stream function method is recommended. In regions well away from Ursell number 40 then the relevant analytic theories (Stokes' 5th or cnoidal) perform very well.</p>
+        <p>Our recommendations are therefore</p>
+        <table class="leftAlign">
+            <col style="width:8em;" />
+            <tr>
+                <th>Ursell number</th>
+                <th>Recommended wave theory</th>
+            </tr>
+            <tr>
+                <td>${\ll} 40$</td>
+                <td>Dean or Stokes' 5th</td>
+            </tr>
+            <tr>
+                <td>$\approx 40$</td>
+                <td>Dean</td>
+            </tr>
+            <tr>
+                <td>${\gg} 40$</td>
+                <td>Dean or cnoidal</td>
+            </tr>
+        </table>
+        <p>You should also carry out a further check on the validity of Stokes' 5th or cnoidal by comparing against the stream function theory. This is a very important point. OrcaFlex has no way of telling if a theory has been misapplied, other than giving warnings for obvious abuses – it is up to you, the user, to make sure you are using an applicable theory. By comparing with the stream function theory a reliable check can be made – and if two theories give the same answers then one should be filled with confidence!</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

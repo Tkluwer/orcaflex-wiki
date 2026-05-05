@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Wave data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Wave data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="NumberOfWaveTrains"></a><a name="WaveTrainName"></a>Number of wave trains</h3>
+        <p>You can define a number of different wave trains; the overall sea conditions are the superposition of all the wave trains. In most cases a single wave train is sufficient, but multiple wave trains can be used for more complex cases, such as a crossing sea with locally-generated waves in one direction and distant storm-generated swell in a different direction.</p>
+        <p>Each wave train is given a name and a direction. A wave train can be one of the following: a <a href="Environment,Dataforregularwaves.htm">regular wave</a> (with a choice of wave theory), a <a href="Environment,Dataforrandomwaves.htm">random wave</a> (with a choice of spectrum), given by <a href="Environment,Datafortimehistorywaves.htm">time history</a> or given explicitly by a <a href="Environment,Dataforuserspecifiedwavecomponents.htm">list of wave components</a>.</p>
+        <h3><a name="KinematicStretchingMethod"></a>Kinematic stretching method</h3>
+        <p><a href="Waves,Kinematicstretching.htm">Kinematic stretching</a> is the process of extending linear Airy wave theory to predict fluid velocity and acceleration (kinematics) at points above the mean water level. OrcaFlex offers a choice of three stretching methods: <b>vertical</b>, <b>Wheeler</b>, and <b>extrapolation</b>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><a href="Wavetheory.htm">Random waves</a> are modelled by combining a number of linear Airy waves, so kinematic stretching also applies to random waves.</td>
+            </tr>
+        </table>
+        <p>The <a href="Environment,Wavespreview.htm#WaveHorizontalVelocity">horizontal velocity</a> <![CDATA[ ]]><a href="Environment,Wavespreview.htm">wave preview graph</a> can be used to see the effect of the different kinematic stretching methods.</p>
+        <h2>Data for a wave train</h2>
+        <p>The following data are common to all wave types.</p>
+        <h3><a name="SeaWaveDirection"></a>Wave direction</h3>
+        <p>The <a href="Directionconventions.htm#DirectionConventionsDirectionHeading">direction</a> in which the wave progresses, measured positive anti-clockwise from the global X-axis when viewed from above. So, for example, 0 degrees means a wave travelling in the positive $X$-direction, and 90° means a wave travelling in the positive $Y$-direction.</p>
+        <p>If you are using a <a href="Environment,Dataforrandomwaves.htm#WaveSpreadingData">directional spreading spectrum</a> then the wave direction represents the principal direction.</p>
+        <p>The direction of the first wave train is the <i>primary</i> direction; this determines the grid with which the wire-frame <a href="Howobjectsaredrawn.htm#DrawingSeaSurface">sea surface is drawn</a> and the wave directions <a href="Preferences.htm#PreferencesDrawEnvironmentAxes">drawn with the environment axes</a>.</p>
+        <h3><a name="SeaWaveType"></a>Wave type</h3>
+        <p>Each wave train can be one of the following types:</p>
+        <ul>
+            <li value="1"><b>Airy</b>, <b>Dean</b>, <b>Stokes' 5th</b> or <b>cnoidal</b>. These are various different wave theories for regular <a href="Wavetheory.htm">linear</a> (Airy) and <a href="Waves,Nonlinearwavetheories.htm">nonlinear</a> waves.</li>
+            <li value="2"><a href="Environment,DataforJONSWAPandISSCspectra.htm">JONSWAP</a>, <a href="Environment,DataforJONSWAPandISSCspectra.htm">ISSC</a> (also known as Bretschneider or modified Pierson-Moskowitz), <a href="Environment,DataforOchi-Hubblespectrum.htm">Ochi-Hubble</a>, <a href="Environment,DataforTorsethaugenspectrum.htm">Torsethaugen</a>, <a href="Environment,DataforGaussianswellspectrum.htm">Gaussian swell</a> or <a href="Environment,Dataforuserdefinedwavespectrum.htm">user-defined spectrum</a>. These are various different spectra for <a href="Wavetheory.htm#RandomWaveTheory">random waves</a>.</li>
+            <li value="3"><b>Time history</b> allows you to specify the wave in the form of a <a href="Environment,Datafortimehistorywaves.htm#TimeHistoryWaveData">time history</a>.</li>
+            <li value="4"><b>User-specified components</b> allows you to define the wave train as the <a href="Environment,Dataforuserspecifiedwavecomponents.htm">sum of a number of sinusoidal components</a>. This wave type gives you complete control over the wave train. It is typically used when comparing OrcaFlex results with those produced by a different program, to ensure that the sea state is identical in both.</li>
+            <li value="5"><b>Response calculation</b> is a particular type of random wave with a truncated white noise spectrum, which is used for <a href="Spectralresponseanalysis.htm">spectral response analysis</a>. Such a spectrum has energy spread evenly over a <a href="Environment,Dataforresponsecalculation.htm">user-defined range of frequencies</a>.</li>
+        </ul>
+        <p>For regular waves we recommend the <a href="Waves,Deanstreamfunctiontheory.htm">Dean wave</a> – this is a nonlinear wave theory using a Fourier approximation method, suitable for all regular waves. The Airy wave theory is a simple <a href="Wavetheory.htm">linear wave theory</a> that is only suitable for small waves. The <a href="Waves,Cnoidaltheory.htm">cnoidal wave theory</a> is only suitable for long waves in shallow water. The <a href="Waves,Stokes'5th.htm">Stokes' 5th wave theory</a> is only suitable for short waves in deep water.</p>
+        <p>If the specified wave is not suitable for the selected wave theory, OrcaFlex will give a warning or may report that the wave calculation has failed. If this happens please <a href="Waves,Rangesofapplicability.htm">check that the wave theory selected is suitable</a>.</p>
+        <h3><a name="WaveTrainOrigin"></a><a name="WaveTrainTimeOrigin"></a>Wave origin and wave time origin</h3>
+        <p>Each wave train has its own spatial origin and time origin. The spatial origin is specified relative to the <a href="Coordinatesystems.htm">global origin</a> and the time origin is the simulation time corresponding to a time value of zero from the point of view of the wave.</p>
+        <p>The wave train's data specify the wave train relative to its own origins, so you can shift a given wave train in space or time, independently of the other wave trains, by adjusting its origins.</p>
+        <p>For a regular wave train the wave time origin is the time at which a wave crest passes the wave origin. You can therefore use the origins to arrange that a wave crest passes a particular point at a particular time during the simulation.</p>
+        <p>For a random wave train, the phases of the wave components that make up the wave train are randomly distributed, but they are fixed relative to the wave time origin. You can therefore adjust the wave time origin to arrange that the simulation covers a particular timeslice of the random wave train. This can be useful for two purposes:</p>
+        <ul>
+            <li value="1">You may want to select a particularly significant event in the wave train, such as a large wave. OrcaFlex makes this easily available from the <a href="Environment,Wavespreview.htm">waves preview</a> page of the environment data form.</li>
+            <li value="2">You may wish to repeat a series of runs, with the same wave train data but different random phases for all the wave components. This can be done more easily by keeping the same wave train data, and giving randomly-chosen wave time origins for each run: statistically, the two methods are equivalent.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

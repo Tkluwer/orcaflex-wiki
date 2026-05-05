@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Post-processing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Post-processing: Instructions wizard</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Post-processing: Instructions wizard</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <b>instructions wizard</b> allows you to create <a href="Post-processing,OrcaFlexspreadsheet.htm#ResultsSpreadsheetInstructionsTable">OrcaFlex spreadsheet instructions</a> interactively. In many ways it is the equivalent of the <a href="Results,Producingresults.htm">select results form</a> in OrcaFlex. The instructions wizard is found on the <a href="Post-processing,OrcaFlexspreadsheet.htm#OrcaFlexTabExcelRibbon">OrcaFlex tab</a> of the Excel ribbon in an OrcaFlex spreadsheet.</p>
+        <h2>Instructions wizard tutorial</h2>
+        <p>For a quick introduction to the instructions wizard we recommend the following tutorial.</p>
+        <h3>Prepare a simple OrcaFlex simulation file and an empty OrcaFlex spreadsheet</h3>
+        <p>For the purpose of this example you need a simulation file containing at least a vessel and a line – you might find it convenient to use one of the standard <a href="OrcaFlexexamples.htm">OrcaFlex examples</a>.</p>
+        <p>Now <a href="Post-processing,Introduction.htm#CreatingOrcaFlexSpreadsheets">create an OrcaFlex spreadsheet</a> and save it in the same directory as the simulation file. The spreadsheet should now looks like this:</p>
+        <p class="Figure">
+            <img src="../image/175/INSTRUCTIONSWIZARDTUTORIAL_BLANKWORKSHEET.png" width="944px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Empty instructions table</td>
+            </tr>
+        </table>
+        <h3>Add a load instruction using the wizard</h3>
+        <p>The instructions wizard creates and inserts instructions on the <i>currently selected row</i>. So the next step is to select the first instruction row by clicking on a cell in row 5. Then open the instruction wizard by clicking on <b>instructions wizard</b> on the OrcaFlex tab of the Excel ribbon.</p>
+        <p>In the instructions wizard click the drop down button and select the <b>Load</b> command. A file name field and a browse button will now appear. Click the browse button and select the simulation file from the first part of this tutorial. The top part of the instructions wizard should now look something like this:</p>
+        <p class="Figure">
+            <img src="../image/175/INSTRUCTIONSWIZARDTUTORIAL_LOADCOMMAND.png" width="633px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Load instruction in the instructions wizard</td>
+            </tr>
+        </table>
+        <p>To add the instruction to the spreadsheet click the "accept and close" button and the spreadsheet should now look like this:</p>
+        <p class="Figure">
+            <img src="../image/175/INSTRUCTIONSWIZARDTUTORIAL_WORKSHEETWITHLOADCOMMAND.png" width="944px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Load instruction on the instructions sheet</td>
+            </tr>
+        </table>
+        <p>The <a href="Post-processing,Basiccommands.htm#ResultsSpreadsheetLoadCommand">Load</a> instruction tells the spreadsheet to open the specified file.</p>
+        <h3>Add results instructions using the wizard</h3>
+        <p>Now we need to add some more instructions which specify which results to extract from this simulation file. Open the instructions wizard again and select the <b>Time history</b> command. In the object list select an OrcaFlex line object (if you are using the A01 Catenary Riser example, select the Catenary Hose) and then select effective tension from the list of variables.</p>
+        <p>This time, to add the instruction click the "accept and go to next" button. You will see the instruction being added to the worksheet but the instructions wizard will remain open allowing you to add yet more instructions.</p>
+        <p>More than one instruction can be added at once. Suppose that you want time histories of X, Y and Z for the line. Select these from the variables list using <span class="KeyPress">CTRL</span>+click or <span class="KeyPress">SHIFT</span>+click. The variables list will look like this:</p>
+        <p class="Figure">
+            <img src="../image/175/INSTRUCTIONSWIZARDTUTORIAL_MULTISELECTVARIABLELIST.png" width="280px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Multiple selection of results</td>
+            </tr>
+        </table>
+        <p>Click the "accept and go to next" button and you will see three instructions are added, one for each variable. Now close the wizard and <a href="Post-processing,OrcaFlexspreadsheet.htm#ProcessingInstructions">process all the instructions</a>. You should see four time histories output on a new worksheet named "Results".</p>
+        <h3>Setting period and additional data for the instructions</h3>
+        <p>The instructions added so far all used the default simulation period (whole simulation) and the default line position (arc length 0).</p>
+        <p>In the wizard you can specify a different simulation period by selecting from the period drop-down list. Try selecting different simulation periods and adding further instructions. Notice how the values in the simulation period column reflect your selections in the wizard.</p>
+        <p>Line results require you to specify the point on the line for which you want the results, e.g. end A, end B, arc length 50, node 12 etc. All these options are available in the wizard when you are choosing results for a line.</p>
+        <p>In addition, certain results require extra data to define them fully. When you select these results in the list of variables, the appropriate fields for these data items will appear on the instructions wizard.</p>
+        <ul>
+            <li value="1">Clearance results require you to specify the <a href="Lineresults.htm#LineResultsClearanceLine">clearance line</a>.</li>
+            <li value="2">Stress component results for lines require the <a href="Lineresults.htm#CrossSectionRTheta">cross sectional position</a>.</li>
+            <li value="3">Environment results require you to specify the <a href="Environment,Results.htm">position</a> at which you want results reported. Additionally, for some environment results you can specify the name of a <a href="Environment,Results.htm">disturbance vessel</a>.</li>
+            <li value="4">Some vessel, 6D buoy, constraint and turbine results require you to specify the position at which you want results reported.</li>
+            <li value="5">For wing results for 6D buoys, you must specify the name of the <a href="6Dbuoys,Results.htm#WingResults">wing</a>.</li>
+            <li value="6"><a href="Vesselresults.htm#SupportResults">Vessel support results</a> and <a href="6Dbuoys,Results.htm#SupportResults">6D buoy support results</a> need the support index and, possibly, the name of the supported line.</li>
+            <li value="7"><a href="Vesselresults.htm#MorisonElementResults">Vessel Morison element results</a> and <a href="6Dbuoys,Results.htm#MorisonElementResults">6D buoy Morison element results</a> need the element index and, possibly, the segment arc length.</li>
+            <li value="8">Air gap results require the vessel relative reporting position and the sea surface scaling factor.</li>
+            <li value="9">Winch results are given for a specific <a href="Winches,Results.htm#WinchPositionResults">winch connection point</a>.</li>
+        </ul>
+        <h3>Other commands</h3>
+        <p>So far we have looked only at time history results, but the wizard will help you to build other instructions. For example, open the wizard again and select the <b>Range graph</b> command. Notice how slightly different options are available reflecting the fact that <a href="Post-processing,Rangegraphcommands.htm">range graphs</a> are defined in a slightly different way from time histories.</p>
+        <p>Try also experimenting with some of the other commands, such as <a href="Post-processing,Timehistoryandrelatedcommands.htm#Results_Spreadsheet_Linked_Statistics_Command">Linked statistics</a>, <a href="Post-processing,Timehistoryandrelatedcommands.htm#Results_Spreadsheet_Sample_Times_Command">Sample times</a>, <a href="Post-processing,Spectralcommands.htm">Spectral density</a>, <a href="Post-processing,Timehistoryandrelatedcommands.htm#Results_Spreadsheet_Min_Max_Mean_SD_Command">Max</a>, <a href="Post-processing,Timehistoryandrelatedcommands.htm#Results_Spreadsheet_Min_Max_Mean_SD_Command">Standard deviation</a>. There are even commands for working with model data: <a href="Post-processing,Datacommands.htm">Select</a>, <a href="Post-processing,Datacommands.htm">Get data</a> and <a href="Post-processing,Datacommands.htm">Set data</a>.</p>
+        <h3>Labels, sheet name, output cell</h3>
+        <p>The one part of the instructions wizard which we have not yet discussed is the section titled "labels" as shown below:</p>
+        <p class="Figure">
+            <img src="../image/175/INSTRUCTIONSWIZARDTUTORIAL_LABELSSECTION.png" width="633px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Labels section of the instruction wizard</td>
+            </tr>
+        </table>
+        <p>This section determines what gets written into the first four columns of the instructions table, namely <a href="Post-processing,Instructionformat.htm#InstructionFormatSheet">sheet name</a>, <a href="Post-processing,Instructionformat.htm#InstructionFormatLabelCell">label cell</a>, <a href="Post-processing,Instructionformat.htm#InstructionFormatLabel">label</a> and <a href="Post-processing,Instructionformat.htm#InstructionFormatOutputCell">output cell</a>.</p>
+        <p>If the overwrite option is checked then the wizard will write the values here into each of these corresponding columns. If not checked then the values in the sheet will remain unchanged.</p>
+        <p>You can choose to use a default label, in which case the text of the label will be constructed from the current instruction. Or you can, of course, choose to enter the label text yourself.</p>
+        <p>When instructions are added the label cell and output cell values on the instructions wizard will be incremented automatically. This automatic procedure might not always produce the values you require, but you can modify these values on the instructions sheet directly later to suit your purposes.</p>
+        <h3><a name="ExcludeHeaderText"></a>Exclude header text</h3>
+        <p>Some results, for example range graphs, linked statistics, spectral density etc., produce output that includes column headers. There are situations where these column headers are undesirable and if that is so the "exclude header text" box can be checked to suppress their output.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

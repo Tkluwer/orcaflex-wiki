@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: User defined results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: User defined results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>User defined results allow you to extend OrcaFlex by defining, using Python scripts, additional <a href="Results,Producingresults.htm">results</a>. The data are described below and are specified on the <a href="Generaldata.htm">general data form</a>.</p>
+        <p>In essence, user defined results are a convenience feature for post-processing. There is nothing that can be done with user defined results that could not be done with other forms of post-processing. The convenience arises because the user defined results can be used in exactly the same way as any pre-defined results. For example, you can plot graphs of the user defined results in the OrcaFlex GUI. You can extract user defined results using any of the various post-processing interfaces available to OrcaFlex. And so on.</p>
+        <p>User defined results take advantage of the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Introduction.htm" target="_blank">Python interface to OrcaFlex</a>. The code to calculate the results is run inside the OrcaFlex process, by an embedded Python interpreter. The script has direct access to the underlying model, and typical usage pattern is for the script to first extract some pre-defined results, and then calculate the additional results as a function of those pre-defined results.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>See <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Installation.htm" target="_blank">Python Interface: Installation</a> for more information on installing Python, and on the embedded Python distribution that can be automatically installed as part of the OrcaFlex installation process.</td>
+            </tr>
+        </table>
+        <h2>Data</h2>
+        <p>The additional results are defined by one or more user defined results Python objects which specify the following data.</p>
+        <h3><a name="UserDefinedResultSource"></a>Source</h3>
+        <p>Specifies whether the script is <b>embedded</b> directly in the data, or defined in an <b>external file</b>.</p>
+        <h3><a name="UserDefinedResultScript"></a>Script (embedded scripts only)</h3>
+        <p>The script.</p>
+        <h3><a name="UserDefinedResultScriptFileName"></a>Script file name (external files only)</h3>
+        <p>The file name of the script. You can give either its full path or a <a href="Relativepaths.htm">relative path</a>.</p>
+        <h3><a name="UserDefinedResultParams"></a>Parameters (external files only)</h3>
+        <p>Text which is passed to the user defined result function. This text can be used for whatever purposes you like.</p>
+        <h2>User defined results scripts</h2>
+        <p>To illustrate the process of creating a user defined result we will show how to add a new result for 3D buoys named <b>depth</b>. This is defined to be the vertical depth of the buoy below the instantaneous sea surface. The script is as follows:</p>
+        <div class="codesection"><b>import</b> numpy<br /><br /><b>def</b> Depth(info):<br />&#160;&#160;&#160;&#160;SeaSurfaceZ = info.modelObject.TimeHistory("Sea surface Z", info.period, info.objectExtra)<br />&#160;&#160;&#160;&#160;Z = info.modelObject.TimeHistory("Z", info.period, info.objectExtra)<br />&#160;&#160;&#160;&#160;<b>return</b> SeaSurfaceZ - Z<br /><br /><b>def</b> UserDefinedResults(model):<br />&#160;&#160;&#160;&#160;<b>return</b> (<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"ObjectType": OrcFxAPI.ObjectType.Buoy3D,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Name": "Depth",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Units": "LL",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"TimeDomainFunction": Depth<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;},<br />&#160;&#160;&#160;&#160;)</div>
+        <p><a href="../resources/UDR/3DbuoyDepth.zip"><button>Download complete example</button></a>
+        </p>
+        <p>The download <code>.zip</code> file contains an OrcaFlex model (<code>.dat</code> file) and the Python script (<code>.py</code> file) that defines the additional results. When you open the OrcaFlex model, look at the <b>user defined results</b> page of the general data form to see how the Python script is associated with the model.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <code>OrcFxAPI</code> module is imported implicitly into your user defined results module by the host OrcaFlex process. Therefore, user defined results code can access the implicitly imported <code>OrcFxAPI</code> module without explicitly importing it, as is demonstrated in this example. In some cases it is permitted to explicitly import the <code>OrcFxAPI</code> module, and in some cases this is not permitted. Full details are provided in the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Installation.htm#ImportingOrcFxAPIForEmbeddedPythonCode" target="_blank">Python API documentation</a>.</td>
+            </tr>
+        </table>
+        <p>Broadly speaking, there are two distinct parts to the user defined results script: the results are (i)&#160;declared and (ii)&#160;calculated.</p>
+        <h3>Declaration</h3>
+        <p>In order to declare the result, the Python script must contain a function named <code>UserDefinedResults</code>. OrcaFlex will load the Python script that you provide, at the beginning of the <a href="Staticanalysis.htm">statics calculation</a>, call this function whose job it is to declare the names (and other information) of the results, and register these results internally.</p>
+        <p>Because the declaration function is not called until the beginning of the statics calculation, user defined results are not available on the results form when the model is in reset state.</p>
+        <p>The <code>UserDefinedResults</code> function must return a tuple or list object, with each element being a dict describing one result. In the example above a tuple is returned containing just a single element, so only one new result is defined.</p>
+        <p>The dict which defines a result must contain, at minimum, the following items:</p>
+        <ul>
+            <li value="1"><b>ObjectType</b>: Results are typically only meaningful for specific object types. OrcaFlex will offer this result for each object of the specified type.</li>
+            <li value="2"><b>Name</b>: The name of the result.</li>
+            <li value="3"><a name="UDRunits"></a><b>Units</b>: The units of the result. This string can contain placeholders which will be substituted for the actual units of the model. For instance the example above has units string of <b>LL</b>, which is replaced with <b>m</b> if the model uses SI units, or with <b>ft</b> if the model uses US units. The supported placeholders are described in the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonexternalfunctions,ExternalFunctionInfo.htm#ExternalResults" target="_blank">OrcFxAPI documentation</a>.</li>
+            <li value="4"><b>TimeDomainFunction</b>: The function that calculates the time history of the result.</li>
+        </ul>
+        <p>Further items may also be specified, as will be illustrated in the more complex examples below.</p>
+        <p>The <code>UserDefinedResults</code> function receives a single parameter containing a reference to the model (an instance of the <code><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,Model.htm" target="_blank">Model</a></code> class). In the example above the model parameter is not used, and typically user defined result scripts do not need to refer to it. In some scenarios it may be desirable to customise which results are registered depending on the data present in the model, and this parameter allows you to do that.</p>
+        <h3>Calculation</h3>
+        <p>In our example script above, we declared the result with <b>TimeDomainFunction</b> defined to be the function named <code>Depth</code>. This is the calculation function, which is called when OrcaFlex needs to obtain time history values (or indeed static state results) for the user defined result.</p>
+        <p>The calculation function is passed a single parameter (by convention it is named <code>info</code>) whose attributes contain additional information required to calculate the time history. The return value must be a numpy array containing the time history values. The example script imports the numpy module even though it does not explicitly use it. User defined results scripts rely on numpy being available, and explicitly importing the module is a way to ensure that a meaningful error message is returned in the event that that numpy is not available.</p>
+        <p>As a minimum the info object contains the following attributes:</p>
+        <ul>
+            <li value="1"><b>model</b>: A reference to the model, an instance of the <code><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,Model.htm" target="_blank">Model</a></code> class. This allows you to query data, and extract results, for any object in the model.</li>
+            <li value="2"><b>modelObject</b>: A reference to the object for which results are to be calculated. An instance of the <code><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,OrcaFlexObject.htm" target="_blank">OrcaFlexObject</a></code> class, or one of its subclasses.</li>
+            <li value="3"><b>modelFileName</b>: The name of the latest OrcaFlex file (<code>.dat</code>, <code>.yml</code> or <code>.sim</code>) that was opened or saved. If the model has not yet been saved then this attribute will be the empty string.</li>
+            <li value="4"><b>modelDirectory</b>: The directory containing <code>modelFileName</code>. If the model has not yet been saved then this attribute will be the empty string.</li>
+            <li value="5"><b>period</b>: The period for which results are to be calculated, an instance of the <code><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,Period.htm" target="_blank">Period</a></code> class. Note that this attribute is not provided when <a href="#UserDefinedResultsFrequencyDomain">calculating frequency domain results</a>.</li>
+            <li value="6"><b>objectExtra</b>: Additional information relating to the result to be calculated, typically specifying the position on an object at which results are required. An instance of the <code><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,ObjectExtra.htm" target="_blank">ObjectExtra</a></code> class.</li>
+            <li value="7"><b>params</b>: The <a href="#UserDefinedResultParams">parameters</a> text defined on the data form for this user defined result object.</li>
+        </ul>
+        <p>There are additional optional attributes that may be defined, as will be illustrated by the more complex examples below.</p>
+        <p>The typical usage pattern is to call <code>modelObject.TimeHistory()</code> to extract one or more time histories of pre-defined results, and then to combine them to calculate the user defined result. The <code>period</code> and <code>objectExtra</code> attributes are commonly passed directly to <code>modelObject.TimeHistory()</code>. That is the case in the example above where the <b>Z</b> and <b>sea surface Z</b> results are first extracted, and then one subtracted from the other to calculate the depth.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The above example defines a result for 3D buoy objects, for which the <code>objectExtra</code> never contains any information. So it would be perfectly reasonable to omit the <code>objectExtra</code> parameter when calling <code>modelObject.TimeHistory()</code> inside the calculation function. However, it does no harm to include it, and should we attempt to re-use this function for other object types which do have meaningful <code>objectExtra</code>, then we would need to pass it on to <code>modelObject.TimeHistory()</code>. We will see just such an example below.</td>
+            </tr>
+        </table>
+        <h2>Examples</h2>
+        <p>The example above is the simplest possible non-trivial example of a user defined result. We will now demonstrate the more advanced features with some more complex examples.</p>
+        <h3>Results which require object extra fields</h3>
+        <p>As mentioned above the 3D buoy object has no results that require <code>objectExtra</code> to be specified. But suppose we take that example, and try to apply it to the 6D buoy object. The code will work largely unchanged because 6D buoy objects also offer results named <b>Z</b> and <b>sea surface Z</b>. But we do need to make some minor alterations. The script is as follows:</p>
+        <div class="codesection"><b>import</b> numpy<br /><br /><b>def</b> Depth(info):<br />&#160;&#160;&#160;&#160;SeaSurfaceZ = info.modelObject.TimeHistory("Sea surface Z", info.period, info.objectExtra)<br />&#160;&#160;&#160;&#160;Z = info.modelObject.TimeHistory("Z", info.period, info.objectExtra)<br />&#160;&#160;&#160;&#160;<b>return</b> SeaSurfaceZ - Z<br /><br /><b>def</b> UserDefinedResults(model):<br />&#160;&#160;&#160;&#160;<b>return</b> (<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"ObjectType": OrcFxAPI.ObjectType.Buoy6D,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Name": "Depth",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Units": "LL",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"ObjectExtraFields": [OrcFxAPI.ObjectExtraField.RigidBodyPos],<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"TimeDomainFunction": Depth<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;},<br />&#160;&#160;&#160;&#160;)</div>
+        <p><a href="../resources/UDR/6DbuoyDepth.zip"><button>Download complete example</button></a>
+        </p>
+        <p>The calculation code is unchanged from the 3D buoy example, and the only changes are in the declaration code. The first change is that <b>ObjectType</b> is <code>OrcFxAPI.ObjectType.Buoy6D</code> in order that the result applies to 6D buoy objects.</p>
+        <p>The only other change is the addition of <b>ObjectExtraFields</b>. The <code><a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonreference,ObjectExtra.htm" target="_blank">ObjectExtra</a></code> class contains a number of fields, only some of which are used by each object type; the <b>ObjectExtraFields</b> declaration allows you to specify which of these fields are required by your user defined result. For a 6D buoy, both <b>Z</b> and <b>sea surface Z</b> are reported at a <a href="6Dbuoys,Results.htm#6DBuoyPositionOrientationResults">user-specified point</a> $\vec{p}$ on the buoy. It therefore makes sense to treat our <b>depth</b> result in exactly the same way.</p>
+        <p>By specifying <code>OrcFxAPI.ObjectExtraField.RigidBodyPos</code> we ensure that the OrcaFlex <a href="Results,Producingresults.htm">results form</a> displays the data entry control in which a value for $\vec{p}$ can be entered. If we do not specify <code>OrcFxAPI.ObjectExtraField.RigidBodyPos</code> then that control will not be shown, and no value for $\vec{p}$ will be provided to the user defined result calculation function.</p>
+        <p>The full list of object extra field names can be found in the <code>OrcFxAPI.py</code> source file which defines the Python interface. This file can be found in the OrcaFlex installation directory under <code>OrcFxAPI\Python</code>.</p>
+        <p>Note that you may wish to specify multiple object extra fields. For instance, if your result requires both support index and supported line name, then you would list both when declaring your result:</p>
+        <div class="codesection">"ObjectExtraFields": [OrcFxAPI.ObjectExtraField.SupportIndex, OrcFxAPI.ObjectExtraField.SupportedLineName]</div>
+        <h3>Results for line objects</h3>
+        <p>Line objects introduce an additional layer of complexity because different results are reported at different <a href="Lineresults.htm#ResultPoints">locations along the line</a>. To illustrate the various options:</p>
+        <ul>
+            <li value="1"><b>Z</b> is reported at nodes</li>
+            <li value="2"><b>Clash force</b> is reported at mid-segment points</li>
+            <li value="3"><b>Effective tension</b> is reported at mid-segment points and the two line ends</li>
+            <li value="4"><b>End force</b> is reported at the two line ends</li>
+            <li value="5"><b>Whole line clearance</b> is reported for the entire line as opposed to being at any specific point on the line</li>
+        </ul>
+        <p>This list includes only a small selection of the available results, but it does encompass all the possibilities for result reporting locations. When declaring user defined results for line objects you must define the locations at which each result is to be reported. This is done by including the <b>LineResultPoints</b> item in the declaration. This can take one of the following values:</p>
+        <ul>
+            <li value="1"><code>OrcFxAPI.LineResultPoints.Nodes</code>
+            </li>
+            <li value="2"><code>OrcFxAPI.LineResultPoints.MidSegments</code>
+            </li>
+            <li value="3"><code>OrcFxAPI.LineResultPoints.MidSegmentsAndEnds</code>
+            </li>
+            <li value="4"><code>OrcFxAPI.LineResultPoints.Ends</code>
+            </li>
+            <li value="5"><code>OrcFxAPI.LineResultPoints.WholeLine</code>
+            </li>
+        </ul>
+        <p>To illustate this, consider the following example which replicates the pre-defined result <a href="Lineresults,Stressstrain.htm#LinePmPb"><b>Pm</b></a>, the primary membrane stress.</p>
+        <div class="codesection"><b>import</b> numpy<br /><br /><b>def</b> Pm(info):<br />&#160;&#160;&#160;&#160;# Pm is defined to be the ZZ stress at the mid-wall<br />&#160;&#160;&#160;&#160;info.objectExtra.RadialPos = OrcFxAPI.RadialPos.Mid<br />&#160;&#160;&#160;&#160;<b>return</b> info.modelObject.TimeHistory("ZZ stress", info.period, info.objectExtra)<br /><br /><b>def</b> UserDefinedResults(model):<br />&#160;&#160;&#160;&#160;<b>return</b> (<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"ObjectType": OrcFxAPI.ObjectType.Line,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Name": "My Pm",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Units": "$S",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"ObjectExtraFields": [OrcFxAPI.ObjectExtraField.Theta],<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"LineResultPoints": OrcFxAPI.LineResultPoints.MidSegmentsAndEnds,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"TimeDomainFunction": Pm<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;},<br />&#160;&#160;&#160;&#160;)</div>
+        <p><a href="../resources/UDR/Pm.zip"><button>Download complete example</button></a>
+        </p>
+        <p>The code at the start of <code>Pm()</code> modifies the provided object extra by setting the <code>RadialPos</code> attribute to specify the pipe mid-wall. The result is then calculated by returning the time history of <b>ZZ stress</b> for the mid-wall, and for the specified value of <code>Theta</code>. Although the theta value is never explicitly mentioned in the code, it is passed to the user defined result code inside <code>info.objectExtra</code> and then passed on to the <code>TimeHistory()</code> function call.</p>
+        <p>The ZZ stress result is reported at mid-segment points and the two line ends. Hence we specify <b>LineResultPoints</b> as <code>OrcFxAPI.LineResultPoints.MidSegmentsAndEnds</code> when declaring the result. Most user defined results will be calculated from other pre-defined results in this way, so the usual practice is to specify <b>LineResultPoints</b> corresponding to the pre-defined results used in the calculation.</p>
+        <h3>Results for turbine objects</h3>
+        <p>Turbine results can be reported for the entire turbine by omitting the <b>ObjectExtraFields</b> item when declaring the result. Alternatively, for turbine blade results, include <code>OrcFxAPI.ObjectExtraField.BladeIndex</code> in the <b>ObjectExtraFields</b> value.</p>
+        <p>Results for turbine blades are similar to those for line objects because they can be reported at different <a href="Turbineresults.htm#TurbineBladeResults">locations along the blade</a>. Just as for line objects, this is done by including the <b>LineResultPoints</b> item in the declaration. For blade results this can take one of the following values:</p>
+        <ul>
+            <li value="1"><code>OrcFxAPI.LineResultPoints.Nodes</code>
+            </li>
+            <li value="2"><code>OrcFxAPI.LineResultPoints.MidSegments</code>
+            </li>
+            <li value="3"><code>OrcFxAPI.LineResultPoints.MidSegmentsAndEnds</code>
+            </li>
+            <li value="4"><code>OrcFxAPI.LineResultPoints.WholeLine</code>
+            </li>
+        </ul>
+        <p>Note that <code>OrcFxAPI.LineResultPoints.WholeLine</code> is used for blade results that do not depend on the location along the blade.</p>
+        <h3>Results for Morison elements</h3>
+        <p>Morison element results for vessels and 6D buoys require <code>OrcFxAPI.ObjectExtraField.ElementIndex</code> to be included in the <b>ObjectExtraFields</b> value.</p>
+        <p>Results for Morison elements are similar to those for line objects because they can be reported at different locations along the element. Just as for line objects, this is done by including the <b>LineResultPoints</b> item in the declaration. For Morison element results this can take one of the following values:</p>
+        <ul>
+            <li value="1"><code>OrcFxAPI.LineResultPoints.MidSegments</code>
+            </li>
+            <li value="2"><code>OrcFxAPI.LineResultPoints.WholeLine</code>
+            </li>
+        </ul>
+        <p>Note that <code>OrcFxAPI.LineResultPoints.WholeLine</code> is used for Morison element results that do not depend on the location along the element.</p>
+        <h3><a name="RangeJumpSuppression"></a>Range jump suppression</h3>
+        <p><a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to built-in angle results variables. For user defined results, range jump suppression will be applied if <b>SuppressRangeJumps</b> is defined as <code>True</code> in the result variable declaration.</p>
+        <p>The following example illustrates this with a somewhat artificial result variable that reports the angle formed by a horizonal line between the vessel origin and the global origin. Two variants of the result variable are declared, one with range jumps suppressed, one without. Compare time histories of the two variables to see the effect of suppressing range jumps.</p>
+        <div class="codesection"><b>import</b> numpy<br /><br /><b>def</b> test(info):<br />&#160;&#160;&#160;&#160;X = info.modelObject.TimeHistory("X", info.period, info.objectExtra)<br />&#160;&#160;&#160;&#160;Y = info.modelObject.TimeHistory("Y", info.period, info.objectExtra)<br />&#160;&#160;&#160;&#160;<b>return</b> numpy.degrees(numpy.arctan2(Y, X))<br /><br /><b>def</b> UserDefinedResults(model):<br />&#160;&#160;&#160;&#160;<b>return</b> (<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"ObjectType": OrcFxAPI.ObjectType.Vessel,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Name": "Test (without suppression)",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Units": "deg",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"TimeDomainFunction": test<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;},<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"ObjectType": OrcFxAPI.ObjectType.Vessel,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Name": "Test (with suppression)",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Units": "deg",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"SuppressRangeJumps": True,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"TimeDomainFunction": test<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;},<br />&#160;&#160;&#160;&#160;)</div>
+        <p><a href="../resources/UDR/RangeJumpSuppression.zip"><button>Download complete example</button></a>
+        </p>
+        <h3><a name="UserDefinedResultsObjectTags"></a>Using object tags</h3>
+        <p>Pre-defined results are calculated from the OrcaFlex model input data and the model's calculated response. Sometimes when creating a user defined result, you will need to use input data that are not part of the OrcaFlex model data. Rather than hard-code these additional values in the Python script, it may be preferable to instead define them <i>in the OrcaFlex model</i>. Doing so promotes better QA: all the data are held together in the OrcaFlex data file, and scripts can be re-used without modification. <a href="Objecttags.htm">Object tags</a> provide a mechanism by which such additional data can be included in an OrcaFlex model.</p>
+        <p>We will demonstrate this by creating a rather artificial result named <b>my normalised tension</b>, defined to be $T_e / T_{max}$ where $T_{max}$ is a user defined normalising constant, specified in the line type object tags.</p>
+        <div class="codesection"><b>import</b> numpy<br /><br /><b>def</b> NormalisedTension(info):<br />&#160;&#160;&#160;&#160;Te = info.modelObject.TimeHistory("Effective tension", info.period, info.objectExtra)<br />&#160;&#160;&#160;&#160;Tmax = float(info.lineType.tags.Tmax)<br />&#160;&#160;&#160;&#160;<b>return</b> Te / Tmax<br /><br /><b>def</b> UserDefinedResults(model):<br />&#160;&#160;&#160;&#160;<b>return</b> (<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"ObjectType": OrcFxAPI.ObjectType.Line,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Name": "My normalised tension",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Units": "",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"LineResultPoints": OrcFxAPI.LineResultPoints.MidSegmentsAndEnds,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"TimeDomainFunction": NormalisedTension<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;},<br />&#160;&#160;&#160;&#160;)</div>
+        <p><a href="../resources/UDR/NormalisedTension.zip"><button>Download complete example</button></a>
+        </p>
+        <p>The only novel aspect of this example is the way the code obtains <code>Tmax</code>. In the example OrcaFlex data file, each line type has a tag defined with the name <b>Tmax</b>. For <b>Line type1</b> the associated value is 200 and for <b>Line type2</b> it is 300. These values are read in the calculation code: <code>info.lineType.tags.Tmax</code>. Note that tag values are always strings, so the text value must be converted to a floating point value using <code>float()</code>.</p>
+        <h3>Additional attributes of the info parameter</h3>
+        <p>In the previous example we used <code>info.lineType</code> to obtain a reference to the line type object associated with each line results point. When we introduced the info object above, we mentioned that it sometimes has additional attributes, and this is one such attribute. These additional attributes are provided to result calculation functions to make available values that are otherwise hard to obtain.</p>
+        <p>For line results, <code>info.modelObject</code> is the line object, and if you wish to obtain data or tag values for that object, that is straightforward. For instance, you might read the contents density using <code>info.modelObject.ContentsDensity</code>.</p>
+        <p>However, many of the line's properties are defined by the line <i>types</i>. Rather than expect your calculation code to find out which line type corresponds to the result point, that information is provided in an additional info attribute. Furthermore, some line data can be variable (e.g. stiffness, diameter, etc.) and again for convenience some commonly used values are provided as additional info attributes.</p>
+        <p>The full list of additional attributes for line objects is:</p>
+        <ul>
+            <li value="1"><code>lineType</code>, <code>segLength</code> (for results reported at segments)</li>
+            <li value="2"><code>lineTypeIn</code>, <code>lineTypeOut</code>, <code>segLengthIn</code>, <code>segLengthOut</code> (for results reported at nodes)</li>
+            <li value="3"><code>arclength</code> (relative to end A of the line)</li>
+            <li value="4"><code>sectionArclength</code> (relative to the first node of the section)</li>
+            <li value="5"><code>stressID</code>, <code>stressOD</code>, <code>EA</code>, <code>EIx</code>, <code>EIy</code>, <code>GJ</code> (for results reported at segments)</li>
+            <li value="6"><code>E</code> (for results reported at segments using a line type of the <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe category</a>)</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The <code>stressID</code> and <code>stressOD</code> attributes are provided for two reasons. First of all, the stress diameters are often specified in the data as ~ which means to use the same value as the pipe diameter. Using the additional attributes allows you to ignore that complexity because the attribute contains the actual numerical value used by OrcaFlex. Similarly, if the line has a profiled section, with variable diameter, then rather than reading the profile data and interpolating it, the additional attributes provide the interpolated value directly.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The <code>EA</code>, <code>EIx</code>, <code>EIy</code>, <code>GJ</code> and <code>E</code> attributes are expected to be useful when the underlying data can be variable. For a variable data item, the value provided in the attribute is the <b>nominal</b> value. For instance, for variable axial stiffness, <code>EA</code> contains the slope of the axial stiffness profile evaluated at zero strain.</td>
+            </tr>
+        </table>
+        <p>For turbine blade results that are reported at different <a href="Turbineresults.htm#TurbineBladeResults">locations along the blade</a> a similar set of attributes are provided:</p>
+        <ul>
+            <li value="1"><code>wingType</code>, <code>segLength</code> (for results reported at segments)</li>
+            <li value="2"><code>wingTypeIn</code>, <code>wingTypeOut</code>, <code>segLengthIn</code>, <code>segLengthOut</code> (for results reported at nodes)</li>
+            <li value="3"><code>arclength</code> (relative to end A, the root, of the blade)</li>
+        </ul>
+        <p>Flex joint and drag chain objects also provide additional attributes, <code>flexJointType</code> and <code>dragChainType</code> respectively. These provide access to the associated attachment type objects.</p>
+        <h3><a name="UserDefinedResultsFrequencyDomain"></a>Frequency domain results</h3>
+        <p>All the examples so far have been limited to time domain results, but it is also possible to implement user defined results for frequency domain analysis. Instead of returning a time history of values, the job of the calculation function is to return an <a href="Results,Statistics.htm#FrequencyDomainStatisticsComponents">array of complex-valued results process components</a>. Typically, you will do this by calculating the process components for one or more pre-defined results which are, in turn, used to calculate the process components for the final user defined result.</p>
+        <p>We illustrate this by extending the normalised tension example above to support frequency domain analysis.</p>
+        <div class="codesection"><b>import</b> numpy<br /><br /><b>def</b> getTmax(lineType):<br />&#160;&#160;&#160;&#160;<b>return</b> float(lineType.tags.Tmax)<br /><br /><b>def</b> NormalisedTensionTD(info):<br />&#160;&#160;&#160;&#160;Te = info.modelObject.TimeHistory("Effective tension", info.period, info.objectExtra)<br />&#160;&#160;&#160;&#160;<b>return</b> Te / getTmax(info.lineType)<br /><br /><b>def</b> NormalisedTensionFD(info):<br />&#160;&#160;&#160;&#160;Te = info.modelObject.FrequencyDomainResultsProcess("Effective tension", info.objectExtra)<br />&#160;&#160;&#160;&#160;<b>return</b> Te / getTmax(info.lineType)<br /><br /><b>def</b> UserDefinedResults(model):<br />&#160;&#160;&#160;&#160;<b>return</b> (<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"ObjectType": OrcFxAPI.ObjectType.Line,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Name": "My normalised tension",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Units": "",<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"LineResultPoints": OrcFxAPI.LineResultPoints.MidSegmentsAndEnds,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"TimeDomainFunction": NormalisedTensionTD,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"FrequencyDomainFunction": NormalisedTensionFD<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;},<br />&#160;&#160;&#160;&#160;)</div>
+        <p><a href="../resources/UDR/FrequencyDomain.zip"><button>Download complete example</button></a>
+        </p>
+        <p>When declaring the result, in addition to <b>TimeDomainFunction</b> we also specify <b>FrequencyDomainFunction</b>. This is the calculation function whose job it is to return the complex-valued results process components for the user defined result. In this very simple example the code is almost identical to that for the time domain function, with the call to <code>TimeHistory()</code> replaced by a call to <code>FrequencyDomainResultsProcess</code>.</p>
+        <p>Even if you intend to use the result exclusively with frequency domain analyses, you must still provide a time domain calculation function: this is needed to calculate the static state result.</p>
+        <h2>Debugging</h2>
+        <p>A very simple but effective way to debug user defined results code is to print to the <a href="Windowmenu.htm#MenuExternalCodeOutput">external code output window</a>. Any Python <code>print</code> functions in your code are redirected to this window.</p>
+        <p>Another useful trick is to declare results to report intermediate values. You might remove these results from final versions of your script, but they can be useful while developing the code. Sometimes these values might not be time-varying, but it can still be useful to report a time history, even if all the values are the same. Use <code>numpy.full()</code> to achieve this. For example:</p>
+        <div class="codesection"><b>def</b> CalcIntermediateValue(info):<br />&#160;&#160;&#160;&#160;value = getIntermediateValue(info)<br />&#160;&#160;&#160;&#160;<b>return</b> numpy.full(info.model.SampleCount(info.period), value)</div>
+        <p>It can sometimes be more productive to use a debugger, e.g. from your chosen IDE, in which case it is usually simplest to invoke the user defined results code from a small host script rather than from the OrcaFlex GUI. For example, with the <code>3DbuoyDepth</code> example above, you could use this host script.</p>
+        <div class="codesection"><b>import</b> OrcFxAPI<br /><br />model = OrcFxAPI.Model("3DbuoyDepth.dat")<br />model.RunSimulation()<br />depth = model["3D Buoy1"].TimeHistory("Depth")</div>
+        <p>Load this host script into your IDE and set breakpoints in the user defined result code. When you debug the host script, the breakpoints will be triggered and you can then debug your code.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

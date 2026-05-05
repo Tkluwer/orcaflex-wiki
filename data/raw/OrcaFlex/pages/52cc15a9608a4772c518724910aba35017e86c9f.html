@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Line end conditions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Line end conditions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Except for <a href="Linedata,Endconnections.htm#LineObject">free ends</a>, the connection at the line end is modelled as an isotropic <i>ball-joint</i> with a rotational stiffness and a preferred <a href="Linedata,Endconnections.htm#NoMomentDirection">no-moment direction</a>. A rotational stiffness value of zero represents a freely rotating end; a value of infinity, a clamped end.</p>
+        <p>The inclusion of end stiffness allows OrcaFlex to calculate the curvature and bending moment at the termination. If the curvature is large, the calculated value will be accurate only if sufficiently short segments have been used to model the line near its end.</p>
+        <p>OrcaFlex reports results for <a href="Lineresults,Endloads.htm#LineEndLoadsOtherComponents">end force and end force Ez angle</a>. These are,respectively, the magnitude of the end force and the magnitude of the angle between the end force vector and the <a href="Linedata,Endconnections.htm#NoMomentDirection">no-moment direction</a>. These end force and angle values provide a basis for the design of end fittings such as <a href="Modellingbendrestrictors.htm#BendStiffenerDesign">bend stiffeners</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

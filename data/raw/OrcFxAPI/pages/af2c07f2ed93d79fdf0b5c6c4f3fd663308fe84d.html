@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external functions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external functions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Writing external functions can be a complex task with a steep learning curve. We provide a number of <a href="Pythonexternalfunctionexamples,Introduction.htm">examples</a> of external functions which are intended to make the learning process more accessible. We recommend that you read this documentation in conjunction with the example source code.</p>
+        <p>To use an <a href="Externalfunctions.htm">external function</a> written in Python you need to have Python installed on your machine. You also need the OrcaFlex Python interface, OrcFxAPI.py, installed. For details see <a href="Pythoninterface,Installation.htm">Python interface: Installation</a>.</p>
+        <p>Python external functions are fully supported under both 32- and 64-bit versions of OrcaFlex. The bitness of OrcaFlex and Python must match: you must have a 64-bit version of Python to use Python external functions from 64-bit OrcaFlex, and you must have a 32-bit version of Python to use Python external functions from 32-bit OrcaFlex. Multiple Python versions can be installed on a single machine so it is perfectly possible to use Python external functions from both 32- and 64-bit versions of OrcaFlex on a single machine (both versions of OrcaFlex are installed by default).</p>
+        <h2>OrcFxAPI module</h2>
+        <p>The <code>OrcFxAPI</code> module is imported implicitly into your external function module by the host OrcaFlex process. Therefore, external function code can access the implicitly imported <code>OrcFxAPI</code> module without explicitly importing it. In some cases it is permitted to explicitly import the <code>OrcFxAPI</code> module, and in some cases this is not permitted. Full details are provided in the <a href="Pythoninterface,Installation.htm#ImportingOrcFxAPIForEmbeddedPythonCode">Python installation topic</a>.</p>
+        <h2>External function module</h2>
+        <p>To write an external function in Python, you must write a Python module containing an external function class with a specific set of methods – see <a href="#Python_External_Function_Class">Python External Function Class</a> below. This Python file is the external function module. It can also define other classes and code, but OrcaFlex will only call the methods described below, for the external function class you specify. The external function module can contain more than one external function class and also other functions and non-external function classes. It can also import standard or third party Python libraries.</p>
+        <p>To use the external function, create an external function data source (on the variable data form in OrcaFlex) and set its <b>file name</b> to the name of your Python module. The <b>function name</b> data item will then display a list of classes contained in the module, so that you can select the external function class to use. The list will also include any other classes in the module that are not external functions, although of course they are not suitable for selecting.</p>
+        <p>When your model is run, OrcaFlex sets up a Python environment, loading and initialising a Python interpreter to run your Python code. OrcaFlex imports both the <a href="Pythoninterface,Introduction.htm">OrcaFlex Python interface (<code>OrcFxAPI</code>)</a> and your external function module into that environment. This activity corresponds to the <a href="Externalfunctions.htm#ExternalFunctionLifeCycle">prepare</a> stage of the external function life cycle. After preparation, OrcaFlex then creates an instance of your external function class for each use of the external function in the OrcaFlex model, and calls methods of those instance objects, as described below.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Once imported, Python does not enable a module to be re-imported into the same Python instance. So if functions or classes are renamed, added or removed then OrcaFlex will have to be restarted to ensure these changes are imported into the Python environment. Changes to code within an existing function does not require this step, since it will be re-interpreted each time the simulation is run.</td>
+            </tr>
+        </table>
+        <h2><a name="Python_External_Function_Class"></a>Python External Function Class</h2>
+        <p>OrcaFlex looks for the following methods in your class: <code><a href="#Initialise">Initialise</a></code>, <code><a href="#Calculate">Calculate</a></code>, <code><a href="#StoreState">StoreState</a></code>, and <code><a href="#Finalise">Finalise</a></code> which are described below. All of these methods are optional. If none of these methods are defined then the value of the variable data item will be the initial value of the external function set on the variable data form. If you want to calculate custom results in your external function then you also need to implement the following methods in your class: <code><a href="#RegisterResults">RegisterResults</a></code>, <code><a href="#LogResult">LogResult</a></code>, and <code><a href="#DeriveResult">DeriveResult</a></code>. In addition, if using a variable data source for line type stiffness, a tracking external function can be used which must implement a <code><a href="#TrackCalculation">TrackCalculation</a></code> method. For a guide to the times when these methods will be called, refer to the external function <a href="Externalfunctions.htm#ExternalFunctionLifeCycle">life cycle</a> for an overview.</p>
+        <p>All the methods receive a parameter called <code>info</code>. This contains some information attributes that the function can read but should not modify, and some attributes that the function can set. The most important of the modifiable attributes is the <code>Value</code> attribute, which returns the externally calculated value. For detailed information on the attributes of this <code>info</code> parameter see <code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code>.</p>
+        <p>Your code can call OrcaFlex back, using OrcFxAPI, to interrogate the model's data items and instantaneous state. Your external function class can extend another base class and may also have additional methods supporting your code, but only the methods described below will be called directly by OrcaFlex.</p>
+        <h3><a name="Initialise"></a>Initialise</h3>
+        <div class="codesection">
+            <p>def Initialise(self, info):</p>
+            <div class="indent">
+                <p># Your initialisation code here</p>
+                <p>info.Value = initialValue</p>
+            </div>
+        </div>
+        <p>If this method is defined in your class then OrcaFlex will call it once per instance of your external function, before calculating statics. This method allows you to set up and initialise working data, check for the presence of stored state data (see <code><a href="#StoreState">StoreState</a></code> below) and modify the initial value of the external function.</p>
+        <p>To begin with, the <code>info.Value</code> attribute contains the initial value defined for the external function in the variable data form, but this can be overridden in this method by assigning a new value. If your class also has a Python constructor <code>__init__</code> then this will be called automatically before the <code>Initialise</code> method.</p>
+        <p>External functions for vessels, 6D buoys, wings and line applied loads can elect to be updated during statics by setting the <code>info.UpdateDuringStatics</code> attribute to <code>True</code>. If the external function does this then the <code>Calculate</code> method is called during the static analysis as well as during dynamics.</p>
+        <p>If possible, external functions should be coded to support resuming partially run simulation files. Typically this will involve saving state in the <code>StoreState</code> method, and restoring that state in the <code>Initialise</code> method. However, this is not always possible, for example when the state is held by an external DLL that does not provide access to it. If it is not possible for the external function to resume simulations, this should be indicated by setting the <code>info.CanResumeSimulation</code> attribute to <code>False</code>.</p>
+        <h3><a name="RegisterResults"></a>RegisterResults</h3>
+        <div class="codesection">
+            <p>def RegisterResults(self, info):</p>
+            <div class="indent">
+                <p>info.ExternalResults = [{"ID": result_id, "Name": resultName, "Units": resultUnits}, ...]</p>
+            </div>
+        </div>
+        <p>This method must be defined if your class provides custom results. OrcaFlex will call this method once, before calling the <code>Initialise</code> method and always before calling <code>Calculate</code>. When called, this method must return a Python array of one or more dictionaries containing the results registration data. This array is returned by setting the <code>info.ExternalResults</code> attribute. See <code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code> for a description of the expected registration data items.</p>
+        <h3><a name="Calculate"></a>Calculate</h3>
+        <div class="codesection">
+            <p>def Calculate(self, info):</p>
+            <div class="indent">
+                <p># Your calculation code here</p>
+                <p>info.Value = modifiedValue</p>
+            </div>
+        </div>
+        <p>If defined, this method should calculate the external function value and return it to OrcaFlex by assigning it to the <code>info.Value</code> attribute, or in the case of externally calculated primary motion by assigning it to the <code>info.StructValue</code> attribute (see <code><a href="Pythonexternalfunctions,ExternallyCalculatedImposedMotion.htm">ExternallyCalculatedImposedMotion</a></code>).</p>
+        <p>When the simulation is using implicit integration then this method will usually be called more than once for the same time step. OrcaFlex will indicate when a new timestep is starting by setting the <code>info.NewTimeStep</code> parameter attribute to <code>True</code>.</p>
+        <p>The <code>info.Value</code> and <code>info.StructValue</code> attributes are preserved between calls to the <code>Calculate</code> method, so they do not need to be re-assigned if the same value is wanted. For externally calculated primary motion, the <code>info.StructValue</code> attribute returned <b>must not</b> change during a single time step, so that attribute should only be assigned when <code>info.NewTimeStep</code> is <code>True</code>.</p>
+        <p>The external function can query the current model (<code>info.Model</code>) and the model object that owns the external function (<code>info.ModelObject</code>), to obtain the value of other data items and results variables. Results variables are queried by calling the Python interface <code><a href="Pythonreference,OrcaFlexObject.htm#TimeHistory">OrcaFlexObject.TimeHistory</a></code> method, but the only <a href="Pythonreference,Period.htm">Period</a> allowed is <code>PeriodNum.InstantaneousValue</code>. Some model objects provide information about their instantaneous state (e.g. position, orientation, velocity etc.) through the <code>info.InstantaneousCalculationData</code> attribute – see <a href="Pythonexternalfunctions,InstantaneousCalculationData.htm">Instantaneous Calculation Data</a>.</p>
+        <h3><a name="TrackCalculation"></a>TrackCalculation</h3>
+        <div class="codesection">
+            <p>def TrackCalculation(self, info):</p>
+            <div class="indent">
+                <p># Code to track Node Instantaneous Calculation data if required.</p>
+            </div>
+        </div>
+        <p>When using a bend stiffness variable data source it is possible to set up an external function to track this data item in order to calculate custom results for lines. This external function must implement a <code>TrackCalculation</code> method which is called before the <code>LogResult</code> method, twice for each node of the line type (for each half segment). The <code>info.InstantaneousCalculationData</code> attribute will be populated with the node's <code><a href="Pythonexternalfunctions,InstantaneousCalculationData.htm#NodeInstantaneousData">InstantaneousCalculationData</a></code> so the external function can update working data and prepare for the subsequent call to <code>LogResult</code>.</p>
+        <h3><a name="LogResult"></a>LogResult</h3>
+        <div class="codesection">
+            <p>def LogResult(self, info):</p>
+            <div class="indent">
+                <p>info.LogData = logDataString</p>
+            </div>
+        </div>
+        <p>This method allows an external function to store the data it needs for calculating custom results to the OrcaFlex simulation file. When running the simulation OrcaFlex will call this method at every log interval and after calling <code><a href="#Calculate">Calculate</a></code> or <code><a href="#TrackCalculation">TrackCalculation</a></code>. The data to be stored is returned to OrcaFlex as a string by setting the <code>info.LogData</code> attribute. To encode the custom result data as a string we recommend using the built in Python module <code><a href="http://docs.python.org/library/json.html" target="_blank">json</a></code>.</p>
+        <h3><a name="DeriveResult"></a>DeriveResult</h3>
+        <div class="codesection">
+            <p>def DeriveResult(self, info):</p>
+            <div class="indent">
+                <p>if info.ResultID == MY_RESULTID:</p>
+                <div class="indent">
+                    <p>logData = info.LogData # extract the logged data string</p>
+                    <p>....</p>
+                    <p>queryData = info.ObjectExtra.ExternalResultText # Additional query parameters</p>
+                    <p>....</p>
+                    <p>info.Value = customResultValue</p>
+                </div>
+            </div>
+        </div>
+        <p>When a custom result is requested, OrcaFlex will repeatedly call this method for each log sample in the query period. OrcaFlex supplies the ID of the custom result in the <code>info.ResultID</code> attribute, previously registered in the <code><a href="#RegisterResults">RegisterResults</a></code> method. Any data saved in the simulation file for this log sample by the <code><a href="#LogResult">LogResult</a></code> method is supplied in the <code>info.LogData</code> attribute. Additional user defined parameters for the query may be supplied as text in the <code>info.ObjectExtra.ExternalResultText</code> attribute. The custom result value is returned by setting <code>info.Value</code>.</p>
+        <h3><a name="StoreState"></a>StoreState</h3>
+        <div class="codesection">
+            <p>def StoreState(self, info):</p>
+            <div class="indent">
+                <p>info.StateData = externalFunctionState</p>
+            </div>
+        </div>
+        <p>This method is only required if an external function maintains working data that is dependent on data from an earlier time step, and so needs to be preserved in case a saved completed simulation is extended, or a saved paused simulation is later resumed.</p>
+        <p>When a simulation is saved, OrcaFlex will call this method to give the external function a chance to save its state to the simulation file. This state data should be in the form of Python string or byte data assigned to the <code>info.StateData</code> attribute. When the simulation is reloaded, the <code>Initialise</code> method can check this attribute and restore the state. We recommend using Python's <code>json</code> module to create the state data. If multiple instances of an external function are sharing state data then only one instance should take responsibility for saving and restoring it.</p>
+        <h3><a name="Finalise"></a>Finalise</h3>
+        <div class="codesection">
+            <p>def Finalise(self, info):</p>
+            <div class="indent">
+                <p># Your finalisation code here</p>
+            </div>
+        </div>
+        <p>This method is optional. If present it will be called when the simulation is reset. In most cases this method will not be required since Python (and OrcaFlex) will tidy up memory for you. However, if you have references to objects outside of the Python environment (for example an open file) then these resources should be closed here.</p>
+        <h2>Development notes</h2>
+        <p>This section presents some details of OrcaFlex external function use, and recommendations for code development that we hope will be useful when writing your own external function scripts.</p>
+        <h3>Output and Error Handling</h3>
+        <p>In the preparation phase, the Python <code>stdout</code> and <code>stderr</code> output channels are redirected to OrcaFlex. Any output from your code to <code>stdout</code> and <code>stderr</code>, e.g. from print statements and Python error messages, will be redirected to the OrcaFlex <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Windowmenu.htm" target="_blank">external code output</a> window.</p>
+        <p>Note that any errors that occur while OrcaFlex is importing either your script or the OrcaFlex Python API will not appear in that window, since these actions occur before the Python output has been redirected.</p>
+        <p>Only output from execution of your code on the OrcaFlex main thread will reach the external code output window. OrcaFlex can use multithreading to process line object calculations in parallel. If you have external functions used by line objects, and have multiple line objects processed by multiple threads, this can lead to omission of some of your expected print output. The calculations are still performed correctly, only the reporting is affected.</p>
+        <p>Errors raised in the Python code, and not handled by that code, will stop the simulation and the error will be reported in OrcaFlex. If the error occurred after the external function module has been successfully imported, then the Python details of the error, and any output from print statements in your code, will be shown in the <b>external code output</b> window.</p>
+        <p>Errors that occur while importing the external function module will be reported, but the error detail will not be viewable in OrcaFlex, because the import stage occurs before Python output has been redirected to OrcaFlex. We therefore recommend trying to import your module directly in a Python console first, to expose any syntax errors when developing.</p>
+        <h3>External function instances</h3>
+        <p>A new instance of the Python external function class is created for each separate use of the external function by your OrcaFlex model. For example, if the external function class <code>MyAppliedLoad</code> is used to calculate all 3 components (X, Y &amp; Z) of an applied load on a 6D Buoy, then OrcaFlex will create three separate instances of the class.</p>
+        <p>If we then add a second row to the applied load table, again using this external function for the X, Y &amp; Z forces, then OrcaFlex will now create a total of six instances of the <code>MyAppliedLoad</code> class for this 6D Buoy one for each of the three components of each of the two applied loads.</p>
+        <p>Data may need to be shared between these instances (for example to avoid duplicating calculations for each component). OrcaFlex provides a mechanism for doing this, described in the <a>examples</a>.</p>
+        <h3>Debugging</h3>
+        <p>Although OrcaFlex will display Python error messages during runtime, those details will not be displayed for errors during importing the external function module. It is therefore more efficient to debug Python external functions outside of OrcaFlex as much as possible, before using them with OrcaFlex.</p>
+        <p>As above, you can import your module from the Python console. Change the working directory to the location of your script and import it from Python. This test import will flush out syntax errors.</p>
+        <p>For further debugging you can create a test harness in Python code that instances your external function class. You would then pass an instance of your own <code>info</code> object to your external function with <code>info</code> attribute values designed to test specific parts of your code.</p>
+        <h3>Performance</h3>
+        <p>Python is an interpreted language that runs more slowly than C or C++ so if performance becomes an issue then care should be taken to ensure that the external function <code>Calculate()</code> method is efficient. Here are some ways of doing this:</p>
+        <ul>
+            <li value="1">Do as much preparation as possible in the <code>Initialise() </code>method, or in the class <code>__init__()</code> method. In the <code>Initialise()</code> method, create object attributes containing frequently used constant values so that they can be used in the <code>Calculate()</code> method. A common pattern is to create <code>self.Period</code> and <code>self.ObjectExtra</code> if they are needed for time history requests to OrcaFlex.</li>
+            <li value="2">For an external function calculating vector quantities (e.g. applied force and/or moment), OrcaFlex will create multiple instances of your external function class, as noted above. To avoid repeated separate calculations, do all of the vector calculation when the first component is requested, and save the vector components in <code>info.Workspace</code> (which is shared between all instances in this model) before returning the requested component. When the other components are requested they can be obtained from <code>info.Workspace</code> and returned without repeating any calculation. For an example of this see the <a>Dynamic Positioning System</a> example.</li>
+        </ul>
+        <h2>See also</h2>
+        <p><code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code>, <code><a href="Pythonexternalfunctions,ExternallyCalculatedImposedMotion.htm">ExternallyCalculatedImposedMotion</a></code> and <a href="Pythonexternalfunctions,InstantaneousCalculationData.htm">Instantaneous Calculation Data</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

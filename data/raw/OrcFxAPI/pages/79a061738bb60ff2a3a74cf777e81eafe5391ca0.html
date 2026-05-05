@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetNodeArclengths</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetNodeArclengths</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_GetNodeArclengths</code> returns an array containing the reference arc length of each node on a line or turbine blade.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetNodeArclengths(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>double</b> *lpNodeArclengths,</p>
+                <p><b>int</b> *lpNodeCount,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of an OrcaFlex line or turbine object.</p>
+        <h3>lpNodeArclengths (OUT)</h3>
+        <p>Points to an array of length at least $N$, where $N$ is the number of nodes in the line or turbine blade. The array is populated with the arclengths of each node in the line or turbine blade. A value of <code>NULL</code> can be passed, in which case this argument is not used.</p>
+        <h3>lpNodeCount (OUT)</h3>
+        <p>Points to an variable in which the number of nodes in the line or turbine blade is returned. A value of <code>NULL</code> can be passed, in which case this argument is not used.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>This function typically needs to be called twice. The first time, pass <code>NULL</code> to <code>lpNodeArclengths</code> and read the node count from the <code>lpNodeCount</code> parameter. Then allocate an array large enough to hold the arclengths, and pass the address of that array in the second call to the function.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetNearestNodeArclength.htm">C_GetNearestNodeArclength</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

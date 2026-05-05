@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Diffraction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_TranslateDiffractionOutput</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_TranslateDiffractionOutput</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_TranslateDiffractionOutput</code> to translate the results of a diffraction calculation to specified reporting origins. After calling this function, the results are expressed with respect to axes through the specified reporting origins and parallel to the body axes.</p>
+        <p>In order to translate diffraction results, you must first call <code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code> to obtain results, and then subsequently call <code>C_TranslateDiffractionOutput</code> to translate these results.</p>
+        <div class="codesection">
+            <p><b>void</b> C_TranslateDiffractionOutput(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> DiffractionHandle,</p>
+                <p><b>int</b> OutputType,</p>
+                <p><b>int</b> OutputSize,</p>
+                <p><b>void</b> *lpOutput,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TVector,TMatrix.htm">TVector</a> *lpReportingOrigins,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>DiffractionHandle (IN)</h3>
+        <p>The diffraction handle returned by <code><a href="C_CreateDiffraction.htm">C_CreateDiffraction</a></code>.</p>
+        <h3>OutputType (IN)</h3>
+        <p>Specifies the type of output which is being translated. This must be the same value that was passed to <code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code>.</p>
+        <p>Only the following output types are supported for translation:</p>
+        <ul>
+            <li value="1"><code>dotAddedMass</code>
+            </li>
+            <li value="2"><code>dotInfiniteFrequencyAddedMass</code>
+            </li>
+            <li value="3"><code>dotDamping</code>
+            </li>
+            <li value="4"><code>dotLoadRAOsHaskind</code>
+            </li>
+            <li value="5"><code>dotLoadRAOsDiffraction</code>
+            </li>
+            <li value="6"><code>dotDisplacementRAOs</code>
+            </li>
+        </ul>
+        <h3>OutputSize (IN)</h3>
+        <p>The size of the output, as returned by the call to <code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code>.</p>
+        <h3>lpOutput (IN/OUT)</h3>
+        <p>Pointer to the output buffer which was populated by the call to <code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code>.</p>
+        <h3>lpReportingOrigins (IN)</h3>
+        <p>An array of reporting origins. The length of the array must equal the number of included bodies, N<sub>b</sub>.</p>
+        <p>Each reporting origin should be given in the body coordinates of the corresponding body. After the translation, the results are with respect to axes through the specified reporting origins and parallel to the body axes.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

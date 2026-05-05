@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions|Python external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external function examples: Dynamic positioning system</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external function examples: Dynamic positioning system</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Pythonexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/PythonExternalFunctionExamples.zip"><button>Download Python external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the Python external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>This is an example of a very basic vessel dynamic positioning (DP) system, implemented by an externally calculated applied load that models the DP thrusters. This example comprises Python script <code>DynamicPositioningSystem.py</code> and OrcaFlex data file <code>DynamicPositioningSystem.dat</code>.</p>
+        <p>The external function tries to keep the vessel on station by making the global applied force and moment proportional to the difference between the actual and target position and heading of the vessel. This has the same effect as applying simple linear springs in the global X and Y directions, and a torsional spring about the vertical. A real DP system would be much more sophisticated than this simple example, and typically would use multiple thrusters and a more complex controlling algorithm.</p>
+        <p>Open the model <code>DynamicPositioningSystem.dat</code> in OrcaFlex. In this model there are three vessels, which are initially all on top of each other. The <b>DP Vessel</b> (yellow) is the vessel to which the externally calculated DP loads are applied. The <b>Target Position</b> vessel (red) is simply a fixed vessel whose purpose is to mark the target position and heading that has been specified for the <code>DP Vessel</code>. The <b>No DP Vessel</b> (green) is identical to the <b>DP Vessel</b> but with no DP system acting, so it shows where the vessel drifts due to wave, current and wind effects if DP is not used.</p>
+        <p>When you run the simulation the <b>Target Position</b> vessel stays in the target position, since it is fixed. But you can see the <b>No DP Vessel</b> drift away a lot, and it yaws significantly too. The <b>DP Vessel</b> drifts a bit from the target position, but the control system keeps it quite close to the target position and heading.</p>
+        <p>The model data settings that achieve this are as follows. On the <b>applied loads</b> page of the <b>DP Vessel</b> data form, a global applied load is specified. This load uses the external function variable data item called <code>Thruster</code> to calculate the components of applied force in the global X and Y directions, and the applied moment about the global Z direction (vertically upwards). On the variable data form, the Python module and class is specified for this <code>Thruster</code> variable data source.</p>
+        <p>Notice that the same external function (<code>Thruster</code>) is specified for both the X and Y applied force components, and also for the Z component of applied moment. The external function calculates all 3 components when the X component is requested, since that component is called first, as noted in <a href="Externalfunctions.htm#ExternalFunctionCallingOrder">external function calling order</a>. The script returns each load component separately, one component for each call to its <code>Calculate()</code> method.</p>
+        <p>The target position and heading of the vessel, and two control parameters (kf and km), are specified in the object tags of the DP Vessel. This allows the same external function class to be used for different applications, and allows these model-specific parameters to be specified in the OrcaFlex model.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Comparing data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Comparing data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <!-- note that we use a copy of this topic can be found in the OrcaWave documentation, if you makes changes here, consider making them there too -->
+        <p><a name="CompareData"></a>The <a href="Filemenu.htm#MenuFileCompareData">compare data menu item</a> opens the compare data form, which allows you to find differences between the data in two OrcaFlex files.</p>
+        <p>You can compare files as follows:</p>
+        <ul>
+            <li value="1">On the files page, specify the two files that you wish to compare. These can be data or simulation files.</li>
+            <li value="2">Click the compare button.</li>
+            <li value="3">OrcaFlex saves the data from the two files to temporary text files, then runs the user-specified compare program to compare those text files.</li>
+        </ul>
+        <p>As an alternative to comparing two data files on disk, you can choose instead to compare the currently loaded model with a single file on disk.</p>
+        <h2><a name="CompareDataConfiguration"></a>Configuration</h2>
+        <p>On the configuration page you need to tell OrcaFlex the text file compare program that you want to use, and how to use it. The compare program must be a program that can compare text files passed to it through the command line. Many such programs are available on the web; we at Orcina have a preference for <a href="http://winmerge.org/" target="_blank">WinMerge</a>.</p>
+        <h3>Compare program</h3>
+        <p>This is the compare program's executable file name. You can specify either the full path, or just the file name if the executable file resides in a directory which is on your system path.</p>
+        <p>If no program is specified here, OrcaFlex uses a very basic, built-in, compare facility.</p>
+        <h3>Command line parameters</h3>
+        <p>The command line parameters that are passed to the compare program. OrcaFlex replaces the special strings %1 and %2 with the file names of the temporary text files.</p>
+        <p>OrcaFlex also replaces special strings %name1 and %name2 with readable names describing the two files or objects that are being compared. Not all compare programs have the capability of assigning readable names and just use the file name, so the use of this facility is optional.</p>
+        <p>For most compare programs the default setting of <i>%1 %2</i> will be sufficient. Otherwise you will need to consult the documentation of your compare program.</p>
+        <p>If you are using WinMerge then we recommend using the following: <i>/e /x /s /dl %name1 /dr %name2 %1 %2</i></p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

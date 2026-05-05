@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TCreateModelParams</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TCreateModelParams</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TCreateModelParams</code> data structure is used to specify how a model is created.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> ThreadCount;</p>
+            </div>
+            <p>} TCreateModelParams;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TCreateModelParams)</code> before calling a function with a <code>TCreateModelParams</code> parameter.</p>
+        <h3>ThreadCount</h3>
+        <p>Specifies the number of processing threads which OrcFxAPI uses for simulation calculations. This can also be modified by calling <code><a href="C_SetModelThreadCount.htm">C_SetModelThreadCount</a></code>. A value of -1 results in the default thread count being used.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateModel2.htm">C_CreateModel2</a></code>, <code><a href="C_SetModelThreadCount.htm">C_SetModelThreadCount</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

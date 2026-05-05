@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1980.000" height="278.691" viewbox="0 0 1980.000 278.691">
+  <!--Original dimensions (w,h) 1980.000 958.000
+Desired dimensions 576.000 278.691-->
+  <ns0:g transform="scale(0.291) translate(1 -164)">
+    <ns0:rect x="0.499836" y="165.5" width="1977" height="955" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" />
+    <ns0:path d="M1052.5 608.5 1416.5 608.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:rect x="79.4999" y="477.5" width="330" height="264" stroke="#000000" stroke-width="4.58333" stroke-miterlimit="8" fill="none" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 114.011 629)">Winch Drive</ns0:text>
+    <ns0:rect x="657.5" y="477.5" width="396" height="264" stroke="#000000" stroke-width="4.58333" stroke-miterlimit="8" fill="none" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 708.125 629)">Winch Inertia</ns0:text>
+    <ns0:path d="M409.5 608.5 657.5 608.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1052.5 606.208 1180.96 606.209 1180.96 610.792 1052.5 610.792ZM1154.62 590.479 1185.51 608.5 1154.62 626.521C1153.52 627.159 1152.12 626.79 1151.48 625.697 1150.85 624.603 1151.21 623.2 1152.31 622.562L1179.81 606.521 1179.81 610.48 1152.31 594.438C1151.21 593.8 1150.85 592.397 1151.48 591.304 1152.12 590.211 1153.52 589.841 1154.62 590.479Z" />
+    <ns0:path d="M1288.04 606.208 1416.5 606.209 1416.5 610.792 1288.04 610.792ZM1314.38 626.521 1283.49 608.5 1314.38 590.479C1315.48 589.841 1316.88 590.21 1317.52 591.304 1318.15 592.397 1317.79 593.8 1316.69 594.438L1289.19 610.479 1289.19 606.52 1316.69 622.562C1317.79 623.2 1318.15 624.603 1317.52 625.696 1316.88 626.79 1315.48 627.159 1314.38 626.521Z" />
+    <ns0:path d="M1333.5 683C1333.5 641.855 1366.85 608.5 1408 608.5 1449.15 608.5 1482.5 641.855 1482.5 683 1482.5 724.145 1449.15 757.5 1408 757.5 1366.85 757.5 1333.5 724.145 1333.5 683Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1564.5 658.5 1680.5 708.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1432.31 606.357 1560.07 654.75 1558.44 659.036 1430.69 610.643ZM1541 630.708 1563.51 658.504 1528.24 664.413C1526.99 664.622 1525.81 663.78 1525.6 662.532 1525.39 661.283 1526.23 660.102 1527.48 659.893L1558.88 654.633 1557.48 658.335 1537.44 633.592C1536.64 632.609 1536.8 631.165 1537.78 630.369 1538.76 629.573 1540.21 629.724 1541 630.708Z" />
+    <ns0:path d="M1685.58 708.226 1829.42 771.402 1827.58 775.598 1683.73 712.423ZM1701.53 737.418 1680.49 708.496 1716.02 704.418C1717.28 704.274 1718.42 705.177 1718.56 706.434 1718.7 707.691 1717.8 708.828 1716.55 708.972L1684.92 712.601 1686.51 708.976 1705.24 734.722C1705.98 735.746 1705.75 737.179 1704.73 737.924 1703.71 738.668 1702.27 738.442 1701.53 737.418Z" />
+    <ns0:path d="M1410.5 608.5C1410.5 602.977 1415.2 598.5 1421 598.5 1426.8 598.5 1431.5 602.977 1431.5 608.5 1431.5 614.023 1426.8 618.5 1421 618.5 1415.2 618.5 1410.5 614.023 1410.5 608.5Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill-rule="evenodd" />
+    <ns0:path d="M1817.5 777C1817.5 771.201 1822.2 766.5 1828 766.5 1833.8 766.5 1838.5 771.201 1838.5 777 1838.5 782.799 1833.8 787.5 1828 787.5 1822.2 787.5 1817.5 782.799 1817.5 777Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill-rule="evenodd" />
+    <ns0:path d="M1040.5 608.5C1040.5 602.977 1045.2 598.5 1051 598.5 1056.8 598.5 1061.5 602.977 1061.5 608.5 1061.5 614.023 1056.8 618.5 1051 618.5 1045.2 618.5 1040.5 614.023 1040.5 608.5Z" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill-rule="evenodd" />
+    <ns0:path d="M5.55063e-06-2.29167 144.463-2.29132 144.463 2.29202-5.55063e-06 2.29167ZM118.117-18.0209 149.011 0.000361514 118.117 18.0214C117.024 18.6592 115.621 18.2899 114.983 17.1966 114.345 16.1034 114.715 14.7002 115.808 14.0625L143.308-1.97915 143.308 1.97984 115.808-14.0619C114.715-14.6996 114.346-16.1028 114.983-17.1961 115.621-18.2893 117.024-18.6586 118.117-18.0209Z" transform="matrix(-1 0 0 1 657.5 608.5)" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 462.917 463)">Drive</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 462.917 523)">Force</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 517.917 585)">f</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1156.15 580)">t</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1287.92 580)">t</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1552.03 629)">t</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1678.65 562)">Wire</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1651.15 622)">Tension</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1706.15 684)">t</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1321.15 283)">Winch may pull via </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1321.15 344)">intermediate objects</ns0:text>
+    <ns0:path d="M2.25861-0.387842 35.6536 194.089 31.1364 194.864-2.25861 0.387842ZM53.3104 164.643 34.0008 198.005 4.66798 172.996C3.70487 172.174 3.58978 170.728 4.41093 169.765 5.23208 168.802 6.67851 168.687 7.64162 169.508L34.8818 192.733 31.4116 193.329 49.3436 162.347C49.9776 161.251 51.3796 160.877 52.475 161.511 53.5704 162.145 53.9444 163.547 53.3104 164.643Z" transform="matrix(-1 0 0 1 1466.5 361.5)" />
+    <ns0:path d="M1331.3 956.159 1233.61 630.503 1238 629.186 1335.69 954.842ZM1226.11 660.259 1234.5 625.49 1260.64 649.902C1261.56 650.766 1261.61 652.216 1260.75 653.141 1259.88 654.066 1258.43 654.116 1257.51 653.252L1234.24 631.521 1238.03 630.383 1230.57 661.333C1230.27 662.564 1229.03 663.321 1227.8 663.024 1226.57 662.727 1225.82 661.489 1226.11 660.259Z" />
+    <ns0:path d="M1.50907-1.72466 262.092 226.285 259.073 229.734-1.50907 1.72466ZM252.625 197.101 264.008 231.007 228.891 224.226C227.649 223.986 226.836 222.784 227.076 221.541 227.316 220.299 228.518 219.486 229.76 219.726L261.02 225.762 258.413 228.741 248.28 198.56C247.878 197.36 248.524 196.061 249.724 195.658 250.923 195.255 252.223 195.901 252.625 197.101Z" transform="matrix(1 0 0 -1 1333.5 955.5)" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1189.37 1025)">Winch wire</ns0:text>
+  </ns0:g>
+</ns0:svg>

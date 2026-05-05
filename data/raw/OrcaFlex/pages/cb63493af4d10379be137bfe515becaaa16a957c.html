@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Hoses and umbilicals">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Hoses and umbilicals: Outer, inner and contact diameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Hoses and umbilicals: Outer, inner and contact diameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> sets up <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">outer and inner diameters</a> and <a href="Linetypes,Contactdata.htm">contact diameters</a> for <a href="Hosesandumbilicals.htm">hoses and umbilicals</a> as follows:</p>
+        <h3>Hoses</h3>
+        <p>The hose inner diameter $I\!D$ and type are <a href="Hosesandumbilicals,Dataforhoses.htm">input data</a>; the outer diameter $O\!D$ is a function of the inner diameter and hose type
+        \begin{equation}
+            O\!D = \begin{cases}
+                1.40\, I\!D\ \text{ m} &amp;\text{for high pressure } (90\%-150\%) \\
+                1.28\, I\!D\ \text{ m} &amp;\text{for low pressure } \\
+                1.34\, I\!D\ \text{ m} &amp;\text{for fold-flat }
+            \end{cases}
+        \end{equation}
+        </p>
+        <p>The contact diameters are set to '~'.</p>
+        <h3>Umbilicals</h3>
+        <p>The outer diameter $O\!D$ is <a href="Hosesandumbilicals,Dataforumbilicals.htm">input data</a>; the inner diameter $I\!D$ is set to zero.</p>
+        <p>The contact diameters are set to '~'.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

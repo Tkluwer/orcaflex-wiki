@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Externally calculated imposed motion</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Externally calculated imposed motion</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Externally calculated imposed motion enables the motion of the out-frame, relative to the in-frame, to be calculated programmatically by an <a href="Externalfunctions.htm">external function</a>. Typically the calculation will be based on values of variables which change as the simulation proceeds – if not, it may be preferable to use <a href="Constraints,Imposedmotion.htm">time history data</a> or a <a href="Constraints,Curvilinearexamples.htm#ImposedMotionMappings">curvilinear constraint</a> to impose an entirely pre-calculated motion.</p>
+        <h3><a name="ConstraintExternallyCalculatedInitialValue"></a>Initial value</h3>
+        <p>When using externally calculated imposed motion, the initial value specifies the initial displacement of the out-frame relative to the in-frame. This displacement is used in the static state.</p>
+        <ul>
+            <li value="1">The $x,y,z$ values define the initial translational displacement of the out-frame relative to and with respect to the in-frame.</li>
+            <li value="2">The $R\urm{x},R\urm{y},R\urm{z}$ values define the initial rotational displacement of the out-frame relative to the in-frame. They are the components of a vector, with respect to the in-frame, that define the rotation from the in-frame to the out-frame. The rotation is through an angle, measured in radians, equal to the magnitude of the vector and is about the direction of the vector.</li>
+        </ul>
+        <p>Unlike most standard external functions, the externally calculated imposed motion external function returns multiple values per call: position, orientation, velocity, angular velocity, acceleration and angular acceleration. These values are returned in a <code>TExternallyCalculatedImposedMotionStructValue</code> struct, documented in full in the <a href="https://www.orcina.com/webhelp/OrcFxAPI/" target="_blank">OrcFxAPI documentation</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the <a href="Constraints,Imposedmotion.htm#ConstraintImposedMotionConsistentWithSolver">imposed motion consistent with solver</a> option is checked (<a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">implicit</a> integration scheme only), then only the position and orientation values are needed. The returned velocity, angular velocity, acceleration and angular acceleration values will be ignored, and instead will be determined by the solver.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types: RAOs</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types: RAOs</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex uses two different types of RAO (response amplitude operator): <b>Displacement RAOs</b> and <b>wave load RAOs</b>.</p>
+        <p><a href="Vesseltheory,RAOsandphases.htm#VesselTypeDisplacementRAOs">Displacement RAOs</a> are specified on the <b>displacement RAOs</b> page on the vessel type data form. They define the 1<sup>st</sup> order motion of the vessel in response to waves of given period and amplitude. They are only applied if the <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">vessel superimposed motion</a> is set to <b>RAOs + harmonics</b> (but note that they are also required if <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFCommonSecondOrderLoads">QTF modifications</a> are being applied). In the dynamic analysis the vessel moves harmonically, in all 6 degrees of freedom, about its primary position. These harmonic motions are specified by giving the <a href="Vesseltheory,RAOsandphases.htm">RAO amplitudes and phases</a>, for all six degrees of freedom, usually for a range of wave periods and directions.</p>
+        <p><a href="Vesseltheory,RAOsandphases.htm#VesselTypeWaveLoadRAOs">Wave load RAOs</a> are specified on the <b>load RAOs</b> page on the vessel type data form. They define the 1<sup>st</sup> order wave force and moment on the vessel due to waves of given period and amplitude. They are only used if the 1<sup>st</sup> order wave loads are <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included for the vessel</a> and they only affect the motion if the <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">vessel primary motion</a> is set to one of the calculated options.</p>
+        <p>The two types of RAOs are specified in very similar ways, using the following data. And for both there is a <a href="Vesseltypes,CheckingRAOs.htm">check RAOs</a> button that provides RAO graphs that help detect errors.</p>
+        <h3><a name="VesselTypeRAOOrigin"></a>RAO origin</h3>
+        <p>The RAO origin is the point on the vessel whose motion is defined by the RAOs. The RAO origin is specified by giving its coordinates with respect to the <a href="Vesseltheory,Framesofreference.htm#V">OrcaFlex vessel axes</a> (<b>not</b> the directions specified on the <a href="Vesseltypes,Conventions.htm">conventions page</a>). It is commonly, but does not need to be, at the centre of mass. Different <a href="Vesseltypes.htm#VesselTypeDraughts">draughts</a> can use different RAO origins.</p>
+        <h3><a name="RAOPhaseOrigin"></a>RAO phase origin</h3>
+        <p>The RAO phase origin is the point on the vessel to which the RAO phase values are relative. It is specified by giving its coordinates with respect to the <a href="Vesseltheory,Framesofreference.htm#V">OrcaFlex vessel axes</a> (<b>not</b> the directions specified on the <a href="Vesseltypes,Conventions.htm">conventions page</a>). The phase values given in the RAOs must be relative to the time that a particular point on the wave (crest / trough / zero up- or down-crossing, depending on the <a href="Vesseltypes,Conventions.htm#VesselTypePhaseConvention">RAO phase conventions</a>) passes the specified RAO phase origin.</p>
+        <p>Often the phase origin is the same as the <a href="#VesselTypeRAOOrigin">RAO origin</a>, i.e. the phases are relative to the time the crest or trough passes the point whose motion the RAOs define. In this case the phase origin can be set to '~', meaning 'same as RAO origin'. But note that some programs (one example being MOSES) generate RAOs where the phase origin is not necessarily the same as the RAO origin.</p>
+        <h3><a name="VesselTypeRAOData"></a><a name="RAOInsertDeleteDirection"></a><a name="RAODirection"></a>RAO data</h3>
+        <p>RAO data can be specified for a number of different wave directions relative to the vessel, using the <a href="Directionconventions.htm">OrcaFlex direction convention</a>. This relative wave direction is the direction in which the wave is progressing, measured positive from the vessel x-direction towards the vessel y-direction, and on the RAOs page of the vessel type data form each RAO table is labelled with its associated direction.</p>
+        <p>To change the value of the wave direction for one of the RAO tables, select the tab for that table and edit the selected direction. To insert a new wave direction after an existing direction, select the existing direction's page and click the insert direction button. Similarly, the delete direction button deletes the currently selected direction.</p>
+        <p>For each direction, the RAO table covers a range of wave periods or frequencies, as specified in the <a href="Vesseltypes,Conventions.htm">conventions</a> data. The periods/frequencies need not be entered in order – OrcaFlex will sort the table before use.</p>
+        <p>In the case of a circular symmetric vessel, RAOs are specified for only one wave direction – OrcaFlex will derive RAOs for all other directions.</p>
+        <h2><a name="RAOInterpolation"></a>RAO interpolation/extrapolation</h2>
+        <h3>On direction</h3>
+        <p>You must provide RAO tables that include or span the wave direction(s) involved in the simulation. If RAOs are required for a wave direction, relative to the vessel heading, for which an RAO table has not been supplied, then OrcaFlex will use linear interpolation to obtain an RAO table for that direction. For displacement RAOs, vessel heading is the <a href="Vesseltheory,Framesofreference.htm#P">primary</a> frame heading. For wave load RAOs, the vessel heading is from a reference frame affected by <a href="Vesseldata,Calculationdata.htm#VesselCalculationMode">calculation mode</a>.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Interpolation is likely to be poor if the interval involved is large. We therefore recommend that the RAO directions defined cover all the wave directions that will be used in steps of 30° or less.</td>
+            </tr>
+        </table>
+        <h3>On period</h3>
+        <p>For regular wave analysis, RAO data are only needed for the appropriate wave period, or for wave periods either side of that period. For random sea simulations, RAO data should be specified for a wide enough range of wave periods to cover the spectrum. The <a href="Environment,Dataforrandomwaves.htm#ViewWaveComponents">view wave components</a> button (on the waves page of the environment data form) reports the wave frequencies that OrcaFlex will use to represent the spectrum.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the <a href="Vesseldata.htm#VesselDataLength">vessel length</a> differs from the <a href="Vesseltypes,Structure.htm#VesselTypeLength">vessel type length</a> then the RAO periods given on the vessel type form are Froude scaled, and it is these Froude scaled periods that must cover the actual wave period(s).</td>
+            </tr>
+        </table>
+        <p><a name="VesselTypeZeroPeriodRAOs"></a>Linear interpolation is used if RAOs are required for a period that is between the periods given in the table. For periods shorter than the smallest value in the table, OrcaFlex will assume a zero amplitude response at zero period and apply linear interpolation between that and the shortest period value. If you specify an RAO for zero period which has non-zero response, OrcaFlex will override this with a zero response, since a non-zero response at zero period is physically implausible. In both of these cases, OrcaFlex will issue a warning. To avoid this warning, simply define a zero-amplitude response at zero period in your RAO tables.</p>
+        <p>For periods longer than the longest period specified in the table, OrcaFlex will use the RAOs given for that longest period. You will be warned if there are wave components in the sea state that will be affected by this. To avoid this warning, you may define the RAO for period=infinity, which for a free-floating vessel can be derived from the knowledge that the vessel must follow the surface in a sufficiently long wave. See <a href="Vesseltheory,RAOqualitychecks.htm">RAO quality checks</a> for details.</p>
+        <h3>Complex-valued interpolation</h3>
+        <p>Note that RAO interpolation is done using the complex-value representation of the RAOs, in which the RAO with amplitude $a$ and phase lag $\phi$ is represented by the complex number
+        \begin{equation}
+            C(a,\phi) = a\,e^{-i\phi}
+        \end{equation}
+        For example, given RAOs $(a_1,\phi_1)$ for direction $\beta_1$ and $(a_2,\phi_2)$ for direction $\beta_2$, the interpolated RAO for the intermediate direction $\beta = \frac12(\beta_1+\beta_2)$ is $(a,\phi)$, where
+        \begin{equation}
+            C(a,\phi) = \tfrac12\left[C(a_1,\phi_1) + C(a_2,\phi_2)\right]
+        \end{equation}
+        This gives better results than interpolating the amplitude and phase separately.</p>
+        <p>OrcaFlex first interpolates on period, to obtain RAO tables whose entries correspond to the wave component periods. It then interpolates these tables on direction relative to the vessel (which will be changing during the simulation if the vessel heading changes) to obtain the RAOs for the appropriate wave periods and directions. Both of these stages are done using complex-valued interpolation.</p>
+        <h2>Obtaining the data</h2>
+        <p>All of the above RAO data can generally be obtained from the results of a diffraction program. OrcaFlex can <a href="Importinghydrodynamicdata.htm">import these data</a>, and much else, directly from the output files of some specific programs (<a href="Importinghydrodynamicdata,OrcaWave.htm">OrcaWave</a>, <a href="Importinghydrodynamicdata,AQWA.htm">AQWA</a> and <a href="Importinghydrodynamicdata,WAMIT.htm">WAMIT</a>) and from <a href="Importinghydrodynamicdata,Generictextfiles.htm">generic text files</a> with OrcaFlex-specific markers added.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

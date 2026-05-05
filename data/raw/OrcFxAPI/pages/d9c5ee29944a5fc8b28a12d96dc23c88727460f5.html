@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Drawing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_AVIFileAddBitmap</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_AVIFileAddBitmap</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_AVIFileAddBitmap</code> is called to add a new frame to an AVI video file. The function is called once per frame of the video. Each frame is added sequentially in the order in which this function was called. When all the frames have been added you must call <code><a href="C_AVIFileFinalise.htm">C_AVIFileFinalise</a></code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_AVIFileAddBitmap(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> AVIFileHandle,</p>
+                <p>HBITMAP Bitmap,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>AVIFileHandle (IN)</h3>
+        <p>The handle returned by <code><a href="C_AVIFileInitialise.htm">C_AVIFileInitialise</a></code>.</p>
+        <h3>Bitmap (IN)</h3>
+        <p>A handle to a bitmap representing the AVI file frame to be added. Typically this parameter will have been created by a call to <code><a href="C_CreateModel3DViewBitmap.htm">C_CreateModel3DViewBitmap</a></code>.</p>
+        <p>After calling this function it is the caller's responsibility to delete this bitmap handle when it is no longer needed by calling the Windows function <code>DeleteObject</code>. Failure to do this will result in a Windows resource leak.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>All the bitmaps passed to this function during the creation of a single AVI file should be compatible with each other. That is they should have the same dimensions, colour depth etc. In addition, they must use a colour depth which is compatible with the specified <a href="TAVIFileParameters.htm">codec</a>.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Usually the bitmaps will all come from the same simulation and will have the same view parameters. However, you can vary view parameters to zoom in and move around the model. You can also add bitmaps from different simulations so as to glue together separate replays. A watermark could be added to the bitmaps by using standard Windows GDI drawing functions.</td>
+            </tr>
+        </table>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See Also</h2>
+        <p><code><a href="C_AVIFileFinalise.htm">C_AVIFileFinalise</a></code>, <code><a href="C_AVIFileInitialise.htm">C_AVIFileInitialise</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

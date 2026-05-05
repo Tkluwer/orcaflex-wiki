@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><b>6D buoys</b> are rigid bodies having all six degrees of freedom – three translational $(X, Y, Z)$ and three rotational $(\text{Rotation } 1, 2, 3)$. Broadly speaking, buoys are intended for use in the drag/inertia regime in which <a href="Morison'sequation.htm">Morison's equation</a> applies, requiring that their diameter be much smaller than the wavelength they experience; if this is not the case, then <a href="Useofdiffractionanalysisdata.htm">diffraction effects</a> tend to dominate and an OrcaFlex <a href="Vessels.htm">vessel object</a> may be more suitable (though <a href="#Spar6DBuoys">spar buoys</a> do have some <a href="6Dbuoys,Sparbuoyandtowedfishaddedmassanddamping.htm#StackedBuoyRAOsAndMatricesForBuoy">limited diffraction capability</a>).</p>
+        <p>Buoys have both mass and moments of inertia, and forces and moments from many different effects can be modelled, including:</p>
+        <ul>
+            <li value="1">Weight and inertial loads</li>
+            <li value="2">Buoyancy, added mass, damping and drag, proportioned appropriately for a surface-piercing buoy</li>
+            <li value="3"><a href="6Dbuoytheory,Slamforce.htm">Slam forces</a> as the buoy passes through the sea surface.</li>
+            <li value="4">Connection loads from parent objects to which the buoy is connected (e.g. <a href="Lines.htm">lines</a>, <a href="Links.htm">links</a> or <a href="Winches.htm">winches</a>)</li>
+            <li value="5"><a href="6Dbuoys,Wings.htm">Wing loads</a>: a wing is a rectangular surface attached to the buoy at a specified position and orientation, which experiences lift and drag forces and a moment, due to the relative flow of the sea past the wing</li>
+            <li value="6"><a href="6Dbuoys,Appliedloads.htm">Applied loads</a>, which may be used to model thrusters for instance</li>
+            <li value="7"><a href="6Dbuoytheory,Contactforces.htm">Contact loads</a>, including friction, from the vertices of the buoy contacting the <a href="Environment,Seabeddata.htm">seabed</a> or <a href="Shapes.htm">elastic solids</a></li>
+        </ul>
+        <p>Lines connected to a 6D buoy can experience both moment effects and translations as the buoy rotates. Lines can be connected to an offset position on a buoy – this allows the direct study of <a href="Linetheory,Clashing.htm">line clashing</a>, including the separation introduced by spaced connection points.</p>
+        <p><a name="BuoyTypes"></a>Three types of 6D buoy are available: lumped buoys, spar buoys and towed fish. These share some <a href="6Dbuoys,Commondata.htm">common data</a>, but they differ in the ways in which the buoy geometry is defined and the fluid loads and surface-piercing effects are calculated. These differences are summarised below.</p>
+        <h3><a name="Lumped6DBuoys"></a>Lumped buoys</h3>
+        <p>These are the simplest type, and have an abstract geometry: their shape is not defined. This necessarily restricts the accuracy with which interactions with the water surface are modelled. When a lumped buoy pierces the surface it is treated for buoyancy purposes as a simple vertical stick with a length equal to its specified height. Its buoyancy therefore changes linearly with vertical position, without regard to orientation, neglecting the rotational stiffness that would be experienced by most surface-piercing buoys. See <a href="6Dbuoys,Lumpedbuoyproperties.htm">lumped buoy properties</a> for more details of this buoy type.</p>
+        <h3><a name="Spar6DBuoys"></a>Spar buoys</h3>
+        <p>These are intended for modelling axisymmetric buoys whose axis is normally vertical and where surface-piercing effects are important (such as for a CALM buoy).</p>
+        <p>Spar buoys are modelled as a series of co-axial cylinders placed end to end along the local $z$-axis (see <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm">spar buoy and towed fish properties</a>). This allows you to define their shape by building up a number of cylinders of appriopriate lengths and diameters. A conical or spherical shape can be approximated as a series of short cylinders of gradually increasing or diminishing diameter.</p>
+        <p>Spar buoys model surface-piercing effects in a more sophisticated way than lumped buoys. Effects such as heave stiffness and righting moments in pitch and roll are calculated based on the intersection of the water surface with each of the cylinders making up the buoy, allowing for the instantaneous position and orientation of each individual cylinder in the wave. <a href="6Dbuoytheory,Slamforce.htm">Slam forces</a> are also calculated and applied separately for each individual cylinder.</p>
+        <p>Hydrodynamic loads on spar buoys are calculated from <a href="Morison'sequation.htm">Morison's equation</a>. Added mass and drag forces are applied only to those parts of the buoy which are instantaneously in the water. For partly-immersed cylinders, added mass and drag are scaled according to the proportion of the individual cylinder volume that is submerged.</p>
+        <h3><a name="6DTowedFish"></a>Towed fish</h3>
+        <p>These are intended for modelling bodies whose principal axis is normally horizontal. Towed fish are identical to spar buoys except that, for convenience, the stack of cylinders representing the buoy is laid out along the $x$-axis of the buoy, rather than along the $z$-axis.</p>
+        <p>For further details see <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm">spar buoy and towed fish properties</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

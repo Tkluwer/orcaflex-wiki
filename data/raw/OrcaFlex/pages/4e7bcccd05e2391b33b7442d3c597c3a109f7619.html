@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types: Multibody data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types: Multibody data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="MultibodyGroupData"></a><a name="MultibodyGroupManoeuvringLoad"></a>Introduction</h2>
+        <p>The fluid loads on a vessel can be significantly affected by the presence of nearby vessels. For the hydrostatic and potential theory loads (1st and 2nd order wave loads, stiffness, added mass and damping) these vessel interaction effects can be calculated by diffraction/radiation programs. The resulting data can be imported into OrcaFlex, so that simulations can be performed which include the interaction effects.</p>
+        <p>We refer to a set of hydrodynamically interacting vessels as being a <b>multibody group</b>. Each multibody group is given a user-specified group name. You can define more than one multibody group if needed; for example if you have a second separate group of vessels, which are close to each other but far enough away from the first group that the hydrodynamic interactions between the two groups can be neglected. And you can have other vessels in the model that are not part of any group, in which case the fluid loads they experience are not influenced by the presence of other vessels.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>A multibody group is only needed if you want to include the interaction effects on the <b>fluid</b> forces acting on the vessels. Interaction forces due to <a href="Lines.htm">lines</a>, <a href="Links.htm">links</a> or <a href="Winches.htm">winches</a> connected between two vessels are always included, whether the vessels are in a multibody group or not.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Although you can <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">include manoeuvring load</a> on vessels in a multibody group, the manoeuvring load on the vessel will not take into account the motion of the other vessels in the group. They will simply be calculated in <a href="Vesseltheory,Manoeuvringload.htm">the same way</a> as for a vessel that is not in a multibody group, except that the added mass matrix coefficients used will be those of that vessel's diagonal block in the multibody group's longest period added mass matrix. This could give quite poor modelling of the manoeuvring effects.</td>
+            </tr>
+        </table>
+        <h2>Data for multibody groups</h2>
+        <p>The data that are affected by being in a multibody group are the displacement RAOs, 1st order wave load RAOs, 2nd order QTFs, <a href="#MultibodySeaStateData">sea state disturbance RAOs</a> and the stiffness, added mass and damping matrices. These are all data of the vessel <b>type/draughts</b> of the vessels involved, and because of this the group is actually defined by specifying that the vessel type/draughts of the vessels involved are in a multibody group. You then specify vessel type data for those types that includes the hydrodynamic interaction effects, and have one vessel in the model for each vessel type/draught that is in the multibody group.</p>
+        <p>For all except the added mass and damping effects, there are no extra vessel type data involved in modelling the interaction effects – the interaction effects must be included by specifying, for each vessel type/draught in the group, <a href="Vesseltypes,RAOs.htm">displacement RAOs</a>, <a href="Vesseltypes,RAOs.htm">1st order wave load RAOs</a> and <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">2nd order QTFs</a> that include the effects of the other vessel(s) in the group. Normally these data can be <a href="Importinghydrodynamicdata.htm">imported</a> from the results of a multibody diffraction analysis.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>OrcaFlex assumes that the <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">QTFs</a> in use by vessels in a multibody group include second order loads on each vessel due to the motion of the other vessels in the multibody group. To permit OrcaFlex to use the QTF data to properly represent these loads, the relative positions and headings in OrcaFlex of the vessels in the multibody group must match the relative positions and headings from the original diffraction analysis that generated the QTF data. Vessel motion far from these original positions during simulation should also be avoided, in order that the QTF data are correct over the whole duration of OrcaFlex dynamics.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The calculations that OrcaFlex makes to avoid double-counting of the <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#QTFCommonSecondOrderLoads">common second order loads</a> in provided QTF data also make the assumption detailed above, so the relative positions and headings between vessels in a multibody group after static analysis should match the relative positions and headings from the original diffraction analysis that generated the QTF data.</td>
+            </tr>
+        </table>
+        <p>Of course data that are not in use do not need to be set up. For example, the 1st order wave load RAOs, 2nd order QTFs and added mass and damping data only need to be defined if those effects are included in the vessel's <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a>.</p>
+        <p>However for the stiffness, added mass and damping effects, the vessel interaction effects require you to specify <b>new</b> data. This is because the added mass and damping matrices must be specified for all pairs of vessels in the group, not just matrices for each vessel. Because this requires more data, when a multibody group is used the stiffness, added mass and damping matrices no longer appear on the vessel types data form – they are instead on a separate multibody data form. See <a href="#SettingUpMultibodyGroup">setting up a multibody group</a> below.</p>
+        <h3><a name="MultibodySeaStateData"></a>Sea state disturbance data for multibody groups</h3>
+        <p>The combined sea state disturbance of all the vessels in a multibody group can be modelled by giving <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateRAOData">sea state disturbance RAO data</a> for any of the vessel types in the group, with the <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStatePosition">x,y position coordinates</a> being specified relative to the origin and x,y axes directions of the vessel of that type. This vessel can then be used as the <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbanceVessels">disturbance vessel</a> for any chosen <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbedObjects">disturbed objects</a>, and those objects will then experience the disturbance effects of the whole group. The best choice would normally be to specify the sea state disturbance RAOs for the vessel type of the vessel that will contribute the most significant disturbance, since the disturbance will be calculated using the disturbed object's position relative to that vessel.</p>
+        <p>The vessel that generates the most significant disturbance will generally, in turn, depend on the position of the disturbed object, since any object is likely to be most affected by the vessel it is closest to. The vessel that is generating the most disturbance could therefore be different for different disturbed objects. You can allow for this, if you wish, by specifying <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateRAOData">sea state disturbance RAO data</a> for more than one of the vessel types in the group. The disturbance that is specified would be consistent between each vessel type, since they each account for the combined disturbance of the whole group. However, the <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStatePosition">x,y position coordinates</a> specified would differ between the vessel types, since they must be relative to vessel origin and x,y axes directions of the vessel of that type. You can then choose, for each disturbed object, which of those vessels is used as its <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbanceVessels">disturbance vessel</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If, for interpolation of the sea state RAOs, you want to use interpolation on position, direction and period, then you need to arrange that the disturbance RAOs are specified at positions that form a complete grid with respect to the vessel axes of the vessel type; for details see <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaState5DInterpolation">interpolation on position, direction and period</a>. This requirement affects the positions at which you calculate the sea state RAO data to use, and if the vessel axes of the vessels in the group are not parallel then it might also affect which vessel(s) you choose to specify sea state disturbance RAOs for.</td>
+            </tr>
+        </table>
+        <p>If you import sea state RAO data, for example from a multibody <a href="Importinghydrodynamicdata,OrcaWave.htm">OrcaWave</a> or <a href="Importinghydrodynamicdata,WAMIT.htm#WAMITSeaStateRAOs">WAMIT</a> analysis, then OrcaFlex will automatically set up sea state disturbance RAOs for each of the vessel types in the group. These separate sea state RAO tables (one for each vessel type in the group) all specify the same disturbance effects – those of the whole group – and they will only differ in that their <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStatePosition">x,y position coordinates</a> will be relative to different origins and x,y axes directions (those of the vessel of each vessel type in the group). As described above, you can then choose which vessel to use as the disturbance vessel for any given disturbed object.</p>
+        <h3><a name="MultibodyOtherData"></a>Other data for multibody groups</h3>
+        <p>The following other data are also affected when using a multibody group:</p>
+        <ul>
+            <li value="1">Froude scaling cannot be used with a vessel in a multibody group. The <a href="Vesseldata.htm#VesselDataLength">vessel length</a> must either be ~ or be equal to the <a href="Vesseltypes,Structure.htm#VesselTypeLength">vessel type length</a>.</li>
+            <li value="2">All the vessels in a multibody group must use the same <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">include</a> setting for added mass and damping: they must either all <i>include</i> or all <i>exclude</i> added mass and damping.</li>
+            <li value="3">All the vessel type/draughts in a multibody group must use the same <a href="Vesseltypes,Conventions.htm#VesselTypeWavesReferredToBy">waves are referred to</a> convention. So they must all refer to waves by period, or all by frequencies in rad/s, or all by frequencies in Hz.</li>
+        </ul>
+        <h2><a name="SettingUpMultibodyGroup"></a>Setting up a multibody group</h2>
+        <p>To set up a multibody group:</p>
+        <ul>
+            <li value="1">On the <a href="Vesseltypes.htm">vessel types data form</a>, set up one vessel type/draught for each vessel in the group of vessels whose interactions you want to model.</li>
+            <li value="2">On the <a href="Vesseltypes.htm">vessel types data form</a>, click the <b>multibody data</b> button. This opens the multibody groups data form.</li>
+            <li value="3">On the multibody groups form, specify the <b>number</b> of multibody groups you want to use (in many cases just one) and give a suitable <b>name</b> to each group. Then select the group you want to specify data for, by clicking on its name on the multibody groups form.</li>
+            <li value="4">On the <b>interacting bodies</b> page, specify the <b>number</b> and <b>names</b> of the interacting bodies in the group (one for each vessel involved, although the name of each body can be specified independently and is not tied to a particular <a href="Vessels.htm">vessel</a> object), which <b>vessel types</b>/<b>draughts</b> each body corresponds to, and the stiffness, added mass and damping <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">reference origin</a> for each one.</li>
+            <li value="5">The <b>stiffness</b> page of the multibody groups data form then specifies the hydrostatic stiffness data for each body in the group, as <a href="#MultibodyStiffness">described below</a>, and the <b>added mass and damping</b> page specifies the added mass and damping matrices for the group, as <a href="#MultibodyAddedMassAndDamping">described below</a>. Normally almost all of these data can be <a href="Importinghydrodynamicdata.htm">imported</a> from the results of a multibody diffraction analysis. The exceptions are the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">reference origin datum positions</a> (in some cases) and the added mass and damping <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingIRFParameters">cutoff time</a> and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingIRFParameters">cutoff tolerance</a>.</li>
+            <li value="6">Finally, you need one (and only one) vessel object in your model that uses each vessel type/draught that you have included in the group.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The vessel type and draught combinations specified as the interacting bodies must be distinct – you cannot use the same type and draught combination twice in the same group, or in two different groups. If you want to model interaction effects between two identical vessels with the same draught then you should set up all the other data for that draught, and then create a copy of that draught to use as the second interacting body. You can create a copy by selecting the draught <a href="Vesseltypes.htm#VesselTypeDraughts">name</a> on the vessel types data form, and then pressing the insert key; the new draught will inherit all the data of the original.</td>
+            </tr>
+        </table>
+        <h2><a name="MultibodyStiffness"></a>Multibody stiffness data</h2>
+        <p>The buoyancy and hydrostatic stiffness data for each body in a multibody group are exactly the same as for a vessel type that is not in a multibody group – see <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">reference origin datum position</a> and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessMethod">stiffness method</a>.</p>
+        <ul>
+            <li value="1">For the displacement method, see also <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeDisplacedVolume">displaced volume</a>, <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeCentreOfBuoyancy">centre of buoyancy</a> and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeHydrostaticStiffness">(3 x 3) stiffness matrix</a>.</li>
+            <li value="2">For the sectional method, see also <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeDatumBuoyancyLoad">datum buoyancy load</a> and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeSectionalHydrostaticStiffness">(6 x 3) stiffness matrix</a>.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Theoretically speaking, vessel interaction effects can only influence the hydrostatic fluid loads on vessels if the multibody group is in an enclosed volume of water. Since OrcaFlex assumes that the vessels are in water whose surface area is far larger than the waterplane areas of the vessels, no such effects arise here. Vessel interaction effects are not included in the stiffness data for a multibody group in OrcaFlex, and such effects are not modelled.</td>
+            </tr>
+        </table>
+        <h2><a name="MultibodyAddedMassAndDamping"></a>Multibody added mass and damping data</h2>
+        <p>The added mass and damping data are given in the same way as for a vessel that is not in a multibody group – see <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMass">added mass and damping</a> – except for the following differences:</p>
+        <ul>
+            <li value="1">The added mass and damping data for a multibody group are frequency-dependent – the constant <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingMethod">added mass and damping method</a> is not available for use with a multibody group.</li>
+            <li value="2">The <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingIRFParameters">time step</a>, <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingIRFParameters">cutoff time</a>, <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingIRFParameters">cutoff tolerance</a> and the <b>periods or frequencies</b> setting for which the matrices are specified, are shared by all the vessel type/draughts in the group, so they must be the same for all of them.</li>
+            <li value="3">The added mass and damping matrices for a multibody group are much larger than those a for a single separate vessel type. They are $6N{\times}6N$ matrices (that is, have $6N$ rows and $6N$ columns), where $N$ is the number of bodies in the group. Each matrix is effectively an $N{\times} N$ block matrix, where the $r,c$ block $M_{rc}$ is a $6\times6$ matrix that specifies the effect of motion of the $c$<sup>th</sup> body in the group on the fluid load on the $r$<sup>th</sup> body in the group – $r$ and $c$ denote the block row and column numbers within the whole multibody matrix. You specify the data by first selecting the <b>row</b> and <b>column</b> vessel types, and then specifying the components of that block of the whole matrix.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

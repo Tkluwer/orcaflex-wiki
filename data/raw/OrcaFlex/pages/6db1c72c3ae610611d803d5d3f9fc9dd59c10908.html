@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Morison elements</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Morison elements</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\dn}{d\urm{n}}$
+            $\newcommand{\da}{d\urm{a}}$
+            $\newcommand{\CDx}{\C{Dx}}$
+            $\newcommand{\CDy}{\C{Dy}}$
+            $\newcommand{\CDz}{\C{Dz}}$
+            $\newcommand{\fD}{\vec{f}\urm{D}}$
+            $\newcommand{\fDn}{\vec{f}\urm{Dn}}$
+            $\newcommand{\fDx}{f\urm{Dx}}$
+            $\newcommand{\fDy}{f\urm{Dy}}$
+            $\newcommand{\fDz}{f\urm{Dz}}$
+            $\newcommand{\vn}{\vec{v}\urm{n}}$
+            $\newcommand{\vr}{\vec{v}\urm{r}}$
+            $\newcommand{\vx}{v\urm{x}}$
+            $\newcommand{\vy}{v\urm{y}}$
+            $\newcommand{\vz}{v\urm{z}}$
+            $\newcommand{\Cax}{\C{ax}}$
+            $\newcommand{\Cay}{\C{ay}}$
+            $\newcommand{\Caz}{\C{az}}$
+            $\newcommand{\Cmx}{\C{mx}}$
+            $\newcommand{\Cmy}{\C{my}}$
+            $\newcommand{\Cmz}{\C{mz}}$
+            $\newcommand{\fA}{\vec{f}\urm{A}}$
+            $\newcommand{\fAx}{f\urm{Ax}}$
+            $\newcommand{\fAy}{f\urm{Ay}}$
+            $\newcommand{\fAz}{f\urm{Az}}$
+            $\newcommand{\af}{\vec{a}\urm{f}}$
+            $\newcommand{\afx}{a\urm{fx}}$
+            $\newcommand{\afy}{a\urm{fy}}$
+            $\newcommand{\afz}{a\urm{fz}}$
+            $\newcommand{\ae}{\vec{a}\urm{e}}$
+            $\newcommand{\aex}{a\urm{ex}}$
+            $\newcommand{\aey}{a\urm{ey}}$
+            $\newcommand{\aez}{a\urm{ez}}$
+        </div>
+        <p>Morison elements are collections of cylinders which attract hydrodynamic forces. Morison elements can be rigidly attached to either a <a href="Vessels.htm">vessel</a> or a <a href="6Dbuoys.htm">6D buoy</a>, referred to as the <i>owner</i> of the elements. The functionality is identical for both types of owner.</p>
+        <h2><a name="MorisonElementData"></a>Morison element data</h2>
+        <p>The elements are defined on the Morison elements page of the owner's data form.</p>
+        <h3>Element type</h3>
+        <p>The <a href="#MorisonElementTypeData">element type</a> holds the hydrodynamic forces data and the drawing data for the element.</p>
+        <h3>Position and orientation</h3>
+        <p>The <b>position</b> defines the location of end A of the element, relative to the owner's origin and with respect to the owner axes. The element's $z$-axis is defined by the <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth and declination</a> angles. The $z$-axis points from end A towards end B along the axis of the cylinder. The $x$-axis and $y$-axis are the normal directions of the cylinder, defined by the <b>gamma</b> angle.</p>
+        <h3><a name="MorisonElementLength"></a>Length, $L$</h3>
+        <p>The length of the element.</p>
+        <h3><a name="MorisonElementNumberOfSegments"></a>Number of segments, $N$</h3>
+        <p>The element is discretised into $N$ sub-elements of length $l=L/N$.</p>
+        <h2><a name="MorisonElementTypeData"></a>Morison element type data</h2>
+        <p>The <b>Morison element type data</b> define the hydrodynamic properties of the Morison elements. Multiple element types can be defined, with data specified on the Morison element type form.</p>
+        <h3><a name="MorisonElementDragDiameters"></a>Drag diameters</h3>
+        <p>The normal drag diameter, $\dn$, and the axial drag diameter, $\da$. If $\da$ is set to ~ then the value of $\dn$ is used.</p>
+        <h3>Drag coefficients</h3>
+        <p>The drag coefficients $\CDx$, $\CDy$ and $\CDz$, with respect to the element's local axes.</p>
+        <p>The axial coefficient, $\CDz$, is constant, while the normal coefficients, $\CDx$ and $\CDy$, may take, independently, the form of:</p>
+        <ul>
+            <li value="1">a fixed constant value</li>
+            <li value="2">a value that <a href="Variabledata.htm">varies</a> with <a href="Environment,Seadata.htm#ReynoldsNumberCalculation">Reynolds number</a></li>
+        </ul>
+        <p>The normal coefficients often take the same value; this can be indicated conveniently by setting ~ for $\CDy$, to mean 'same as $\CDx$'.</p>
+        <h3>Hydrodynamic diameters</h3>
+        <p>The normal hydrodynamic diameter, $h_n$, and the axial hydrodynamic diameter, $h_a$. If $h_a$ is set to ~ then the value of $h_n$ is used.</p>
+        <p>Hydrodynamic diameters $h_n$ and $h_a$ are entirely independent from the drag diameters $\dn$ and $\da$.</p>
+        <p>The hydrodynamic diameters are used to define the volume of the Morison element. The element volume per unit length is an area, and OrcaFlex uses circle areas calculated from these hydrodynamic diameters to define volume in the element normal and axial directions.</p>
+        <p>If your input data for added mass or fluid inertia provides a reference area, this can be input directly in the <i>cross-section area</i> column of the data form. The normal diameter $h_n$ will automatically update with the corresponding circle diameter.</p>
+        <h3>Added mass coefficients</h3>
+        <p>The added mass coefficients $\Cax$, $\Cay$ and $\Caz$, with respect to the element's local axes.</p>
+        <p>The axial coefficient, $\Caz$, is constant, while the normal coefficients, $\Cax$ and $\Cay$, may take, independently, the form of:</p>
+        <ul>
+            <li value="1">a fixed constant value</li>
+            <li value="2">a value that <a href="Variabledata.htm">varies</a> with <a href="Slammingtheory.htm#NormalisedSubmergence">normalised submergence</a></li>
+        </ul>
+        <p>The normal coefficients often take the same value; this can be indicated conveniently by setting ~ for $\Cay$, to mean 'same as $\Cax$'.</p>
+        <h3>Fluid inertia coefficients</h3>
+        <p>The fluid inertia coefficients $\Cmx$, $\Cmy$ and $\Cmz$, with respect to the element's local axes.</p>
+        <p>These coefficients can be given an explicit constant value, or can be set to '~'. Each direction is treated independently. The use of ~ for a fluid inertia coefficient instructs OrcaFlex to calculate the coefficient using the equation $\Cm = 1 + \Ca$. If the referenced added mass coefficient is variable, then the fluid inertia coefficient will also vary.</p>
+        <h2><a name="Modelling"></a>Modelling</h2>
+        <p>Each element is discretised into $N$ <a href="#MorisonElementNumberOfSegments">sub-elements</a>. The hydrodynamic forces are then calculated separately for each sub-element, and applied at the centre of the sub-element.</p>
+        <h3>Submergence</h3>
+        <p>For elements that pierce the sea surface, the proportion wet of the sub-elements is calculated using the <a href="Linetheory,Interactionwiththeseasurface.htm">same method as used for lines</a>, with the sub-element circumference determined by $h_n$. We denote proportion wet as $p\urm{w}$ when it appears in the equations below.</p>
+        <h3>Drag calculation</h3>
+        <p>The drag force is calculated using the <i>cross-flow</i> principle. That is, the fluid velocity $\vr$ relative to the sub-element is split into its components $\vn$ and $\vz$ normal and parallel to the element $z$-axis. The drag force normal to the element $z$-axis is then determined by $\vn$ and its $x$- and $y$-components $\vx, \vy$; the drag force parallel to the element $z$-axis is determined by $\vz$.</p>
+        <p>The drag force vector, $\fD$, for a sub-element is given by
+        \begin{align}
+            \fDx &amp;= \tfrac12\ p\urm{w} \rho\ \dn l\ \CDx \vx \lvert\vn\rvert \\
+            \fDy &amp;= \tfrac12\ p\urm{w} \rho\ \dn l\ \CDy \vy \lvert\vn\rvert \\
+            \fDz &amp;= \tfrac12\ p\urm{w} \rho\ \pi\da l\ \CDz \vz \lvert\vz\rvert
+        \end{align}
+        where</p>
+        <p class="Indented">$\rho=$ fluid density</p>
+        <p class="Indented">$p\urm{w}=$ proportion wet, as noted above</p>
+        <p class="Indented">$\fD = (\fDx,\fDy,\fDz)$ in element local coordinates</p>
+        <h3>Added mass and fluid inertia calculations</h3>
+        <p>For the constant coefficient case the added mass force is
+        \begin{align}
+            \fAx &amp;= \Cmx\Delta\ \afx - \Cax\Delta\ \aex \\
+            \fAy &amp;= \Cmy\Delta\ \afy - \Cay\Delta\ \aey \\
+            \fAz &amp;= \Cmz\Delta\ \afz - \Caz\Delta\ \aez
+        \end{align}
+        where</p>
+        <p class="Indented">$\fA$ is the added mass force on the sub-element</p>
+        <p class="Indented">$\Delta$ is the mass of fluid displaced by the sub-element. The displaced volume is calculated using diameters $h_n$ and $h_a$, as described above.</p>
+        <p class="Indented">$\af$ is the fluid acceleration relative to earth</p>
+        <p class="Indented">$\ae$ is the sub-element acceleration relative to earth</p>
+        <p>There are further considerations that apply if coefficients are variable, and when $\Cm$ is calculated based on $\Ca$.</p>
+        <p>For any contribution to a component of $\fA$ which has a constant coefficient, $\Delta$ is the instantaneous displaced mass, which accounts for surface piercing using the same approach as for line segments, using sub-element <a href="Linetheory,Interactionwiththeseasurface.htm">proportion wet</a>. Note that when fluid inertia coefficient is calculated as $\Cm = 1 + \Ca$, then the contribution from the '1' here has constant coefficient, and therefore uses instantaneous displaced mass.</p>
+        <p>Variable $\Ca$ may be used explicitly for components of the force from $\ae$, or implicitly via application of $\Cm = 1 + \Ca$ for the force from $\af$. When $\Ca$ is variable, the displaced mass $\Delta$ is taken from the total reference volume for the sub-element - proportion wet is not used. We assume that force variation due to proportion wet is accounted for as part of the variable coefficient data source.</p>
+        <p>The fluid kinematics and surface elevation used in the hydrodynamic forces calculations take account of the <a href="Environment,Wavecalculation.htm">wave calculation method</a> and <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbedObjects">disturbance vessel</a> (if any) specified by the owner. For elements attached to a vessel, which do not support a choice of wave calculation method or disturbance vessel, the wave kinematics are always calculated at the element's <a href="Environment,Wavecalculation.htm#InstantaneousExact">instantaneous position (exact)</a> in the undisturbed sea state.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

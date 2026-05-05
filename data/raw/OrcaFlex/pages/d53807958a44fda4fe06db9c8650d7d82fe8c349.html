@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Wing data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Wing data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a href="6Dbuoys.htm">6D buoys</a> can have a number of <a href="6Dbuoys,Wings.htm">wings</a> attached, each having its own data and <a href="Wingtypedata.htm">type</a>.</p>
+        <h3><a name="WingDataName"></a>Name</h3>
+        <p>Used to refer to the <a href="6Dbuoys,Wings.htm">wing</a>.</p>
+        <h3><a name="WingDataSpan"></a>Span</h3>
+        <p>The length of the wing, in the local $W\urm{z}$ direction.</p>
+        <h3><a name="WingDataChord"></a>Chord</h3>
+        <p>The width of the wing, in the local $W\urm{x}$ direction.</p>
+        <h3><a name="WingDataCentre"></a>Centre of wing</h3>
+        <p>The position of the wing origin, relative to buoy axes. The wing is drawn as a simple rectangle centred on this origin, the rectangle's dimensions being the specified <b>chord</b> and <b>span</b>.</p>
+        <p>This origin is the point at which the relative velocity is calculated and at which the resulting wing lift and drag forces are applied. It should therefore normally be at the centre of pressure, which may not be at the centre of area (even though OrcaFlex draws the wing as being centred at this point).</p>
+        <h3><a name="WingDataOrientation"></a>Orientation</h3>
+        <p>The orientation of the wing is given by the three angles azimuth, declination and gamma, relative to the buoy axes. These angles can be fixed, can <a href="Variabledata.htm">vary</a> with <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a>, or can be given by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a>.</p>
+        <p>The angles define the orientation of the local wing axes relative to the buoy axes as follows:</p>
+        <ol>
+            <li value="1">Start with the wing axes $\Wxyz$ aligned with the buoy axes $\Bxyz$.</li>
+            <li value="2">Rotate $\Wxyz$ about $B\urm{z}$ by the azimuth angle. This leaves $W\urm{z}$ aligned with $B\urm{z}$, but $W\urm{x}$ now points in the direction towards which the declination is to be made.</li>
+            <li value="3">Now rotate by the declination angle about the new direction of $W\urm{y}$. This declines $W\urm{z}$ to its final direction: $W\urm{z}$ now points along the direction specified by the given azimuth and declination angles.</li>
+            <li value="4">Finally rotate by the gamma angle about this final $W\urm{z}$ direction. This is a rotation about the principal wing axis, so it allows you to adjust the pitch of the wing.</li>
+        </ol>
+        <p>For each of these rotations, positive angles mean clockwise rotation and negative angles mean anti-clockwise rotation, looking along the axis of rotation.</p>
+        <p>When setting these orientation angles, it is easiest to first set the azimuth and declination values to give the desired $W\urm{z}$-direction. This is the direction of the axis about which the wing pitch is set. Then set gamma to give the correct pitch of the wing. This process is best done with <a href="Preferences.htm#Preferences3DViewAxes">local axes enabled</a> to confirm that  the resulting orientation is as you expect.</p>
+        <h3><a name="WingDataWingType"></a>Wing type</h3>
+        <p>Determines the properties of the wing. You can define a number of wing types – click the <b>wing types</b> button to open the <a href="Wingtypedata.htm">wing types data</a> form.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

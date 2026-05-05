@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modal analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Modal analysis: Data and results</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Modal analysis: Data and results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a name="ModalAnalysis"></a>The modal analysis form, opened via the <a href="Resultsmenu.htm">results menu</a>, allows you to calculate and view the <a href="Modalanalysis,Theory.htm">undamped natural modes</a> of the whole system or of a single line.</p>
+        <p>Modal analysis is only available when the <a href="Calculationmenu.htm#MenuCalculationStatics">static position</a> of the model has been calculated, since it reports modes of oscillation about that static mean position. For full details of the calculation, and a discussion of its limitations, see the <a href="Modalanalysis,Theory.htm">modal analysis theory</a> topic.</p>
+        <h2>Performing modal analysis</h2>
+        <p>To carry out a modal analysis you need to define</p>
+        <ul>
+            <li value="1">what to analyse: the <b>whole system</b> or a selected <b>single line</b>, and, for single line analysis, whether or not to <b>include coupled objects</b></li>
+            <li value="2">which modes to calculate: <b>All</b> modes or a <b>specified</b> range (for large systems it is <a href="Modalanalysis,Theory.htm#ModalAnalysisEigensolvers">much quicker to calculate only a small number of modes</a>)</li>
+            <li value="3">whether or not to <b>calculate mode shapes</b>. If you choose not to, the calculation is quicker but only the natural periods are calculated, not the <a href="#ModeShape">mode shapes</a> or <a href="#ModalAnalysisLoadsTable">mode loads</a>.</li>
+        </ul>
+        <p>When you have made your selections click the <b>calculate</b> button.</p>
+        <h3><a name="ModalAnalysisIncludedDegreesOfFreedom"></a>Degrees of freedom</h3>
+        <p>The <a href="Modalanalysis,Theory.htm#Discretisation">degrees of freedom</a> analysed depend upon the first of the above choices.</p>
+        <p><b>Whole system</b> analysis covers all free degrees of freedom in the model whose values are calculated by the static analysis.</p>
+        <p><b>Single line</b> analysis <i>not</i> including <b>coupled objects</b> analyses the free degrees of freedom of that line.</p>
+        <p><b>Single line</b> analysis <i>including</i> <![CDATA[ ]]><b>coupled objects</b> analyses the free degrees of freedom of that line, together with all other free degrees of freedom in the model that are coupled to that line's degrees of freedom. Coupling is determined by examining the mass and stiffness matrices of the system.</p>
+        <p>Finally, for either type of <b>single line</b> analysis, the degrees of freedom in the analysis are augmented by any free degrees of freedom of <a href="Objectconnections.htm">child objects</a> of the originally identified degrees of freedom.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The ability to include coupled objects in a single line analysis is especially useful when creating mode shapes files for use by external VIV programs. For some systems the mode shapes are unrealistic if the analysed line is considered in isolation; including coupled objects in the modal analysis may be necessary to obtain more realistic mode shapes.</td>
+            </tr>
+        </table>
+        <h3><a name="ModeShape"></a><a name="ModalAnalysisModeType"></a>Mode shape and mode type</h3>
+        <p>For a given mode, the <b>mode shape</b> consists of the collective offsets about the mean position (the <a href="Modalanalysis,Theory.htm#normalisation">normalised</a> <![CDATA[ ]]><a href="Modalanalysis,Theory.htm#modes">mode offset vector</a>), when that mode is excited, of the free degrees of freedom in the modal analysis.</p>
+        <p>For a single-line modal analysis, if that line is subject to a non-zero current (relative to any <a href="Generaldata,Statics.htm#StaticsDataStartingVelocity">starting velocity</a> specified for the static analysis), then the offset distribution and a broad classification of the <b>mode type</b> is reported in the <a href="#ModalAnalysisModesTable">modes table</a>.</p>
+        <p>This classification is based upon the <a href="Modalanalysis,Theory.htm#SHEAR7OffsetDistribution">mode offset distribution</a>, the relative proportions of inline, transverse and axial contributions to the translational mode shape, and the size of any rotational offsets in the mode shape. The mode type provides a measure of the modal shape components, and is used to set the initial default selection of which modes should be <a href="#ModalAnalysisVIV">exported to the SHEAR7 modes file</a> if that facility is used.</p>
+        <ul>
+            <li value="1"><b>Offset distribution</b> provides a measure of how inline, transverse, axial and (if <a href="Linedata.htm#IncludeTorsion">torsion is included</a> for that line) how rotational the mode is.</li>
+            <li value="2"><b>Mode type</b> classifies each mode according to the offset distribution. <b>Transverse</b> means that the transverse component is more than 90% of the total, <b>mostly transverse</b> means that it is between 50% and 90%, and similarly for <b>inline</b>, <b>mostly inline</b>, <b>axial</b>, <b>mostly axial</b>, <b>rotational</b> and <b>mostly rotational</b>. <b>Mixed</b> means that none of the components are more than 50% of the total.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The offset distribution and mode type are only available for single line analyses where there is relative flow normal to the line. So if there is no current defined, or if the line is entirely above the water, then this information will not be available.</td>
+            </tr>
+        </table>
+        <h2><a name="ModalAnalysisModesView"></a>Modes view</h2>
+        <p>If mode shapes have been calculated then the <b>modes view</b> page displays a <a href="3Dviews.htm">wire frame 3D view</a> of the system showing one selected mode shape superimposed on the static position of the system. The current direction is also shown on the view, and you can <a href="Viewcontrol.htm">control the view angle, zoom etc.</a>, as on any 3D view. You may need to <a href="Navigatingin3Dviews.htm">zoom out</a> in order to see the system, and you may need to adjust the view angle to suit the mode that you are viewing. For example an out of plane mode for a catenary is best viewed by looking along the plane of the catenary.</p>
+        <p>Use the <b>mode</b> drop-down list to choose which mode is shown on the view. When that control has the focus (click it to give it the focus), you can use the up/down arrow keys to quickly change the selected mode shape.</p>
+        <p>The <b>drawing exaggeration</b> value allows you to vary the amplitude of the drawn mode shape. The <b>draw node axes</b> and <b>animate mode shape</b> options give you further control over the mode shape drawing.</p>
+        <p>If the mode shape is being animated then you may choose the <b>animation period</b>. <b>Mode period</b> gives the animation a cycle period equal to the selected mode period. However, for modes with either very long or very short periods, this can make visualisation of the mode shape quite difficult. The alternative, <b>fixed</b>, animates the mode with a 5s cycle period regardless of the mode's natural period.</p>
+        <p>For single line analyses, provided that there is relative flow normal to the line, the <b>mode type</b> and <b>offset distribution</b> for the selected mode are also reported.</p>
+        <h2><a name="ModalAnalysisModesTable"></a>Modes table</h2>
+        <p>The <b>modes table</b> displays a spreadsheet giving numerical details of the calculated modes. The modes are numbered in order of increasing frequency. If the mode shapes have not been calculated then the table only gives the periods and frequencies of the modes. Otherwise it also gives the mode shapes, reported with respect to your choice of global axes directions or local axes directions.</p>
+        <p>For single line analyses, provided that there is relative flow normal to the line, the <b>mode type</b> and <b>offset distribution</b> for the selected mode are also included in the table.</p>
+        <p>If the mode shapes are reported with respect to the global axes, then the associated <a href="Modalanalysis,Theory.htm#ModalMassAndStiffness">modal mass and stiffness</a> are also reported.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The dimensions used to report the modal mass and stiffness might seem counterintuitive because we have chosen to report the translational modal offsets as lengths. The modal mass and stiffness dimensions are then consistent with this choice. However, one is always free to scale the mode shape by any constant factor – even a dimensional one – because any linear scaling of the mode shape is still a valid mode shape. This, in turn, determines the dimensions of the modal mass and stiffness. For example, if you nominated that the translational modal offsets were dimensionless, and any rotational modal offsets were dimensioned as 1/length, then the modal mass would have dimensions of mass.</td>
+            </tr>
+        </table>
+        <h2><a name="ModalAnalysisModesGraph"></a>Modes graph</h2>
+        <p>The <b>modes graph</b> page displays the mode shapes as range graphs of <a href="Modalanalysis,Theory.htm#normalisation">normalised mode offset</a> against arc length along the lines. Separate curves are plotted for $X$, $Y$ and $Z$, with respect to either global or local axes. To help you visualise the physical system being modelled, you can choose to have the arc length axis horizontal or vertical, and you can reverse either (or both) of the axes.</p>
+        <p>For a <a href="#ModalAnalysis">whole system modal analysis</a> with multiple lines included, the curves for each of the lines follow one another across (or up or down, but let's just illustrate the case of arc length axis horizontal and not inverted) the graph. In this situation the arc length axis on the graph covers values from zero up to the sum of the lengths of all the lines in the system, and the curves for the first line occupy the left-hand side of the graph, followed by the mode shape curves for the other lines (in the same order as when <a href="Modelbrowserviews.htm#ModelBrowserTypesView">viewed by types</a> in the <a href="Modelbrowser.htm">model browser</a>), with each line's arc length range added on to the end of the cumulative total length of the previous lines. For example consider a system that has three lines, each 50 m long. Then the first line's mode shapes are plotted over arc length range 0 m to 50 m, followed by the second line's mode shapes plotted from 50 m to 100 m, and finally the third line's over arc length range 100 m to 150 m.</p>
+        <h2><a name="ModalAnalysisLoadsTable"></a>Loads table</h2>
+        <p>The <b>mode loads</b> are the amplitudes of the dynamic variations in shear force, tension, bend moment and torque, per unit mode amplitude, in the lines included in the modal analysis, which would arise if the objects included in the analysis oscillated in a given single mode. The mode loads are only available if you calculate mode shapes.</p>
+        <p>Both the mode shape and the mode loads represent dynamic oscillations about the mean static state condition, if the model or single line were to oscillate in that mode shape at that mode frequency. The mode loads therefore correspond to the mode shape given in the <a href="#ModalAnalysisModesTable">modes table</a>, and their magnitudes are affected by the <a href="Modalanalysis,Theory.htm#normalisation">normalisation</a> of the mode shape; they therefore correspond to the changes which would be obtained in line loads if the normalised mode shape was applied as an offset about the mean position, ignoring all nonlinear effects and (since it is an <i>undamped</i> modal analysis) fluid damping effects.</p>
+        <p>The mode loads are reported at the line ends (as components in the line end node axes directions) and at each mid-segment point (as components in the line axes directions at that mid-segment point).</p>
+        <p>For a whole system modal analysis, the mode loads for each line in the model are all presented together in a single table, one after another. The lines are ordered in the order in which they appear when <a href="Modelbrowserviews.htm#ModelBrowserTypesView">viewed by types</a> in the <a href="Modelbrowser.htm">model browser</a>.</p>
+        <p>You may select a single mode, from the drop-down list of those calculated, to populate the table for that mode or, alternatively, select <b>all calculated modes</b> from the list to produce a single table containing the mode loads for all available modes.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The modal analysis assumes that the system is linear. Most systems are not, however, and the OrcaFlex simulation includes (usually significant) nonlinear effects. Load variations obtained from an OrcaFlex simulation in which the line positions are constrained to follow the mode shape will therefore not, in general, match the corresponding mode loads exactly.</td>
+            </tr>
+        </table>
+        <h2><a name="ModalAnalysisLoadsGraph"></a>Loads graph</h2>
+        <p>The <b>loads graph</b> page displays the mode loads as range graphs against arc length along the lines. Separate graphs are given for shear force, tension, bend moment and torque. The shear force and bend moment graphs include separate curves for the line $x$- and $y$-direction components of the load. The tension and torque graphs present only one curve, giving the tension or torque in the line axial direction.</p>
+        <p>For a whole system modal analysis including multiple lines, the curves for each of the lines follow one another across the graph, in the same manner as the <a href="#ModalAnalysisModesGraph">modes graph</a>.</p>
+        <h2><a name="ModalAnalysisVIV"></a>VIV</h2>
+        <p>The <b>VIV</b> page provides a table of information that is useful for VIV analysis. This is only available for single line modal analyses, and only if the mode shapes are calculated and the line is at least partially under the water and subject to a non-zero relative current.</p>
+        <p>The table reports modes in order of increasing mode number. Each row of the table refers to a single mode and contains the following information:</p>
+        <ul>
+            <li value="1"><b>mode number</b>
+            </li>
+            <li value="2">mode <b>period</b> and <b>frequency</b></li>
+            <li value="3"><a href="#ModalAnalysisModeType">mode type</a> and <a href="Modalanalysis,Theory.htm#SHEAR7OffsetDistribution">offset distribution</a></li>
+            <li value="4"><b>Export to modes file</b>: whether or not the mode will be included in the modes file produced by the <b>export SHEAR7 modes file</b> and <b>export VIVA modes files</b> buttons. The initial default selection is to export the transverse and mostly transverse modes.</li>
+        </ul>
+        <p>You can use the <b>filter modes</b> boxes to choose which types of modes are included in the table. For example, you might wish to view only the transverse modes if you are studying transverse VIV.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

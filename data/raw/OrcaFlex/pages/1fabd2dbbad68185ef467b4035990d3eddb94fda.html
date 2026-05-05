@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: Forces</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: Forces</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="LineResultsEffectiveTension"></a><a name="LineResultsWallTension"></a>Effective tension and wall tension</h3>
+        <p>Available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a>. The structural force along the line axis. Positive values denote tension, negative values compression.</p>
+        <p>The reported wall tension is the total wall tension, $T_\mathrm{w}$, scaled by the <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">tensile stress loading factor</a>, or automatically scaled if homogeneous pipe <a href="Linetypes,Structuredata.htm#HomogeneousPipeAdditionalBendStiffness">additional bending stiffness</a> is in use.</p>
+        <p>The <a href="Linetheory,Linepressureeffects.htm">line pressure effects</a> topic explains the difference between the effective tension, $T_\mathrm{e}$, and the wall tension, $T_\mathrm{w}$. In particular, if the line type <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameters</a> differ from the <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">outer and inner diameters</a>, see the <a href="Linetheory,Linepressureeffects.htm#StressDiametersNote">note on that page</a>.</p>
+        <h3><a name="LineResultsNormalisedTension"></a>Normalised tension</h3>
+        <p>Defined as effective tension divided by <a href="Linetypes,Limitsdata.htm#LineTypeMaxTension">allowable tension</a>. Available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a>; not available if the <a href="Linetypes,Limitsdata.htm#LineTypeMaxTension">allowable tension is '~'</a>.</p>
+        <h3><a name="LineResultsTwistInducedTension"></a>Twist induced tension</h3>
+        <p>Available at mid-segment points only, and only for lines with <a href="Linedata.htm#IncludeTorsion">torsion included</a>. This is the <a href="Linetheory,Calculationstage1tensionforces.htm#LinesCalculatingTensionForces">tension / torque coupling</a> contribution to tension, given by $k_\mathrm{tt} \tau / l_0$.</p>
+        <h3><a name="LineSidewallPressure"></a>Sidewall pressure</h3>
+        <p>Defined as $T_\mathrm{e}|\vec{c}|$, the product of effective tension and the magnitude of curvature.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Although this quantity is named pressure, it is not a true pressure value, having units of force per length.</td>
+            </tr>
+        </table>
+        <h3><a name="LineResultsShear"></a><a name="LineResultsShearComponents"></a>Shear force, x shear force, y shear force, shear force component, in plane shear force, out of plane shear force</h3>
+        <p>Available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a>. The magnitude of structural force normal to the line axis, its components in the <a href="Linetheory,Linelocalorientation.htm">local x and y-directions</a>, its component in the user-specified local direction <a href="Lineresults.htm#CrossSectionRTheta">theta</a> and its components in the in-plane and out-of-plane directions.</p>
+        <p>The out-of-plane direction is normal to both the line's axis (at the specified arc length) and the vertical direction. The in-plane direction is normal to both the line's axis and the out-of-plane direction.</p>
+        <p>If the line's axis is vertical then these directions are ill-defined and therefore no values can be reported.</p>
+        <h3><a name="VIVVortexForce"></a>Vortex force magnitude,<br />Inline vortex force, transverse vortex force,<br />GX vortex force, GY vortex force, GZ vortex force</h3>
+        <p>Available only at nodes that use one of the <a href="Timedomainmodels.htm">time domain VIV models</a>. The magnitude of the lift and drag force per unit length of line, and its components in the <a href="Timedomainmodels.htm#VIVDirections">VIV directions</a> and <a href="Coordinatesystems.htm">global axes directions</a>. For details, see the documentation of the relevant <a href="VIVanalysis.htm#VIVTypesOfModel">time domain VIV model</a>.</p>
+        <h3><a name="LineResultsInlineDragAmplificationFactor"></a>Inline drag amplification factor</h3>
+        <p>Available only at nodes that use one of the <a href="Wakeoscillatormodels.htm">wake oscillator VIV models</a>. The instantaneous value of the <a href="Timedomainmodels.htm#InlineDragAmplificationFactor">inline drag amplification factor</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

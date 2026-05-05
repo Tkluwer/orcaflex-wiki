@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python interface: Installation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python interface: Installation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This page first describes a number of options for installation of Python and the Python interface to OrcaFlex. We then consider some of the issues that may be encountered during set up.</p>
+        <p>The second part of this page presents some details of how the interface is accessed, both by the user, and also by OrcaFlex, and again some solutions to typical problems are noted here.</p>
+        <p>To use the Python interface to OrcaFlex you need to install:</p>
+        <ul>
+            <li value="1">Python</li>
+            <li value="2">the third-party module <code>NumPy</code></li>
+            <li value="3">the OrcFxAPI module that we supply</li>
+        </ul>
+        <p>The Python interface to OrcaFlex is supported for Python version 3.9 to 3.14 inclusive. Although 32 and 64 bit versions of Python are supported we would strongly recommend using the 64 bit version.</p>
+        <p>In the following we talk about <b>embedded</b> Python and <b>non-embedded</b> Python. By embedded Python, we mean Python code that is called by OrcaFlex (or by the OrcFxAPI DLL), e.g. <a href="Pythonexternalfunctions.htm">Python external functions</a>, <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Postcalculationactions.htm" target="_blank">post calculation actions</a>, <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Userdefinedresults.htm" target="_blank">user defined results</a>, <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Constraints,Curvilinearcoordinates.htm" target="_blank">curvilinear constraints</a> and <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Pythonvariabledata.htm" target="_blank">Python variable data sources</a>. Non-embedded Python is the reverse scenario where the Python executable is the main process, and it uses the OrcFxAPI module to call OrcaFlex code in the OrcFxAPI DLL. Pre-processing and post-processing are the primary examples of non-embedded usage.</p>
+        <p>Some of the content on this page requires us to talk about relationships that can exist when computers execute programs. There are three levels in our discussion. The outermost level, mentioned above, is called a process. When you open a program like OrcaFlex, the running instance of OrcaFlex is known as a process. Inside a process, it is possible to load DLL files. Loading a DLL gives the process access to facilities that a DLL can provide. A process is permitted to load more than one DLL. When a process loads a DLL, the process is called a host process, the DLL is being hosted.</p>
+        <p>This process and DLL relationship exists between OrcaFlex and Python. Sometimes, you start an OrcaFlex process, and then access a Python DLL to execute OrcaFlex embedded Python scripts. For other tasks, you might start a Python process, and load the OrcFxAPI DLL to allow your Python script to access OrcaFlex models and run simulations.</p>
+        <p>We can take one more step in these relationships. When the <code>OrcFxAPI</code> Python module is imported, that import has a host module, which is either the OrcaFlex executable, or the OrcFxAPI DLL. The <code>OrcFxAPI</code> Python module is the innermost of the three levels we have described.</p>
+        <h2><a name="OrcinaSuppliedEmbeddedPython"></a>Orcina supplied embedded Python</h2>
+        <p>The OrcaFlex installation program can install an embedded Python distribution. This distribution is based on the embedded package available at <a href="http://www.python.org/download/" target="_blank">python.org</a> with a small number of critical third-party modules included: <code>pip</code>, <code>NumPy</code>, <code>SymPy</code>, <code>PyYAML</code> and <code>OrcFxAPI</code>.</p>
+        <p>If you choose to install this embedded Python distribution whilst installing OrcaFlex, then this Python distribution will be used by OrcaFlex as its preferred <a href="#EmbeddedPython">embedded Python</a>. This allows you to work with embedded Python code without having to install a Python distribution separately.</p>
+        <p>Because the <code>pip</code> module is included it is possible to install modules from <code><a href="https://pypi.org/" target="_blank">PyPI</a></code> to this distribution. The OrcaFlex installer adds a start menu shortcut to open a command prompt for this embedded Python distribution. You can call <code>pip</code> from this command prompt to install other modules. For example:</p>
+        <div class="codesection">
+            <p>pip install pandas</p>
+        </div>
+        <p>Although this Python distribution is intended for use as an <a href="#EmbeddedPython">embedded Python</a>, it is possible to use it in a non-embedded manner. The start menu shortcut to open a command prompt is one way to do this. Another way would be to modify the Windows path to include the installed location of the embedded Python distribution. This is installed under <code>%AllUsersProfile%\Orcina\OrcaFlex\&lt;ver&gt;\EmbeddedPython</code>, where <code>%AllUsersProfile%</code> typically expands to <code>C:\ProgramData</code>, <code>&lt;ver&gt;</code> is the version, e.g. <code>11.3</code>.</p>
+        <p>For example, assuming you had installed version 11.3, you would add these directories to the path:</p>
+        <ul>
+            <li value="1"><code>C:\ProgramData\Orcina\OrcaFlex\11.3\EmbeddedPython\Win64</code>
+            </li>
+            <li value="2"><code>C:\ProgramData\Orcina\OrcaFlex\11.3\EmbeddedPython\Win64\Scripts</code>
+            </li>
+        </ul>
+        <p>However, whilst this is possible, it may not be the best option for non-embedded usage. The embedded Python distribution is quite limited in scope, third-party modules can be tricky to install, and so for non-embedded usage it may be more practical to use a dedicated third-party installation of Python.</p>
+        <h2>Recommended third-party installation (<a href="http://www.python.org/download/" target="_blank">python.org</a>)</h2>
+        <h3>Installing Python</h3>
+        <p>Python can be downloaded from <a href="http://www.python.org/download/" target="_blank">http://www.python.org/download/</a> and is simple to install (full details are given with the downloads).</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>There is a <a href="https://bugs.python.org/issue38748" target="_blank">bug</a> in Python, introduced in version 3.8.0 (32 bit only), which results in Python crashing when using <code><a href="Pythonreference,Model.htm#ProgressHandlers">dynamicsProgressHandler</a></code> or <code><a href="Pythonreference,OrcFxAPImodule.htm#SolveEquation">SolveEquation</a></code>. This bug was fixed in version 3.12.</td>
+            </tr>
+        </table>
+        <p>For tutorials on Python, see <a href="http://docs.python.org/" target="_blank">http://docs.python.org/</a>. We also recommend the book <a href="http://learning-python.com/books/about-lp.html" target="_blank">Learning Python</a> by Mark Lutz.</p>
+        <div style="display:none"><a href="#InstallingPythonModules">suppress check for dead internal links, OrcaFlex help file links to this target</a>
+        </div>
+        <h3><a name="InstallingPythonModules"></a>Getting NumPy and other packages for the standard Python</h3>
+        <p>Python has a comprehensive set of supporting libraries, including <code>NumPy</code> and <code>SciPy</code>, which provide some useful functions for scientific computing, see <a href="http://numpy.org/" target="_blank">http://numpy.org/</a> for more details. <code>NumPy</code> is required in order to use the Python interface.</p>
+        <p>We recommend using the standard installation of Python from <a href="http://www.python.org/download/" target="_blank">http://www.python.org/download/</a> as OrcaFlex's Python support is developed against this. Unfortunately, this distribution does not include some useful third party modules such as <a href="http://numpy.scipy.org/" target="_blank">NumPy and SciPy</a>. Many Python modules are available from the Python package repository, <code><a href="https://pypi.python.org/pypi" target="_blank">PyPI</a></code> and can be downloaded from here. An easier alternative is to use the <code>pip</code> package installer which is included in most Python releases. This automates the process of downloading and installing packages from the repository. To install the <code>yaml</code> and <code>numpy</code> modules, for instance, you run <code>pip</code> from a Windows console (this requires that <a href="#IssuesInstallingPythonInterface">Python is on your Windows path</a>):</p>
+        <p>
+            <img src="../image/100/PipInstall.png" />
+        </p>
+        <p>The <code><a href="https://pypi.python.org/pypi" target="_blank">PyPI</a></code> repository does not always have packages for the latest release of Python. If you cannot find the package you want here for your Python version then try <a href="https://www.cgohlke.com/" target="_blank">Christoph Gohlke's page</a> which may have the version you need. This site offers the downloads as Python wheels (<code>.whl</code>) which is the format used for Python packages by the <code>pip</code> package manager. To use these files, first download the appropriate wheel then run <code>pip</code> from a Windows console like this example (<code>pip</code> must be on your Windows path, it is located in the <code>\Scripts</code> directory in the Python installation folder):</p>
+        <p>
+            <img src="../image/100/PipInstallWhl.png" />
+        </p>
+        <p>If you have written your own module that you wish to import then you can add this to the Python library, or include it in the same directory as your Python script. However, if the script is run as an <a href="#EmbeddedPython">embedded Python script</a> then you need to tell Python where to find the module, see <a href="#ImportingMyModulesForEmbeddedPythonCode">importing my modules for embedded Python code</a>.</p>
+        <div style="display:none"><a href="#InstallPythonInterface">suppress check for dead internal links, OrcaFlex help file links to this target</a>
+        </div>
+        <h3><a name="InstallPythonInterface"></a>Installing the Python interface to OrcaFlex</h3>
+        <p>The Python interface to OrcaFlex is included on the OrcaFlex installation disk and is installed  when you install OrcaFlex, though (clearly) only if Python is already present at the time. To install the Python interface manually (for example, if you only install Python on your machine <i>after</i> you have installed OrcaFlex), you should run the <code>InstallPythonInterface.bat</code> file in the <code>OrcFxAPI\Python\</code> sub-directory of your OrcaFlex installation directory.</p>
+        <p>If you run the <code>InstallPythonInterface.bat</code> file for OrcFxAPI installation you should do so using the Windows command prompt. This file produces output messages that should be reviewed after execution, which are lost if the file is run via double-click.</p>
+        <p>For the most reliable behaviour from the installation batch file, your Python installation directory should be on your Windows path, see <a href="#IssuesInstallingPythonInterface">Issues installing the Python interface</a> for more information.</p>
+        <h2>Alternative installation options</h2>
+        <p>A number of Python distributions exist that pre-package some useful supporting libraries (including <code>NumPy</code> and <code>SciPy</code>) such as Anaconda, Enthought, Python-XY and others. Some of these distributions install Python in such a way that OrcaFlex is unable to locate the Python DLL, or the Python DLL is modified and calls from OrcaFlex fail. These problems manifest themselves by errors when trying to run <a href="#EmbeddedPython">embedded Python code</a>, but calling the OrcaFlex API from the Python console may work.</p>
+        <h3><a name="NonStandardPythons"></a>Using non standard Python distributions</h3>
+        <p>OrcaFlex is developed and tested against the standard Python distribution from <a href="http://www.python.org/download/" target="_blank">python.org</a>, however there are many other Python distributions available with additional modules included such as <code>NumPy</code>. Many of these distributions will work fine with OrcaFlex when calling the OrcaFlex API from a Python script, but some can fail when called from OrcaFlex by <a href="#EmbeddedPython">embedded Python code</a>. We describe some common problems below.</p>
+        <p>The non-standard version of Python does not set the same registry values as the standard version and so the Python installation might not be detected when you run the <code><a href="#IssuesInstallingPythonInterface">InstallPythonInterface.bat</a></code> script. OrcaFlex has a <b>Python info</b> tool which lists the detected Python installations on your computer, this is located on the <i>About</i> form in OrcaFlex, under the <i>Help</i> menu item:</p>
+        <p>
+            <img src="../image/100/PythonVersions.png" />
+        </p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This screenshot contains many more Python installations than we would expect to see on a typical OrcaFlex user's machine. This screenshot was taken on a developer's machine which is used for test purposes and so needs to have all supported Python versions available. We strongly recommend that you rationalise your Python installations and keep them to a minimum.</td>
+            </tr>
+        </table>
+        <p>If Python is already loaded in the OrcaFlex process, then the loaded distribution is marked in bold. You can force OrcaFlex to attempt to load Python by clicking the <i>test load Python</i> link.</p>
+        <p>If the OrcFxAPI module is not installed in the Python distribution that OrcaFlex uses, then you may need to install it manually:</p>
+        <ul>
+            <li value="1">You can copy over the module files <code>OrcFxAPI.py</code> and <code>OrcFxAPIConfig.py</code> to the Python library in <code>\Lib\site-packages\</code></li>
+            <li value="2">Alternatively you may use <code>pip</code> to install from <code><a href="https://pypi.python.org/pypi" target="_blank">PyPI</a></code>: <code>pip install OrcFxAPI</code></li>
+        </ul>
+        <p>Some non-standard Python distributions actually modify or recompile the Python DLL in such a way that OrcaFlex cannot use it, and you will receive a DLL error when trying to run a model using <a href="#EmbeddedPython">embedded Python code</a>. In this case you will need to install an alternative Python distribution.</p>
+        <h2><a name="IssuesInstallingPythonInterface"></a>Issues installing the Python interface to OrcaFlex</h2>
+        <p>
+            <img src="../image/100/PythonNoOrcFxAPIError.png" />
+        </p>
+        <p>This error occurs because the OrcaFlex Python interface module (<code>OrcFxAPI.py</code>) is not present in the Python library. The modules <code>OrcFxAPI.py</code> (and <code>OrcFxAPIConfig.py</code>) should be in <code>&lt;Your python installation directory&gt;\Lib\site-packages\</code>. To resolve this error try the following.</p>
+        <p>After installing Python, or if you have just installed a new version of OrcaFlex, then you need to run the script <code>InstallPythonInterface.bat</code> which is in the <code>\OrcFxAPI\Python\</code> sub-directory of your OrcaFlex installation directory. This script copies the OrcaFlex Python modules to the library directories of all the versions of Python present on your computer that can be detected. Note, this script requires that Python is on your Windows path – see the next point.</p>
+        <p>If after running the <code>InstallPythonInterface.bat</code> file you still get the same error then the likely cause is that your Python installation is not on your Windows path. You can check if this is the case by trying to run Python from a Windows console and you will get the error below:</p>
+        <p>
+            <img src="../image/100/PythonNotRecognized.png" />
+        </p>
+        <p>You can add your Python installation directory to the Windows path by editing the <code>Path</code> environment variable which is accessible from the Control Panel. Navigate to the System window then choose <i>Advanced system settings</i> and then click <i>Environment Variables</i>. There is a <code>Path</code> variable in both System and User variables, you can add your Python location to either of these. Select the <code>Path</code> line in the variable list then click <i>Edit</i>. You then need to append your Python location to the existing values using the <i>New</i> button.</p>
+        <p>In the example below Python 3.9 is installed at <code>C:\Program Files\Python\39</code>. The folders <code>C:\Program Files\Python\39</code> and <code>C:\Program Files\Python\39\Scripts</code> have been added to the existing path. Be careful to make sure that you add the correct path for your Python installation which will likely be different from the example given here.</p>
+        <p>After making changes to the path you will need to re-open the Windows console to pick up the path change.</p>
+        <p>
+            <img src="../image/100/EditPathEnv.png" />
+        </p>
+        <h2>Using the Python interface to OrcaFlex</h2>
+        <p>Once Python is set up, and the OrcFxAPI module is available, then you can write Python scripts that make use of the interface, and run these scripts directly. In addition, once Python is ready it is also possible to have OrcaFlex make use of Python as a component of your models or your automated work flow. We begin by considering interface use in your own scripting.</p>
+        <p>You include the following line in your Python scripts to access the interface:</p>
+        <div class="codesection">
+            <p>import OrcFxAPI</p>
+        </div>
+        <p>Importing this way does mean that any references to OrcFxAPI classes and variables must be prefixed with OrcFxAPI. For example:</p>
+        <div class="codesection">
+            <p>import OrcFxAPI</p>
+            <p>model = OrcFxAPI.Model()</p>
+        </div>
+        <p>If just calling OrcaFlex from a Python script, you can use an earlier version of OrcaFlex with a later version of Python; for example you can use OrcaFlex 10.0 from a script running in Python 3.9.</p>
+        <h3><a name="EmbeddedPython"></a>Embedded Python</h3>
+        <p>In order to execute embedded Python code OrcaFlex must locate a Python distribution. Because there may be multiple Python distributions installed, OrcaFlex searches for a Python distribution as follows:</p>
+        <ol>
+            <li value="1">Check for an environment variable named <code>OrcaFlexEmbeddedPythonRoot</code>.</li>
+            <li value="2">Check the registry key <code>HKCU\Software\Orcina\OrcaFlex\&lt;ver&gt;\EmbeddedPython</code> where <code>&lt;ver&gt;</code> is the version, e.g. 11.3. Standard versions of OrcaFlex look for a string value named <code>Normal</code> and demo versions look for a string value named <code>Demo</code>.</li>
+            <li value="3">Check the registry key <code>HKLM\Software\WOW6432Node\Orcina\OrcaFlex\&lt;ver&gt;\EmbeddedPython</code> for string values named <code>Normal</code> or <code>Demo</code></li>
+            <li value="4">Search the registry (<code>HKCU\SOFTWARE\Python</code> and <code>HKLM\SOFTWARE\Python</code>) for registered Python installations. If multiple registered installations are found, the latest supported one will be used.</li>
+        </ol>
+        <p>If you choose to install the Orcina supplied embedded Python distribution when installing OrcaFlex then a registry value will be written under <code>HKLM\Software\WOW6432Node\Orcina\OrcaFlex\&lt;ver&gt;\EmbeddedPython</code>.</p>
+        <p>For items 1, 2 and 3 above, the value should be directory containing a Python installation. Because these settings are shared between 32 and 64 bit processes, then the value may alternatively be a directory which itself contains <code>Win32</code> and <code>Win64</code> sub-directories which in turn contain Python installations of the appropriate bitness. A good example of how such directories should be laid out is provided by the Orcina supplied embedded Python distribution.</p>
+        <p>If you wish to force a specific version of Python to be used as the OrcaFlex embedded Python, you do so using one of the environment or registry settings listed above.</p>
+        <h3><a name="ImportingOrcFxAPIForEmbeddedPythonCode"></a>Importing OrcFxAPI for embedded Python code</h3>
+        <p>When writing embedded Python scripts you <b>do not need to</b> include <code>import OrcFxAPI</code> in your script as OrcaFlex imports the module for you. Additionally, <b>in some cases, you must not</b> include <code>import OrcFxAPI</code> in your script. You do, however, still need to use the <code>OrcFxAPI</code> prefix for OrcFxAPI classes and variables.</p>
+        <p>Expanding on the above statements, in some cases it is possible to explicitly import the <code>OrcFxAPI</code> Python module in your scripts, but there are cases where this is not possible. The reason for this complexity is that the <code>OrcFxAPI</code> Python module has module level state that is tied to the host OrcaFlex module. In most cases a process contains a single instance of the host OrcaFlex module. However, there are scenarios where multiple instances of the OrcaFlex DLL can be loaded into a single process. The most notable of these is the <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?DistributedOrcaFlex.htm" target="_blank">Distributed OrcaFlex (DOF)</a> client, which can load multiple different instances of the OrcFxAPI DLL when jobs are submitted to be processed by different OrcaFlex versions.</p>
+        <p>It is the scenarios where multiple instances of the OrcaFlex DLL are loaded in a single process which lead to a requirement that the <code>OrcFxAPI</code> Python module is not explicitly imported. Because the <code>OrcFxAPI</code> Python module is tied to a single instance of the host OrcaFlex module, any process with multiple instances of the OrcFxAPI DLL which use embedded Python, must use different instances of the <code>OrcFxAPI</code> Python module. That is, there needs to be a one-to-one relationship between the host OrcaFlex module and the <code>OrcFxAPI</code> Python module.</p>
+        <p>In older versions of OrcaFlex, before any call is made into your embedded Python code (e.g. a call to a post calculation action, a used defined result, etc.), the host OrcaFlex module first imports the <code>OrcFxAPI</code> Python module by file name, a non-standard process (see below), rather than the traditional import by module name. Importing by file name allows the host OrcaFlex module to enforce the one-to-one relationship described above. Because of the non-standard way in which the <code>OrcFxAPI</code> Python module is imported by file name, your embedded Python code is not permitted to import the <code>OrcFxAPI</code> Python module explicitly. And this restriction applies to other Python modules that your code may use.</p>
+        <p>This restriction is fine for small amounts of embedded Python code. For larger amounts of code that gets split across multiple files, and for code shared between embedded and non-embedded uses, this restriction is quite a burden. The standard way to deal with this is to pass a reference to the <code>OrcFxAPI</code> Python module as a function argument, rather than simply importing it. Whilst this approach works, it leads to rather inelegant code.</p>
+        <p>This method of importing the <code>OrcFxAPI</code> Python module by file name is only necessary for scenarios where multiple OrcaFlex modules exist in the same process. As stated above, the most notable of these is the DOF client. Even for this process, it is only necessary when the DOF client has to process simulations using multiple different OrcaFlex versions. So even for DOF, the requirement to be able to support multiple different OrcaFlex modules loaded into a single process is not universal.</p>
+        <p>Starting with OrcaFlex 11.6, it is now possible, in some scenarios, for embedded Python code to import the <code>OrcFxAPI</code> Python module explicitly by name, i.e. with <code>import OrcFxAPI</code> in your embedded Python code.</p>
+        <ul>
+            <li value="1">If OrcaFlex is the host module, then the <code>OrcFxAPI</code> Python module can be imported explicitly by name.</li>
+            <li value="2">For a process which loads a single instance of the OrcFxAPI DLL, the <code>OrcFxAPI</code> Python module can be imported explicitly by name.</li>
+            <li value="3">For a process that needs to support loading multiple instances of the OrcFxAPI DLL, the <code><a href="C_SetLibraryPolicy.htm#EnableMultipleOrcFxAPIPythonModuleSupport">EnableMultipleOrcFxAPIPythonModuleSupport</a></code> library policy must be set for each OrcFxAPI DLL, and the <code>OrcFxAPI</code> Python module cannot be imported explicitly by name.</li>
+        </ul>
+        <p>By default the DOF client sets the <code>EnableMultipleOrcFxAPIPythonModuleSupport</code> for each OrcFxAPI DLL that it loads. However, it is possible to use a registry setting to suppress the setting of this policy by the DOF client. This may be convenient if you can guarantee that DOF will only ever load a single instance of the OrcFxAPI DLL. The registry setting is:</p>
+        <p>Key: <code>HKLM\SOFTWARE\WOW6432Node\Orcina</code><br />Name: <code>DOFSuppressMultipleOrcFxAPIPythonModuleSupport</code><br />Type: <code>DWORD</code><br />Value: <code>1</code></p>
+        <p>For reference, when importing the <code>OrcFxAPI</code> Python module by file name, the following code is executed:</p>
+        <div class="codesection">
+            <p>import importlib.util</p>
+            <p>moduleName = "ofx_module_XXX" # note that XXX is replaced with text to make the module name unique</p>
+            <p>path = importlib.util.find_spec("OrcFxAPI").origin</p>
+            <p>spec = importlib.util.spec_from_file_location(moduleName, path)</p>
+            <p>module = importlib.util.module_from_spec(spec)</p>
+            <p>spec.loader.exec_module(module)</p>
+        </div>
+        <p>Then in your embedded code, an object named <code>OrcFxAPI</code> is assigned the value <code>module</code>.</p>
+        <h3><a name="ImportingMyModulesForEmbeddedPythonCode"></a>Importing my modules for embedded Python code</h3>
+        <p>If you have a Python module that you wish to import into your <a href="#EmbeddedPython">embedded Python script</a> but that module is not in the Python library then just including that module in the same directory as your Python script is not sufficient for Python to locate it. Normally, Python checks the current working directory, and the script directory for modules. When running in the context of <a href="#EmbeddedPython">embedded Python code</a> launched by OrcaFlex, these locations are not set to your script's location. To import another module in your script's directory you need to add its location to the Python path at the runtime of your script (and before trying to import it). The following code does this and must precede your import statement:</p>
+        <div class="codesection">
+            <p>import sys</p>
+            <p>sys.path.append("location of your script")</p>
+        </div>
+        <p>Typically your script will be located in a known directory relative to the model directory, and so this can be used to modify the Python path.</p>
+        <ul>
+            <li value="1">For an external function, OrcaFlex passes the model directory in the <code>info.ModelDirectory</code> attribute.</li>
+            <li value="2">For post calculation actions and user defined results, this same information is provided in the <code>info.modelDirectory</code> attribute.</li>
+        </ul>
+        <div style="display:none"><a href="#IssuesLocatingPythonDLL">suppress check for dead internal links, OrcaFlex help file links to this target</a>
+        </div>
+        <h3><a name="IssuesLocatingPythonDLL"></a>OrcaFlex is unable to locate a Python DLL</h3>
+        <p>When running a model that uses <a href="#EmbeddedPython">embedded Python code</a>, OrcaFlex needs to locate a Python DLL to run the script.</p>
+        <p>OrcaFlex discovers installations of Python on a computer by querying the Windows registry. The presence of a Python executable in the Windows path environment variable does not affect this process. You can review the detected Python installations using the Python version information form described in the <a href="#NonStandardPythons">non standard Python</a> section.</p>
+        <p>
+            <img src="../image/100/PythonDLLNotFound.png" />
+        </p>
+        <p>If no DLL can be located then this error message will appear. This can be puzzling if Python has been installed on the computer. The following are possible causes of this error:</p>
+        <ul>
+            <li value="1">The Python version installed is not one of the versions supported by OrcaFlex.</li>
+            <li value="2">If the version of OrcaFlex you are running is 64 bit (this information is included in the <i>About</i> information under the <i>Help</i> menu in OrcaFlex) then OrcaFlex will be looking for a 64 bit Python DLL, however you may only have a 32 bit Python version installed. Or vice versa if you are running 32 bit OrcaFlex but only have 64 bit Python installed. The full Python version details are displayed when you run Python from the Windows console. To avoid this error, make sure that you have a Python version installed that matches the bitness of your OrcaFlex.</li>
+        </ul>
+        <h3>Using a specific version of OrcaFlex</h3>
+        <p>If your machine has access to multiple versions of OrcaFlex, you may need to specify which version of OrcaFlex to use. If no version is specified, the <code>OrcFxAPI</code> module will use the default version of OrcaFlex, which is typically the version with the highest version number.</p>
+        <p>To specify which version to use, you can use the <code>OrcFxAPI</code> module.</p>
+        <p>For example, suppose that you had versions 11.3 and 11.4 installed in their default installation locations. The default version of OrcaFlex would be 11.4, but if you needed to execute code using version 11.3, you would do so like this:</p>
+        <div class="codesection">
+            <p>import OrcFxAPIConfig</p>
+            <p>OrcFxAPIConfig.setLibPath(r"C:\Program Files (x86)\Orcina\OrcaFlex\11.3\OrcFxAPI\Win64\OrcFxAPI.dll")</p>
+            <br />
+            <p>import OrcFxAPI</p>
+            <p>model = OrcFxAPI.Model()</p>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <code>import OrcFxAPI</code> instruction must be after the call to <code>OrcFxAPIConfig.setLibPath()</code>.</td>
+            </tr>
+        </table>
+        <h3>Virtual environments</h3>
+        <p>OrcaFlex is aware of virtual environments, both <code><a href="https://virtualenv.pypa.io/en/stable/" target="_blank">virtualenv</a></code> and the more modern <code><a href="https://docs.python.org/library/venv.html" target="_blank">venv</a></code>. These are very similar tools, but if <code>venv</code> is available we would probably recommend it, mainly because it is built in to the Python standard library (starting from 3.3) but also because of various advantages discussed in <a href="https://www.python.org/dev/peps/pep-0405/" target="_blank">PEP 405</a>.</p>
+        <p>Virtual environments provide a means to isolate local Python package installations. In particular this allows you to keep the package dependencies for different projects separate. For instance, perhaps Project A requires version 1 of library C, but project B requires version 2 of library C. Python virtual environments allow you to have a single global Python installation, but separate virtual environments containing the local dependencies for each project.</p>
+        <p>When OrcaFlex attempts to load the Python DLL, it first checks to see if the <code>VIRTUAL_ENV</code> environment variable is defined. It uses this to determine whether to attempt to use a virtual environment, and if so, where that environment is located. When you activate a <code>venv</code> or <code>virtualenv</code> environment, the <code>VIRTUAL_ENV</code> environment variable is defined, so it would suffice to activate your environment in a command prompt, and then start OrcaFlex, which would inherit the environment variables of that command prompt.</p>
+        <p>Because a virtual environment isolates the executable as well as the packages, this capability allows you to enforce the use of a specific version of Python. In standard operation, OrcaFlex uses the latest Python version that it can find installed, as described above. However, if you use a virtual environment then you are also choosing a specific executable version. If you are working on projects that use a mix of Python versions, using virtual environments allows you to control which Python version is loaded by OrcaFlex.</p>
+        <div style="display:none"><a href="#AnacondaEnvironments">suppress check for dead internal links, OrcaFlex help file links to this target</a>
+        </div>
+        <h3><a name="AnacondaEnvironments"></a>Anaconda environments</h3>
+        <p>OrcaFlex is also aware of Anaconda environments, which are analogous to virtual environments in the Anaconda world.</p>
+        <p>When OrcaFlex attempts to load the Python DLL, it checks to see if the <code>CONDA_PYTHON_EXE</code> environment variable is defined. It uses this to determine whether to attempt to use the active Anaconda environment, and if so, where that environment is located. For instance, if you start OrcaFlex from an Anaconda console, then OrcaFlex will use the Anaconda environment that is active when you start OrcaFlex.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

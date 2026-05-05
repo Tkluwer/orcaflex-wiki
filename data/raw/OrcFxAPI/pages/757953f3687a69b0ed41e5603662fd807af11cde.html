@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions|Python external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external function examples: Current functions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external function examples: Current functions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Pythonexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/PythonExternalFunctionExamples.zip"><button>Download Python external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the Python external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>This example comprises the Python script <code>CurrentFunctionExamples.py</code>, an OrcaFlex model <code>CurrentExamples.dat</code> and a workspace file <code>CurrentExamples_default.wrk</code>.</p>
+        <p>Open the model in OrcaFlex and the Python module in your preferred editor. On the variable data form in OrcaFlex there are external function variable data sources set up for each of the examples. And on the current page of the environment data form you can select which variable data source is used for the current speed (and direction, for the last example).</p>
+        <p>Now use the OrcaFlex Workspace menu to open the default workspace file, which shows windows for the time history of wind speed and current speed and direction. When you run the model, the current during the simulation is calculated by the selected external function, and the resulting current speed and direction are displayed.</p>
+        <h3>Increasing speed</h3>
+        <p>The simplest Python external function is the Python class <code>IncreasingSpeed</code>, which implements just one method, <code>Calculate</code>. This method sets <code>info.Value</code> to give a current speed that is zero in the build-up stage (simulation time less than zero) and rises steadily after that.</p>
+        <p>Look at the <code>IncreasingSpeed</code> class in <code>CurrentFunctionExamples.py</code> to see this example, and to see it in action, set the current speed in the OrcaFlex model <code>CurrentExamples.dat</code> to use the <code>Increasing speed</code> variable data source and run the simulation. In the OrcaFlex simulation you should see the current speed time history showing zero current until simulation time 0.0, and then rising steadily after that.</p>
+        <p>For details of the <code>info</code> object that is passed by OrcaFlex to all the external function methods, see <code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code>.</p>
+        <h3>Wind-proportional speed</h3>
+        <p>Suppose we want our surface current speed to depend on the wind speed. Look at the <code>WindProportionalSpeed</code> class in <code>CurrentFunctionExamples.py</code> to see how this can be done. To see it in action, reset the simulation and set the current speed to use the <code>Wind-proportional speed</code> variable data source and re-run.</p>
+        <p>The OrcaFlex model uses a spectral wind speed, and the <code>Calculate</code> method of the <code>WindProportionalSpeed</code> class calls OrcaFlex back to get the instantaneous wind speed and then set the current speed accordingly. This example uses an <code>Initialise</code> method, so that it can initialise some variables once at the start, which avoids wastefully setting them at each time step in the <code>Calculate</code> method.</p>
+        <p>The constant parameters that are initialised in the <code>Initialise</code> method could be more conveniently specified in the OrcaFlex model, using object tags. Later examples in this documentation demonstrate how this can be done.</p>
+        <h3>Moving average speed</h3>
+        <p>To get a smoother current variation, we might want to use a moving average of the wind speed, rather than the instantaneous wind speed, to determine the current. To do this we need to keep a history of the recent wind speed values, and this means that we also need to store and restore this information if the simulation is paused and saved, to ensure the external function can continue correctly when the simulation is resumed.</p>
+        <p>The class <code>MovingAverageSpeed</code> shows how this is done. If the simulation is paused and saved, then the <code>StoreState</code> method will be called and anything it puts in <code>info.StateData</code> will be stored in the simulation file. When the saved simulation is re-opened and continued the <code>Initialise</code> method will be called again, but this time the attribute <code>info.StateData</code> will contain what was stored by <code>StoreState</code>. This information is used to re-initialise the external function to the state it was in when the simulation file was stored.</p>
+        <p>The<code>json</code> module is used to serialise our Python state data into a form suitable to be saved in the OrcaFlex simulation file, and to restore it again when the simulation file is reloaded.</p>
+        <h3>Moving average speed &amp; direction</h3>
+        <p>Often the external function wants to handle more than one data item. For example, for an externally calculated applied load you probably want to set three or six components (three components of force, and possibly three components of moment too). The <code>MovingAverageSpeedAndDirection</code> example shows how to do something similar to this, setting both the current speed and current direction using a single external function class.</p>
+        <p>In the OrcaFlex model, set both the current speed and direction to use the <code>Moving average speed &amp; direction</code> variable data source. When the simulation is run OrcaFlex now creates two instances of the <code>MovingAverageSpeedAndDirection</code> class, one for current speed and one for current direction. The class methods will be called twice, once for current speed and once for current direction, in that order. The methods can tell which instance is being called using the <code>info.DataName</code> attribute, as shown in the example code.</p>
+        <p>For this external function we want to do combined speed and direction calculations, and do most of them only once, not once per instance. In this class each of the methods does the bulk of the work when it is called for current speed, which is called first, as noted in <a href="Externalfunctions.htm#ExternalFunctionCallingOrder">external function calling order</a>. In the call for speed the calculated current direction value is saved in the <code>info.Workspace</code> attribute, which is shared at the model level and can be accessed by both instances of the class. The <code>info.DataName == "RefCurrentDirection"</code> call, for current direction, then just needs to use this shared class variable to set the current direction.</p>
+        <p>A helper function <code>GetVector()</code>, which is outside the class, is used in the calculation. The <code>StoreState</code> method now needs to store more than one piece of state data, so for clarity it stores a dictionary containing the information it requires using the Python built-in <code>json</code> module .</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

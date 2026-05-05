@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line setup wizard</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line setup wizard</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The line setup wizard adjusts the configuration of multiple lines to achieve target values which are specified individually for each line included. The wizard is available when the current simulation is in <a href="Modelstates.htm#ModelStatesReset">reset state</a> and may be opened from the <a href="Calculationmenu.htm#MenuCalculationLineSetupWizard">Calculation | Line setup wizard</a> menu item.</p>
+        <p class="Figure">
+            <img src="../image/175/LineSetupWizard.png" width="867px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>The line setup wizard</td>
+            </tr>
+        </table>
+        <h3>Calculation mode</h3>
+        <p>The wizard has two modes of operation: <b>Calculate line lengths</b> or <b>calculate anchor positions</b>.</p>
+        <p>The <b>calculate line lengths</b> mode operates by adjusting the <a href="Linedata,Structure.htm#LineSectionLength">length</a> of the specified section of each included line until the target value is achieved. As this mode changes the section length, we recommend that you specify the <a href="Linedata,Structure.htm#LineStructureSegmentation">segmentation</a> by target segment length rather than number of segments. In this way, if the wizard lengthens the line, then more segments are added automatically to maintain the target segment length.</p>
+        <p><a name="LineSetupWizardCalculateAnchorPositions"></a>The <b>calculate anchor positions</b> mode adjusts the <a href="Linedata.htm#LineTopEnd">bottom end position</a> of each included line until the target value is achieved. The bottom end position is constrained to be along a line in the <a href="Linedata,Statics.htm#LineLayAzimuth">lay azimuth</a> direction, so you must set this value for each included line before using the wizard.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>These calculations use a numerical method which is not 100% robust. We recommend that you set up your model so that your starting conditions have target values that are quite close to your exact target values before using the wizard. If you do this, the wizard is more likely to be able to find a solution.</td>
+            </tr>
+        </table>
+        <p>To use the wizard you must tell it which lines to configure, and define a target variable and value for each.</p>
+        <p><b>Include this line</b> determines which lines are included in the calculation. The wizard presents a list of all lines in the model, allowing you to exclude certain of them. For example, you may be modelling both moorings and flow lines and wish to include only the moorings.</p>
+        <p><a name="LineSetupWizardTargetValue"></a>The <b>target variable</b> may be any valid results variable, including <a href="Generaldata,Userdefinedresults.htm">user defined results</a>.</p>
+        <p>If no results variable is specified, i.e. the target variable is the empty string, then this will be interpreted as there being no target. The line will be included in the statics calculation but its data will not be modified. This is particularly useful if you are analysing buoyed systems where the upper and lower catenaries are modelled with different lines.</p>
+        <p>When a target variable is specified, you must also define a corresponding <b>target value</b>.</p>
+        <p>A tolerance value can be defined for each line which is used to determine when convergence is achieved, as described below. A value of '~' means that the overall tolerance defined in the convergence parameters will be used.</p>
+        <p>You must also define where on the line the target variable is calculated, using the <b>line end</b> and <b>arc length</b> fields. The arc length is measured from the given line end.</p>
+        <h3>Line section to be modified</h3>
+        <p>Specifies which section of the line is to have its length adjusted in the <b>calculate line lengths</b> mode.</p>
+        <h3><a name="LineSetupWizardConvergence"></a>Convergence parameters</h3>
+        <p>The wizard performs an iterative calculation using the multi-dimensional form of <a href="https://en.wikipedia.org/wiki/Newton%27s_method" target="_blank">Newton's method</a>. These convergence parameters can usually be left at their default values, but it may helpful to modify them in cases where convergence is challenging to achieve.</p>
+        <p>The calculation is abandoned if convergence has not been achieved after the number of steps specified by <b>max iterations</b>. Sometimes, simply increasing this limit may be enough.</p>
+        <p>The <b>delta</b> parameter determines the size of perturbation when calculating the Jacobian by perturbation. This value should be chosen to be larger than the <a href="Generaldata,Statics.htm#WholeSystemStaticsConvergenceParameters">statics convergence tolerance</a>.</p>
+        <p>The <b>tolerance</b> parameter determines when the calculation is deemed to have converged. Convergence is achieved when the following condition is satisfied for each line with a target:
+        \begin{equation}
+            |\text{calculated value} - \text{target value}| \lt \text{tolerance}
+        \end{equation}
+        </p>
+        <p>The tolerance value is either the value specified for the individual line, or the overall convergence tolerance if the individual line tolerance is '~'.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The convergence condition above is a dimensional equation. This means that you may need to take care to choose tolerances that are appropriate for the corresponding target variable.</td>
+            </tr>
+        </table>
+        <p>Changing the <b>min damping</b> and <b>max damping</b> parameters may sometimes help to help difficult problems converge. If necessary, try increasing the min damping factor to a value in the range 1.5 to 10, and/or increase the max damping factor to something in the range 10 to 100, say.</p>
+        <h2>Automation</h2>
+        <p>The line setup wizard can be executed in automated fashion either through the <a href="Batchscript,Scriptcommands.htm#BatchScriptInvokeLineSetupWizardCommand">InvokeLineSetupWizard</a> batch script command or from the <a href="Automation,Introduction.htm#OrcFxAPI">OrcaFlex programming interface</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

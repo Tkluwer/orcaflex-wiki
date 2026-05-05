@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line types: Geometry, mass &amp; expansion data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line types: Geometry, mass &amp; expansion data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="LineTypeDiameters"></a>Outer and inner diameter</h2>
+        <p>Used to determine buoyancy and mass of contents per unit length respectively.</p>
+        <p>These data may also be used for other purposes:</p>
+        <ul>
+            <li value="1">If the <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameters</a> are '~', then these diameters are used in wall tension and stress results calculations.</li>
+            <li value="2">If the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter">contact diameters</a> are '~', then these diameters are used in contact calculations.</li>
+            <li value="3">If the <a href="Linetypes,Dragliftdata.htm#LineTypeDragLiftDiameters">drag / lift diameters</a> are '~', then the outer diameter is used in their place.</li>
+        </ul>
+        <h3><a name="ProfiledLineTypes"></a>Profiled line types</h3>
+        <p>For homogeneous pipes only, the outer and inner diameters may <a href="Variabledata.htm">vary</a> with arc length. To enable this, you define the diameter profile as a line type diameter <a href="Variabledata.htm">variable data source</a> which is then referenced by the diameter data of the line type. Arc length is defined relative to the start of the <a href="Linedata,Structure.htm">line section</a> which uses this line type and increases from end A towards end B.</p>
+        <p>This feature is used when modelling <a href="Modellingstressjoints.htm">stress joints</a> (where you will find more details on setting up the profile data) and <a href="Modellingbendrestrictors.htm#ModellingBendStiffeners">bend stiffeners</a>.</p>
+        <h2><a name="LineTypeCofM"></a>Centre of mass</h2>
+        <p>The $x$ and $y$ coordinates of the centre of mass relative to the centreline. These values are only used when <a href="Linedata.htm#IncludeTorsion">torsion</a> is being modelled. Note that, if the line has <a href="Linedata,Contents.htm">contents</a>, the <i>contents centre of mass</i> is assumed to be at the centreline and is not affected by this offset.</p>
+        <h2><a name="LineTypeBulkModulus"></a>Bulk modulus</h2>
+        <p>Specifies the <a href="Buoyancyvariationwithdepth.htm">compressibility</a> of the line type. If the line type is not significantly compressible, then the bulk modulus can be set to infinity to represent that it is incompressible.</p>
+        <h2><a name="LineTypeMaterialDensity"></a>Material density</h2>
+        <p>The density of the material (homogeneous pipe only).</p>
+        <h2><a name="LineTypeUnitMass"></a>Mass per unit length</h2>
+        <p>The mass of the line or pipe structure per unit length, excluding contents. For homogeneous pipes, this value is not editable: instead, it is calculated from the material density.</p>
+        <h2><a name="ExpansionTable"></a>Expansion table</h2>
+        <p>A reference to the expansion table, if any, associated with this line type. An expansion table determines how the material expands and contracts due to changes in contents temperature and contents pressure. Each row in the table has the following independent variables:</p>
+        <ul>
+            <li value="1"><b>Temperature</b>, $T$.</li>
+            <li value="2"><b>(Gauge) pressure</b>, $P$.</li>
+        </ul>
+        <p>with the dependent variable:</p>
+        <ul>
+            <li value="1"><b>Expansion factor</b>, $\epsilon$.</li>
+        </ul>
+        <p>A strict requirement is that the data form a <i>complete</i> (but not necessarily uniform) grid over the independent variables. If there are $M$ distinct values of $T$ specified, and $N$ distinct values of $P$, then the complete grid requirement means that there must be exactly $M \times N$ rows of data specified, one for each possible $(T, P)$ pair. OrcaFlex will raise an error if this requirement is not satisfied.</p>
+        <p>The resultant expansion factor, $\epsilon(T,P)$, is computed for arbitrary values of $T$ and $P$ via barycentric interpolation, and applied to the owning line in the same way as a directly specified <a href="Linedata,Structure.htm#LineExpansionFactor">line expansion factor</a>. Outside the user-defined grid of $T$ and $P$ values, $\epsilon(T,P)$ is computed via <i>truncation</i>, which means that the value used is equal to the value at the nearest point on the boundary of the grid.</p>
+        <p>Whilst the table allows expansion factor to be specified in terms of both $T$ and $P$, it can also be used to specify contents that depend upon just $T$ (i.e. no $P$-dependence) or just $P$ (i.e. no $T$-dependence). This is achieved by setting the independent variable you wish to eliminate to a special value of N/A. This tells OrcaFlex that there is no dependence on this variable.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>If one entry in an independent column is set to N/A, then all other values in the same column must also be set to N/A.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>If all the values in the independent columns are set to N/A, this means that the line's expansion factor is constant. This may still be useful in some cases.</td>
+            </tr>
+        </table>
+        <p>A special value of ditto (") is also permitted in the table. This effectively says to <i>use the value from the row above</i>. If the row above is also ditto, then OrcaFlex will look at the row above that, and so on and so forth until it finds a non-ditto value.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>A value of ditto is not permitted in the first row of the expansion table.</td>
+            </tr>
+        </table>
+        <p>Ditto values can be useful as a way to demarcate the various sections of the table when it is a function of both $T$ and $P$. For instance, if there are are $M$ $T$ values and $N$ $P$ values, then you might specify this as $M$ blocks of $N$ rows, where the $T$ value is fixed in each block (with the $P$ data cycling through the $N$ distinct values). Specifying a temperature of ditto for all but the first row of each block can make the table much easier to scan by eye (since there will be $N\!-\!1$ ditto values within each block).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>A given line is permitted to make use of an expansion table, via its line type, or a direct <a href="Linedata,Structure.htm#LineExpansionFactor">expansion factor</a>, but not both.</td>
+                <tr>
+                    <td>
+                    </td>
+                    <td>For <a href="Generaldata,Frequencydomain.htm">frequency domain</a> analysis, the expansion table is evaluated at the end of the static analysis and then assumed invariant with time and position.</td>
+                </tr>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

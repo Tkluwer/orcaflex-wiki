@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_LocalExtremaAddSamples</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_LocalExtremaAddSamples</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_LocalExtremaAddSamples</code> to add time series samples. The function can be called multiple times, and each new set of values extends the time series defined by previous calls.</p>
+        <div class="codesection">
+            <p><b>void</b> C_LocalExtremaAddSamples(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> LocalExtremaHandle,</p>
+                <p><b>const double</b> *lpValues,</p>
+                <p><b>int</b> Count,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>LocalExtremaHandle (IN)</h3>
+        <p>The local extrema handle obtained by calling <code><a href="C_CreateLocalExtrema.htm">C_CreateLocalExtrema</a></code>.</p>
+        <h3>lpValues (IN)</h3>
+        <p>Points to an array of time series values of length <code>Count</code>.</p>
+        <h3>Count (IN)</h3>
+        <p>The number of time series values to be added.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateLocalExtrema.htm">C_CreateLocalExtrema</a></code>, <code><a href="C_DestroyLocalExtrema.htm">C_DestroyLocalExtrema</a></code>, <code><a href="C_LocalExtremaGet.htm">C_LocalExtremaGet</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

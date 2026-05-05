@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxModes</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxModes</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ofxModes</code> is the MATLAB interface representation of an OrcaFlex modal analysis. The modal analysis is performed as part of the object construction and the instantiated object can then be queried to extract mode periods and mode shapes.</p>
+        <h2>Construction</h2>
+        <div class="codesection">
+            <p>ofxModes(obj, specification)</p>
+            <p>ofxModes(obj) % Use default specification</p>
+        </div>
+        <p>The constructor performs a modal analysis for the specified object which can be either a line (for single line analysis) or a model (for whole system analysis).</p>
+        <p>The analysis performed is determined by the <code>specification</code> parameter. The specification parameter is a structure which is obtained by calling the static function <code>ModalAnalysisSpecification</code>:</p>
+        <div class="codesection">
+            <p>ofxModes.ModalAnalysisSpecification([calculateShapes][, firstMode][, lastMode][, includeCoupledObjects][, anglesReportedInRadians])</p>
+        </div>
+        <p>The <code>calculateShapes</code> parameter is a logical value that determines whether or not mode shapes are to be calculated. The default value is <code>true</code>.</p>
+        <p>The <code>firstMode</code> and <code>lastMode</code> parameters specify which modes are to be extracted. A value of -1 for <code>firstMode</code> is interpreted as meaning the lowest numbered mode and a value of -1 for <code>lastMode</code> is interpreted as meaning the highest numbered mode. So using the default value of -1 for both of these parameters results in all modes being extracted.</p>
+        <p>The <code>includeCoupledObjects</code> parameter determines whether or not coupled objects are included in a single line modal analysis. The default value is <code>false</code>. This parameter is ignored for whole system analyses.</p>
+        <p>The <code>anglesReportedInRadians</code> parameter determines whether mode shape offsets for rotational degrees of freedom are reported in radians or degrees. The default value is <code>false</code>.</p>
+        <p>Omitting the <code>specification</code> parameter to the <code>ofxModes</code> constructor is equivalent to passing a default <code>ModalAnalysisSpecification</code> object. In other words, the following three lines are all equivalent:</p>
+        <div class="codesection">
+            <p>ofxModes(line)</p>
+            <p>ofxModes(line, ofxModes.ModalAnalysisSpecification)</p>
+            <p>ofxModes(line, ofxModes.ModalAnalysisSpecification(true, -1, -1, false, false))</p>
+        </div>
+        <h2>Properties and functions</h2>
+        <h3>dofCount</h3>
+        <p>The number of degrees of freedom – see <code><a href="C_CreateModes.htm">C_CreateModes</a></code>.</p>
+        <h3>modeCount</h3>
+        <p>The number of modes extracted by the modal analysis – see <code><a href="C_CreateModes.htm">C_CreateModes</a></code>.</p>
+        <h3>nodeNumber, dof, owner</h3>
+        <p>These arrays contain the node number, degree of freedom identifier (dof) and associated object (owner) for each degree of freedom of the modal analysis, obtained by calling <code><a href="C_GetModeDegreeOfFreedomDetails.htm">C_GetModeDegreeOfFreedomDetails</a></code> and <code><a href="C_GetModeDegreeOfFreedomOwners.htm">C_GetModeDegreeOfFreedomOwners</a></code>.</p>
+        <h3>modeNumber, period</h3>
+        <p>These arrays contain the mode number and mode period for each extracted mode, obtained by calling <code><a href="C_GetModeSummary.htm">C_GetModeSummary</a></code>.</p>
+        <h3>modeDetails</h3>
+        <div class="codesection">
+            <p>modes.modeDetails(index)</p>
+        </div>
+        <p>This function returns mode number, mode period and mode shape for the mode with specified  <b>index</b> (one-based). The return value is a structure with fields: <code>modeNumber, period, shapeWrtGlobal, shapeWrtLocal, modeType, modeType, percentageInInlineDirection, percentageInAxialDirection, percentageInTransverseDirection, percentageInRotationalDirection, mass, stiffness</code>. These are accessed as follows:</p>
+        <div class="codesection">
+            <p>modes = ofxModes(line)</p>
+            <p>mode = modes.modeDetails(1)</p>
+            <p>period = mode.period % a single floating point value</p>
+            <p>shapeWrtGlobal = mode.shapeWrtGlobal % an array of length dofCount</p>
+            <p>modeType = mode.modeType % one of the pre-defined values ofx.mtTransverse, ofx.mtInline, etc.</p>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Modal mass and modal stiffness are only reported if angles are reported in radians. This is required to ensure consistency between the modal mass and stiffness, and the mode shapes. If angles are not reported in radians, then modal mass and modal stiffness will be <code><a href="MATLABreference,ofx.htm#SpecialValues">ofx.OrcinaNullReal</a></code>.</td>
+            </tr>
+        </table>
+        <p>The mode details are obtained by calling the C API function <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code>.</p>
+        <h3>modeLoadOutputPoints</h3>
+        <p>A cell array describing each mode load output point. Each item of the array is a structure contain two fields: owner and arclength, which specify the line object and arclength associated with the output point.</p>
+        <h3>modeLoad</h3>
+        <div class="codesection">
+            <p>modeLoad(index)</p>
+        </div>
+        <p>This method returns the mode load for the mode with specified index. The return value is a structure array of mode load objects. The array is indexed in the same way as <code>modeLoadOutputPoints</code>.</p>
+        <p>The items of the array contain two fields: force and moment, which specify the mode load at a single output point. The force field contains the three components of translational mode load, x-shear, y-shear and tension. The moment field contains the three components of rotational mode load, x-bend moment, y-bend moment and torque.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

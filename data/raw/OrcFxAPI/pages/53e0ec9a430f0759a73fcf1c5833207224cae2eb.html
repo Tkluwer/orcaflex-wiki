@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TDiffractionPanelGeometry</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TDiffractionPanelGeometry</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TDiffractionPanelGeometry</code> data structure is contains geometry information for a diffraction panel.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> ObjectId;</p>
+                <p><a href="TPanel.htm">TPanel</a> Vertices;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Centroid;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Normal;</p>
+                <p><b>double</b> Area;</p>
+                <p><b>int</b> MeshFilePanelIndex;</p>
+                <p><b>int</b> PanelType;</p>
+            </div>
+            <p>} TDiffractionPanelGeometry;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>ObjectId</h3>
+        <p>Identifies the object that owns the panel. A value of -1 identifies the damping lid, otherwise this is a zero based index into the list of included bodies.</p>
+        <h3>Vertices</h3>
+        <p>The coordinates of the 4 vertices of the panel. If the panel is a triangular panel then the coordinates of the final vertex (ie. <code>Vertices[3]</code>) are NAN.</p>
+        <h3>Centroid</h3>
+        <p>The coordinates of centroid of the panel.</p>
+        <h3>Normal</h3>
+        <p>The unit normal of the panel (pointing out of the water).</p>
+        <h3>Area</h3>
+        <p>The area of the panel.</p>
+        <h3>MeshFilePanelIndex</h3>
+        <p>Identifies the source data (in a mesh file) from which the panel is derived. Specifically, these are one-based indices into the panels that are imported from each mesh file. You can view the same data by selecting <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Meshview.htm#ViewOptionsPanel" target="_blank">mesh file panel indices</a> in the mesh view in OrcaWave.</p>
+        <h3>PanelType</h3>
+        <p>Identifies the type of panel. Can be one of: <code>ptBody</code>, <code>ptDampingLid</code> or <code>ptDipole</code>.</p>
+        <h2>See Also</h2>
+        <p><code><a href="C_GetDiffractionOutput.htm">C_GetDiffractionOutput</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="FatigueDataTitle"></a>Title</h3>
+        <p>Used to label all output of the fatigue analysis.</p>
+        <h3><a name="FatigueDamageCalculation"></a>Damage calculation</h3>
+        <p>A variety of methods are available for <a href="Fatigueanalysis,Howdamageiscalculated.htm">calculating damage</a>:</p>
+        <ul>
+            <li value="1"><b>Homogeneous pipe stress</b>, which assumes a pipe made of a straight, uniform, homogeneous, linear material. The damage calculation is based on <a href="Lineresults,Stressstrain.htm#LineStressComponentResults">ZZ stress</a>. This method is appropriate for metal risers.</li>
+            <li value="2">A <b>stress factor</b>-based approach, in which the <a href="Fatigueanalysis,Componentsdata.htm#FatigueComponentStressFactors">stress</a> is assumed to comprise a tensile contribution (proportional to either wall tension or effective tension) and a bending contribution (proportional to curvature). This method is commonly used for umbilicals, and could also be used for unbonded flexibles.</li>
+            <li value="3">The <b>mooring</b> fatigue method calculates damage from effective tension ranges using T-N curves.</li>
+            <li value="4">The <b>histograms</b> method does not involve damage at all, but instead performs rainflow cycle counting and collates these cycles into histograms.</li>
+            <li value="5"><b>SHEAR7</b> has the damage calculated externally to OrcaFlex, by SHEAR7, allowing you to collate fatigue damage from a number of SHEAR7 load cases.</li>
+            <li value="6"><b>Externally calculated stress</b> follows the stress factor approach, but with the stress calculated by means of an externally-specified result. A demonstration of this method is in the <a href="Externalfunctions.htm#ExternalFunctionExamples">external function examples</a>.</li>
+        </ul>
+        <h3><a name="FatigueAnalysisType"></a>Analysis type</h3>
+        <p>Three types of fatigue analysis are available:</p>
+        <ul>
+            <li value="1"><b>Regular</b> analysis must be based on a number of <a href="Wavetheory.htm#RegularWaveTheory">regular wave</a> simulations that represent the various load cases that will occur. For each of these load cases, a single-occurrence damage value is calculated based on the last wave cycle in the simulation. This damage value is then scaled up by the specified <a href="Fatigueanalysis,Loadcasesdataforregularanalysis.htm#FatigueNumOfCycles">number of cycles</a> expected to occur during the structure's life to give the total load case damage value. Finally these total damage values for each load case are summed, over all load cases, to give the overall total damage.</li>
+            <li value="2"><b>Rainflow</b> analysis is normally based on a collection of <a href="Wavetheory.htm#RandomWaveTheory">random wave</a> simulation load cases. A cycle-counting technique is used to break down each random wave load case into a series of half-cycles, and the damage from each half-cycle is summed according to the <i>Palmgren-Miner rule</i> (for details, see the book by <a href="Referencesandlinks.htm#Maddox1998">Maddox</a> and the paper by <a href="Referencesandlinks.htm#Rychlik1987">Rychlik</a>). This gives the damage value for that load case, which is then scaled to the specified <a href="Fatigueanalysis,Loadcasesdataforrainflowanalysis.htm#FatigueRainflowExposureTime">exposure time</a>. Finally, these total load case damage values are summed over all load cases, to give the overall total damage.</li>
+            <li value="3"><b>Spectral</b> analysis calculates damage in the frequency domain using statistical methods. The method requires a power spectral density function (PSD) for a particular load variable (stress or tension). The PSD is used to calculate damage using either Dirlik's formula or the Rayleigh distribution, according to the choice of <b>cycle range distribution</b>. The damage is scaled to the specified total exposure time for the load case. Finally these total load case damage values are then summed for each load case to give the overall total damage. Two different forms of spectral analysis are available. The <b>frequency domain</b> form obtains the PSD from a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation, while the <b>response RAO</b> form combines response RAOs for the load variables of interest, e.g. stress, tension etc, with the load case wave spectrum to give PSDs for load. The response RAOs are generated either by a time domain <a href="Environment,Wavedata.htm#SeaWaveType">response calculation</a> simulation, or a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation.</li>
+        </ul>
+        <h3><a name="FatigueUnits"></a>Units</h3>
+        <p>The units to be used for the fatigue analysis, for both the fatigue analysis data and for its results. The <a href="Generaldata.htm#GeneralDataUnits">units</a> are specified in the same way as elsewhere in OrcaFlex.</p>
+        <p>These units do <b>not</b> have to be the same as the units in the various load case simulation files. If they differ, then the results from that simulation file will automatically be converted to the units specified for the fatigue analysis. This can be useful, since it allows the fatigue analysis to be done using m and MN as the length and force units (giving stresses in MN/m<sup>2</sup> = MPa), for example, even if the simulation load cases use m and kN (which corresponds to stresses in kN/m<sup>2</sup> = kPa). Similarly, in US units, the fatigue analysis can use inches (giving stresses in ksi) even if the simulation files use feet as the length unit.</p>
+        <p>If you change units, then all existing fatigue analysis data are automatically changed to match the new units. As elsewhere in OrcaFlex, this is helpful if you want to enter data in some other set of units: simply change the units to those of the new data, enter the new data, and then change the units back to their original values.</p>
+        <h3><a name="FatigueCycleRangeDistribution"></a>Cycle range distribution (spectral analysis only)</h3>
+        <p>The spectral fatigue calculation assumes that cycle ranges follow this statistical distribution: either <b>Dirlik's formula</b> or the <b>Rayleigh distribution</b>. The Rayleigh distribution is appropriate if the variation of the response is a narrow banded random Gaussian process, whereas Dirlik's formula is applicable even if the variation of the response is not narrow banded. For this reason we recommend using Dirlik's formula.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

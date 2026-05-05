@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Code checks">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Code checks: Properties report</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Code checks: Properties report</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The code checks properties report is available from the popup menu on the <a href="Dataforms.htm#DataFormProperties">data form</a>. It reports various internal quantities that are used in the code check calculations, but are neither data items nor available as results. The values reported vary for each code check, as follows:</p>
+        <ul>
+            <li value="1"><a href="Codechecks,APIRP2RD.htm">API RP 2RD</a>: Nothing reported.</li>
+            <li value="2"><a href="Codechecks,APISTD2RD.htm">API STD 2RD</a>: $p_\mathrm{c}, p_\mathrm{b}, T_\mathrm{y}, M_\mathrm{p}, M_\mathrm{y}$.</li>
+            <li value="3"><a href="Codechecks,APIRP1111.htm">API RP 1111</a>: $p_\mathrm{c}, p_\mathrm{b}, T_\mathrm{y}, \epsilon_\mathrm{b}, g$.</li>
+            <li value="4"><a href="Codechecks,DNVSTF101.htm">DNV ST F101</a>: $p_\mathrm{c}, p_\mathrm{b}, M_\mathrm{p}, S_\mathrm{p}$.</li>
+            <li value="5"><a href="Codechecks,DNVOSF201.htm">DNV OS F201</a>: $p_\mathrm{c}, p_\mathrm{b}, M_\mathrm{k}, T_\mathrm{k}$.</li>
+            <li value="6"><a href="Codechecks,PD8010.htm">PD 8010</a>: $p_\mathrm{c}, F_\mathrm{xc}, M_\mathrm{p}, M_\mathrm{c}, \tau_\mathrm{c}, \epsilon_\mathrm{bc}$.</li>
+        </ul>
+        <p><a name="DNVOSF201PropertiesAlphaC"></a>In the main, these quantities can all be derived directly from input data. Therefore the values are available in reset state, and are not dependent on values calculated by an OrcaFlex analysis. The exception are $M_\mathrm{k}, T_\mathrm{k}$ for DNV OS F201. These values also depend on a value that the code terms $\alpha_\mathrm{c}$ that is normally calculated from the output of an OrcaFlex analysis. For the purpose of the properties report, you can enter a value for $\alpha_\mathrm{c}$ and the values are reported based on that user supplied value.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

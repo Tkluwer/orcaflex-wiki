@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Results: Statistics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Results: Statistics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>To obtain a statistics report:</p>
+        <ul>
+            <li value="1">From the select results form, select the <b>statistics</b> result type.</li>
+            <li value="2">For a <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> simulation at <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency, combined linearisation</a> solution frequencies, select the <a href="Results,Producingresults.htm#ResultsFrequencyDomainSolveType">frequency domain solve type</a>.</li>
+            <li value="3">Select the object and the variables of interest (see <a href="Results,Producingresults.htm">producing results</a>).</li>
+            <li value="4">For frequency domain simulations, set the <a href="Results,Producingresults.htm#ResultsFrequencyDomainExtremeStatisticsStormDuration">storm duration</a>.</li>
+            <li value="5">Click the <b>show</b> button.</li>
+        </ul>
+        <p>The report is presented in a <a href="Spreadsheets.htm">spreadsheet</a> and is available for both <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> and <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> analyses.</p>
+        <h2>Time domain statistics</h2>
+        <ul>
+            <li value="1">The minimum and maximum values and the simulation times when they occurred.</li>
+            <li value="2">The mean and standard deviation (i.e. the root mean square about the mean).</li>
+        </ul>
+        <p>These statistics are reported for successive intervals of the simulation. If the <b>statistics by wave period</b> option is selected, then these intervals correspond to wave periods; otherwise they are the stages of the simulation.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Be careful when interpreting statistics of <a href="Lineresults,Contact.htm#LineResultsClearance">line clearance</a> and <a href="Lineresults,Contact.htm#SeabedClearance">seabed clearance</a>, since these results are already minima – the shortest distance to any other line and to any point on the seabed. For example, the maximum of line contact clearance will be the maximum value that the smallest clearance took during the period.</td>
+            </tr>
+        </table>
+        <h2><a name="FrequencyDomainStatistics"></a>Frequency domain statistics</h2>
+        <h3>Statistics page</h3>
+        <p>If a <a href="Wavetheory.htm">random wave</a> analysis has been performed, results available are:</p>
+        <ul>
+            <li value="1">The static value, calculated from the static state of the model, about which the dynamic part of the result is assumed to be a zero-mean stationary Gaussian process.</li>
+            <li value="2">The <a href="Dynamicanalysis,Frequencydomainsolution.htm#Statistics">standard deviation</a> of the result process.</li>
+            <li value="3">The <a href="Dynamicanalysis,Frequencydomainsolution.htm#Statistics">most probable maximum</a> (MPM) of the <i>dynamic</i> part of the result process occurring in the <a href="Results,Producingresults.htm#ResultsFrequencyDomainExtremeStatisticsStormDuration">storm duration</a>, i.e. to find the total most probable maximum and minimum values the MPM must be added to and subtracted from the static value, respectively.</li>
+            <li value="4">The <a href="Dynamicanalysis,Frequencydomainsolution.htm#Statistics">mean period of zero up-crossings</a>, $T_z$.</li>
+            <li value="5">The <a href="Dynamicanalysis,Frequencydomainsolution.htm#Statistics">mean period of crests</a>, $T_c$.</li>
+            <li value="6">The 0<sup>th</sup>, 1<sup>st</sup>, 2<sup>nd</sup>, 3<sup>rd</sup> and 4<sup>th</sup> <![CDATA[ ]]><a href="Dynamicanalysis,Frequencydomainsolution.htm#Statistics">moments</a> of the spectral density.</li>
+            <li value="7">The <a href="Dynamicanalysis,Frequencydomainsolution.htm#Statistics">spectral bandwidth</a>, $\epsilon$, of the result process.</li>
+        </ul>
+        <p>If a <a href="Wavetheory.htm">regular</a> wave analysis has been performed, results available are:</p>
+        <ul>
+            <li value="1">The static value, calculated from the static state of the model.</li>
+            <li value="2">The standard deviation of the result, calculated from the amplitude, $a_r$, of the result as $\sigma_r = a_r / \sqrt{2}$</li>
+            <li value="3">The result amplitude and phase, reported as a lag from the wave elevation at the model's global origin.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a regular wave analysis the loading is defined by a <i>single</i> regular wave, and because frequency domain results are <a href="Dynamicanalysis,Frequencydomainsolution.htm">calculated</a> by applying a series of linear transforms, the result is a single harmonic. Hence the amplitude of the result is well-defined.</td>
+            </tr>
+        </table>
+        <h3><a name="FrequencyDomainStatisticsComponents"></a>Components page</h3>
+        <p>This page reports an array of complex valued results process components defined as:</p>
+        <ul>
+            <li value="1">Process index, identifies the independent process in which this component is contained. All components with the same index are from the same independent process. The lowest index value is always one.</li>
+            <li value="2">Process type, identifies the type of independent process in which this component is contained. It can be either wave, wind, wave drift, or LF identifier. The LF identifier type is non-physical and is only added after a solve at <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency, combined linearisation</a> solution frequencies, if the number of wave frequency components is equal to the number of low frequency components. This ensures that the <a href="https://www.orcina.com/webhelp/OrcFxAPI/" target="_blank">OrcFxAPI</a> can uniquely determine the solve type based on the number of process components.</li>
+            <li value="3">Component frequency, is the temporal frequency the results process component is centred on.</li>
+            <li value="4">Component lower bound and upper bound, define the temporal frequency interval represented by the discrete component.</li>
+            <li value="5">Re and Im, are the real and imaginary parts of the complex result process component, $z_i$. The results process component is a harmonic with amplitude $\sqrt{2}|z_i|$ and phase lead $\arg(z_i)$.</li>
+        </ul>
+        <p>The phase definition is dependent on the process type:</p>
+        <ul>
+            <li value="1">For the wave process type, it is the phase lead relative to the wave component's crest at the global origin.</li>
+            <li value="2">For the wind process type, it is the phase lead relative to the wind component's peak velocity.</li>
+            <li value="3">For the wave drift process type, it does not define the phase lead relative to some physical feature of the environmental system, unlike the other process types. However, it allows the phase lead of the different results (or the same result at different model coordinates) to be defined relative to each other.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Drawing</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Drawing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Common drawing data</h2>
+        <p>The following are common to all types of constraint:</p>
+        <h3>In-frame, out-frame</h3>
+        <p>These data determine whether or not the in-frame and out-frame are <a href="Howobjectsaredrawn.htm">drawn</a>, the pen that is used to draw them, and whether or not axis labels are drawn.</p>
+        <h3>Axis label colours</h3>
+        <p>Specifies the colours used to draw axis labels. Different colours can be specified for free, fixed and imposed degrees of freedom.</p>
+        <h2>Calculated constraints</h2>
+        <p>The following drawing data are specific to <a href="Constraints,CalculatedDOFs.htm">calculated constraints</a>:</p>
+        <h3>Hide after out-frame release</h3>
+        <p>When checked, the constraint will not be drawn if the out-frame has been released. Otherwise the constraint is always drawn, irrespective of whether or not the out-frame has been released.</p>
+        <h2>Curvilinear constraints</h2>
+        <p>The following drawing data are specific to <a href="Constraints,Curvilinearcoordinates.htm">curvilinear constraints</a>:</p>
+        <h3>Mapping</h3>
+        <p>These data determine whether or not the mapping should be drawn and, if so, the pen that is used to draw it and the diameter of the gridlines (see below) used to represent the mapping in <a href="Shadedgraphics.htm">shaded graphics mode</a>. Only the translational part of the mapping will be drawn (i.e. rotations are ignored), and then only if the number of translational degrees of freedom is either one – corresponding to motion along a curve – or two – corresponding to motion on a surface. The curve or surface drawn corresponds to the range of possible translations of the out-frame relative to the in-frame. If there are no free translational degrees of freedom, then the out-frame is fixed relative to the in-frame; if there are three free translational degrees of freedom, then the out-frame can move freely in any direction.</p>
+        <h3>Coordinate drawing data</h3>
+        <p>These data determine the extent of the drawing associated with the mapping. Data are associated to each of the user-specified <a href="Constraints,Curvilinearcoordinates.htm#ConstraintFreeCoordinates">free coordinates</a> and, for a coordinate $q$, correspond to quantities $q_0$, $q_1$, $\delta q$ and $\Delta q$ (to be defined below) as follows:</p>
+        <ul>
+            <li value="1"><b>From</b>: $q_0$</li>
+            <li value="2"><b>To</b>: $q_1$</li>
+            <li value="3"><b>Step</b>: $\delta q$</li>
+            <li value="4"><b>Grid size</b>: $\Delta q$</li>
+        </ul>
+        <p>In the case of one-dimensional translational motion, the range of possible out-frame motions corresponds to a curve parametrised by the coordinate $q$. This curve is rendered as a series of small straight-line sections between the values $q_0$ and $q_1$, with each section being of length $\delta q$. The further apart the values of $q_0$ and $q_1$, the greater the extent of the curve. The smaller the value of $\delta q$, the smoother the curve will appear on screen, but the longer it could take to render.</p>
+        <p>In the case of two-dimensional translational motion, the range of possible out-frame motions corresponds to a surface parametrised by two coordinates, $p$ and $q$. This surface is drawn as a series of intersecting gridlines, which either vary $p$ in the range $p_0 \leq p \leq p_1$ (with step size $\delta p$) for some fixed value of $q$; or vary $q$ in the range $q_0 \leq q \leq q_1$ (with step size $\delta q$) for some fixed value of $p$. The spacing between each gridline of constant $p$ is equal to $\Delta p$; the spacing between each gridline of constant $q$ is equal to $\Delta q$.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

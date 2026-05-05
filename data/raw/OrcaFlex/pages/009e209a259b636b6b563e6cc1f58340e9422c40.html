@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Interaction with the sea surface</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Interaction with the sea surface</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex <a href="Lines.htm">lines</a> are subdivided into <a href="Linetheory,Overview.htm">segments</a>, and the various forces are attributed to <a href="Linetheory,Overview.htm">nodes</a> at the ends of each segment. For a partially submerged segment, the hydrostatic and hydrodynamic forces are apportioned according to how much of the segment is submerged – the <i>proportion wet</i>, $\PW$. Proportion wet is available as a <a href="Lineresults,Fluidloads.htm#ProportionWet">line result</a>. We also define <i>proportion dry</i> as $1{-}\PW$.</p>
+        <p>For a segment whose axis is close to normal to the surface, the proportion wet could be calculated from the intersection of the segment centreline axis with the free surface. This simple approach breaks down, however, when the segment becomes tangential to the surface.</p>
+        <p>Instead, OrcaFlex uses a simple but effective modification of this concept. Rather than the centreline axis, we use the diagonal line joining the highest point on the segment circumference, at the 'dry' end, with the lowest point at the 'wet' end: the diagonal line in the figure below. As the segment passes through the tangent position, the diagonal line switches corners but the proportion wet varies continuously. The intersection of the diagonal line with the surface continues to give the appropriate proportion wet result, and the hydrostatic and dynamic forces are attributed correctly to the appropriate node.</p>
+        <p class="Figure">
+            <img src="../image/drawings/proportionWet.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Proportion wet for a surface-piercing segment</td>
+            </tr>
+        </table>
+        <p>This surface-piercing model enables OrcaFlex to model systems such as floating hoses, containment booms and wave suppression systems. You should be aware, however, that under this model a hose floats in still water as a wall-sided body; OrcaFlex does not take account of the variation in water plane area with draft that arises from the circular cross section. For practical dynamic systems, this simplification is of minor importance, but it does mean that if you check the immersion depth of a hose in still water you may find the answer slightly wrong if the hose is very buoyant, or just awash.</p>
+        <p>When modelling floating hoses, it is important to have enough segments to model the local curvature. If your hose is flexible, and the waves are short, then you will need at least ten and preferably twenty segments per wave to model the curvature properly. However a stiff hose tends to bridge the wave troughs, and fewer segments are required.</p>
+        <p>OrcaFlex requires constant <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">drag coefficients</a> for the floating hose, and you should select appropriate values based on the average immersion depth. Unfortunately the literature is of limited help – if you know of any good data source, we would be very pleased to hear of it.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

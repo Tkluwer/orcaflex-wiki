@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|6D buoy theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoy theory: Spar buoy and towed fish drag</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoy theory: Spar buoy and towed fish drag</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Aa}{A\urm{a}}$
+            $\newcommand{\An}{A\urm{n}}$
+            $\newcommand{\AMa}{A\!M\urm{a}}$
+            $\newcommand{\AMn}{A\!M\urm{n}}$
+            $\newcommand{\CDa}{\C{Da}}$
+            $\newcommand{\CDn}{\C{Dn}}$
+            $\newcommand{\fDx}{f\urm{Dx}}$
+            $\newcommand{\fDy}{f\urm{Dy}}$
+            $\newcommand{\fDz}{f\urm{Dz}}$
+            $\newcommand{\mDx}{m\urm{Dx}}$
+            $\newcommand{\mDy}{m\urm{Dy}}$
+            $\newcommand{\mDz}{m\urm{Dz}}$
+            $\newcommand{\vn}{\vec{v}\urm{n}}$
+            $\newcommand{\vr}{\vec{v}\urm{r}}$
+            $\newcommand{\vx}{v\urm{x}}$
+            $\newcommand{\vy}{v\urm{y}}$
+            $\newcommand{\vz}{v\urm{z}}$
+            $\newcommand{\wn}{\vec{\omega}\urm{n}}$
+            $\newcommand{\wr}{\vec{\omega}\urm{r}}$
+            $\newcommand{\wx}{\omega\urm{x}}$
+            $\newcommand{\wy}{\omega\urm{y}}$
+            $\newcommand{\wz}{\omega\urm{z}}$
+        </div>
+        <p>The second order hydrodynamic and aerodynamic loads on a <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm">spar buoy or towed fish</a> are calculated and applied separately on each <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm">cylinder</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Aerodynamic drag is only included if the <a href="Environment,Winddata.htm#WindLoadsIncluded">include wind loads on 6D buoys</a> option is enabled in the environment data.</td>
+            </tr>
+        </table>
+        <p>These loads are calculated as follows.</p>
+        <h2><a name="SparBuoyTheoryDragForces"></a>Drag forces</h2>
+        <p>The drag forces are calculated, as with lines, using the <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#CrossFlow"><i>cross-flow</i> principle</a>. In the local $x$ and $y$ directions, i.e. normal to the cylinder axis, the drag forces are given by
+        \begin{equation}
+            \begin{aligned}
+                \fDx &amp;= -\tfrac12\ p\ \rho\ \CDn^\mathrm{f} \An \vx \lvert \vn \rvert \\
+                \fDy &amp;= -\tfrac12\ p\ \rho\ \CDn^\mathrm{f} \An \vy \lvert \vn \rvert
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$p$ is the instantaneous proportion wet, $\PW$, of the cylinder, i.e. the proportion of the cylinder volume which is submerged for hydrodynamics, or the instantaneous proportion dry, $1 - \PW$, for aerodynamics</p>
+        <p class="Indented">$\rho$ is the fluid density</p>
+        <p class="Indented">$\CDn^\mathrm{f}$ is the <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm#StackedBuoyDrag">drag force coefficient</a> for the normal direction</p>
+        <p class="Indented">$\An$ is the <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm#StackedBuoyDrag">drag area</a> for the normal direction</p>
+        <p class="Indented">$\vn$ is the component of buoy velocity, relative to the fluid, in direction normal to the cylinder axis</p>
+        <p class="Indented">$\vx$ and $\vy$ are the $x$- and $y$-direction components of $\vn$.</p>
+        <p>In the $z$ direction, i.e. parallel to the cylinder axis, the drag force is given by
+        \begin{equation}
+            \fDz = -\tfrac12\ p\ \rho\ \CDa^\mathrm{f} \Aa \vz \lvert \vz \rvert
+        \end{equation}
+        where</p>
+        <p class="Indented">$\CDa^f$ is the <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm#StackedBuoyDrag">drag force coefficient</a> for the axial direction</p>
+        <p class="Indented">$\Aa$ is the <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm#StackedBuoyDrag">drag area</a> for the axial direction</p>
+        <p class="Indented">$\vz$ is the component of buoy velocity, relative to the fluid, in the $z$-direction.</p>
+        <h2><a name="SparBuoyTheoryDragMoments"></a>Drag moments</h2>
+        <p>Drag moments are similarly calculated, again applying the <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#CrossFlow">cross-flow principle</a>.</p>
+        <p>About the local $x$ and $y$ directions the drag moments are given by
+        \begin{equation}
+            \begin{aligned}
+                \mDx &amp;= -\tfrac12\ p\ \rho\ \CDn^\mathrm{m} \AMn \wx \lvert \wn \rvert \\
+                \mDy &amp;= -\tfrac12\ p\ \rho\ \CDn^\mathrm{m} \AMn \wy \lvert \wn \rvert
+            \end{aligned}\label{mDxy}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\CDn^\mathrm{m}$ is the <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm#StackedBuoyDrag">drag moment coefficient</a> for the normal direction</p>
+        <p class="Indented">$\AMn$ is the <a href="#DragAreaMoments">drag area moment</a> for the normal direction</p>
+        <p class="Indented">$\wn$ is the component of buoy angular velocity, relative to earth, in the direction normal to the cylinder axis. The fluid is treated as irrotational, so its angular velocity is taken to be zero.</p>
+        <p class="Indented">$\wx$ and $\wy$ are the $x$- and $y$-direction components of $\wn$.</p>
+        <p>About the local $z$-direction, the drag moment is given by
+        \begin{equation} \label{mDz}
+            \mDz = -\tfrac12\ p\ \rho\ \CDa^\mathrm{m} \AMa \wz \lvert \wz \rvert
+        \end{equation}
+        where</p>
+        <p class="Indented">$\CDa^\mathrm{m}$ is the <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm#StackedBuoyDrag">drag moment coefficient</a> for the axial direction</p>
+        <p class="Indented">$\AMa$ is the <a href="#DragAreaMoments">drag area moment</a> for the axial direction</p>
+        <p class="Indented">$\wz$ is the $z$-component of the angular velocity of the buoy relative to earth.</p>
+        <h3><a name="DragAreaMoments"></a>Drag area moments</h3>
+        <p>The drag area moments in equations (\ref{mDxy}) and (\ref{mDz}) are the rectified third moments of drag area about the axis of rotation. So drag area moment $= \Sigma A\lvert r \rvert^3$, where $A$ is an element of drag area at an (absolute) distance $\lvert r \rvert$ from the axis of rotation. The modulus $\lvert r \rvert$ arises from the drag term in <a href="Morison'sequation.htm">Morison's equation</a>. The area moment should have dimensions $L^5$. Note that the axial area moment is about the cylinder axis, and the normal area moment is about the normal to that axis through the cylinder centre.</p>
+        <p>We may derive the following results for simple bodies:</p>
+        <ul>
+            <li value="1">For a rectangle of length $l$ and width $w$, the third moment of area about the line in the plane of the rectangle and through its centre in the <i>length</i> direction is $lw^4\!/32$. The third moment of area about the line in the plane of the rectangle and through its centre in the <i>width</i> direction is $wl^4\!/32$.</li>
+            <li value="2">For a circular disc of diameter $d$, the third moment of area about a line in the plane of the disc and through its centre is $d^5\!/60$.</li>
+            <li value="3">We can use the two results above to calculate reasonable drag area moment values to use for a spar buoy cylinder of length $l$ and diameter $d$. Consider the area moment for the normal direction, i.e. about a line through the cylinder centre and normal to the cylinder axis. If the curved surface of the cylinder is exposed to drag then we can account for its contribution to the area moment by using its projection onto the plane defined by the cylinder axis and the normal direction. This projected area is a rectangle of length $l$ and width $d$, and the line crosses it in the width direction, so the normal area moment is $dl^4\!/32$. If either of the circular end discs of the cylinder is also exposed to drag, then we must account for their contribution to the area moment.</li>
+        </ul>
+        <h2><a name="SparBuoyTheoryMunkMoment"></a>Munk moment</h2>
+        <p>Slender bodies in near-axial flow experience a destabilising moment called the Munk moment. This arises from potential flow theory and is distinct from (and additional to) any moments associated with viscous drag. It is only well-defined for a fully-submerged body.</p>
+        <p><a href="Referencesandlinks.htm#Newman1977">Newman (1977)</a> (p 341) derives the term and points out that it "acts on a non-lifting body in steady translation". <a href="Referencesandlinks.htm#Thwaites1960">Thwaites (1960)</a> (pp 399-401) gives an alternative derivation and provides numerical values for spheroids.</p>
+        <p>Note that for bluff bodies the flow tends to separate over the afterbody, which has the effect of reducing the Munk moment to a value less than the potential flow theory would suggest. See <a href="Referencesandlinks.htm#Mueller1968">Mueller (1968)</a>.</p>
+        <p>The Munk moment effect can be modelled in OrcaFlex by specifying a non-zero Munk moment coefficient for a spar buoy or towed fish. OrcaFlex then applies a Munk moment given by
+        \begin{equation}
+            m_\mathrm{M} = C_\mathrm{MM}\ m\ \tfrac12 \sin(2\alpha)\ \lvert \vec{v} \rvert^2
+        \end{equation}
+        where</p>
+        <p class="Indented">$C_\mathrm{MM}$ is the <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm#StackedBuoyMunkMoment">Munk moment coefficient</a></p>
+        <p class="Indented">$m$ is the mass of water instantaneously displaced. If the buoy is surface-piercing then this allows for the proportion of the buoy that is in the fluid. Note, however, that the value of $C_\mathrm{MM}$ is ill-defined for a partially submerged body.</p>
+        <p class="Indented">$\vec{v}$ is the flow velocity relative to the buoy, at the point on the stack axis that is half way between the ends of the stack.</p>
+        <p class="Indented">$\alpha$ is the angle between the relative flow velocity $\vec{v}$ and the buoy axis.</p>
+        <p>The moment $m_\mathrm{M}$ is applied about the direction normal to the plane of the buoy axis and the relative flow vector $\vec{v}$, in the direction that tries to increase the angle $\alpha$.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

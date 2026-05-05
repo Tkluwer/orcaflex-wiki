@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Post-processing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Post-processing: OrcaFlex spreadsheet</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Post-processing: OrcaFlex spreadsheet</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The OrcaFlex spreadsheet enables you to automate the extraction of results and data from OrcaFlex files into Excel. OrcaFlex spreadsheets also provide facilities for automating the production of <a href="Batchscript,Automatingscriptgeneration.htm">batch script files</a> and <a href="Textdatafiles,Automatinggeneration.htm">text data files</a>.</p>
+        <p>For results post-processing, an OrcaFlex spreadsheet contains one or more instructions worksheets, plus other worksheets to receive the OrcaFlex results and for any derived results. The spreadsheet also provides tools to help build the list of instructions. These tools are the <a href="Post-processing,Instructionswizard.htm">instructions wizard</a> and the <a href="Post-processing,Duplicateinstructions.htm">duplicate instructions</a> form.</p>
+        <h2><a name="ResultsSpreadsheetInstructionsTable"></a>Instructions table</h2>
+        <p class="Figure">
+            <img src="../image/175/INSTRUCTIONSWIZARDTUTORIAL_BLANKWORKSHEET.png" width="944px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Empty instructions table</td>
+            </tr>
+        </table>
+        <p>Each row in the instructions table is a separate instruction. The instruction can be thought of as 3 separate sections:</p>
+        <ol>
+            <li value="1">The entry in column A (titled <b>sheet name</b>) specifies the name of the Excel worksheet on which any output is produced.</li>
+            <li value="2">The entries in columns B and C (titled <b>label cell</b> and <b>label</b> respectively) specify a label. This label is output on the worksheet specified in column A and in the cell specified in column B. The text of the label is specified in column C.</li>
+            <li value="3">The other columns (D to I) specify some results or data which are output on the sheet specified in column A and in the cell specified in column D. These columns can specify output of <a href="Post-processing,Timehistoryandrelatedcommands.htm#ResultsSpreadsheetTimeHistoryCommand">time histories</a>, <a href="Post-processing,Rangegraphcommands.htm#ResultsSpreadsheetRangeGraphCommand">range graphs</a>, <a href="Post-processing,Datacommands.htm">data values</a> etc.</li>
+        </ol>
+        <p>You may complete, independently for each row, one or both of sections 2 and 3. That is, you can have an instruction that has a blank <b>command</b> cell and so only writes a label, or one that has a blank <b>label</b> cell and so only writes results.</p>
+        <p>The end of the table is indicated by the first row that has blank <b>label cell</b>, <b>label</b> and <b>command</b> columns. Hence you cannot have an instruction row that has no label and no command. In particular, you cannot have a blank row in the middle of the instruction table. Also, the spreadsheet assumes that the first instruction is row 5 of the worksheet, so do not insert or delete rows above this.</p>
+        <p>Any formatting is ignored, so you can use bold, italic, colour etc. to make the worksheets easy to read. Instructions in hidden rows in the instructions table are not applied, allowing you to effectively disable certain instructions. This can be useful when developing and building the table.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Do not change rows 3 and 4 of an instructions table, since these are used to identify it as such.</td>
+            </tr>
+        </table>
+        <h2><a name="OrcaFlexTabExcelRibbon"></a><a name="ProcessingInstructions"></a>Processing the instructions</h2>
+        <p>In an OrcaFlex spreadsheet, OrcaFlex integrates with the Excel ribbon as shown above.</p>
+        <p>The <b>process all instructions</b> command runs all the instructions in the table. If the currently selected sheet is not an instructions sheet and the workbook contains more than one instructions sheet, then you will be asked to select which instructions sheet you wish to process. The <b>process selected instructions</b> command tells the spreadsheet to process only the instructions in the currently selected cell or block of cells.</p>
+        <h2><a name="PostProcessingProcessingOptions"></a>Spreadsheet processing options</h2>
+        <p>The <b>processing options</b> ribbon button allows you to change the way an instructions sheet is processed. Click on this to bring up the available options.</p>
+        <p>If an instruction depends upon the result of a previous instruction, i.e. one of the cells in the row is a reference to the output of an earlier instruction, then the <b>contains dependencies</b> box must be checked to ensure that the whole sheet is processed row by row from top to bottom using a single thread. If this box is not checked, then the order in which instructions are processed is not defined and multiple rows may be processed simultaneously by multiple threads. If this box is checked, then you can choose to either allow errors to be reported during the processing or to <b>ignore errors</b> until the sheet is completed. If <b>ignore errors</b> is checked then all error messages are collated while the spreadsheet continues to process instructions. These are then reported on completion.</p>
+        <p>The <b>thread count</b> can be set to reduce the impact processing spreadsheets will have on the responsiveness of your computer. By default the spreadsheet will utilise all the available processing cores. It is only available if contains dependencies is not checked.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>When a spreadsheet is processed in an OrcaFlex batch all the option settings are ignored apart from "contains dependencies". Errors are always ignored until processing completes and the number of threads used is controlled by OrcaFlex.</td>
+            </tr>
+        </table>
+        <h2>Automating post-processing from VBA</h2>
+        <p>Sometimes it is convenient to be able to invoke the post-processing actions from VBA. You can do so like this:</p>
+        <div class="codesection">Dim module as Object<br />Set module = Application.COMAddIns.Item("PostProcessing.OrcaFlexSpreadsheet").Object<br />module.ProcessAll<br /></div>
+        <p>This is equivalent to pressing <b>process all</b>. To invoke the <b>process selected</b> command programmatically, use the <code>ProcessSelected</code> method:</p>
+        <div class="codesection">module.ProcessSelected<br /></div>
+        <p>Finally, the processing options are controlled by means of the following properties:</p>
+        <div class="codesection">module.ContainsDependencies = True<br />module.IgnoreErrors = False<br />module.ThreadCount = 4<br /></div>
+        <h2>Re-enabling the spreadsheet add-in</h2>
+        <p>The OrcaFlex spreadsheet is implemented as an Excel add-in. Sometimes, for example after an Excel crash, the add-in can become disabled and needs to be re-enabled. The method for achieving this differs depending on the version of Excel.</p>
+        <h3>Excel 2003</h3>
+        <ol>
+            <li value="1">On the Excel <b>help</b> menu, click <b>about Microsoft Office Excel</b>.</li>
+            <li value="2">Click <b>disabled items</b> which brings up the disabled items dialog.</li>
+            <li value="3">Select the OrcaFlex spreadsheet in the disabled items dialog and click <b>enable</b>.</li>
+            <li value="4">Restart Excel.</li>
+            <li value="5">In some cases, a reboot is also required for the change to take effect.</li>
+        </ol>
+        <h3>Excel 2007 or greater</h3>
+        <ol>
+            <li value="1">Open the <b>Excel options</b> dialog.</li>
+            <li value="2">Select the <b>add-ins</b> page.</li>
+            <li value="3">Select <b>disabled items</b> in the <b>manage</b> drop-down list.</li>
+            <li value="4">Click the <b>go</b> button which brings up the disabled items dialog.</li>
+            <li value="5">Select the OrcaFlex spreadsheet and click <b>enable</b>.</li>
+            <li value="6">Restart Excel.</li>
+            <li value="7">In some cases, a reboot is also required for the change to take effect.</li>
+        </ol>
+        <h3>Excel 2013 or greater</h3>
+        <p>In addition to the instructions above for re-enabling the OrcaFlex add-in, Excel 2013 may require additional steps to get the OrcaFlex add-in tab to appear. Excel 2013 sometimes changes the start up behaviour of the add-in if a problem has occurred while the add-in was loaded, this results in the OrcaFlex add-in tab not appearing when an OrcaFlex spreadsheet is opened. The load behaviour of the add-in is determined by a setting in the Windows registry. The registry key and setting are:</p>
+        <div class="codesection">HKEY_CURRENT_USER\Software\Microsoft\Office\Excel\AddIns\PostProcessing.OrcaFlexSpreadsheet<br />LoadBehavior (DWORD)</div>
+        <p>The data for this setting should be <code>3</code> (which is load on start up). Sometimes this key is under <code>HKEY_LOCAL_MACHINE</code> rather than <code>HKEY_CURRENT_USER</code>. Make sure that Excel is not running before modifying this setting.</p>
+        <p>The above instructions refer to what Microsoft term <i>hard disabling</i>. If the above actions do not resolve the problem, then it is possible that the add-in has been <i>soft disabled</i> instead – the instructions for re-enabling are as follow:</p>
+        <h3>Excel 2007 or greater</h3>
+        <ol>
+            <li value="1">Open the <b>Excel options</b> dialog.</li>
+            <li value="2">Select the <b>add-ins</b> page.</li>
+            <li value="3">Select <b>COM add-ins</b> in the <b>manage</b> drop-down list.</li>
+            <li value="4">Click the <b>go</b> button which brings up the COM add-ins dialog.</li>
+            <li value="5">Check the box next to the OrcaFlex spreadsheet and click <b>OK</b>.</li>
+            <li value="6">Restart Excel.</li>
+        </ol>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

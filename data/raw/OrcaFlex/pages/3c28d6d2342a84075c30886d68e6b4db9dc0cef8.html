@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Shapes">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Shapes: Blocks</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Shapes: Blocks</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p class="Figure">
+            <img src="../image/drawings/blockShape.svg"/>
+        </p>
+        <p>A block <a href="Shapes.htm">shape</a> is a rectangular cuboid with the following properties:</p>
+        <h3><a name="ShapeDataBlockSize"></a>Size</h3>
+        <p>The block's extent in its local $\Sxyz$ axes. One corner of the block is at the <a href="Shapes,Data.htm#ShapePosition">origin</a>, $(0,0,0)$; the diagonally-opposite corner is given by the $(x,y,z)$ components of <b>size</b>.</p>
+        <h3><a name="ShapeDataBlockOrientation"></a>Orientation</h3>
+        <p>This consists of three rotation angles, rotation 1, 2 and 3, defining the block's orientation, $\Sxyz$, relative to the <a href="Objectconnections.htm#ConnectionAxes">connection axes</a>, $\Cxyz$. $\Sxyz$ is calculated by first aligning the block with $\Cxyz$, such that $\Sxyz = \Cxyz$. Rotation 1 is applied about $\vec{S}_x (=\vec{C}_x)$, followed by rotation 2 about the new $\vec{S}_y$ direction, and finally rotation 3 about the new (and final) $\vec{S}_z$ direction.</p>
+        <p>The remaining block data are common to all <a href="Shapes.htm">geometric shapes</a> and are described under the shape <a href="Shapes,Data.htm">data</a> and <a href="Shapes,Drawing.htm">drawing</a> topics.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

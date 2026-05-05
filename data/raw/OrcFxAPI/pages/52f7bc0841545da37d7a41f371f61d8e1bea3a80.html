@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreateObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreateObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_CreateObject</code> to create a new object of the specified type in the specified model.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreateObject(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>int</b> ObjectType,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpObjectHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3><a name="C_CreateObject_ObjectType"></a>ObjectType (IN)</h3>
+        <p>Specifies what type of object to create. This can be one of the object type constants defined in <code>OrcFxAPI.h</code>. For example, to create a vessel pass <code>otVessel</code> for this parameter. Alternatively the parameter can be the return value of a call to <code><a href="C_GetObjectType.htm">C_GetObjectType</a></code>.</p>
+        <h3>lpObjectHandle (OUT)</h3>
+        <p>Points to a variable in which the new object's handle will be returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>If you are maintaining a list of objects associated with this model handle, you must update it to include the new object created by this procedure.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateClone.htm">C_CreateClone</a></code>, <code><a href="C_CreateClone2.htm">C_CreateClone2</a></code>, <code><a href="C_CreateClone3.htm">C_CreateClone3</a></code>, <code><a href="C_DestroyObject.htm">C_DestroyObject</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

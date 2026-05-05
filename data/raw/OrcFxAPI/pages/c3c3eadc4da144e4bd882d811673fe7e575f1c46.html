@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Callback">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>EnumerateObjectsProc</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>EnumerateObjectsProc</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>EnumerateObjectsProc</code> function is an application-defined callback function that processes object data from the <code><a href="C_EnumerateObjects.htm">C_EnumerateObjects</a></code> function. After <code><a href="C_EnumerateObjects.htm">C_EnumerateObjects</a></code> has been called, <code>EnumerateObjectsProc</code> is called once for each object in the model.</p>
+        <div class="codesection">
+            <p><b>void __stdcall</b> EnumerateObjectsProc(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectInfo.htm">TObjectInfo</a> *lpObjectInfo</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpObjectInfo (IN)</h3>
+        <p>Points to a <code><a href="TObjectInfo.htm">TObjectInfo</a></code> structure which contains information about the object.</p>
+        <h2>See also</h2>
+        <p><code><a href="TObjectInfo.htm">TObjectInfo</a></code>, <code><a href="C_EnumerateObjects.htm">C_EnumerateObjects</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

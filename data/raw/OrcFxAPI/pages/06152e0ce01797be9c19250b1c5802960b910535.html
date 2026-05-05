@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_RegisterExternalFunctionResult</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_RegisterExternalFunctionResult</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_RegisterExternalFunctionResult</code> only in response to an <code>eaRegisterResult</code> action to register an externally calculated result. The function should be called once for each result the external function supports.</p>
+        <p>The same <code>ResultID</code> may be used by several results, providing that each result has a unique name and the external function supports calculating the correct result. It is also valid to call this function more than once with identical <code><a href="TExtFnResultInfo.htm">TExtFnResultInfo</a></code> values, any exact duplicates will be silently ignored.</p>
+        <div class="codesection">
+            <p><b>void</b> C_RegisterExternalFunctionResult(</p>
+            <div class="indent">
+                <p><a href="TExtFnInfo.htm">TExtFnInfo</a> *lpExtFnInfo,</p>
+                <p><a href="TExtFnResultInfo.htm">TExtFnResultInfo</a> *lpResultInfo,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>lpExtFnInfo (IN)</h3>
+        <p>This is a pointer to the data structure passed to an OrcaFlex External Function.</p>
+        <h3>lpResultInfo (IN)</h3>
+        <p>A pointer to a <code><a href="TExtFnResultInfo.htm">TExtFnResultInfo</a></code> structure defining the result to be registered. One result per call to <code>C_RegisterExternalFunctionResult</code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_RegisterExternalFunctionResultW</code> and the ANSI function name is <code>C_RegisterExternalFunctionResultA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <code><a href="TExtFnResultInfo.htm">TExtFnResultInfo</a></code>, <a href="Nativeexternalfunctions,Results.htm">Native external functions: Results</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

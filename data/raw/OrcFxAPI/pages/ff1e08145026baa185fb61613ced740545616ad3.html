@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions|Python external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external function examples: Vessel clearance external result</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external function examples: Vessel clearance external result</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Pythonexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/PythonExternalFunctionExamples.zip"><button>Download Python external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the Python external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>This example calculates three external results for the global X, Y and Z position difference between a specified position on a vessel and a specified position on another model object.</p>
+        <p>The external function is set as a globally applied load on a vessel, although the function class does not implement a <code>Calculate()</code> method and so has no effect on the vessel motion. The example demonstrates how to register multiple results from an external function and how to log data required for those results and then return the appropriate result values when requested by OrcaFlex.</p>
+        <p>This example comprises OrcaFlex file <code>VesselClearanceExternalResult.dat</code> and Python script <code>VesselClearanceExternalResult.py</code>.</p>
+        <p>To calculate the results, the function needs to know in advance the clearance objects and the body positions on the vessel and the clearance objects so that the necessary global position data can be logged during the simulation. The function allows for several clearance objects and body positions to be specified. In the example model, the object tags for Vessel1 specify two position pairs, named <i><code>ShapeClearance</code></i> and <i><code>BuoyClearance</code></i>. When requesting the external result, the <code>ObjectExtra.ExternalResultText</code> property should contain one of these names (either <i>Shape</i> or <i>Buoy</i>) to specify which set of positions to base the results on.</p>
+        <p>The text format used in this example is JSON (Javascript Object Notation). Python has a built in module, <code>json</code>, for reading and writing Python types to string and back and it is a convenient way to format the parameters without having to implement a lot of your own code to convert between text and Python values.</p>
+        <p>The <code>Initialise</code> method in the external function reads the tags and converts the text data to Python types. The body position data is stored in a dictionary (<code>self.clearanceObjects</code>) of <code>ObjectBodyPosition</code> instances (a helper class).</p>
+        <p>The <code>RegisterResults</code> method returns details of the results calculated by this external function to OrcaFlex by setting the <code>info.ExternalResults</code> property. The result details are returned as an array of dictionaries, one dictionary for each result. The data required to register a result is explained <a href="Pythonexternalfunctions.htm">here</a>.</p>
+        <p>When the simulation is running, at every log sample interval the <code>LogResult</code> method will be called. This gives our external function a chance to retrieve instantaneous results from OrcaFlex and perform any calculations required before logging this data with OrcaFlex. In this example we need to obtain the instantaneous global position data for each vessel body position and clearance object body position defined in the tags. Our log data is a dictionary of vessel / clearance object position tuples, keyed by the name given to the combination in the initialization parameters. This log data is returned as a string to OrcaFlex by setting the <code>info.LogData</code> property, again we use <code>json</code> as a convenient way to convert this data to text.</p>
+        <p>In this example we have only one instance of the external function, set for the Global Applied Force X for the vessel. If we had multiple instances, for example if our function actually modified the applied force in the X, Y and Z directions, then we want to avoid unnecessarily extracting and logging the same data more than once. To avoid this we test the <code>info.DataName</code> property before doing any logging.</p>
+        <p>Once the model is running dynamics, or the simulation has completed then the results we registered in <code>RegisterResults</code> will be available through the OrcaFlex results form. When selecting one of the custom results we need to specify which clearance object we want, we do this by providing one of the names we defined in the tags (either <i>Shape</i> or <i>Buoy</i> for this example) in the <i>External result text</i> field on the Select Results form in OrcaFlex. This will be passed to our external function in the <code>info.ObjectExtra.ExternalResultText</code> property in the call to our <code>DeriveResult</code> method when the external result is requested. The <code>info.ResultID</code> property will contain the requested result's ID we registered in <code>RegisterResults</code>, and the <code>info.LogData</code> property contains our logged data from the <code>LogResult</code> method.</p>
+        <p>Our <code>DeriveResult</code> method first converts the logged data string back to Python types using <code>json.loads</code> then looks up the required set of position data based on the value passed in <code>info.ObjectExtra.ExternalResultText</code>. Next we check the <code>info.ResultID</code> property to see which result value we need to return. The result value is returned by setting the <code>info.Value</code> property.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

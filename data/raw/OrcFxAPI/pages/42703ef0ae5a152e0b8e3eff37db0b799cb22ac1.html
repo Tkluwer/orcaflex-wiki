@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TObjectExtra</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TObjectExtra</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><code>TObjectExtra</code> has been superseded by <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>.</td>
+            </tr>
+        </table>
+        <p>The <code>TObjectExtra</code> data structure is used to specify where on an object results are required.</p>
+        <ul>
+            <li value="1">For the <b>environment</b> you need to specify which point in the sea results are for.</li>
+            <li value="2">For a <b>line</b> you specify either End A, End B, Touchdown, the node number or the arclength.</li>
+        </ul>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><a href="TVector,TMatrix.htm">TVector</a> EnvironmentPos;</p>
+                <p><b>int</b> LinePoint;</p>
+                <p><b>int</b> NodeNum;</p>
+                <p><b>double</b> ArcLength;</p>
+                <p><b>int</b> RadialPos;</p>
+                <p><b>double</b> Theta;</p>
+            </div>
+            <p>} TObjectExtra;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>EnvironmentPos</h3>
+        <p>See the <code><a href="TObjectExtra2.htm#TObjectExtra2.EnvironmentPos">EnvironmentPos</a></code> member of <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>.</p>
+        <h3>LinePoint</h3>
+        <p>See the <code><a href="TObjectExtra2.htm#TObjectExtra2.LinePoint">LinePoint</a></code> member of <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>.</p>
+        <h3>NodeNum</h3>
+        <p>See the <code><a href="TObjectExtra2.htm#TObjectExtra2.NodeNum">NodeNum</a></code> member of <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>.</p>
+        <h3>ArcLength</h3>
+        <p>See the <code><a href="TObjectExtra2.htm#TObjectExtra2.Arclength">ArcLength</a></code> member of <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>.</p>
+        <h3>RadialPos</h3>
+        <p>See the <code><a href="TObjectExtra2.htm#TObjectExtra2.RadialPos">RadialPos</a></code> member of <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>.</p>
+        <h3>Theta</h3>
+        <p>See the <a href="TObjectExtra2.htm#TObjectExtra2.Theta">Theta</a> member of <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_EnumerateVars.htm">C_EnumerateVars</a></code>, <code><a href="C_GetStaticResult.htm">C_GetStaticResult</a></code>, <code><a href="C_GetTimeHistory.htm">C_GetTimeHistory</a></code>, <code><a href="C_OpenLinkedStatistics.htm">C_OpenLinkedStatistics</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

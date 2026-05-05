@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Winches">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Winches: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Winches: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For general information on selecting and producing results, see the <a href="Results,Producingresults.htm">producing results</a> topic.</p>
+        <h3><a name="WinchPositionResults"></a>X, Y and Z</h3>
+        <p>The global coordinates of the specified winch connection point.</p>
+        <h3>Tension</h3>
+        <p>The tension in the winch wire.</p>
+        <h3>Length</h3>
+        <p>The unstretched length of winch wire paid out.</p>
+        <h3><a name="WinchStretchedLength"></a>Stretched length</h3>
+        <p>The stretched length of winch wire. This is the total distance between the winch connection points.</p>
+        <h3>Velocity</h3>
+        <p>The rate of pay out of winch wire. Positive value means paying out, negative value means hauling in.</p>
+        <h3>Azimuth and declination</h3>
+        <p>The azimuth and declination angles of the direction of the winch wire between the final two connection points, relative to the global axes. This direction is measured from the last connection point towards the previous connection point.</p>
+        <p>Declination is in the range 0° to 180°. <a href="Results,TimehistoryandXYgraphs.htm#RangeJumpSuppression">Range jump suppression</a> is applied to azimuth, so values outside the range -360° to +360° might be reported.</p>
+        <h3><a name="WinchConnectionForceResults"></a>Connection force,<br />Connection GX force, connection GY force, connection GZ force,<br />Connection Lx force, connection Ly force, connection Lz force</h3>
+        <p>The magnitude and components with respect to global and local axes, of the connection force at the specified winch connection point. We adopt the convention that the force reported is that applied <i>by</i> the winch <i>to</i> the object to which it is connected. The local axes are those of the object to which the winch is connected.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

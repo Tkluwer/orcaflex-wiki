@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB interface: Running models</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB interface: Running models</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>To open an existing OrcaFlex file from within MATLAB you can either create a new <code><a href="MATLABreference,ofxModel.htm">ofxModel</a></code> object with a file name as a constructor parameter:</p>
+        <div class="codesection">
+            <p>model = ofxModel('MyFile.dat')</p>
+        </div>
+        <p>or use an existing <code>ofxModel</code> instance and open a data or simulation file like this:</p>
+        <div class="codesection">
+            <p>model = ofxModel</p>
+            <p>model.LoadData('MyFile.dat')</p>
+            <p>model.LoadSimulation('MyFile.sim')</p>
+        </div>
+        <p>To run a simulation (which also calculates statics if the model is in 'Reset' state), use:</p>
+        <div class="codesection">
+            <p>model.RunSimulation</p>
+        </div>
+        <p>To calculate statics only use the call:</p>
+        <div class="codesection">
+            <p>model.CalculateStatics</p>
+        </div>
+        <p>You can determine what state the Model is in by reading the <code>state</code> property of <code>ofxModel</code>:</p>
+        <div class="codesection">
+            <p>modelstate = model.state</p>
+        </div>
+        <p>The return value, <code>modelstate</code>, will be equal to one of the following constants:</p>
+        <div class="codesection">
+            <p>ofx.msReset</p>
+            <p>ofx.msCalculatingStatics</p>
+            <p>ofx.msInStaticState</p>
+            <p>ofx.msSimulationStopped</p>
+            <p>ofx.msSimulationStoppedUnstable</p>
+        </div>
+        <p>To save a simulation or data file use the following calls:</p>
+        <div class="codesection">
+            <p>model.SaveSimulation('MyFile.sim')</p>
+            <p>model.SaveData('MyFile.dat')</p>
+        </div>
+        <p>Results can now be extracted from the <code>ofxModel</code> object, see <a href="MATLABinterface,Results.htm">MATLAB interface: Results</a></p>
+        <h3>OrcaFlex Batch Scripts</h3>
+        <p>Normally using the OrcaFlex spreadsheet is the most effective way of creating and running batch scripts and post-processing the results, but this can also be done through MATLAB if neccessary. Use the <code><a href="MATLABreference,ofxModel.htm#ProcessBatchScript">ProcessBatchScript</a></code> command of the <code>ofxModel</code> object, for example:</p>
+        <div class="codesection">
+            <p>model.ProcessBatchScript('MyScript.txt')</p>
+            <p>model.LoadSimulation('GeneratedModel.sim')</p>
+        </div>
+        <h3>Progress Reporting and Cancelling</h3>
+        <p>Progress handlers can be set for statics, dynamics, processing batch scripts and other <code>TOrcFxAPIHandle</code> running operations, see <code><a href="MATLABreference,ofxModel.htm#ProgressHandlers">ProgressHandlers</a></code>. The progress handler also gives the opportunity to cancel a long running operation, and the dynamics progress handler allows the operation to be paused. The following example sets a dynamics progress handler:</p>
+        <div class="codesection">
+            <p>% Define a function which will handle the progress callback:</p>
+            <p>function cancel = DynamicsProgressHandler(model, time, start, stop)</p>
+            <div class="indent">
+                <p>cancel = false;</p>
+                <p>% Do something with the progress information, such as report it</p>
+                <p>DoSomethingWithProgressInfo(time, start, stop);</p>
+                <p>% Call your function to check if pausing is required</p>
+                <p>if TestForPause</p>
+                <div class="indent">
+                    <p>model.PauseSimulation;</p>
+                </div>
+                <p>end</p>
+                <p>% Call your function to check if the operation should be cancelled</p>
+                <p>cancel = TestForCancel;</p>
+            </div>
+            <p>end</p>
+            <br />
+            <p>% Code to set the progress handler and run it</p>
+            <p>model.dynamicsProgressHandler = @DynamicsProgressHandler</p>
+            <p>model.LoadData('LongRunningModel.dat')</p>
+            <p>model.RunSimulation</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

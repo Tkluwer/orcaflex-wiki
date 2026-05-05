@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Drawing</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Drawing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Pen</h3>
+        <p>The pen properties (width, style and colour) used to draw the <a href="Preferences.htm#PreferencesDrawGlobalAxes">global axes</a>, the <a href="Preferences.htm#PreferencesDrawViewAxes">view axes</a>, the <a href="Preferences.htm#PreferencesDrawScaleBar">scale bar</a> and the compass in <a href="3Dviews.htm">3D views</a>.</p>
+        <h3><a name="GeneralNorthDirection"></a>North direction</h3>
+        <p>If this direction is defined (i.e. set to a value other than '~'), then a compass is drawn on the <a href="3Dviews.htm">3D view</a>. The compass is only drawn for plan views.</p>
+        <p>The direction is an <a href="Directionconventions.htm#DirectionConventionsAzmDec">azimuth</a> direction, so a value of 0° represents the positive $X$ direction, 90° the positive $Y$ direction, etc.</p>
+        <h3><a name="GeneralDefaultViewParameters"></a>Default view parameters</h3>
+        <p>The default view parameters determine the <a href="Viewparameters.htm#DefaultView">default view</a> for this model: when a new <a href="3Dviews.htm">3D view window</a> is opened it will start with these <a href="Viewparameters.htm">view parameters</a>.</p>
+        <h3>Default view parameter specification</h3>
+        <p>Determines the way in which the default view parameters are defined.</p>
+        <p>The <b>specified</b> option makes the default view parameters available for you to set directly. A convenient way to obtain these values is to first set up the desired view in a 3D view window and then apply the <a href="Viewmenu.htm#MenuViewSetAsDefaultView">set as default view</a> menu item. This action will fill out the default view parameters with the settings for the current 3D view.</p>
+        <p>The <b>calculated based on the model extent</b> option sets the default view to a wire frame view, in elevation, and sized so that the entire model will be displayed. The size is chosen automatically by OrcaFlex; no further data are required.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

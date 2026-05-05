@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Results for histogram collation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Results for histogram collation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Fatigue results are presented in a separate window, in both graphical and tabular form.</p>
+        <h2>Results graphs</h2>
+        <p>The results graphs display the <a href="Results,Cyclehistograms.htm">cycle histograms</a> for the <a href="Fatigueanalysis,Analysisdata.htm#FatigueHistogramVariable">selected variable</a>. Each histogram is presented at a specific result point, which you define by selecting the arc length and, if applicable, the <a href="Lineresults.htm#CrossSectionRTheta">cross section position</a>.</p>
+        <p>Histograms can be displayed for individual load cases, or combined over all load cases. In the latter case, the cycle rates are combined accounting for the relative <a href="Fatigueanalysis,Loadcasesdataforrainflowanalysis.htm#FatigueRainflowExposureTime">exposure times</a> of each load case.</p>
+        <h2>Results tables</h2>
+        <p>The results tables presents this same information in a spreadsheet containing a number of pages: a sheet for <b>combined</b> cycle rates, and one for each <b>load case</b>. The latter also include general information, such as the environmental data that applied to that load case.</p>
+        <h3>Saving and printing</h3>
+        <p>You can save the results by <a href="Spreadsheets.htm#PrintCopyExportSpreadsheet">exporting</a> the spreadsheet, as an Excel sheet or plain text. The results can be <a href="Spreadsheets.htm#PrintCopyExportSpreadsheet">printed</a> directly from OrcaFlex, but for more control we recommend that you export them in Excel format and then print from Excel.</p>
+        <h2>Customising results output</h2>
+        <p>The tabular results output can be customised using the options on the <b>results</b> page of the main fatigue form.</p>
+        <h3><a name="FatigueHistogramsOutputLoadCaseTables"></a>Output load case tables</h3>
+        <p>You can choose to omit the individual load case sheets from the fatigue results. This can significantly reduce the time and memory required to generate the results tables.</p>
+        <h3><a name="FatigueHistogramCycleUnits"></a>Histogram cycle units</h3>
+        <p>Cycles may be reported per hour, per day or per year.</p>
+        <h3><a name="FatigueHistogramBinReportedAs"></a>Histogram bin reported as</h3>
+        <p>The location of each histogram bin is reported as either the upper endpoint or the midpoint.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

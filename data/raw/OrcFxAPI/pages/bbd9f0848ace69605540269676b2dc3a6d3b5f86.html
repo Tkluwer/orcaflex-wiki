@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Introduction">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Unicode</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Unicode</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Starting from version 9.5, OrcaFlex and OrcFxAPI have full support for Unicode strings. All previous versions used ANSI strings. OrcFxAPI still supports the older ANSI interface but this interface has now been supplemented by a Unicode interface.</p>
+        <h3>C++</h3>
+        <p>Functions and structures which use character data now have two implementations: an ANSI version where the name is suffixed with <b>A</b> and a Unicode version where the name is suffixed with <b>W</b>.</p>
+        <p>For example, the <code><a href="C_SaveSimulation.htm">C_SaveSimulation</a></code> function has the following versions:</p>
+        <div class="codesection">
+            <p><i>/* ANSI */</i>
+            </p>
+            <p><b>void</b> C_SaveSimulationA(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>LPCSTR lpSimFileName,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <div class="codesection">
+            <p><i>/* Unicode */</i>
+            </p>
+            <p><b>void</b> C_SaveSimulationW(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>LPCWSTR lpSimFileName,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <p>
+        </p>
+        <p>The Windows SDK defines macros <code>LPTSTR</code> and <code>LPCTSTR</code> which expand either to ANSI types (<code>LPSTR</code>, <code>LPCSTR</code>) or Unicode types (<code>LPWSTR</code>, <code>LPCWSTR</code>) depending on whether the <code>UNICODE</code> conditional has been defined. The OrcFxAPI header file declares <code><a href="C_SaveSimulation.htm">C_SaveSimulation</a></code> in the same way. It is a macro that expands to <code>C_SaveSimulationW</code> if <code>UNICODE</code> is defined or otherwise to <code>C_SaveSimulationA</code>. This pattern is followed throughout the header file.</p>
+        <p>The MSVC runtime library includes a header file named <code>tchar.h</code> that defines similar generic text mappings for types and functions. For example, this header file defines a macro <code>TCHAR</code> that expands to either <code>char</code> or <code>wchar_t</code>. However, this header file uses the <code>_UNICODE</code> conditional to determine how the macros expand. Consequently it is common to define both <code>UNICODE</code> (for the Windows SDK headers) and <code>_UNICODE</code> (for the MSVC headers).</p>
+        <p>Using the <code>TCHAR</code> character types and the generic names for functions and structures allows you to target both ANSI and Unicode from the same source. However, it is rare that you would need to write code that could be compiled for either ANSI or Unicode. Usually code is written to target one or the other. For instance, it is perfectly legitimate to continue to use the ANSI versions of the functions if you already have code that predates OrcaFlex's Unicode capability, and have no need for the Unicode API. When writing new code we recommend that you target only the Unicode version of the API.</p>
+        <h3>Delphi</h3>
+        <p>As for C++, functions which use character data are available in both ANSI and Unicode versions. However, we recommend that you use the generic named versions of the functions, e.g. <code>C_SaveSimulation</code>, which map to either ANSI or Unicode depending on the version of Delphi being used. Applications built with Delphi 2009 or later use the Unicode version of the API. When using earlier versions of Delphi, the ANSI version of the API will be used. The Delphi import file, <code>OrcFxAPI.pas</code>, supports Delphi 6 and later.</p>
+        <h3>Python</h3>
+        <p>The Python interface to the OrcFxAPI will detect whether the OrcFxAPI DLL supports Unicode and call the appropriate functions.</p>
+        <h3>MATLAB</h3>
+        <p>Starting with R2022a, MATLAB has full support for Unicode character data and the OrcFxAPI interface to MATLAB also has full support for Unicode character data. For earlier versions of MATLAB which do not have full Unicode support, the OrcFxAPI interface only supports ANSI characters.</p>
+        <h2>Compatibility</h2>
+        <p>Applications built using the older ANSI OrcFxAPI (version 9.4 and earlier) will still work with the new OrcFxAPI DLL (version 9.5 and later).</p>
+        <p>Applications built with version 9.5 and later may not work when run against older versions of the OrcFxAPI DLL (version 9.4 and earlier):</p>
+        <ul>
+            <li value="1">If the application uses Unicode character data then it will fail when run against a version 9.4 or earlier DLL.</li>
+            <li value="2">Python applications that use ANSI character data will work against all versions of the DLL.</li>
+            <li value="3">Applications built with Delphi 2007 or earlier will work against all versions of the DLL. Applications built with Delphi 2009 or later will work against DLL version 9.5 or later.</li>
+            <li value="4">C++ applications that use ANSI character data and are built with OrcFxAPI 9.5 and later will fail when run against DLL version 9.4b or earlier. If you face this scenario then you can either upgrade the DLL to 9.4c, or re-build the application with the 9.4 versions of <code>OrcFxAPI.h</code> and <code>OrcFxAPI.lib</code>.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

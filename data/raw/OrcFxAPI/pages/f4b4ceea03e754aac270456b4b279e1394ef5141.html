@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TNewModelParams</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TNewModelParams</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TNewModelParams</code> data structure is passed to <code><a href="C_NewModel.htm">C_NewModel</a></code> to specify the model type and parent model.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> ModelType;</p>
+                <p>LPCSTR ParentFileName;</p>
+            </div>
+            <p>} TNewModelParams;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TNewModelParams)</code> before calling a function with a <code>TNewModelParams</code> parameter.</p>
+        <h3><a name="ModelType"></a>ModelType</h3>
+        <p>Determines the type of model: standard, variation model or restart analysis.</p>
+        <p>One of the following constants which are defined in <code>OrcFxAPI.h</code>:</p>
+        <ul>
+            <li value="1"><code>mtStandard</code>
+            </li>
+            <li value="2"><code>mtVariation</code>
+            </li>
+            <li value="3"><code>mtRestart</code>
+            </li>
+        </ul>
+        <h3>ParentFileName</h3>
+        <p>For the <code>mtStandard</code> model type this field is ignored.</p>
+        <p>For the <code>mtVariation</code> and <code>mtRestart</code> model types this is the file name of the parent model.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> structure name is <code>TNewModelParamsW</code> and the ANSI structure name is <code>TNewModelParamsA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_NewModel.htm">C_NewModel</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Modelling bend restrictors</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Modelling bend restrictors</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>We begin by introducing some terminology. A <b>bend restrictor</b> is any device that controls, restricts or limits bending on a line. A <b>bellmouth</b> is a bend restrictor in the form of a curved surface which provides support and limits curvature. A <b>bend limiter</b> is a bend restrictor that has no effect below a certain curvature, but prevents curvature from exceeding that value. A <b>bend stiffener</b> is a bend restrictor that provides increased bend stiffness in order to distribute the bending more widely.</p>
+        <h2>Modelling a bellmouth</h2>
+        <p>A bellmouth is represented in OrcaFlex by a <a href="Shapes,Curvedplates.htm">curved plate</a>.</p>
+        <p>The principal design requirement is that the bellmouth angle should be greater than the maximum value of end force Ez angle. For cases where the bellmouth is not radially symmetrical, OrcaFlex reports components of end force angle in the local $xz$ and $yz$ planes. End force Ezx angle is the component in the local $xz$ plane; end force Ezy angle is that in the local $yz$ plane.</p>
+        <h2>Modelling bend limiters</h2>
+        <p>Bend limiters can be represented in OrcaFlex by <a href="Linetypes,Structuredata.htm#NonLinearBendStiffness">nonlinear bend stiffness</a> with</p>
+        <ul>
+            <li value="1">low stiffness for curvature below the lock-out curvature</li>
+            <li value="2">high stiffness for curvature above the lock-out curvature</li>
+        </ul>
+        <p>Typically the low stiffness value will be close to zero and the high value one or two orders of magnitude greater than the stiffness of the protected line. To avoid numerical instability, try to avoid using too large a stiffness value and aim for a smooth transition between low and high stiffness.</p>
+        <p>Commonly, bend limiters are modelled by a single combined line type object to represent both the protected line and the limiter. The bend stiffness for this combined line type must account for both the protected line and the limiter. You may choose also to account for mass, displacement and hydrodynamic properties but often these properties are of lesser importance.</p>
+        <p>An alternative is to represent the limiter as a separate object using the bend stiffener attachment (see below), with the attachment line type being of the general category and having the requisite nonlinear bend stiffness. This method maintains the separation of protected line data and limiter data, so may be more helpful for QA purposes.</p>
+        <h3>Bend limiter design</h3>
+        <p>There are two design requirements for bend limiters:</p>
+        <ol>
+            <li value="1">The limiter length must be not less than $\theta r$, where $\theta$ is the end force Ez angle and $r$ the limiter locking radius.</li>
+            <li value="2">The limiter must be capable of withstanding the maximum bend moment $m$ given by $m = r\,p$ where $p$ is the <a href="Lineresults,Endloads.htm#BendRestrictorLoad">bend restrictor load</a>, sometimes called the pseudo-curvature.</li>
+        </ol>
+        <h2><a name="ModellingBendStiffeners"></a>Modelling bend stiffeners</h2>
+        <p>Bend stiffeners are modelled in OrcaFlex by two separate lines, one representing the <i>stiffener</i> and the other the <i>protected line</i>. The region of the protected line which is covered by the stiffener is called the <i>protected region</i>.</p>
+        <p>Using separate lines in this way facilitates reporting of separate results for the protected line and stiffener. In particular, fatigue analysis of the protected line is straightforward, since the reported loads and stresses for the protected line do not include the contributions of the stiffener.</p>
+        <p>The bend stiffness of the protected line may take a <a href="Linetypes,Structuredata.htm#LinearBendStiffness">linear</a>, <a href="Linetypes,Structuredata.htm#NonLinearBendStiffness">nonlinear elastic</a> or <a href="Linetypes,Structuredata.htm#NonLinearBendStiffness">hysteretic</a> form. The stiffener is modelled as a <a href="Linetypes,Geometry,massexpansiondata.htm#ProfiledLineTypes">profiled</a> <![CDATA[ ]]><a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe</a>, and may have <a href="Linetypes,Structuredata.htm#LinearBendStiffness">linear</a> or <a href="Linetypes,Structuredata.htm#LineTypeYoungsModulus">nonlinear elastic</a> material properties.</p>
+        <h3>Data</h3>
+        <p>Although the stiffener is modelled as a separate line, you do not create this line explicitly: OrcaFlex creates it automatically as an <a href="Linedata,Attachments.htm">attachment</a>. The procedure for setting up a bend stiffener is:</p>
+        <ol>
+            <li value="1">Create a <a href="Linetypes,Data.htm">line type</a> which defines the material, structural and hydrodynamic properties of the stiffener. Usually this will be a <a href="Linetypes,Geometry,massexpansiondata.htm#ProfiledLineTypes">profiled</a> <![CDATA[ ]]><a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe</a>.</li>
+            <li value="2">Create a <a href="Attachments,Stiffeners.htm">stiffener type</a> of this line type.</li>
+            <li value="3">Create a <a href="Linedata,Attachments.htm">line attachment</a> of this stiffener type.</li>
+            <li value="4">Set the <a href="Linedata,Attachments.htm#LineAttachmentsPosition">line attachment position</a> and the stiffener type <a href="Attachments,Stiffeners.htm#StiffenerConnectionArclength">connection arc length and relative to</a> so that the stiffener is attached at the desired location on the protected line.</li>
+        </ol>
+        <p>The stiffener profile uses the convention that profile arc length increases from end A towards end B of the stiffener. If you have a bend stiffener connected at end B of a line, then you will need to define the profile so that the arc length 0 refers to the tip of the stiffener. The <a href="Modellingstressjoints.htm">modelling stress joints</a> topic illustrates this issue in more detail: stress joints are also profiled homogeneous pipes, and the discussion there of profile direction is equally applicable to bend stiffeners.</p>
+        <p>We strongly recommend that you use the <a href="Linedata,Structure.htm#LineProfileGraph">profile graph</a>, available from the line data form, to check that the stiffener is connected at the correct location on the line with the profile defined as you intended.</p>
+        <p>If you have multiple protected lines using identical bend stiffeners, then you can create a single stiffener type which can be re-used on each protected line.</p>
+        <h3>Segmentation</h3>
+        <p>The stiffener line that OrcaFlex creates is modelled with uniform segment length – that is every segment in the stiffener has the same length. The segment length is determined by the segment length of the protected line in the protected region.</p>
+        <p>The stiffener modelling (see below) requires that each node on the stiffener line is associated with a node on the protected line. Each stiffener node is effectively clamped, at least partially (see below), to its associated protected node.</p>
+        <p>These constraints have the following implications for the segmentation of the protected line:</p>
+        <ol>
+            <li value="1">The protected region must have uniform segment length.</li>
+            <li value="2">The <a href="Attachments,Stiffeners.htm#StiffenerLength">stiffener length</a> must be an exact multiple of the segment length.</li>
+        </ol>
+        <p>One simple way to satisfy these requirements is to model the protected region as a single <a href="Linedata,Structure.htm">section</a> with length equal to the stiffener length.</p>
+        <p>Note that it is not essential for the protected region to be a single section. The protected region could comprise multiple sections each using different line types, so long as you satisfy the two rules above.</p>
+        <h3><a name="results"></a>Drawing and results</h3>
+        <p>The stiffener line is drawn using the <a href="Linedata,Drawing.htm">drawing data</a> of the protected line to which it is attached.</p>
+        <p>Results are available for the stiffener line exactly as they are for any other OrcaFlex line.</p>
+        <p>OrcaFlex reports results separately for protected line and stiffener line and this does need some explanation. For example, consider bend moment at a particular location on the protected line and at the corresponding location on the stiffener line. Suppose that the bending stiffnesses are $EI_\mathrm{p}$ and $EI_\mathrm{s}$ for protected line and stiffener respectively (assuming linear bend stiffness for simplicity). The bend moment carried by the protected line and stiffener ensemble is given by $B\!M_\textrm{total} = c(EI_\mathrm{p}+EI_\mathrm{s})$, where $c$ is the curvature at this location. For the protected line OrcaFlex reports the local protected line bend moment $B\!M_\mathrm{p} = c\,EI_\mathrm{p}$; likewise for the stiffener line, OrcaFlex reports $B\!M_\mathrm{s} = c\,EI_\mathrm{s}$. It is straightforward to see that $B\!M_\textrm{total} = B\!M_\mathrm{p} + B\!M_\mathrm{s}$.</p>
+        <p>The total load is also split into separate protected line and stiffener loads for <a href="Lineresults,Forces.htm#LineResultsEffectiveTension">effective tension</a>, <a href="Lineresults,Forces.htm#LineResultsWallTension">wall tension</a>, <a href="Lineresults,Forces.htm#LineResultsShear">shear force</a>, <a href="Lineresults,Moments.htm#LineResultsTorque">torque</a> and <a href="Lineresults,Stressstrain.htm">stress results</a>.</p>
+        <h3><a name="BendStiffenerModellingDetails"></a>Modelling details</h3>
+        <p>As described above, the stiffener is represented by a separate line which OrcaFlex creates automatically as an <a href="Linedata,Attachments.htm">attachment</a>. The stiffener line inherits a number of properties from its protected line, namely:</p>
+        <ul>
+            <li value="1"><a href="Linedata.htm#IncludeTorsion">include torsion</a>
+            </li>
+            <li value="2"><a href="Linedata,Structure.htm#LineStructureSegmentation">segment length</a>
+            </li>
+            <li value="3"><a href="Linedata,Statics.htm">statics friction data</a>
+            </li>
+            <li value="4"><a href="Linedata,Seabed.htm#ApplyContactForcesAtCentreline">apply contact forces at centreline</a>
+            </li>
+            <li value="5"><a href="Linedata,Fluidloads.htm#LineDragFormulation">drag formulation</a> and <a href="Linedata,Fluidloads.htm#WakeInterference">wake interference data</a></li>
+            <li value="6"><a href="VIVanalysis.htm">VIV data</a>
+            </li>
+            <li value="7"><a href="Linedata,Drawing.htm">drawing data</a>
+            </li>
+            <li value="8"><a href="Linedata,Results.htm">results data</a>
+            </li>
+        </ul>
+        <p>OrcaFlex calculates the loads and inertia on the stiffener line, then transfers them to the protected line. The components of load and inertia <i>normal</i> to the stiffener are transferred directly from each stiffener node to its associated protected node, thus enabling the stiffener to perform its job of spreading the bend loads over the protected region. The transfer of the <i>axial</i> components depends on the <a href="Attachments,Stiffeners.htm#StiffenerAxialLoadInertiaTransfer">axial load/inertia transfer</a> data of the stiffener type, as follows.</p>
+        <p>If the axial transfer is at the <b>connection point</b>, then components of axial load/inertia are transferred to the protected node at the connection point. Typically this connection point is at the end of the protected line and the axial loads and inertia are thus transferred to the protected line's end connection. Each stiffener node (other than the connecting node) has just one free translational degree of freedom, allowing it to slide axially along the protected line, and in addition, if <a href="Linedata.htm#IncludeTorsion">torsion is included</a>, one free rotational degree of freedom. allowing it to twist relative to the protected line. Axial friction due to contact between stiffener and protected line is thus neglected.</p>
+        <p>If, on the other hand, axial transfer is over the stiffener's <b>full length</b>, then components of axial load/inertia are transferred directly from each stiffener node to its associated protected node. Each stiffener node is, in effect, clamped to its associated protected node, and the stiffener line has no free degrees of freedom. In this case, the axial contact friction is assumed to be sufficient that there is no axial slipping. The axial load will be shared between protected line and stiffener as determined by their relative axial stiffnesses, just as the bend moment is shared.</p>
+        <h3>Fluid loading</h3>
+        <p>Because the protected line is shielded from the fluid by the stiffener, OrcaFlex suppresses fluid loading on the protected line. The protected line sees no drag, lift, added mass or fluid inertia loads.</p>
+        <p>Buoyancy forces are applied to both lines. The protected line has displacement calculated from its outer diameter in the standard manner. The stiffener line has a displacement determined by its annulus.</p>
+        <h2><a name="BendStiffenerDesign"></a>Bend stiffener design using OrcaFlex</h2>
+        <p>The modelling approach described above applies to an existing bend stiffener design, and one of the objectives of the analysis is to confirm that the stiffener provides the required protection. However, in many cases the stiffener design does not yet exist and the analysis is needed in order to define design loads. In this case, you should run a preliminary analysis without a bend stiffener, and model the line with a pinned end (i.e. zero bending stiffness at the <a href="Linedata,Endconnections.htm#LineConnectionStiffness">line end connection</a>).</p>
+        <p>The load information required for the bend stiffener design then consists of paired values of force and angle at the pinned end. These can be obtained in the form of an <a href="Results,TimehistoryandXYgraphs.htm">X-Y graph</a> showing <a href="Lineresults,Endloads.htm#LineEndLoadsOtherComponents">end force</a> against <a href="Lineresults,Angles.htm#EndForceAngles">end force Ez angle</a> for the first segment. In practice, it is often sufficient to consider just three points on this graph, corresponding to maximum tension, maximum angle and maximum <a href="Lineresults,Endloads.htm#BendRestrictorLoad">bend restrictor load</a>: these can be extracted as <a href="Results,Linkedstatistics.htm">linked statistics</a>. Recall that end force Ez angle is an absolute magnitude and therefore always takes a positive value. If a signed value is required (e.g. to define out-to-out load cycles for fatigue analysis), then use the <a href="Lineresults,Angles.htm#EndForceAngles">end force Ezx or end force Ezy angle</a> as appropriate.</p>
+        <p>It is usually necessary to combine results from several analyses to fully define the bend stiffener design loading. This is most conveniently done by exporting the end force vs end force Ez angle results as a table of values for each analysis case, combining them into a single Excel spreadsheet and generating a single Excel plot with all results superimposed. A simplified set of load cases representing the overall loading envelope can then be selected for use in stiffener design. The export to Excel can be done manually or automated through the <a href="Post-processing,OrcaFlexspreadsheet.htm">results spreadsheet</a> or <a href="Automation,Introduction.htm#OrcFxAPI">OrcFxAPI</a>.</p>
+        <h2>Bend stiffener design using OrcaBend</h2>
+        <p>The task of bend stiffener design is usually left to the manufacturer, since the actual stiffener shape selected is governed in part by the manufacturing process, availability of tooling, etc., as well as by the load cases. The Orcina program <a href="https://www.orcina.com/support/orcabend/" target="_blank">OrcaBend</a> has been developed to assist this process. For further information on OrcaBend, contact <a href="Orcina.htm">Orcina</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

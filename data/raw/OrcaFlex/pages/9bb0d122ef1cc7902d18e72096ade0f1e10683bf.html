@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Interaction with seabed and shapes</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Interaction with seabed and shapes</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Nodes are subjected to reaction forces from the <a href="Environment,Seabeddata.htm">seabed</a> and any <a href="Shapes.htm">elastic solids</a> with which they come into contact. The contact occurs at the outer edge of the line, as specified by the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>. The penetration reaction force $\vec{f}_\mathrm{R}$ takes the form
+        \begin{equation}
+            \vec{f}_\mathrm{R} = r(d)\ a\ \vec{n}
+        \end{equation}
+        where</p>
+        <p class="Indented">$d=$ depth of penetration, allowing for the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a></p>
+        <p class="Indented">$r(d)=$ reaction force per unit contact area at penetration $d$</p>
+        <p class="Indented">$a=$ contact area = <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a> multiplied by the length of line represented by the node</p>
+        <p class="Indented">$\vec{n}=$ unit vector in the reaction force direction for <a href="Seabedtheory.htm#SeabedTheoryStiffness">seabed</a> or <a href="Shapetheory.htm#PenetrationModel">shapes</a>.</p>
+        <p>If <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">explicit integration</a> is used in the dynamic analysis, nodes may also experience a damping force. For details of both the reaction force and the damping force, see <a href="Seabedtheory.htm#SeabedTheoryDamping">seabed theory</a> and <a href="Shapetheory.htm">shape theory</a>.</p>
+        <p>Frictional forces are also modelled when contact occurs, using the <a href="Linetypes,Frictiondata.htm">seabed friction coefficient</a> and <a href="Frictioncoefficientsdata.htm">friction coefficient</a> data, and following the model described in <a href="Frictiontheory.htm">friction theory</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

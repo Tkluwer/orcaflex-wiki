@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|6D buoy theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoy theory: Contact forces</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="6DBuoyContactForces"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoy theory: Contact forces</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Contact forces from interaction with seabed and shapes</h2>
+        <p>Interactions with shapes and the seabed are calculated as if the buoy consists of a series of lumps, one at each vertex.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>For a lumped buoy you can specify the <a href="6Dbuoys,Lumpedbuoydrawing.htm">number and location of the vertices</a>. If you specify no vertices then the 6D buoy will not react to contact with the seabed or with any solids.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>If <a href="6Dbuoys,Lumpedbuoydrawing.htm">wire frame symmetry</a> is specified then the additional vertices implied by the symmetry are used for contact interactions.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>For a spar buoy or towed fish, the vertices used are the vertices which are automatically created for the <a href="6Dbuoys,Sparbuoyandtowedfishdrawing.htm">draw square cylinders</a> drawing option. These vertices are used even if the <a href="6Dbuoys,Sparbuoyandtowedfishdrawing.htm">draw circular cylinders</a> option is selected.</td>
+            </tr>
+        </table>
+        <p>If any buoy vertex penetrates the <a href="Environment,Seabeddata.htm">seabed</a> or an <a href="Shapes.htm">elastic solid</a> then it is subject to a reaction force $\vec{f}_\mathrm{R}$ of the form
+        \begin{equation}
+            \vec{f}_\mathrm{R} = r(d)\ a\ \vec{n}
+        \end{equation}
+        where
+        \begin{align*}
+            d&amp;=\text{depth of penetration of the vertex}\\
+            r(d)&amp;=\text{reaction force per unit contact area at penetration $d$}\\
+            a&amp;=\text{contact area, as defined below}\\
+            \vec{n}&amp;=\text{unit vector in the reaction force direction for $\href{SeabedTheory.htm#SeabedTheoryStiffness}{\text{seabed}}$ or $\href{ShapeTheory.htm#PenetrationModel}{\text{shapes}}$}
+        \end{align*}
+        </p>
+        <p>If <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">explicit integration</a> is used in the dynamic analysis, the vertex may also experience a damping force. For details of both the reaction force and the damping force, see <a href="Seabedtheory.htm#SeabedTheoryDamping">seabed theory</a> and <a href="Shapetheory.htm">shape theory</a>.</p>
+        <p>Frictional forces are also modelled when contact occurs, using the <a href="6Dbuoys,Commondata.htm#BuoySeabedFrictionCoefficient">seabed friction coefficient</a> and <a href="Frictioncoefficientsdata.htm">friction coefficient</a> data, and following the model described in <a href="Frictiontheory.htm">friction theory</a>.</p>
+        <p>Because the vertices are (in general) offset from the buoy origin, these seabed or shape reaction forces give rise to reaction <i>moments</i> about the buoy origin.</p>
+        <h3>Contact area</h3>
+        <p>The reaction force at a vertex depends on the contact area of the vertex, $a$. This vertex contact area is taken to equal the specified <a href="6Dbuoys,Commondata.htm#BuoyContactArea">total contact area</a> of the buoy, $a_\mathrm{t}$, divided equally amongst all the buoy vertices
+        \begin{equation}
+            a = a_\mathrm{t} / \textrm{number of vertices}
+        \end{equation}
+        If total contact area is set to zero, then the buoy experiences no contact forces.</p>
+        <h3><a name="6DBuoyDefaultContactArea"></a>Default total contact area</h3>
+        <p>If total contact area is set to ~ then OrcaFlex calculates and uses a default value of $a_\mathrm{t}$ that is based on the buoy geometry as follows.</p>
+        <p>For a lumped buoy, the default total contact area is given by
+        \begin{equation}
+            a_\mathrm{t} = \textrm{volume} / \textrm{height}
+        \end{equation}
+        where <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyGeometry">volume and height</a> are as given on the buoy data form.</p>
+        <p>For spar buoys and towed fish the default total contact area is given by
+        \begin{equation}
+            a_\mathrm{t} = \max\{ a_\textrm{axial}, a_\textrm{lateral} \}
+        \end{equation}
+        where
+        \begin{align*}
+            a_\textrm{axial}&amp;=\text{maximum cylinder cross sectional area}\\
+            a_\textrm{lateral}&amp;=\text{sum over all cylinders of the projected lateral area}\\
+            &amp;= \displaystyle \sum(\textrm{cylinder diameter}\times\textrm{cylinder length})
+        \end{align*}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

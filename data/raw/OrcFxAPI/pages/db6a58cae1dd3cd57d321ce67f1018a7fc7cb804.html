@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Drawing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SaveModel3DViewMetafileToFile</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SaveModel3DViewMetafileToFile</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SaveModel3DViewMetafileToFile</code> to save an <a href="https://en.wikipedia.org/wiki/Windows_Metafile" target="_blank">enhanced metafile</a> containing an OrcaFlex 3D view of the specified model to file.</p>
+        <p>The <code><a href="C_SetSimulationDrawTime.htm">C_SetSimulationDrawTime</a></code> function can be used to control the way this function behaves. It allows you to produce drawings of the OrcaFlex model at a number of different points of a simulation. See <code><a href="C_SetSimulationDrawTime.htm">C_SetSimulationDrawTime</a></code> for details.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SaveModel3DViewMetafileToFile(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TViewParameters.htm">TViewParameters</a> *lpViewParameters,</p>
+                <p>LPCTSTR lpFileName,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpViewParameters (IN)</h3>
+        <p>Points to a structure containing the view parameters.</p>
+        <p>Before calling the <code>C_SaveModel3DViewMetafileToFile</code> function, set the <code>Size</code> member of the <code><a href="TViewParameters.htm">TViewParameters</a></code> data structure to <code>sizeof(TViewParameters)</code>.</p>
+        <p>If this parameter is passed as <code>NULL</code> then default view parameters are used. These default parameters are the same as those returned by <code><a href="C_GetDefaultViewParameters.htm">C_GetDefaultViewParameters</a></code>.</p>
+        <h3>lpFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the file to be saved. Note that existing files will be overwritten.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>This function requires that the calling thread is DPI aware.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_SaveModel3DViewMetafileToFileW</code> and the ANSI function name is <code>C_SaveModel3DViewMetafileToFileA</code>.</p>
+        <h2>See Also</h2>
+        <p><code><a href="TViewParameters.htm">TViewParameters</a></code>, <code><a href="C_GetDefaultViewParameters.htm">C_GetDefaultViewParameters</a></code>, <code><a href="C_GetSimulationDrawTime.htm">C_GetSimulationDrawTime</a></code>, <code><a href="C_SaveModel3DViewMetafileMem.htm">C_SaveModel3DViewMetafileMem</a></code>, <code><a href="C_SetSimulationDrawTime.htm">C_SetSimulationDrawTime</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Preferences</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Preferences</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex has a number of settings that can be customised to suit the way that you work. The majority of settings can be adjusted on the preferences form, which is accessed from the <a href="Toolsmenu.htm#MenuToolsPreferences">Tools | Preferences</a> menu item.</p>
+        <h2>3D view</h2>
+        <h3><a name="PreferencesStartDrag"></a>Minimum mouse drag distance</h3>
+        <p>Object positions are not updated until the mouse has been dragged at least this distance (in pixels). This prevents accidental changes to object positions. To make a small movement, drag away and then back again, or edit the coordinate directly in the object's edit data form.</p>
+        <h3><a name="PreferencesViewRotationIncrement"></a>View rotation increment</h3>
+        <p>Each click on a <a href="Viewcontrol.htm">3D view rotation button</a> increments or decrements the view <a href="Viewparameters.htm#ViewAngles">azimuth or elevation</a> by this amount.</p>
+        <h3><a name="PreferencesRefreshRate"></a>Refresh interval</h3>
+        <p>During a calculation, all 3D view and graph windows are updated at the rate specified. Different refresh intervals can be used for static and dynamic calculations.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The update frequency of 3D views and graphs can have an impact on calculation time. Be careful not to set the refresh intervals to be too short.</td>
+            </tr>
+        </table>
+        <h3><a name="PreferencesDrawingTimeout"></a>Drawing timeout</h3>
+        <p>This sets the maximum amount of time that OrcaFlex will allow for the following 3D view drawing tasks:</p>
+        <ul>
+            <li value="1"><b>The wire frame sea surface:</b> this limit will commonly only affect models with a high <a href="Environment,Drawing.htm#SeaSurfaceGridDensity">sea surface grid density</a> and/or <a href="Environment,Wavedata.htm">number of wave components</a>. 3D views with a <a href="Viewparameters.htm#ViewParametersDisturbanceVessel">disturbance vessel</a> may be more prone to timing out due to the extra computational effort required to calculate the shape of the disturbed sea surface.</li>
+            <li value="2"><b>The <a href="Constraints,Curvilinearcoordinates.htm#ConstraintMapping">coordinate mapping</a> for <a href="Constraints,Curvilinearcoordinates.htm">curvilinear constraints</a></b>: coordinate mappings that have time-dependence are much more likely to timeout when being <a href="Constraints,Drawing.htm">drawn</a> in the 3D view.</li>
+            <li value="3"><b>The full field wind bounding box drawing:</b> if the full field wind is <a href="Environment,Winddata.htm#WindFullField">periodic</a> and <a href="Environment,Drawing.htm#FullFieldWindDrawing">the bounding box drawing is enabled</a>, then the series of wind boxes in the 3D view can become too large, leading to timeout.</li>
+        </ul>
+        <p>If a drawing task exceeds the permitted time, then that part of the 3D view will not be displayed. A value of zero means that OrcaFlex will never timeout the drawing.</p>
+        <h3><a name="PreferencesViewBackground"></a>Background colour</h3>
+        <p>This sets the background colour of all 3D view windows.</p>
+        <h3><a name="PreferencesLocateObjectMethod"></a>Locate object method</h3>
+        <p>Can be either <b>flash object</b> or <b>hide other objects</b>. It determines what method the <a href="Modelbrowser.htm#ModelBrowserLocate">locate</a> action in the <a href="Modelbrowser.htm">model browser</a> uses.</p>
+        <ul>
+            <li value="1">When the <b>flash object</b> preference is set then the locate action repeatedly draws and hides the object on the 3D view, like a blinking cursor.</li>
+            <li value="2">When the <b>hide other objects</b> preference is set then the locate action temporarily hides all other objects.</li>
+        </ul>
+        <p>Normally the default setting of <b>flash object</b> is sufficient to locate objects. However, if the model you are searching for is obscured by other objects then this method may not help you to locate the object. In this case you should use the <b>hide other objects</b> preference.</p>
+        <h2><a name="Preferences3DViewAxes"></a>Axes and labels</h2>
+        <p>A number of different sets of axes and labels can be selected, either on the preferences form or via the <a href="Viewmenu.htm#MenuViewAxes">view</a> menu, for display on 3D views. These are as follows.</p>
+        <h3><a name="PreferencesDrawViewAxes"></a>View axes</h3>
+        <p>The view axes show the same directions as the <a href="Coordinatesystems.htm">global axes</a>, but are drawn in the top right-hand corner of 3D views, rather than at the global origin.</p>
+        <h3><a name="PreferencesDrawScaleBar"></a>Scale bar</h3>
+        <p>Determines whether a scale bar is drawn in 3D views.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The scale bar is not drawn for <a href="Shadedgraphics.htm">shaded graphics views</a> because perspective would make it meaningless.</td>
+            </tr>
+        </table>
+        <h3><a name="PreferencesDrawGlobalAxes"></a>Global axes</h3>
+        <p>Determines whether the <a href="Coordinatesystems.htm">global axes</a> are drawn, at the model's global origin (0,0,0).</p>
+        <h3><a name="PreferencesDrawEnvironmentAxes"></a>Environment axes</h3>
+        <p>Determines whether the wave, current and wind directions are drawn in the 3D view. When <a href="Environment,Wavedata.htm#NumberOfWaveTrains">multiple wave trains</a> are present, the first wave train is the primary one, and its direction is drawn using the <a href="Environment,Drawing.htm#SeaSurfacePen">sea surface pen</a>; the remaining wave train directions are all drawn in the <a href="Environment,Drawing.htm#SecondaryWaveDirectionPen">secondary wave direction pen</a> colour.</p>
+        <h3><a name="PreferencesDrawLocalAxes"></a>Local axes</h3>
+        <p>Determines whether local axes for vessels, buoys, wings, Morison elements, line supports, line connections, turbines, shapes and wind are shown. Drawing the local axes on the 3D view helps you check the orientations of these objects.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Local axes are not drawn for <a href="Shadedgraphics.htm">shaded graphics views</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="PreferencesDrawNodeAxes"></a>Node axes</h3>
+        <p>Determines whether axes for individual line nodes and turbine blade nodes are shown.</p>
+        <h3><a name="PreferencesDrawSupportCylinderAxes"></a>Support cylinder axes</h3>
+        <p>Determines whether axes for individual cylinders within <a href="Supports,Modelling.htm">line supports</a> are shown.</p>
+        <h3><a name="PreferencesDrawOrigins"></a>Origins</h3>
+        <p>Determines whether indicator marks are drawn at the origins of <a href="Vesseldata,Origindrawing.htm">vessels</a> and <a href="6Dbuoys,Origindrawing.htm">6D buoys</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Origins are not drawn for <a href="Shadedgraphics.htm">shaded graphics views</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="PreferencesDrawNameLabels"></a>Name labels</h3>
+        <p>Determines whether text labels are drawn to identify each object in the model. The size of the text can be controlled by the <a href="#PreferencesLabelScale">label scale preference</a>.</p>
+        <h3><a name="PreferencesDrawConnections"></a>Connections</h3>
+        <p>Determines whether symbols are <a href="Howobjectsaredrawn.htm#ConnectionDrawing">drawn to represent connections</a>.</p>
+        <h3><a name="PreferencesDrawOutOfBalanceForces"></a>Out-of-balance forces</h3>
+        <p>If selected, then in the static analysis (not during the simulation) there are extra lines drawn on the 3D view, representing the out-of-balance force acting on each vessel and buoy. This preference is sometimes useful for static analysis, since it enables you to see how far a buoy or vessel is from being in equilibrium.</p>
+        <p>The force is drawn as a line, starting at the force's effective point of application, the length of which represents the magnitude of the force. The scaling is piecewise linear and based on the view size of the 3D view. Lines up to viewsize/2 long mean forces up to 10 force units and lines from viewsize/2 to viewsize mean forces from 10 to 1000 force units.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Out-of-balance forces are not drawn for <a href="Shadedgraphics.htm">shaded graphics views</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="PreferencesLabelScale"></a>Label scale</h3>
+        <p>Determines the size of name labels and <a href="Shapes,Labels.htm">label shape</a> text. A value of 100% gives the default size.</p>
+        <h3><a name="PreferencesAntiAliasingMaxSampleCount"></a>Anti aliasing max sample count</h3>
+        <p>For <a href="Shadedgraphics.htm">shaded graphics views</a>, this specifies the maximum number of samples used per pixel in multi sample anti-aliasing (MSAA). OrcaFlex will choose the highest supported sample count on your machine equal to or less than this value. Set the max sample count to 1 to disable MSAA.</p>
+        <p>A higher sample count will improve the image quality, at a performance cost.</p>
+        <p>Typical sample counts are powers of 2 such as 2, 4 or 8. We would not advise setting the max sample count greater than 8. The improvement in quality at these levels is unlikely to be discernible, and the performance may be significantly impacted. In any case, very few graphics cards support values greater than 8.</p>
+        <h2><a name="PreferencesVideo"></a>Video</h2>
+        <p>The video preferences allow you to control the compression algorithm used to <a href="Replays.htm#ReplaysExportVideo">export video</a>. The software which performs this compression is called a codec. Because the wire frame and shaded graphics modes produce very different images, they require different types of codec.</p>
+        <h3>Shaded graphics codec</h3>
+        <p>The run-length encoding which works well for wire frame graphics is not suitable for shaded replays, and in fact there is no suitable built-in codec in Windows. We recommend using an MPEG-4 codec, many of which are available. In our experience the freely available (licensed under the GPL) <b>XVID</b> codec performs very well. The <a href="Shadedgraphics.htm#ShadedGraphicsVideoExport">shaded graphics</a> topic has more information about the XVID codec.</p>
+        <p>You can choose to use other codecs that are installed on your machine. Should you do so then you must also specify the following information:</p>
+        <ul>
+            <li value="1"><b>Codec 4 character code</b>. Codecs are identified by unique codes, 4 characters long. Good alternatives to XVID include <a href="http://www.divx.com/" target="_blank">DIVX</a> and the <a href="http://www.3ivx.com/" target="_blank">3ivx codec</a> (character code 3IV2).</li>
+            <li value="2"><b>Padding</b>. MPEG-4 codecs commonly require round number frame sizes (width and height in pixels). For example XVID requires frame sizes to be multiples of 8. When OrcaFlex exports the video it ensures that the frame sizes are a multiple of this number. If you are unsure of what number to use for your codec, we recommend trying 8 – this usually works.</li>
+            <li value="3"><b>Colour depth</b>. Some MPEG-4 codecs require a specific colour depth. If you are unsure of what value to use then we recommend trying 32 bit or 16 bit colour depth.</li>
+        </ul>
+        <h3>Wire frame graphics codec</h3>
+        <p><b>Run-length encoding</b> is the default setting and is usually the best choice. This codec offers good compression rates for OrcaFlex wire frame video. The AVI files produced using this codec can be played on most Windows PCs.</p>
+        <p>If you choose <b>uncompressed</b> then each frame of the video is stored as an uncompressed bitmap. This means that the AVI file produced can be extremely large.</p>
+        <h2><a name="PreferencesOutput"></a>Output</h2>
+        <h3>JPEG compression quality</h3>
+        <p>A value between 1 and 100 that determines the quality of exported JPEG files. Lower values have poorer visual quality, but greater compression (i.e. smaller file size). Higher values have better visual quality, but less compression (i.e. larger file size).</p>
+        <h3>Minimum digits after decimal separator</h3>
+        <p>Controls the formatting of floating point values. OrcaFlex attempts to show at least the specified number of digits after the decimal separator. This may not always be achieved if there are too many digits before the decimal separator, or if engineering notation is used.</p>
+        <h3>Add program/file details to output</h3>
+        <p>If this is checked then external output includes text with details of the program version, file name, file modified time etc.</p>
+        <h3>Monochrome output</h3>
+        <p>If this is checked then external output (clipboard, exported images, printing etc.) is in black and white. This is useful with black and white printers, since otherwise pale colours may be drawn in very light grey and may be hard to see.</p>
+        <h2><a name="DefaultFileTypes"></a>Default file types</h2>
+        <p>OrcaFlex outputs files of a wide variety of formats. For example, spreadsheets can be output in Excel, comma-separated or tab-delimited formats. When you save a file, you can select which format to use with the <i>save as type</i> drop-down on the standard file dialog. The default file types preferences allow you to control which file format is first selected when a file dialog opens.</p>
+        <h2><a name="PreferencesMessages"></a>Messages</h2>
+        <p>A number of OrcaFlex warning messages can be disabled by checking <i>don't show this message again</i> on the warning message form. Once a message has been disabled, it will not be shown again. These messages can be re-enabled by checking the appropriate box on this page.</p>
+        <h2><a name="PreferencesTrackChanges"></a>Track changes</h2>
+        <h3>Output browser group structure when tracking changes</h3>
+        <p>Changes to the browser group structure are not <a href="Variationmodels.htm#VariationModelsChangeTracking">change tracked</a>. Often, the order of objects in the browser does not change, which means that writing this information to the <a href="Variationmodels.htm">variation YAML text data file</a> would take up a lot of space in a file which might otherwise be quite concise. This preference allows you to choose whether or not to export this information when saving a YAML text data file for a <a href="Variationmodels.htm">variation model</a> or <a href="Restartanalyses.htm">restart analysis</a>.</p>
+        <h3><a name="PreferencesModifiedDataColour"></a>Modified data colour</h3>
+        <p>The colour used to highlight <a href="Variationmodels.htm#VariationModelsChangeTracking">tracked changes</a> on data forms.</p>
+        <h3><a name="PreferencesPotentiallyIgnoredDataColour"></a>Potentially ignored data colour</h3>
+        <p>Some model data can <a href="Restartanalyses.htm#PotentiallyIgnoredData">potentially be ignored</a> during a <a href="Restartanalyses.htm">restart analysis</a> because it is instead overridden by the inherited state at the end of the <a href="Variationmodels.htm#VariationModelsParentModels">parent</a> simulation. One class of potentially ignored data are the position coordinates of model objects; in this case, the default behaviour is for the objects to continue from where they left off in the parent simulation, rather than snap back to whatever position the <a href="Modelstates.htm#ModelStatesReset">reset</a> model data would dictate. Often, it is possible to prevent such potentially ignored data from actually being ignored by <a href="Variationmodels.htm#VariationModelsChangeTracking">marking it as changed</a> or otherwise specifying a new value for that data.</p>
+        <h2><a name="PreferencesMiscellaneous"></a>Miscellaneous</h2>
+        <h3>Show splash screen</h3>
+        <p>Determines whether OrcaFlex displays its <i>splash screen</i> when it starts up.</p>
+        <h3>Show statics progress window when statics fails</h3>
+        <p>Determines whether the <a href="Textwindows.htm#StaticsProgressWindow">statics progress window</a> is shown automatically when statics calculations fail.</p>
+        <h3><a name="PreferencesDisplayFullFileNameInWindowCaption"></a>Display full file name in window caption</h3>
+        <p>Determines how OrcaFlex displays the current file name in the main window caption. If the full file name is displayed (i.e. when the preference is checked), it may be truncated awkwardly, especially with very deep directory structures. If the preference is not checked, then only the final file name part of the full path is displayed. The full path to the file is always available using <a href="Filemenu.htm#MenuFileProperties">File | Properties</a>.</p>
+        <h3><a name="ModalDataForms"></a>Data forms are shown</h3>
+        <p>Determines whether <a href="Dataforms.htm">data forms</a> are modal or modeless. If data forms are modal then, while a data form is showing, you cannot interact with other parts of the user interface, e.g. view windows, model browser, etc. If data forms are modeless then you can interact with other parts of the user interface while a data form is showing. When data forms are modeless you can view multiple data forms simultaneously.</p>
+        <h3>Batch auto save</h3>
+        <p>If this is enabled then simulations run in batch mode are automatically stored to simulation files at the specified regular auto-save interval. This is useful if your computer is prone to failure (for example because of overnight power failures), since the part-run simulation file can be loaded and continued rather than having to re-run the whole simulation from scratch. The auto-save interval should be neither too short, since then OrcaFlex will then waste a lot of time repeatedly storing away the results, nor too long, since then a lot of simulation work will be lost if a failure occurs.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

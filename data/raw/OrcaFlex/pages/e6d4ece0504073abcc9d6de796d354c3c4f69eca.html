@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Rope/wire">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Rope/wire: Mass per unit length</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Rope/wire: Mass per unit length</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> sets up <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeUnitMass">mass</a> for a rope/wire based on manufacturers catalogue data.</p>
+        <p>Nominal rope diameter and nominal mass are available from catalogue data for a variety of rope constructions. A simple statistical analysis of these leads to the following expressions for the mass per unit length, $m$
+        \begin{equation}
+            m = \begin{cases}
+                0.6476 d^2 \text{ te/m} &amp; \text{for nylon ropes}\\
+                0.7978 d^2 \text{ te/m} &amp; \text{for polyester ropes}\\
+                0.4526 d^2 \text{ te/m} &amp; \text{for polypropylene ropes}\\
+                3.6109 d^2 \text{ te/m} &amp; \text{for wire ropes with fibre core}\\
+                3.9897 d^2 \text{ te/m} &amp; \text{for wire ropes with wire core}
+            \end{cases}
+        \end{equation}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

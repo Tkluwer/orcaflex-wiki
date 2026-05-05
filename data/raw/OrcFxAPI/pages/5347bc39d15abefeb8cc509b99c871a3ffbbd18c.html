@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Calculation">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetModeDegreeOfFreedomDetails</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetModeDegreeOfFreedomDetails</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetModeDegreeOfFreedomDetails</code> to obtain the node number and degree of freedom identifier for each degree of freedom of a modal analysis.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetModeDegreeOfFreedomDetails(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModesHandle,</p>
+                <p><b>int</b> *lpNodeNumbers,</p>
+                <p><b>int</b> *lpDOFs,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModesHandle (IN)</h3>
+        <p>Handle to the modal analysis which was created by the call to <code><a href="C_CreateModes.htm">C_CreateModes</a></code>.</p>
+        <h3>lpNodeNumbers (OUT)</h3>
+        <p>Points to an array of <code>int</code> of length <code>DOFcount</code>, where <code>DOFcount</code> is the number of degrees of freedom as returned by the call to <code><a href="C_CreateModes.htm">C_CreateModes</a></code>. The function populates the array with the node numbers of each degree of freedom. The first node (End A) is numbered 1, the next node is numbered 2 and so on.</p>
+        <p>If the degree if freedom is not owned by a line then the value -1 is returned. For whole system modal analysis you may also need to call <code><a href="C_GetModeDegreeOfFreedomOwners.htm">C_GetModeDegreeOfFreedomOwners</a></code> to determine which object in the model is associated with each degree of freedom.</p>
+        <p>It is the caller's responsibility to allocate this memory block. If the node numbers are not required then <code>NULL</code> should be passed.</p>
+        <h3>lpDOFs (OUT)</h3>
+        <p>Points to an array of <code>int</code> of length <code>DOFcount</code>, where <code>DOFcount</code> is the number of degrees of freedom as returned by the call to <code><a href="C_CreateModes.htm">C_CreateModes</a></code>. The function populates the array with the identifiers of each degree of freedom.</p>
+        <p>A degree of freedom identifier is an integer between 1 and 6. Identifiers 1, 2 and 3 refer to the translational degrees of freedom X, Y and Z, respectively. Identifiers 4, 5 and 6 refer to the rotational degrees of freedom of rotations about X, Y and Z, respectively.</p>
+        <p>It is the caller's responsibility to allocate this memory block. If the degree of freedom identifiers are not required then <code>NULL</code> should be passed.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>This function is typically used to interpret the mode shapes returned by calls to <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code>. For example consider a very simple example of a line with 4 nodes, pinned at End A, with End B free and without torsion included. For such a line the node numbers array is <code>[2, 2, 2, 3, 3, 3, 4, 4, 4]</code>, the DOFs array is <code>[1, 2, 3, 1, 2, 3, 1, 2, 3]</code> and a typical mode shape array for mode 1 might be <code>[0.297, 0.0, 0.0, 0.635, 0.0, 0.0, 1.0, 0.0, 0.0]</code>.</p>
+        <p>Now consider the first element of each of these three arrays, that with index 0. The node number is 2, the degree of freedom identifier is 1 and the mode shape is 0.297. This, therefore, describes a modal offset of 0.297 in X for node 2, of 0.635 in X for node 3 and of 1.0 in X for node 4.</p>
+        <p>This simple case has symmetry in the XY plane and so the fundamental mode is actually a paired mode. Consequently the shape array for mode 2 will be <code>[0.0, 0.297, 0.0, 0.0, 0.635, 0.0, 0.0, 1.0, 0.0]</code>. For this mode shape all offsets are in the Y direction as indicated by the degree of freedom identifier being 2.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateModes.htm">C_CreateModes</a></code>, <code><a href="C_DestroyModes.htm">C_DestroyModes</a></code>, <code><a href="C_GetModeDegreeOfFreedomOwners.htm">C_GetModeDegreeOfFreedomOwners</a></code>, <code><a href="C_GetModeDetails.htm">C_GetModeDetails</a></code>, <code><a href="C_GetModeSummary.htm">C_GetModeSummary</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

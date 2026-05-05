@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Homogeneous pipe">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Homogeneous pipe</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Homogeneous pipe</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> for homogeneous pipe creates data for a <a href="Linetypes,Data.htm#LineTypeCategory">general category</a> line type with properties appropriate for a pipe constructed from a single homogeneous material, such as a steel riser.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If you are modelling a homogeneous pipe then it is usually more effective to do so <a href="Modellingnonlinearhomogeneouspipes.htm">directly in OrcaFlex</a> with a line type of the <a href="Linetypes,Data.htm#LineTypeCategory">homogeneous pipe category</a>.</td>
+            </tr>
+        </table>
+        <p class="Figure"><a name="figure"></a>
+            <img src="../image/drawings/homogeneousPipe.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Homogeneous pipe</td>
+            </tr>
+        </table>
+        <p>Using the following notation for the <a href="Homogeneouspipe,Data.htm">input data</a>\begin{align*}
+            \rho &amp;= \text{material density} \\
+            E &amp;= \text{Young's modulus} \\
+            \nu &amp;= \text{Poisson ratio} \\
+            O\!D &amp;= \text{outer diameter} \\
+            t &amp;= \text{wall thickness}
+        \end{align*}
+        </p>
+        <p>and calculating the value
+        \begin{equation}
+            I\!D = O\!D-2t
+        \end{equation}
+        for the inner diameter, we derive the line type properties as follows.</p>
+        <h3>Mass per unit length</h3>
+        <p>Mass per unit length is calculated as
+        \begin{equation}
+            \rho\ \frac{\pi}{4} \left( O\!D^2 - I\!D^2 \right)
+        \end{equation}
+        </p>
+        <h3>Outer and inner diameters</h3>
+        <p>The line type <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">outer and inner diameters</a> are simply $O\!D$ as given and $I\!D$ as calculated, respectively.</p>
+        <h3>Contact diameters</h3>
+        <p>The line type <a href="Linetypes,Contactdata.htm">contact diameters</a> are set to '~'.</p>
+        <h3>Axial stiffness</h3>
+        <p>The line type <a href="Linetypes,Structuredata.htm#LineTypeAxialStiffness">axial stiffness</a> is given by
+        \begin{equation}
+            \begin{aligned}
+                \text{axial stiffness} &amp;= EA \\
+                &amp;= E\ \frac{\pi}{4} \left( O\!D^2 - I\!D^2 \right)
+            \end{aligned}
+        \end{equation}
+        since $A$ is the cross sectional area</p>
+        <h3>Bending stiffness</h3>
+        <p>The line type <a href="Linetypes,Structuredata.htm#LineTypeBendStiffness">bending stiffness</a> is given by
+        \begin{equation}
+            \text{bending stiffness} = EI
+        \end{equation}
+        where $I$ is the second moment of area, about an axis in the plane of the cross section through the centroid (<a href="#figure">e.g. NN'</a>), so
+        \begin{equation}
+            \text{bending stiffness} = E\ \frac{\pi}{64} \left( O\!D^4 - I\!D^4 \right)
+        \end{equation}
+        </p>
+        <h3>Compression is limited</h3>
+        <p>As the bending stiffness is significant, compression <i>is</i> limited.</p>
+        <h3>Torsional stiffness</h3>
+        <p>The torque experienced by a pipe of length $l$ when twisted through an angle $\theta$ is given by
+        \begin{equation}
+            \text{torque} = \frac{G\theta}{l}\,J
+        \end{equation}
+        where $J$ is the second moment of area about the <a href="#figure">axial axis OO'</a> (often called the polar moment of inertia) and $G$ is the shear modulus (or modulus of rigidity). For homogeneous pipes, $J = 2I$; $G$ is calculated as
+        \begin{equation}
+            G = \frac{E}{2(1+\nu)}
+        \end{equation}
+        The <a href="Linetypes,Structuredata.htm#LineTypeTorsionalStiffness">torsional stiffness</a>, representing the torque resisting a twist of 1 radian, per unit length, is therefore given by
+        \begin{equation}
+            \text{torsional stiffness} =
+                \frac{E}{2(1+\nu)}\ \frac{\pi}{32} \left( O\!D^4 - I\!D^4 \right)
+        \end{equation}
+        </p>
+        <h3>Stress outer and inner diameters</h3>
+        <p>The line type <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameters</a> are set to '~', since they are the same as the pipe diameters.</p>
+        <h3>Stress loading factors</h3>
+        <p>These are set to one, as a simple homogeneous pipe carries all the loads.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

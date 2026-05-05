@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|6D buoy theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoy theory: Slam force</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoy theory: Slam force</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Slamming on lumped buoys</h2>
+        <p>The calculation of slam force on lumped buoys is a special case of the general <a href="Slammingtheory.htm">cylinder-based model</a>. For <a href="#ConstantSlamData">constant slam data</a>, OrcaFlex uses a fixed user-defined value for waterplane area, while the <a href="#VariableSlamData">variable data form</a> has to make assumptions about the nature and orientation of the cylinder representing the lumped buoy.</p>
+        <h3><a name="LumpedBuoySlamAreaRamping"></a><a name="ConstantSlamData"></a>Constant slam data</h3>
+        <p>Lumped buoys do not have a specific geometry. Consequently, it is not possible to calculate their waterplane area, and so you must define it (as a constant value, <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoySlamData">slam area</a>) in order to use the <a href="Slammingtheory.htm#ConstantSlamData">constant slam coefficient model</a>. This does cause some difficulty, however, since OrcaFlex cannot simply apply the resultant slam force the instant that the buoy makes contact with the surface. This would give a discontinuous step change in the load applied to the buoy, which cannot be permitted in a time domain simulation because it may preclude the existence of a dynamic equilibrium position. For the same reason, OrcaFlex cannot immediately stop applying the slam force the instant the buoy becomes fully-submerged.</p>
+        <p>To avoid this problem, the value of slam area is ramped up to its full value over the first 10% of the buoy's passage through the surface, and ramped down again to zero over the last 10% of the passage through the surface. This ensures that the slam force varies continuously at the start and end of penetration. In order to compensate for the slam force being reduced over this first and last 10% of the penetration, the slam area used is slightly increased during the middle 80% of the penetration through the surface. The ramping function that is applied to do this is shown in the following figure. It is a smooth ramping function that has been calculated to have the correct integral (one), so that the total slam impulse over a complete submergence or emergence is correct.</p>
+        <p class="Figure">
+            <img src="../image/drawings/SlamForceRamping.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Lumped buoy slam force ramping</td>
+            </tr>
+        </table>
+        <h3><a name="VariableSlamData"></a>Variable slam data</h3>
+        <p>In order to apply the <a href="Slammingtheory.htm#VariableSlamData">variable data slamming model</a> to lumped buoys, we must impute to them a circular cylindrical geometry. We therefore follow our <a href="6Dbuoytheory,Overview.htm#LumpedBuoySurfacePiercing">buoyancy model assumptions</a> and take each buoy for this purpose to be cylindrical in shape, with radius consistent with its user-specified <a href="6Dbuoys,Lumpedbuoyproperties.htm#LumpedBuoyGeometry">volume and height</a>, and its axis oriented in the instantaneous surface normal direction. This means that, for a lumped buoy, the <a href="Slammingtheory.htm#HalfSpan">half-span</a> is constant and equal to half the user-specified height.</p>
+        <h2><a name="SparBuoySlamming"></a>Slamming on spar buoys &amp; towed fish</h2>
+        <p>Spar buoys and towed fish, consisting of a <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm">stack of coaxial circular cylinders</a>, follow the general slamming models precisely in both the <a href="Slammingtheory.htm#ConstantSlamData">constant slam coefficient</a> and <a href="Slammingtheory.htm#VariableSlamData">variable slam data</a> cases: the slam load is evaluated independently for each cylinder of the stack, and these combine to give the net instantaneous slam load on the buoy. Note that <a href="#HollowBuoySlamming">hollow stacked buoys</a> require special care.</p>
+        <p>For spar buoys and towed fish using <a href="Slammingtheory.htm#ConstantSlamData">constant slam coefficients</a>, the discontinuity problem <a href="#LumpedBuoySlamAreaRamping">seen with lumped buoys</a> does not arise in practice since the water plane area naturally rises from, and returns to, zero continuously as the buoy's passage through the surface begins and ends. No ramping is therefore applied to the slam force on spar buoys and towed fish. The waterplane area could in theory change discontinuously if the buoy end cylinder face hit the water exactly parallel to the surface, but in practice this situation is so unlikely to occur that we have not found it to be a problem. For the <a href="Slammingtheory.htm#VariableSlamData"><i>variable</i> slam coefficient model</a>, neither lumped nor stacked buoys have a discontinuity problem since the slam coefficients are required to take the value zero for $\small{h/s}\leq-1$ and to be continuous at $\small{h/s}=+1$.</p>
+        <h3><a name="HollowBuoySlamming"></a>Hollow buoys with constant slam data</h3>
+        <p>For hollow buoys (stacked buoys only; lumped buoys may not be hollow), the slam area $A_\mathrm{w}$ in the <a href="Slammingtheory.htm#ConstantSlamData">constant coefficient calculation</a> is given by
+        \begin{equation} \label{Aw}
+            A_\mathrm{w} = A_\mathrm{o} - \lvert\cos\theta\rvert A_\mathrm{i}
+        \end{equation}
+        where</p>
+        <p class="Indented">$A_\mathrm{o}=$ area of water surface intersection of the whole cylinder, i.e. based on the cylinder <i>outer</i> diameter and including the intersection area of the hollow void</p>
+        <p class="Indented">$\theta=$ angle between the buoy cylinder axis and the sea surface outward normal, $\vec{n}$</p>
+        <p class="Indented">$A_\mathrm{i}=$ area of water surface intersection of the hollow void within the cylinder, i.e. based on the buoy cylinder <i>inner</i> diameter.</p>
+        <p>Formula (\ref{Aw}) for $A_\mathrm{w}$ for a hollow buoy is not theoretically based – it is simply an approximation that varies continuously between sensible limiting values:</p>
+        <ul>
+            <li value="1">If the hollow buoy enters the water end on, i.e. with its axis normal to the water surface, then $A_\mathrm{w}=A_\mathrm{o}-A_\mathrm{i}=$ waterplane area of the cylinder annulus. This therefore excludes the intersection area of the hollow void, on the grounds that this area of water is not penetrated.</li>
+            <li value="2">If the hollow buoy enters the water side on, i.e. with its axis parallel to the water surface, then $A_\mathrm{w}=A_\mathrm{o}=$ waterplane area of the whole cylinder, which will equal the projected area of the cylinder (product of outer diameter and cylinder length). This therefore includes the intersection area of the hollow void, since now that area of water is penetrated.</li>
+        </ul>
+        <p>For intermediate piercing angles $\theta$, the formula excludes a proportion $\cos\theta$ of the intersection area of the hollow void.</p>
+        <h3>Hollow buoys with variable slam data</h3>
+        <p>User-defined <a href="Slammingtheory.htm#VariableSlamData">variable slam data</a>, when used with a hollow spar buoy or towed fish, must include any effect due to the cylinders being hollow. The total volume $V_\mathrm{T}$ in the formulae for the variable slam data case is calculated by OrcaFlex from the outside diameter of the cylinder and does not allow for it being hollow. If the hollow buoy is free-flooding, then the rate of change of added mass coefficient with normalised submergence will depend on the inclination of the cylinder axis to the surface. The variable slam data specified should therefore be for the buoy orientation expected when the slam or water exit forces apply.</p>
+        <h2><a name="BuoyRelativeVelocityAt"></a>Relative velocity</h2>
+        <p>In all cases (all permutations of lumped/spar buoys and constant/variable coefficients), OrcaFlex is required to calculate $v_\mathrm{n}$,  the component in the surface normal direction of the cylinder velocity relative to the fluid velocity. Both of these velocities are measured at the instantaneous centre of wetted volume of the corresponding cylinder.</p>
+        <h2>Point of application of force</h2>
+        <p>For lumped buoys the slam force is applied at the instantaneous centre of wetted volume of the buoy, as with other hydrodynamic loads. This applies for both constant and variable slam data.</p>
+        <p>For spar buoys and towed fish, the slam force is calculated separately for each cylinder of the buoy. With <a href="Slammingtheory.htm#ConstantSlamData">constant slam data</a> this force is then applied at the instantaneous centre of waterplane area of the corresponding cylinder. With <a href="Slammingtheory.htm#VariableSlamData">variable slam data</a> the force is applied at the instantaneous centre of wetted volume of the cylinder. In both cases, the slam force is correctly distributed along the length of a spar buoy or towed fish; for example if it penetrates the surface with its axis close to being parallel to the surface, so that multiple cylinders are piercing the surface simultaneously.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

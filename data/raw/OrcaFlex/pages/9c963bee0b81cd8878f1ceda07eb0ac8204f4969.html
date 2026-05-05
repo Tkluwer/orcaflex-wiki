@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Frequency domain models|VIVA">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>VIVA results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>VIVA results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The VIVA results are presented in OrcaFlex as extra worksheets in the <a href="Results,Summary.htm">summary results</a>, giving the results from the latest VIVA call. There is a separate worksheet for each excited mode, plus one for the multi-mode response. The drag coefficients currently in use are specified by the <a href="VIVAdata.htm#VIVATargetMode">target mode</a>.</p>
+        <p>The VIVA results are described briefly below. For more details see the VIVA documentation.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Amplitudes in VIVA results are single amplitudes, i.e. measured from the mean position to the peak.</td>
+            </tr>
+        </table>
+        <h2>Single mode results</h2>
+        <p>The worksheet for a given single excited mode gives a table of <i>single mode</i> results as a function of arc length along the line. The table follows the discretisation used by VIVA, so there are <a href="VIVAdata.htm#VIVANumberOfPoints">NP</a> equally-spaced results points.</p>
+        <p>These are results predicted by VIVA if single-mode VIV response occurs in that mode. They include</p>
+        <h3>Max amplitude</h3>
+        <p>The amplitude of predicted VIV motion at that point.</p>
+        <h3>Max bend moment, max stress</h3>
+        <p>The dynamic bend moment and stress amplitudes due to VIV. Note that these do <i>not</i> include the bend moment and stress due to the mean position of the line.</p>
+        <h3>Drag coefficient</h3>
+        <p>The predicted drag coefficient, allowing for VIV.</p>
+        <h3>Life</h3>
+        <p>The predicted fatigue life. Note that this value only accounts for the fatigue due to VIV: other sources of fatigue must be accounted for separately.</p>
+        <h2>Multi-mode results</h2>
+        <p>The <i>multi-mode</i> worksheet contains two tables. The second of these is the multi-mode equivalent of the single mode results table; it gives the same information, but this time for the case where multi-mode VIV response occurs.</p>
+        <p>The first table summarises the bending modes that VIVA predicts as being excited. It has the following columns:</p>
+        <h3>Mode number</h3>
+        <p>The mode number</p>
+        <h3>Natural mode frequency with and without VIV</h3>
+        <p>The natural frequencies of the mode, as calculated by VIVA. Those <i>without</i> VIV are calculated using VIVA's own default added mass coefficients (not those specified in the OrcaFlex <a href="Linetypes,Addedmass,inertia,slamdata.htm#LineTypeAddedMass">line type data</a>); for those <i>with</i> VIV, the VIVA default added mass coefficients have been modified to allow for VIV.</p>
+        <h3>Max amplitude</h3>
+        <p>The largest offset of any node in this mode.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

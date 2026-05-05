@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|3D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>3D buoys: Properties report</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>3D buoys: Properties report</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The 3D buoy properties report is available from the popup menu on the <a href="Dataforms.htm#DataFormProperties">data form</a>. It reports the following:</p>
+        <h3>Weight</h3>
+        <p>The force due to gravity acting on the buoy's mass.</p>
+        <h3>Buoyancy</h3>
+        <p>The weight of water displaced by the buoy's volume, based on a <a href="Environment,Seadensitydata.htm#NominalSeaDensity">nominal water density</a>.</p>
+        <h3>Submerged weight</h3>
+        <p>Weight $-$ buoyancy.</p>
+        <h3>Mass</h3>
+        <p>The buoy's mass.</p>
+        <h3>Displaced mass</h3>
+        <p>The mass of water displaced by the buoy's volume, based on a <a href="Environment,Seadensitydata.htm#NominalSeaDensity">nominal water density</a>.</p>
+        <h3>Submerged mass</h3>
+        <p>Mass $-$ displaced mass.</p>
+        <h3><a name="3DBuoysStaticsAccuracies"></a>Statics force accuracy</h3>
+        <p>This is only reported if the buoy is <a href="3Dbuoys,Data.htm#Buoy3DIncludedInStaticAnalysis">included in statics</a>.</p>
+        <p>The <a href="Buoyandvesselstatics.htm">static analysis</a> searches for an equilibrium position for the buoy – that is, a position for which the resultant out-of-balance load on the buoy is zero. Because computers have limited numerical precision the <a href="Buoyandvesselstatics.htm">static analysis</a> cannot always find a configuration where the out-of-balance load is exactly zero. OrcaFlex accepts a position as a static equilibrium position if the largest out-of-balance load component is less than the statics accuracy.</p>
+        <p>The statics force accuracy is $\textit{tol} \times |\vec{f}_\textrm{char}|$, where $\textit{tol}$ is the <a href="Generaldata,Statics.htm#WholeSystemStaticsConvergenceParameters">whole system statics tolerance</a> and the <a href="Allobjectsdataform.htm#AllObjectsCharacteristicScales">characteristic force</a>, $\vec{f}_\textrm{char}$ is calculated internally based on the forces applied by coupled objects.</p>
+        <p>Reducing the tolerance value will give a more accurate static equilibrium position, but will take more iterations. OrcaFlex may not be able to achieve the tolerance specified if it is too small, since the computer has finite numerical precision.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

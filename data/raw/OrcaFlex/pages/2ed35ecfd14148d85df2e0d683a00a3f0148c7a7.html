@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Chain">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Chain: Added mass</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Chain: Added mass</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> sets up the <a href="Linetypes,Addedmass,inertia,slamdata.htm#LineTypeAddedMass">added mass coefficients</a> $\Ca$ for a chain as follows.</p>
+        <p>When a line is accelerated in water it requires an impulse in excess of that needed to achieve the same acceleration in air, due to the extra force required to displace the water in the vicinity of the submerged part of the line. This is represented by the added mass term, which is proportional to the volume of displaced fluid $V$
+        \begin{equation}
+            \text{Added mass} = \Ca\ \rho\ V
+        \end{equation}
+        where $\rho$ is the density of water.</p>
+        <p>The parts of a line displacing the fluid are said to attract added mass. For asymmetrical bodies the parts attracting added mass will differ in different directions, so we consider the normal and axial directions separately.</p>
+        <p>For a circular cylinder in flow normal to its axis, the added mass coefficient $\C{an}$ takes the value 1.</p>
+        <p>The situation for a chain is more complicated as, for flow normal to a link, parts of the link are shielded from the flow but there is also some entrapped water within each edge-on link. An accurate calculation is highly problematic, and seems unlikely to give a value for the normal added mass coefficient very different to 1.0. Hence we assume, for the normal coefficient
+        \begin{equation}
+            \C{an} = 1.0
+        \end{equation}
+        For the axial added mass coefficient, we refer to <a href="Referencesandlinks.htm#BVNR493">Bureau Veritas NR 493</a>, Classification of Mooring Systems for Permanent Offshore Units, section 3, table 2, and take
+        \begin{equation}
+            \C{aa} = 0.5
+        \end{equation}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

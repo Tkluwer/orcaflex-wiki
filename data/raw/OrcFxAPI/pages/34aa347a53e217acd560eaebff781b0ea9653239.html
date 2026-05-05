@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TStatisticsQuery</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TStatisticsQuery</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TStatisticsQuery</code> data structure stores the results of a call to <code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>double</b> StdDev;</p>
+                <p><b>double</b> Mean;</p>
+                <p><b>double</b> TimeOfMax;</p>
+                <p><b>double</b> ValueAtMax;</p>
+                <p><b>double</b> LinkedValueAtMax;</p>
+                <p><b>double</b> TimeOfMin;</p>
+                <p><b>double</b> ValueAtMin;</p>
+                <p><b>double</b> LinkedValueAtMin;</p>
+            </div>
+            <p>} TStatisticsQuery;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>StdDev</h3>
+        <p>The standard deviation of the main variable (as specified by the <code>VarID</code> parameter in <code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code>).</p>
+        <h3>Mean</h3>
+        <p>The mean of the main variable.</p>
+        <h3>TimeOfMax</h3>
+        <p>The simulation time at which the main variable achieves its maximum.</p>
+        <h3>ValueAtMax</h3>
+        <p>The maximum value of the main variable.</p>
+        <h3>LinkedValueAtMax</h3>
+        <p>The value of the linked variable (as specified by the <code>LinkedVarID</code> parameter in <code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code>) at <code>TimeOfMax</code>.</p>
+        <h3>TimeOfMin</h3>
+        <p>The simulation time at which the main variable achieves its minimum.</p>
+        <h3>ValueAtMin</h3>
+        <p>The minimum value of the main variable.</p>
+        <h3>LinkedValueAtMin</h3>
+        <p>The value of the linked variable at <code>TimeOfMin</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_QueryLinkedStatistics.htm">C_QueryLinkedStatistics</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

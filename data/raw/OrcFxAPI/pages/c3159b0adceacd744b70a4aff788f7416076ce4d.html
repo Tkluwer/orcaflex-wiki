@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetStaticResult2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetStaticResult2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetStaticResult2</code> to extract static results. This function must be called after calling <code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code> and before resetting the model (by loading a new model or changing the data).</p>
+        <p>Calling this function is equivalent to calling <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code> with the <code>PeriodNum</code> member of <code>lpPeriod</code> set to <code>pnStaticState</code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetStaticResult2(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectExtra2.htm">TObjectExtra2</a> *lpObjectExtra,</p>
+                <p><b>int</b> VarID,</p>
+                <p><b>double</b> *lpValue,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3><a name="C_GetStaticResult2_ObjectHandle"></a>ObjectHandle (IN)</h3>
+        <p>The handle of the object for which you want static results.</p>
+        <h3>lpObjectExtra (IN)</h3>
+        <p>Points to a <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> variable which specifies additional information, e.g. where on the object results are required. Can be <code>NULL</code> if no additional information is needed.</p>
+        <h3><a name="C_GetStaticResult2_VarID"></a>VarID (IN)</h3>
+        <p>Specifies the OrcaFlex variable for which the time history results are requested. Call <code><a href="C_GetVarID.htm">C_GetVarID</a></code> to obtain a <code>VarID</code> from a variable name.</p>
+        <h3><a name="C_GetStaticResult2_lpValue"></a>lpValue (OUT)</h3>
+        <p>Points to a variable which receives the result.</p>
+        <h3><a name="C_GetStaticResult2_lpStatus"></a>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_GetStaticResult2W</code> and the ANSI function name is <code>C_GetStaticResult2A</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>, <code><a href="C_CalculateStatics.htm">C_CalculateStatics</a></code>, <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

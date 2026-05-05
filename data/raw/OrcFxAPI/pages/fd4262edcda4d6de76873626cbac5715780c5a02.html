@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TExtremeStatisticsSpecification</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TExtremeStatisticsSpecification</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>TExtremeStatisticsSpecification</code> specifies the extreme value statistical model to be fitted to the time history.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> Distribution;</p>
+                <p><b>int</b> ExtremesToAnalyse;</p>
+                <p><b>double</b> Threshold;</p>
+                <p><b>double</b> DeclusterPeriod;</p>
+            </div>
+            <p>} TExtremeStatisticsSpecification;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TExtremeStatisticsSpecification)</code> before calling a function with <code>TExtremeStatisticsSpecification</code> as a parameter.</p>
+        <h3>Distribution</h3>
+        <p>Specifies the statistical distribution. Can be <code>evdRayleigh</code>, <code>evdWeibull</code> or <code>evdGPD</code>.</p>
+        <h3>ExtremesToAnalyse</h3>
+        <p>Can be either <code>exUpperTail</code> or <code>exLowerTail</code>.</p>
+        <h3>Threshold</h3>
+        <p>The threshold used by the peaks over threshold declustering algorithm.</p>
+        <p>Only used for the <code>evdWeibull</code> and <code>evdGPD</code> distributions.</p>
+        <h3>DeclusterPeriod</h3>
+        <p>The decluster period used by the peaks over threshold declustering algorithm. One of the following values can be used:</p>
+        <ul>
+            <li value="1"><b>Zero</b>: no declustering will be performed.</li>
+            <li value="2"><b>A positive value</b>: runs declustering is performed using a run length determined by the specified decluster period.</li>
+            <li value="3"><code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code>: declustering is based on mean up-crossings (or down-crossings for lower tail analyses).</li>
+        </ul>
+        <p>Only used for the <code>evdWeibull</code> and <code>evdGPD</code> distributions.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_FitExtremeStatistics.htm">C_FitExtremeStatistics</a></code>, <code><a href="C_CalculateExtremeStatisticsExcessesOverThreshold.htm">C_CalculateExtremeStatisticsExcessesOverThreshold</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

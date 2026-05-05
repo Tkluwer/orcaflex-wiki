@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetObjectExtraFieldRequired</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetObjectExtraFieldRequired</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetObjectExtraFieldRequired</code> to determine whether a specified results variable requires a particular object extra field.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetObjectExtraFieldRequired(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>int</b> VarID,</p>
+                <p><b>int</b> Field,</p>
+                <p>BOOL *lpRequired,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object which owns the data.</p>
+        <h3>VarID (IN)</h3>
+        <p>Specifies the OrcaFlex results variable. Call <code><a href="C_GetVarID.htm">C_GetVarID</a></code> to obtain a <code>VarID</code> from a variable name.</p>
+        <h3><a name="C_GetObjectExtraFieldRequired_Field"></a>Field (IN)</h3>
+        <p>Specified the object extra field. Can be one of the following:</p>
+        <ul>
+            <li value="1"><code>oefEnvironmentPos</code>
+            </li>
+            <li value="2"><code>oefLinePoint</code>
+            </li>
+            <li value="3"><code>oefRadialPos</code>
+            </li>
+            <li value="4"><code>oefTheta</code>
+            </li>
+            <li value="5"><code>oefWingName</code>
+            </li>
+            <li value="6"><code>oefClearanceLineName</code>
+            </li>
+            <li value="7"><code>oefWinchConnectionPoint</code>
+            </li>
+            <li value="8"><code>oefRigidBodyPos</code>
+            </li>
+            <li value="9"><code>oefExternalResultText</code>
+            </li>
+            <li value="10"><code>oefDisturbanceVesselName</code>
+            </li>
+            <li value="11"><code>oefSupportIndex</code>
+            </li>
+            <li value="12"><code>oefSupportedLineName</code>
+            </li>
+            <li value="13"><code>oefBladeIndex</code>
+            </li>
+            <li value="14"><code>oefElementIndex</code>
+            </li>
+            <li value="15"><code>oefSeaSurfaceScalingFactor</code>
+            </li>
+        </ul>
+        <h3>lpRequired (OUT)</h3>
+        <p>Points to a boolean variable in which the function's result is stored.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetLineResultPoints.htm">C_GetLineResultPoints</a></code>, <code><a href="C_GetRequiredObjectExtraFields.htm">C_GetRequiredObjectExtraFields</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

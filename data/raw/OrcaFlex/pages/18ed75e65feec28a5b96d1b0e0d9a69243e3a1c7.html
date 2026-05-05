@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Interpolation methods</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Interpolation methods</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>OrcaFlex uses a number of different methods for interpolating data. These methods are</p>
+        <ul>
+            <li value="1"><b>Linear</b>. The data are assumed to follow a straight line between each $(x,y)$ pair. Linear interpolation is said to be piecewise linear. Curves that are piecewise linearly interpolated are continuous but their first derivative is discontinuous at each $x$ data point. Furthermore, the second derivative is undefined at each $x$ data point and so OrcaFlex assumes that the second derivative is always zero.</li>
+            <li value="2"><b>Cubic spline</b>. Cubic spline interpolation fits a cubic polynomial over each interval in the data, so the fitted interpolation curve is piecewise cubic. These cubics are chosen so that both the first and second derivatives are continuous at each $x$ data point. A consequence of this is that with cubic polynomial interpolation  the $(x,y)$ data specified at any given data point affects the interpolated curve over the whole range of $x$ values, not just over the intervals near that $(x,y)$ data point. In other words cubic spline gives a <i>non-local</i> interpolation.</li>
+            <li value="3"><b>Cubic Bessel</b> (also known as parabolic blending). Cubic Bessel interpolation is similar to cubic spline in that it is also piecewise cubic. But for this method the cubics are chosen so that the only the first derivative is continuous at each $x$ data point. The second derivative is not, in general, continuous at the data points, which can be a drawback for some purposes. However cubic Bessel interpolation has the advantage that it gives <i>local</i> interpolation – i.e. the $(x,y)$ values at any given data point only affects the interpolated curve over the intervals near that point.</li>
+        </ul>
+        <h3><a name="ChoosingInterpolationMethod"></a>Choosing interpolation method</h3>
+        <p>Sometimes OrcaFlex provides a choice of interpolation method. In general we would recommend that you use whatever is the default, but in some cases it may be appropriate to use a different method. To decide, you need to take into account what the interpolated data are used for and the different properties of the interpolation methods.</p>
+        <p>If continuity of first derivative is not required then linear interpolation is often appropriate. It has the advantage that it is very simple. The other 2 methods are piecewise cubic and they both produce a smooth curve, i.e. one with continuous first derivative. Cubic spline interpolation gives a curve that also has a continuous second derivative, whereas cubic Bessel does not. In many cases the treatment of the second derivative is not important; if, however, you are concerned with inertial loads which are related to acceleration, then it is important to model the second derivative accurately.</p>
+        <p>Both cubic spline and cubic Bessel produce curves that often have <i>overshoots</i>. For example, the following graphs show how each method interpolates the same set of data. Although the greatest data $y$ value is 8, the interpolated curves for cubic spline and cubic Bessel both exceed this value. How serious this overshoot is depends on the data – it can be much more serious than illustrated here, or sometimes there can be no problem at all. The amount of overshoot is generally less with cubic Bessel than with cubic spline. If you are using either of the piecewise cubic interpolation methods then you should always check whether the interpolated curve gives an appropriate fit to the data. If it does not then you usually need to supply more data points.</p>
+        <p>
+            <img src="../image/svg/LinearInterpolation.svg"/>
+        </p>
+        <p>
+            <img src="../image/svg/CubicSplineInterpolation.svg"/>
+        </p>
+        <p>
+            <img src="../image/svg/CubicBesselInterpolation.svg"/>
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Numerical damping</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Numerical damping</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="GeneralDataTargetDamping"></a>Line target damping</h2>
+        <p>Finite element models may contain spurious high frequency response, a feature inherent in the finite element method. Line target damping is intended only to damp down this high frequency noise, without otherwise affecting the model. The value represents the % critical damping level that will be achieved for oscillations at the shortest natural period of each node. These oscillation periods are typically very short and depend on the segment length and stiffness values of the line section involved.</p>
+        <p>The % critical damping which results for longer oscillation periods is inversely proportional to the period, and for typical response periods (usually much longer than the shortest nodal natural periods) is usually insignificant. To achieve a significant level of damping at wave period would usually require a very high value of line target damping, and this in turn often requires short time steps and so lengthy simulations. If, therefore, you wish to model the effects of structural damping, we recommend that you use <a href="Rayleighdamping.htm">Rayleigh damping</a>.</p>
+        <p>The target damping is specified independently for <b>tension</b>, <b>bending</b> and <b>torsion</b>. Within broad limits, this damping has little influence on the results of a simulation unless the system is subject to very rapid variations in tension or bending, for example when snatch loads occur. A value between 5% and 50% of target damping is usually appropriate. For details of the way in which these values are applied, see the theory documentation for <a href="Linetheory,Calculationstage1tensionforces.htm#C">tension</a>, <a href="Linetheory,Calculationstage2bendmoments.htm#LinesCalculatingBendMoments">bending</a> and <a href="Linetheory,Calculationstage4torsionmoments.htm#LineTheoryTorsionDamping">torsion</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>These data are only available when using the <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">explicit integration scheme</a>. The <a href="Generaldata,Dynamics.htm#DynamicsSolutionMethod">implicit integration scheme</a> has <a href="Dynamicanalysis,Timedomainsolution.htm#HighFrequencyDissipation">built-in numerical damping</a>.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

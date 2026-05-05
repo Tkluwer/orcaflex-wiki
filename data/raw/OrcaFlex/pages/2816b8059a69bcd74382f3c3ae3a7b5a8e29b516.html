@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Analysis data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Analysis data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <b>analysis data</b> page contains data specifying the parts of the line to be analysed.</p>
+        <h3><a name="FatigueHistogramVariable"></a>Histogram variable (histogram collation only)</h3>
+        <p>As well as the positions on the line to consider, the histograms analysis method must also define the result for which histograms are to be calculated:</p>
+        <ul>
+            <li value="1"><a href="Lineresults,Stressstrain.htm#LineStressComponentResults">ZZ stress</a>
+            </li>
+            <li value="2"><a href="Lineresults,Stressstrain.htm#PipeStressResultsvonMisesStress">von Mises stress</a>
+            </li>
+            <li value="3"><a href="Lineresults,Stressstrain.htm#PipeStressResultsDirectTensileStress">Direct tensile stress</a>
+            </li>
+            <li value="4"><a href="Lineresults,Stressstrain.htm#LineBendingStress">Bending stress</a>
+            </li>
+            <li value="5"><a href="Lineresults,Stressstrain.htm#LinePmPb">Pm</a>
+            </li>
+            <li value="6"><a href="Lineresults,Stressstrain.htm#LinePmPb">Pb</a>
+            </li>
+            <li value="7"><a href="Lineresults,Stressstrain.htm#LineZZStrain">ZZ strain</a>
+            </li>
+            <li value="8"><a href="Lineresults,Stressstrain.htm#LineDirectTensileStrain">Direct tensile strain</a>
+            </li>
+            <li value="9"><a href="Lineresults,Forces.htm#LineResultsEffectiveTension">Effective tension</a>
+            </li>
+            <li value="10"><a href="Lineresults,Forces.htm#LineResultsWallTension">Wall tension</a>
+            </li>
+            <li value="11"><a href="Lineresults,Moments.htm#LineResultsBendMoment">Bend moment</a>
+            </li>
+            <li value="12"><a href="Lineresults,Moments.htm#LineResultsCurvature">Curvature</a>
+            </li>
+            <li value="13"><a href="Lineresults,Forces.htm#LineResultsShear">Shear force</a>
+            </li>
+        </ul>
+        <h3><a name="FatigueHistogramBinSize"></a>Histogram bin size (histogram collation only)</h3>
+        <p>Histograms are presented for equally-spaced bins of the given size. This bin size is interpreted as having the units of the specified <b>histogram variable</b>.</p>
+        <h3><a name="FatigueCriticalDamage"></a>Critical damage</h3>
+        <p>This sets a warning level: if the total damage at any fatigue point exceeds this value, then that damage figure will be highlighted in the results. This facility is not available for histogram collation.</p>
+        <h3><a name="FatigueNumOfThetas"></a>Number of thetas</h3>
+        <p>The number of points around the pipe circumference, at which fatigue analysis will be performed. There will be $n$ of these <a href="Fatigueanalysis,Fatiguepoints.htm">fatigue points</a> uniformly distributed at $360\degree/n$ intervals around the pipe circumference; by convention, the symbol $\theta$ (theta) is used to represent their circumferential position, hence the name <b>number of thetas</b>. A larger number of thetas gives a more comprehensive analysis, but one which takes a little longer.</p>
+        <p>This value is not available for mooring and SHEAR7 fatigue, neither of which use $\theta$. For histogram collation, the value is required only if the selected histogram variable depends on the <a href="Lineresults.htm#CrossSectionRTheta">circumferential position within the cross section</a>.</p>
+        <h3><a name="FatigueSHEAR7LineLength"></a>Line length (SHEAR7 fatigue only)</h3>
+        <p>Defines the length of the line being considered by the SHEAR7 analysis. This value has no bearing on the calculation, it is implemented solely to provide some convenience to results reporting. A value of ~ results in arc lengths being reported as non-dimensional $x/L$ values, the native form for SHEAR7. If a value is given here for the line length, then the reported arc lengths are re-dimensionalised using this value.</p>
+        <h3><a name="FatigueArclengthIntervals"></a>Arc length intervals</h3>
+        <p>You define the parts of the line to be analysed by specifying a number of <b>arc length intervals</b> in the form of <b>from</b> and <b>to</b> arc length values, $z_\textrm{from}$ and $z_\textrm{to}$ respectively. OrcaFlex will analyse cross sections at each line end and mid-segment whose arc length $z$ is in the range $z_\textrm{from} \leq z \leq z_\textrm{to}$.</p>
+        <p>For simple cases you can use just one arc length interval covering the whole line. However it is often clear which part, or parts, of the line are liable to fatigue problems: if calculation time is important, it can be reduced by analysing only those parts of the line.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The included arc lengths must be the same in each load case, so the line to be analysed should have the same number and distribution of segments in each of the load case simulations.</td>
+            </tr>
+        </table>
+        <p>The arc length intervals may overlap. For example, this would be desirable if you wished to calculate damage for both inner and outer fibres of a homogeneous pipe.</p>
+        <h3><a name="FatigueRadialPos"></a>Radial position</h3>
+        <p>Specifies whether the fatigue analysis is performed at the <a href="Fatigueanalysis,Fatiguepoints.htm">inner, outer, mid-wall, or a user-specified</a> point of the pipe.</p>
+        <p>This value is only required for homogeneous pipe stresses, or for histogram variables that depend on the <a href="Lineresults.htm#CrossSectionRTheta">radial position within the cross section</a>.</p>
+        <h3><a name="FatigueSCF"></a>SCF and thickness correction factor (homogeneous pipe stresses only)</h3>
+        <p>When stress ranges are used with the S-N curve to <a href="Fatigueanalysis,Howdamageiscalculated.htm">calculate damage</a>, the stress ranges are scaled by the stress concentration factor (SCF) and the thickness correction factor before calculating damage.</p>
+        <p>If no stress correction is required then these factors should both be set to 1.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>To use different stress correction factors for different parts of the line, you will need to specify separate arc length intervals for those parts.</td>
+            </tr>
+        </table>
+        <h3>S-N curve (homogeneous pipe stresses only)</h3>
+        <p><a name="FatigueAnalysisDataSNCurve"></a>Specifies which <a href="Fatigueanalysis,S-NandT-Ncurves.htm#FatigueSNCurves">S-N curve</a> is used for damage calculations in the given arc length interval.</p>
+        <h3>T-N curve (mooring fatigue only)</h3>
+        <p><a name="FatigueAnalysisDataTNCurve"></a>Specifies which <a href="Fatigueanalysis,S-NandT-Ncurves.htm#FatigueTNCurves">T-N curve</a> is used for damage calculations in the given arc length interval.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

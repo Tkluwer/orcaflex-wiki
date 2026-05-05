@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: OrcaFlexTurbineObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: OrcaFlexTurbineObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>OrcaFlexTurbineObject</code> is the Python interface representation of an OrcaFlex turbine. This class subclasses <code><a href="Pythonreference,OrcaFlexObject.htm">OrcaFlexObject</a></code> so offers the same attributes and methods, with the addition of turbine specific methods described here.</p>
+        <h2>Construction</h2>
+        <p>A new <code>OrcaFlexTurbineObject</code> is created from a <code><a href="Pythonreference,Model.htm">Model</a></code> object like this:</p>
+        <div class="codesection">
+            <p>model = OrcFxAPI.Model()</p>
+            <p>turbine = model.CreateObject(OrcFxAPI.ObjectType.Turbine, "turbine2") # Create a new turbine object called "turbine2"</p>
+        </div>
+        <p>Or, where the OrcaFlex turbine already exists, like this:</p>
+        <div class="codesection">
+            <p>turbine = model["turbine2"]</p>
+        </div>
+        <h2>Attributes and methods</h2>
+        <h3>NearestBladeNodeArclength</h3>
+        <div class="codesection">
+            <p>NearestBladeNodeArclength(targetArclength)</p>
+        </div>
+        <p>Returns the arc length of the nearest node to <code>targetArclength</code>.</p>
+        <h3>BladeNodeArclengths</h3>
+        <div class="codesection">
+            <p>BladeNodeArclengths</p>
+        </div>
+        <p>Returns an array containing the arc length of each node in a turbine blade.</p>
+        <h3>RangeGraphXaxis</h3>
+        <div class="codesection">
+            <p>RangeGraphXaxis(varName, arclengthRange=None, period=None)</p>
+        </div>
+        <p>Returns an array of the <code>RangeGraph</code> X values only. See the <code>RangeGraph</code> method below. The <code>arclengthRange</code> parameter can be omitted or set to <code>None</code> if values for the entire turbine blade are required. The <code>period</code> parameter is not used.</p>
+        <h3><a name="RangeGraph"></a>RangeGraph</h3>
+        <div class="codesection">
+            <p>RangeGraph(varName, period=None, objectExtra=None, arclengthRange=None, stormDurationHours=None)</p>
+        </div>
+        <p>The <code>varName</code> parameter is the name of the result variable required.</p>
+        <p><code>period</code> is a <a href="Pythonreference,Period.htm">Period</a> object, if omitted or <code>None</code> then the default value depends on the model state, see <a href="Pythoninterface,Results.htm">Python interface: Results</a>.</p>
+        <p><code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object used to specify the blade index, and optionally the clearance line for line clearance results.</p>
+        <p><code>arclengthRange</code> is an <code><a href="Pythonreference,ArclengthRange.htm">ArclengthRange</a></code> object that is used to specfiy a sub-section of the blade. If the parameter is omitted then the range graph for the entire blade is returned.</p>
+        <p><code>stormDurationHours</code> is not used.</p>
+        <p>For static state, time domain dynamics or frequency domain dynamics for specified period, this method returns an object with the following attributes: <code>X</code>, <code>Min</code>, <code>Max</code>, <code>Mean</code>, <code>StdDev</code>, <code>Upper</code>, <code>Lower</code>. These are accessed like this:</p>
+        <div class="codesection">
+            <p>rangegraph = turbine.RangeGraph("Bend moment", objectExtra=OrcFxAPI.oeTurbine(1))</p>
+            <p>rangegraph_MaxValues = rangegraph.Max</p>
+        </div>
+        <p>For frequency domain dynamics of a specified period, the output is based on <a href="Pythonreference,OrcaFlexObject.htm#TimeHistory">synthesised time histories</a>.</p>
+        <p>If a <code><a href="Pythonreference,Model.htm#ProgressHandlers">progressHandler</a></code> has been set, it will be called during this operation.</p>
+        <h3>RangeGraphCollated</h3>
+        <div class="codesection">
+            <p>RangeGraphCollated(varName, period=None, objectExtra=None, arclengthRange=None, restartModels=None)</p>
+        </div>
+        <p>Returns a range graph for the specified period, collated for the specified restart models.</p>
+        <p>The <code>varName</code> parameter is the name of the result variable required.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="Pythonreference,Period.htm">specified period</a>, a value of <code><a href="Pythonreference,OrcFxAPImodule.htm#SpecialValues">OrcinaDefaultReal()</a></code> for <code>FromTime</code> or <code>ToTime</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p><code>objectExtra</code> is an <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code> object used to specify the blade index, and optionally the clearance line for line clearance results.</p>
+        <p><code>arclengthRange</code> is an <code><a href="Pythonreference,ArclengthRange.htm">ArclengthRange</a></code> object that is used to specfiy a sub-section of the blade. If the parameter is omitted then the range graph for the entire blade is returned.</p>
+        <p>The <code>restartModels</code> argument is an iterable of integer indices specifying which models are to be included. You can use <code><a href="Pythonreference,Model.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <p>If a <code><a href="Pythonreference,Model.htm#ProgressHandlers">progressHandler</a></code> has been set, it will be called during this operation.</p>
+        <p>The return value is the same as for <code><a href="#RangeGraph">RangeGraph</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

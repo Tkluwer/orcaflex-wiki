@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Stiffness and damping</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Stiffness and damping</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\rad}{\textrm{rad}}$
+        </div>
+        <p>The constraint stiffness represents translational and rotational springs which resist displacement of the out-frame relative to the in-frame. The damping represents translational and rotational dampers which resist velocity of the out-frame relative to the in-frame.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The same stiffness and damping model is applied to both Cartesian and <a href="Constraints,Curvilinearcoordinates.htm">curvilinear</a> constraints. In the case of <a href="Constraints,Curvilinearcoordinates.htm">curvilinear</a> constraints, this means that the stiffness and damping forces depend only upon the position and velocity of the out-frame relative to the in-frame, and not upon the particular choice of <a href="Constraints,Curvilinearcoordinates.htm#ConstraintFreeCoordinates">curvilinear coordinates</a> that have been defined. The resultant loads will be resolved into components acting tangentially and normal to the constraint manifold in order to compute their effects upon the out-frame's motion and connection loads respectively.</td>
+            </tr>
+        </table>
+        <h3><a name="StiffnessAndDampingMethod"></a>Stiffness and damping method</h3>
+        <p>This determines how you will specify the stiffness and damping data. There are three choices:</p>
+        <ul>
+            <li value="1"><a href="#Coefficients">Coefficients</a>: You should specify two stiffness coefficients (translational and rotational) and two damping coefficients. These can be linear or nonlinear. The stiffness and damping model used is analogous to an OrcaFlex <a href="Links.htm">spring-damper link</a> connecting the in-frame to the out-frame.</li>
+            <li value="2"><a href="#Matrices">Matrices</a>: You should specify full 6×6 linear stiffness and damping matrices. Bear in mind that this linearity may not be appropriate when the separation between the in-frame and the out-frame becomes large.</li>
+            <li value="3"><a href="#Python">Python</a>: The stiffness and damping loads are evaluated via bespoke mathematical formulae specified in a Python script. The loads can be general functions of the position and velocity of the out-frame relative to the in-frame, and can also have explicit simulation time dependence.</li>
+        </ul>
+        <h3><a name="AllowRotationalWinding"></a>Allow rotational winding</h3>
+        <p>This pertains to the calculation of rotational stiffness loads and is pertinent for all three <a href="#StiffnessAndDampingMethod">stiffness and damping methods</a>. The choice is available for <a href="Constraints,Solutionmethod.htm#DirectSolutionMethod">directly solved</a> Cartesian constraints with a single free rotational DOF. If rotational winding is enabled, then the angle of rotation, $\theta$, between the out-frame and the in-frame, is treated as unbounded (i.e. it can take any real value). This means that the stiffness moment continues to increase as the out-frame performs a full 360° rotation around the in-frame, and increases still further over each subsequent winding (e.g. $\theta$=720°, $\theta$=1080°, etc.). If rotational winding is not enabled, then $\theta$ is confined to lie within the primary range of -180° &lt; $\theta \leq$ 180°. This means that a rotation of $\theta$ = 181° is treated as if it were a rotation of $\theta$ = -179° for purposes of the stiffness calculation.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Owing to technical considerations, rotational winding is not permitted if the constraint solution method is <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect</a>, or if the constraint is not Cartesian, or if there is more than one free rotational DOF.</td>
+            </tr>
+        </table>
+        <h2><a name="Coefficients"></a>Stiffness and damping specified by coefficients</h2>
+        <p>Stiffness and damping coefficients may be linear or nonlinear. Linear data are specified by a constant value that is interpreted as follows:</p>
+        <ul>
+            <li value="1">Linear stiffness is multiplied by relative displacement to produce the stiffness load.</li>
+            <li value="2">Linear damping is multiplied by relative velocity to produce the damping load.</li>
+        </ul>
+        <p>Nonlinear data are specified as <a href="Variabledata.htm">variable data</a>:</p>
+        <ul>
+            <li value="1">Nonlinear stiffness is specified by tabulating stiffness load against relative displacement.</li>
+            <li value="2">Nonlinear damping is specified by tabulating damping load against relative velocity.</li>
+        </ul>
+        <p>Nonlinear stiffness data can optionally be treated as <a href="#HystereticStiffness">hysteretic</a>.</p>
+        <p>The stiffness and damping are <i>isotropic</i>, which means that each is the same in all directions, e.g. motion along the $x$-axis has the same stiffness as motion along the $y$-axis. <i>Non-isotropic</i> models can be constructed by connecting two or more constraint objects together <a href="Objectconnections.htm#ChainingConnections">in a chain</a>, with different stiffness and damping data in each. For instance, the first constraint could specify a translational stiffness of 1kN/m with the $x$ DOF free, and the second constraint could specify a translational stiffness of 2kN/m with the $y$ DOF free.</p>
+        <h3>Stiffness data</h3>
+        <p>Linear stiffness is defined by a single value, which applies to both positive and negative displacements.</p>
+        <p><a name="DoubleSidedStiffness"></a>Nonlinear stiffness, for a Cartesian constraint <i>with a single free DOF</i>, is <i>double-sided</i>. That is, the stiffness-displacement table should contain values of both positive and negative displacement. The values may be symmetrical about zero displacement, but do not have to be so (e.g. positive and negative displacements along the $x$-axis can give rise to different stiffnesses). This applies to the translational DOFs and the rotational DOFs separately and independently.</p>
+        <p>Nonlinear stiffness should otherwise be <i>single-sided</i> (with just positive displacements), for Cartesian constraints with more than one free translational DOF or more than one free rotational DOF, and for <i>all</i> <![CDATA[ ]]><a href="Constraints,Curvilinearcoordinates.htm">curvilinear constraints</a>. Why? Well because, for Cartesian constraints, it is not possible to unambiguously assign a sign to a displacement in more than one dimension without introducing discontinuities; for curvilinear constraints, there can be ambiguity even for one-dimensional motion (e.g. if the permitted motion of the out-frame does not pass through the origin of the in-frame).</p>
+        <h3><a name="HystereticStiffness"></a>Hysteretic stiffness data</h3>
+        <p>Nonlinear stiffness variable data can optionally be treated as hysteretic. This is used to model non-elastic stiffness effects that depend upon the past history of the motion. The model used is directly analogous to the one used for line <a href="Linetheory,Calculationstage2bendmoments.htm#HystereticBending">hysteretic bending</a>. The independent variable in the line hysteretic bending model is curvature, whereas for constraints the independent variable is displacement or angular displacement; similarly, the dependent variable in the line model is bend moment, whereas for constraints it is stiffness force or moment. Hysteretic nonlinear stiffness data must always be single-sided, even in the case of a single free DOF, because the hysteresis model is not compatible with double-sided data.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>For constraints with two or three rotational degrees of freedom, the hysteretic rotational stiffness model is strictly only valid for small angular displacements. It may not be appropriate in cases where the out-frame rotates significantly relative to the in-frame. As a rough guide, angular displacements of greater than 30° should be treated with caution, but this will vary on a case-to-case basis.</td>
+            </tr>
+        </table>
+        <h3>Damping data</h3>
+        <p>Linear damping is defined by a single value, which applies to both positive and negative velocity. Positive velocity corresponds to increasing displacement between the in-frame and the out-frame.</p>
+        <p>Nonlinear <i>translational</i> damping data are two-sided: they can be specified for both positive and negative velocity. The translational damping here is analogous to that of <a href="Links.htm">spring-damper link</a> objects. Imagine an invisible link connecting the in-frame to the out-frame. This link applies a stiffness force between the two frames in the usual way. However, the damping force does not resist the instantaneous relative velocity of the out-frame relative to the in-frame, but rather resists the rate of change of the magnitude of the displacement between the two frames (i.e. the rate of change of the length of the link) and acts along the line between the two frames. Motions of the out-frame that do not change the magnitude of the displacement between the two frames (i.e. perpendicular to the link) are therefore undamped. This assumption is made to provide consistency with OrcaFlex <a href="Links,Data.htm#SpringDamperDamping">links</a> and to avoid introducing additional moments between the in-frame and the out-frame.</p>
+        <p>Nonlinear <i>rotational</i> damping data are one-sided, with only positive values of relative angular velocity. The damping moment applied is proportional to the magnitude of the instantaneous angular velocity between the out-frame and the in-frame, in the direction opposing that angular velocity.</p>
+        <h3>Values at zero</h3>
+        <p>To be well-defined, stiffness and damping data should usually specify zero load at zero displacement (stiffness) and zero relative velocity (damping). The only exception to this rule is the case of Cartesian constraints with no more than a single translational DOF and no more than a single rotational DOF, for which (as <a href="#DoubleSidedStiffness">above</a>) it is possible to unambiguously define a non-zero stiffness force at zero displacement and angular displacement. However, the damping force must always be zero at zero relative velocity in all cases, without exception.</p>
+        <h2><a name="Matrices"></a>Stiffness and damping specified by full 6×6 matrices</h2>
+        <p>This option allows you to specify full 6×6 linear stiffness and damping matrices. Each 6×6 matrix can be decomposed into 4 3×3 blocks. For the stiffness matrix, $K$, these blocks have the following units:
+        \begin{equation}
+            \left[
+                \begin{matrix}
+                    \dfrac{F}{L}  &amp; \dfrac{F}{\rad}  \\
+                    \dfrac{FL}{L} &amp; \dfrac{FL}{\rad}
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $F$ and $L$ denote the <a href="Generaldata.htm#GeneralDataUnits">units</a> of force and length, respectively. For the damping matrix, $C$, the block units are:
+        \begin{equation}
+            \left[
+                \begin{matrix}
+                    \dfrac{F}{L/T}  &amp; \dfrac{F}{\rad/T}  \\
+                    \dfrac{FL}{L/T} &amp; \dfrac{FL}{\rad/T}
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $T$ denotes the unit of time. The stiffness force, $\vec{F}_\textrm{stiffness}$, and moment, $\vec{M}_\textrm{stiffness}$, are computed as follows:
+        \begin{eqnarray}
+            \vec{F}_\textrm{stiffness} &amp;=&amp; -K_\textrm{top-left} \, \vec{p}- K_\textrm{top-right} \vec{R} \\
+            \vec{M}_\textrm{stiffness} &amp;=&amp; -K_\textrm{bottom-left} \, \vec{p}- K_\textrm{bottom-right} \vec{R}
+        \end{eqnarray}
+        where $\vec{p} = (x, y, z)^\textrm{T}$ and $\vec{R} = (Rx, Ry, Rz)^\textrm{T}$, with $x$, $y$, $z$, $Rx$, $Ry$ and $Rz$ being the six internal <a href="Constraints,CalculatedDOFs.htm#ConstraintDOFs">constraint degrees of freedom</a>. $\vec{R}$ has been written as a vector for convenience, although it really only behaves like one in the limit where its magnitude is vanishingly small.</p>
+        <p>The damping force, $\vec{F}_\textrm{damping}$, and moment, $\vec{M}_\textrm{damping}$, are computed as follows:
+        \begin{eqnarray}
+            \vec{F}_\textrm{damping} &amp;=&amp; -C_\textrm{top-left} \, \dot{\vec{p}} - C_\textrm{top-right} \vec{\omega} \\
+            \vec{M}_\textrm{damping} &amp;=&amp; -C_\textrm{bottom-left} \, \dot{\vec{p}} - C_\textrm{bottom-right} \vec{\omega}
+        \end{eqnarray}
+        where $\dot{\vec{p}}$ and $\vec{\omega}$ are, respectively, the out-frame velocity and angular velocity (relative and with respect to the in-frame).</p>
+        <p>$\vec{F}_\textrm{stiffness}$, $\vec{M}_\textrm{stiffness}$, $\vec{F}_\textrm{damping}$ and  $\vec{M}_\textrm{damping}$ are load vectors defined with respect to the axes of the in-frame. They act directly on the out-frame, but also induce an equal and opposite reaction on the in-frame. This ensures that the total internal stiffness and damping load within the constraint is always zero.</p>
+        <p>The stiffness and damping loads calculated in this way are linear in the four quantities $\vec{p}$, $\vec{R}$, $\dot{\vec{p}}$ and $\vec{\omega}$. It is important to bear in mind that this linearity may not be appropriate when the separation between the in-frame and the out-frame becomes large.</p>
+        <h2><a name="Python"></a>Stiffness and damping specified by a Python model</h2>
+        <p>A Python model allows you specify the stiffness and damping loads (acting between the in-frame and the out-frame) in terms of bespoke mathematical formulae. It is a <a href="Pythonvariabledata.htm">Python variable data source</a> with the following outputs and inputs:</p>
+        <h3>Outputs</h3>
+        <ul>
+            <li value="1"><code>F</code>: the force applied to the out-frame by the in-frame.</li>
+            <li value="2"><code>M</code>: the moment applied to the out-frame by the in-frame.</li>
+        </ul>
+        <p>The components of <code>F</code> and <code>M</code> are defined with respect to the axes of the in-frame. The loads acting on the out-frame are automatically back-reacted onto the in-frame, to ensure that the total internal stiffness and damping loads within the constraint always sum to zero.</p>
+        <h3>Inputs</h3>
+        <ul>
+            <li value="1"><code>p</code>: the position vector of the out-frame, relative and with respect to the in-frame; the three components of p are the internal <a href="Constraints,CalculatedDOFs.htm#ConstraintDOFs">translational degrees of freedom</a> of the constraint, $x$, $y$ and $z$. <code>p</code> has been defined as a vector for convenience, to enable you to write basic vector equations in your Python equation script. The individual $x$, $y$ and $z$ components correspond to <code>p[0]</code>, <code>p[1]</code> and <code>p[2]</code>, respectively.</li>
+            <li value="2"><code>R</code>: an array containing the three internal <a href="Constraints,CalculatedDOFs.htm#ConstraintDOFs">rotational degrees of freedom</a> of the constraint, $Rx$, $Ry$ and $Rz$.</li>
+            <li value="3"><code>v</code>: the velocity vector of the out-frame, relative and with respect to the in-frame. <code>v</code> is the time derivative of <code>p</code>.</li>
+            <li value="4"><code>w</code>: the angular velocity vector of the out-frame, relative and with respect to the in-frame.</li>
+            <li value="5"><code>t</code>: the <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a>.</li>
+        </ul>
+        <p>In addition, the following quantities can be used in your Python variable data <a href="Pythonvariabledata.htm#EquationScript">equation script</a>:</p>
+        <ul>
+            <li value="1"><code>pMag</code>: the magnitude of <code>p</code>; this is the distance between the in-frame and the out-frame.</li>
+            <li value="2"><code>RMag</code>: the magnitude of <code>R</code>; this is the angle of the <a href="https://en.wikipedia.org/wiki/Axis%E2%80%93angle_representation" target="_blank">axis-angle</a> rotation vector that relates the out-frame to the in-frame.</li>
+            <li value="3"><code>vMag</code>: the magnitude of <code>v</code>; this is the speed of the out-frame relative to the in-frame.</li>
+            <li value="4"><code>wMag</code>: the magnitude of <code>w</code>; this is the angular speed of the out-frame relative to the in-frame.</li>
+            <li value="5"><code>t0</code>, the simulation time at the start of the simulation.</li>
+            <li value="6"><code>rampStartTime</code>, the simulation time at which the ramp becomes non-zero.</li>
+            <li value="7"><code>rampFinishTime</code>, the simulation time at which the ramp becomes equal to one.</li>
+            <li value="8"><code>ramp</code>, the current value of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+            <li value="9"><code>rampDot</code>, the first time derivative of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+            <li value="10"><code>rampDotDot</code>, the second time derivative of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+            <li value="11"><code>intRamp</code>, the time integral of the <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</li>
+        </ul>
+        <h3>Example</h3>
+        <p>Python stiffness and damping models are illustrated by the following fun example, which has been set up to simulate the orbits of the planets around the Sun:</p>
+        <p><a href="../resources/Constraints/solarSystem/solarSystem.zip"><button>Download example</button></a>
+        </p>
+        <p>When you download and unzip the example, you will find two files: <i>solarSystemParent.dat</i> and <i>solarSystem.yml</i>, the second file restarting from the end of the first. The analysis contains nine 6D buoys to represent the Sun and the eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. A technical explanation of the model set-up will be detailed below. For now, simply run both models and open the <i>solarSystem.wrk</i> workspace after the restart analysis has concluded. To gain the best view of the model, it is advisable to turn off the drawing of <a href="Preferences.htm#PreferencesDrawLocalAxes">axes</a> in the 3D view, and turn on the drawing of <a href="Preferences.htm#PreferencesDrawNameLabels">name labels</a> and <a href="Replayparameters.htm#ReplayShowTrails">trails</a>. When you do this, you will see that the planets orbit the Sun:</p>
+        <p class="Figure">
+            <img src="../image/175/solarSystem.gif" width="400px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>The motion of the inner planets</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>To make the replay easier to view, the physical properties of the model have been scaled so that 1000s of simulation time corresponds to one year of physical time.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>The initial conditions (positions and velocities) of the planets are only approximate. The model has been created merely to demonstrate Python stiffness and damping models, and the resulting simulation is not expected to be a completely accurate representation of planetary motion.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>It looks as if the Sun is stationary in the above image; however, if you look closely in the 3D view, you will see that it actually moves.</td>
+            </tr>
+        </table>
+        <p>Notice that the orbital period of the Earth is approximately one year (1000s of simulation time). Let us now breakdown the constituent elements of the model:</p>
+        <ul>
+            <li value="1">Nine 6D buoys to represent the Sun and the eight planets. The only relevant property of these objects is their mass.</li>
+            <li value="2">Each of the nine celestial bodies (e.g. <i>Venus</i>) is connected to a constraint (e.g. <i>VenusFrame</i>) which controls its motion. In the parent analysis, these constraint impose a constant velocity to their corresponding body, so that it restarts with initial conditions that are an approximate reflection of the real solar system (at some particular instance). In the restart, the imposed motion is removed and the constraint instead allows the buoy to move freely in the x-y plane only.</li>
+            <li value="3">In the restart, thirty-six new constraints have been added, one for each pair of celestial bodies (e.g. <i>Uranus-Neptune gravity</i>). These constraints have <a href="Constraints,Solutionmethod.htm#DoubleSidedConnections">double-sided connections</a> enabled, with the in-frame connected to one of the bodies and the out-frame connected to the other. All six internal degrees of freedom of these constraints are free, which means that the out-frame and the in-frame are able to move completely independently of each other. Each of these constraints uses a Python stiffness and damping model (<i>gravityModel</i>), which provides the gravitational interaction between the two bodies.</li>
+        </ul>
+        <p>The <i>gravityModel</i> stiffness and damping model has the following <a href="Pythonvariabledata.htm#EquationScript">equation script</a>:</p>
+        <div class="codesection">F = -G*m1*m2*p/pMag**3
+        </div>
+        <p>This is a vector equation encoding <a href="https://en.wikipedia.org/wiki/Newton%27s_law_of_universal_gravitation" target="_blank">Newton's law of gravity</a>. This law states that the attractive gravitational force between two objects is directly proportional to the product of their masses, <span>m1</span> and <span>m2</span>, and inversely proportional to the square of their separation, <span>pMag</span>. The constant of proportionality is <span>G</span>, the <i>gravitational constant</i>. In <i>gravityModel</i>, <span>G</span>, <span>m1</span> and <span>m2</span> have been defined as <a href="Pythonvariabledata.htm#Constants">Python variable data constants</a>, with the value of <span>G</span> having been adjusted to reflect the units system of the model, and the fact that time has been rescaled to condense one year of real time into 1000s of simulation time. The values of <span>m1</span> and <span>m2</span> are <a href="Pythonvariabledata.htm#ConstantContext">context-dependent</a> and vary for each interacting pair of objects. <span>G</span> is universal, and takes the same value in all contexts.</p>
+        <p>This is just intended as a fun example to illustrate the utility of Python stiffness and damping models. In practice, this feature allows bespoke stiffness and damping models to be defined for a wide variety of applications where the <b>coefficient</b> and <b>matrices</b> <![CDATA[ ]]><a href="#StiffnessAndDampingMethod">methods</a> have insufficient generality.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

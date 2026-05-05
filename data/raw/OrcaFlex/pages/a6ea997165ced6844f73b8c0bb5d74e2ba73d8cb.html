@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|3D views">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>How objects are drawn</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>How objects are drawn</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Wire frame drawing</h2>
+        <p>Objects are drawn as a series of connected lines – a wire frame – with the pen colour, line width and style (solid, dashed etc.) defined by the object's drawing data. You can change the pen colours etc. for an object at any time by editing the drawing data for that object. To change the pen colour, click the colour button on the data form and select the new colour.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>In Windows, a line width of zero does <b>not</b> mean "do not draw" – it means draw with the minimum line width. To suppress drawing either set the line style to be clear or else <a href="Modelbrowser.htm#ModelBrowserShowHide">hide</a> the object.</td>
+            </tr>
+        </table>
+        <p>In a wire frame view, the various specific objects are drawn as follows.</p>
+        <ul>
+            <li value="1">The various <a href="Coordinatesystems.htm">coordinate systems</a> can be drawn as small triplets of lines showing their origin and the orientation of their axes. The wave, current and wind directions can be drawn as arrows in the top right-hand corner of 3D views. You can control both <a href="Preferences.htm#Preferences3DViewAxes">what is drawn</a> and the <a href="Environment,Drawing.htm">drawing data</a> used.</li>
+            <li value="2">The <a href="Environment.htm">seabed</a> is drawn as a grid using the <a href="Environment,Drawing.htm#SeabedPen">seabed pen</a>.</li>
+            <li value="3"><a name="DrawingSeaSurface"></a>The <a href="Environment.htm">sea surface</a> is drawn as a grid or as a single line. This is controlled by the user's choice of <b>surface type</b> specified on the drawing page on the environment data form. If the type is set to <b>single line</b> then one line is drawn, aligned in the primary wave direction (that of the first <a href="Environment,Wavedata.htm#NumberOfWaveTrains">wave train</a>). If the type is set to <b>grid</b> then a grid of lines is drawn, aligned with the primary wave direction. This line or grid is drawn using the <a href="Environment,Drawing.htm#SeaSurfacePen">sea surface pen</a>.</li>
+            <li value="4"><a href="Shapes.htm">Shapes</a> are drawn either as wire frames (<a href="Shapes,Blocks.htm">blocks</a>, <a href="Shapes,Cylinders.htm">cylinders</a> and <a href="Shapes,Curvedplates.htm">curved plates</a>) or as a grid (<a href="Shapes,Planes.htm">planes</a>). As well as controlling the pen colour, width and style, you can also control the number of lines used to draw a shape.</li>
+            <li value="5"><a href="Vessels.htm">Vessels</a> are drawn as a wire frame of edges and vertices defined on the <a href="Vesseldata,Drawing.htm">vessel</a> and <a href="Vesseltypes,Drawing.htm">vessel types</a> data forms.</li>
+            <li value="6"><a href="3Dbuoys.htm">3D buoys</a> are drawn as a single vertical line of length equal to the height of the buoy.</li>
+            <li value="7"><a href="6Dbuoys.htm">6D buoys</a> are drawn as a wire frame of edges and vertices. Spar buoys and towed fish are represented by a <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm#SparBuoyDrawing">stack of cylinders</a> and are drawn accordingly, with a choice of square or circular cylinders. Lumped buoys have no defined geometry, so the vertices and edges or panels are explicitly user-defined on the buoy data form.</li>
+            <li value="8"><a href="6Dbuoys,Wings.htm">6D buoy wings</a> are drawn as rectangles in either the 6D buoy pen or the wing type pen as determined by the <a href="Wingtypedata.htm#WingTypeDataPen">wing type data</a>.</li>
+            <li value="9"><a href="Lines.htm">Lines</a> are drawn as a series of straight lines, one for each segment, joining points drawn at each node. Separate pens are used for the segments and nodes, so you can, for example, increase the pen width used for the nodes to make them more visible. There is also, on the <a href="Linedata,Drawing.htm">line data</a> form, a choice of which pen to use to draw the segments.</li>
+            <li value="10"><a href="Attachments,Clumps.htm">Clumps</a> are drawn as a thin vertical bar.</li>
+            <li value="11"><a href="Attachments,Dragchains.htm">Drag chains</a> are drawn using the colour and line style specified on the <a href="Attachmenttypes.htm">attachment types form</a>. The hanging part of the chain is drawn as a line, of length equal to the hanging length and at the angle calculated using the above theory. The supported part of the chain (if any is supported) is separately drawn as a blob at the seabed, directly beneath the node. The drag chain drawing therefore directly reflects the way in which the chain is modelled.</li>
+            <li value="12"><a href="Attachments,Flexjoints.htm">Flex joints</a> are drawn as a circular blob using the colour and line style specified on the <a href="Attachmenttypes.htm">attachment types form</a>.</li>
+            <li value="13"><a href="Links.htm">Links</a> and <a href="Winches.htm">winches</a> are drawn as straight line segments joining the connection points.</li>
+            <li value="14"><a href="Constraints.htm">Constraints</a> are drawn as a pair of axes representing the in-frame and the out-frame, using the colour and line style specified on the <a href="Constraints,Drawing.htm">constraint data form</a>. The axis labels are drawn in user-specified colours which indicate whether individual degrees of freedom are free, fixed or imposed. If appropriate, then the <a href="Constraints,Curvilinearcoordinates.htm#ConstraintMapping">coordinate mapping</a> associated with a <a href="Constraints,Curvilinearcoordinates.htm">curvilinear constraint</a> is <a href="Constraints,Drawing.htm">drawn</a> as a series of straight line segments representing the gridlines of the mapping.</li>
+            <li value="15"><a href="Supports,Modelling.htm">Support cylinders</a> are drawn as a straight line. The cylinder length is defined by the <a href="Supports,Supporttypedata.htm">support type</a>. Optionally the support cylinder ends can be drawn as circles with the support type <a href="Supports,Supporttypedata.htm#SupportTypeDiameter">diameter</a>.</li>
+            <li value="16"><a href="Morisonelements.htm">Morison elements</a> are drawn as a straight line, with length defined by the <a href="Morisonelements.htm#MorisonElementLength">element data</a>.</li>
+            <li value="17"><a href="Environment,Winddata.htm#WindFullField">Full field wind</a> is drawn as a 2D grid using the <a href="Environment,Drawing.htm#WindPen">wind pen</a>, representing a slice, in the vertical $yz$ plane, of the full 3D wind field at the wind origin. Optionally, the wind field can also be drawn as arrows, representing the wind vectors on a series of <a href="Environment,Drawing.htm#FullFieldWindDrawing">user-specified $yz$ planes</a>. The size, and colour, of these arrows is determined by the wind speed at each position and the <a href="Environment,Drawing.htm#FullFieldWindDrawing">vector field scale</a>.</li>
+            <li value="18">Line <a href="Linedata,Seabed.htm#CoveredSections">covered sections</a> are not fully-fledged physical objects in the model; instead, the <a href="Linedata,Seabed.htm#CoverHeight">height</a> of the cover is defined on a per arc length basis when the line is at some datum, <a href="Linedata,Seabed.htm#AsBuriedSeabedPenetration">as-buried</a>, position. The covering material has no lateral extent and so cannot be drawn as a 3-dimensional object. Instead, it is drawn as a curve in the same vertical plane as the line (which moves horizontally with the line), to be interpreted as a rough representation of how close the line is to exiting the top of the cover. To make the drawing easier to visualise, the covered section is shown to form a closed loop down to, and along, the seabed. This is for cosmetic purposes only, and you should not necessarily read any physical significance into it.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Covered sections are only drawn in the <a href="#">wire frame</a> view. The <a href="Covertypes.htm#DrawingPen">pen</a> used for the drawing is determined by the <a href="Covertypes.htm">cover type</a> associated with the covered section.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Any covered section for which the <a href="Linedata,Seabed.htm#CoverHeight">cover height</a> has been set to N/A will not be drawn.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Since the drawing does not take into account deformations of the seabed in the presence of the line, it is technically possible (although extremely unlikely) for the top of the cover to be defined beneath the seabed (as drawn in the 3D view). OrcaFlex ignores this for purposes of the drawing: the top of the cover will never drawn below the seabed.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Cover types with multiple <a href="Covertypes.htm#Layers">layers</a> can also be drawn.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Some nodes can be buried under under multiple covered sections simultaneously. Each covered section will be drawn separately in this case.</td>
+            </tr>
+        </table>
+        <h3><a name="ConnectionDrawing"></a>Connections</h3>
+        <p>All OrcaFlex model objects can be <a href="Objectconnections.htm">connected to</a> other objects, and we use the terminology that a <i>child</i> object is connected <i>to</i> a <i>parent</i> object. To denote the possible connection points on child objects in a wire frame drawing, we draw them as the following small shapes:</p>
+        <ul>
+            <li value="1">On a line or a link, end A is drawn as a triangle, end B as a circle. <a href="Linedata,Mid-lineconnections.htm">Mid-line connections</a> are drawn as squares.</li>
+            <li value="2">Similarly for a winch, the first connection is drawn as a triangle, the last as a circle, and the others as squares.</li>
+            <li value="3">For all other objects, we draw triangles.</li>
+        </ul>
+        <p>Their colour is determined by the nature of the connection:</p>
+        <ul>
+            <li value="1">If the connection is made to a parent object, it is drawn in the colour of the parent object.</li>
+            <li value="2">A <b>fixed</b> connection is drawn in the colour of the <a href="Coordinatesystems.htm">global axes</a>.</li>
+            <li value="3">An <b>anchored</b> connection is drawn in the <a href="Environment.htm">seabed</a> colour.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Connection drawing can be disabled from the <a href="Preferences.htm#PreferencesDrawConnections">preferences form</a>, from the <a href="Viewmenu.htm#MenuViewAxes">view</a> menu, or by a <a href="Viewfilters.htm">view filter</a>.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Connections are only drawn when the model is in <a href="Modelstates.htm">reset or statics complete</a> state.</td>
+            </tr>
+        </table>
+        <h2>Shaded drawing</h2>
+        <p>For shaded views the various objects are drawn as follows:</p>
+        <ul>
+            <li value="1"><a href="Preferences.htm#PreferencesDrawViewAxes">View axes</a> and <a href="Preferences.htm#PreferencesDrawGlobalAxes">global axes</a> are drawn as small triplets of lines showing their origin and the orientation of their axes. The wave, current and wind directions can be drawn as arrows in the top right-hand corner of 3D views. You can control both <a href="Preferences.htm#Preferences3DViewAxes">what is drawn</a> and the <a href="Environment,Drawing.htm">drawing data</a> used.</li>
+            <li value="2">The <a href="Environment.htm">seabed</a> is drawn with a <a href="Environment,Drawing.htm#ShadedSeabedDrawType">solid pen colour, or as a procedurally textured surface</a>. The surface can be drawn with a user-specified level of <a href="Environment,Drawing.htm#SeabedTranslucency">translucency</a>.</li>
+            <li value="3">The <a href="Environment.htm">sea surface</a> is drawn using a <a href="Shadedgraphics.htm#SeaSurface">physically based rendering approach</a>, modelling both refracted and reflected light. <a href="Environment,Drawing.htm#SeaSurfaceRipples">Small ripples</a> can be added to the surface.</li>
+            <li value="4"><a href="Shapes.htm">Shapes</a> are drawn as solid objects and <a href="Shapes,Planes.htm">planes</a> allow for user-specified levels of <a href="Shapes,Drawing.htm#ShapeShadedDrawing">translucency</a>. Alternatively shapes can be represented by an <a href="Shapes,Drawing.htm#ShapeShadedDrawing">imported 3D model</a>.</li>
+            <li value="5"><a href="Vessels.htm">Vessels</a> are drawn as a solid, filled-in shape based on the <a href="Vesseltypes,Drawing.htm#VesselTypeDrawing">wire frame data</a>. Alternatively vessels can be represented by an <a href="Vesseltypes,Shadeddrawing.htm#VesselTypeShadedDrawing">imported 3D model</a>.</li>
+            <li value="6"><a href="3Dbuoys.htm">3D buoys</a> and <a href="Attachments,Clumps.htm">clumps</a> are drawn as an ellipsoid with the specified volume and height.</li>
+            <li value="7">Lumped <a href="6Dbuoys.htm">6D buoys</a> are drawn as a solid, filled-in shape based on their <a href="6Dbuoys,Lumpedbuoydrawing.htm">wire frame data</a>. Spar buoys and towed fish are drawn as solid objects using the specified <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm#StackedBuoyGeometry">cylinder geometry</a>. Alternatively 6D buoys can be represented by an <a href="6Dbuoys,Shadeddrawing.htm#BuoyShadedDrawing">imported 3D model</a>.</li>
+            <li value="8"><a href="6Dbuoys,Wings.htm">6D buoy wings</a> are drawn as plates using their specified span and chord. Alternatively they can be represented by an <a href="Wingtypedata.htm#WingShadedDrawing">imported 3D model</a>.</li>
+            <li value="9"><a href="Lines.htm">Lines</a> are drawn as a series of cylinders, one for each segment using the <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a> as specified on the line type data form. There is also, on the <a href="Linedata,Drawing.htm">line data</a> form, a choice of which pen to use to draw the segments.</li>
+            <li value="10"><a href="Attachments,Dragchains.htm">Drag chains</a> are drawn as a chain with bar diameter derived from the drag chain's <a href="Attachments,Dragchains.htm#DragChainDiameter">effective diameter</a>.</li>
+            <li value="11"><a href="Attachments,Flexjoints.htm">Flex joints</a> are drawn as cylinders with radius $2R$ and length $4R$ where $R$ is the radius of the node to which the flex joint is attached.</li>
+            <li value="12"><a name="LinkShadedDrawing"></a><a href="Links.htm">Links</a> and <a name="WinchShadedDrawing"></a><a href="Winches.htm">winches</a> are drawn as a series of cylinders joining the connection points. The diameter of the cylinders can be specified on the object's data form. Intermediate winch connections points are (optionally) drawn as spheres.</li>
+            <li value="13"><a href="Constraints.htm">Constraints</a> are drawn as a pair of axes representing the in-frame and the out-frame, using the colour and line style specified on the <a href="Constraints,Drawing.htm">constraint data form</a>. The axis labels are drawn in user-specified colours which indicate whether individual degrees of freedom are free, fixed or imposed. If appropriate, then the <a href="Constraints,Curvilinearcoordinates.htm#ConstraintMapping">coordinate mapping</a> associated with a <a href="Constraints,Curvilinearcoordinates.htm">curvilinear constraint</a> is <a href="Constraints,Drawing.htm">drawn</a> as a series of cylinders representing the gridlines of the mapping. The diameter of the cylinders can be specified on the constraint's data form.</li>
+            <li value="14"><a href="Supports,Modelling.htm">Support cylinders</a> are drawn as cylinders with length and diameter defined by the <a href="Supports,Supporttypedata.htm">support type</a>.</li>
+            <li value="15"><a href="Morisonelements.htm">Morison elements</a> are drawn as a cylinders, with length defined by the <a href="Morisonelements.htm#MorisonElementLength">element data</a> and diameter defined by the shaded drawing diameter of the element type. If a value of ~ is specified then the diameter is taken to be the <a href="Morisonelements.htm#MorisonElementDragDiameters">normal drag diameter</a>.</li>
+            <li value="16"><a href="Environment,Winddata.htm#WindFullField">Full field wind</a> can optionally be drawn as arrows, representing the wind vectors on a series of <a href="Environment,Drawing.htm#FullFieldWindDrawing">user-specified $yz$ planes</a>. The size, and colour, of these arrows is determined by the wind speed at each position and the <a href="Environment,Drawing.htm#FullFieldWindDrawing">vector field scale</a>.</li>
+            <li value="17">Line <a href="Linedata,Seabed.htm#CoveredSections">covered sections</a> are not drawn in the shaded drawing view.</li>
+        </ul>
+        <h2><a name="NameLabels"></a>Name labels</h2>
+        <p>There is a choice for which colour is used to draw the name label of each object:</p>
+        <ul>
+            <li value="1"><b>Object colour</b>: the name label is drawn using the pen colour.</li>
+            <li value="2"><b>Specified colour</b>: the name label is drawn using a colour of your choice.</li>
+        </ul>
+        <p>It may be easier to identify objects when the name label is drawn in the object's pen colour. However, in a shaded view this can make the name label hard to read, so you may want to specify a different contrasting colour instead.</p>
+        <p>The size of the name labels is controlled by the <a href="Preferences.htm#PreferencesLabelScale">label scale</a>.</p>
+        <h2>Customising drawing</h2>
+        <ul>
+            <li value="1"><a name="HidingObjects"></a>You can choose, in the <a href="Modelbrowser.htm#ModelBrowserShowHide">model browser</a> and on the <a href="Allobjectsdataform.htm#AllObjectsOtherData">all objects</a> data form, to hide objects, in which case they are not drawn in any wire frame or shaded views. Note that this does not exclude them from the OrcaFlex calculation: they have the same effect on the model, whether they are drawn or not.</li>
+            <li value="2">Different aspects of the drawing (e.g. local axes, node axes, name labels, etc.) can be shown or hidden using the <a href="Preferences.htm#Preferences3DViewAxes">view preferences</a>.</li>
+            <li value="3">For more fine-grained control of all aspects of model drawing, <a href="Viewfilters.htm">view filters</a>, which use pattern matching techniques, can be applied to individual view windows.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

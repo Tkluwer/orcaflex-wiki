@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Spar buoy and towed fish added mass and damping</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Spar buoy and towed fish added mass and damping</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\rad}{\textrm{rad}}$
+        </div>
+        <p><a name="StackedBuoyFirstOrderLoadsBy"></a>There are two choices to be made on the added mass and damping page of the spar buoy and towed fish data form, regarding the way in which these first order effects are modelled:</p>
+        <ul>
+            <li value="1">whether the velocity that is used in the damping load calculation is the buoy velocity <a href="6Dbuoys,Commondata.htm#BuoyDampingRelativeTo">relative to the earth or relative to the fluid</a></li>
+            <li value="2">whether the added mass and damping are specified by <a href="#SparBuoyValuesForEachCylinder">values for each cylinder</a> or by <a href="#StackedBuoyRAOsAndMatricesForBuoy">RAOs and matrices</a> for the whole buoy.</li>
+        </ul>
+        <h2><a name="SparBuoyValuesForEachCylinder"></a>Values for each cylinder</h2>
+        <p>The added mass and damping effects are calculated separately for each <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm#StackedBuoyCylinders">cylinder</a> using <a href="Morison'sequation.htm">Morison's equation</a>.</p>
+        <h3><a name="StackedBuoyCylinderAddedMass"></a>Added mass</h3>
+        <p>Separate <a href="6Dbuoytheory,Sparbuoyandtowedfishaddedmassanddamping.htm">added mass coefficients</a> $\Ca$ are given for flow normal to ($x$ and $y$ directions) and axially along ($z$-direction) the cylinder. The coefficients for the normal direction may be <a href="Variabledata.htm">variable</a> with <a href="Slammingtheory.htm#NormalisedSubmergence">submergence</a>; axial coefficients must be constant. Translational added mass effects are calculated using the displaced mass as the reference mass for each cylinder: specifically, instantaneous displacement for <a href="6Dbuoytheory,Sparbuoyandtowedfishaddedmassanddamping.htm#AddedMassConstantCoeff">constant coefficients</a> and fully-submerged displacement for <a href="6Dbuoytheory,Sparbuoyandtowedfishaddedmassanddamping.htm#BuoyVariableAddedMassCoefficient">variable coefficients</a>.</p>
+        <p>Translational inertia coefficients $\Cm$ are given in the same way for normal and axial directions, though only constant values are allowed here. A value of ~ tells OrcaFlex to use the usual <a href="Morison'sequation.htm#FroudeKrylov">"Froude-Krylov plus added mass" formulation</a> for inertia.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The Froude-Krylov force will always be applied to the buoy if Cm is set to '~', even if $\Ca=0$. To suppress all fluid inertia effects you need to set both $\Ca$ and $\Cm$ to zero.</td>
+            </tr>
+        </table>
+        <p>Rotational added inertia is specified directly: no reference inertia is invoked. Separate values are given for rotation about the cylinder axis and normal to that axis.</p>
+        <h3><a name="StackedBuoyCylinderDamping"></a>Damping</h3>
+        <p>The <a href="6Dbuoytheory,Sparbuoyandtowedfishaddedmassanddamping.htm#SparBuoyTheoryDampingForcesandMoments">damping forces and moments</a> are the hydrodynamic loads that are proportional to cylinder velocity and angular velocity, respectively. You specify whether the velocity used is the cylinder velocity <a href="6Dbuoys,Commondata.htm#BuoyDampingRelativeTo">relative to the earth or to the fluid</a>. This only affects the translational velocity: since the fluid is considered irrotational, the angular velocity is the same in either case.</p>
+        <p>These damping terms are primarily intended to represent radiation damping on 6D buoys, in which case damping relative to <b>earth</b> should normally be chosen. This generally applies to surface-piercing buoys, where the waves generated by the buoy motion effectively extract energy from the buoy motion.</p>
+        <p>For a fully-submerged buoy, however, wave radiation damping will not normally arise (unless it is close to the surface). The damping data can then instead be used to represent linear skin friction, in which case damping relative to <b>fluid</b> should be chosen. Note, however, that such linear damping is usually not significant compared to the <a href="6Dbuoys,Sparbuoyandtowedfishdragslam.htm#StackedBuoyDrag">quadratic drag</a>.</p>
+        <p>The damping forces and moments are given by the <b>unit damping force</b> and <b>unit damping moment</b> for the normal and axial directions. These are the force and moment that the cylinder will experience, in that direction, when the cylinder velocity (<a href="6Dbuoys,Commondata.htm#BuoyDampingRelativeTo">relative to earth or fluid</a>, for damping forces) in that direction is 1 length unit per unit time.</p>
+        <h2><a name="StackedBuoyRAOsAndMatricesForBuoy"></a>RAOs and matrices for buoy</h2>
+        <p>The linear hydrodynamic effects are specified by giving wave force and moment RAOs, and added mass and damping matrices. Normally these data would come from an external source, such as a diffraction program.</p>
+        <p>This option was developed primarily for CALM buoys with diameter in the range 5m to 15m, and is only appropriate for circularly-symmetric <a href="6Dbuoys.htm#Spar6DBuoys">spar buoys</a> whose axis undergoes only small oscillations about vertical. It is therefore not available for <a href="6Dbuoys.htm#6DTowedFish">towed fish</a>.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The RAOs and added mass and damping matrices apply to the mean position of the buoy. They are not modified to account for any variations in buoy attitude or immersion, so this option is only suitable for buoys that undergo small oscillations about their mean position.</td>
+            </tr>
+        </table>
+        <h3><a name="StackedBuoyRAOAddedMassDampingOrigin"></a>RAO, added mass and damping origin</h3>
+        <p>The coordinates, with respect to <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm">buoy axes</a>, of the point on the buoy at which the RAOs and added mass and damping matrices are applied. At this point,</p>
+        <ul>
+            <li value="1">The wave conditions are evaluated and the RAO wave loads are applied</li>
+            <li value="2">The velocity for the damping calculation is evaluated, and the damping load is applied</li>
+            <li value="3">The added mass matrix is applied</li>
+        </ul>
+        <p>Because the buoy is assumed to be axisymmetric, the $x$ and $y$ coordinates of the RAO origin should coincide with those of the <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm#SparBuoyCentreofBase">stack base origin position</a>: OrcaFlex will warn you if this is not the case.</p>
+        <h3><a name="StackedBuoyWaveLoadRAOs"></a>Wave force and moment RAOs</h3>
+        <p>This table of RAOs gives the amplitudes and phases of the surge force, heave force and pitch moment RAOs, as a function of wave angular frequency. The RAOs must follow the conventions that the force and moment amplitudes are those applied at the <a href="#StackedBuoyRAOAddedMassDampingOrigin">RAO, added mass and damping origin</a> due to a unit amplitude wave, and the phases are lags, in degrees, from the time the wave crest passes that origin until the maximum positive force or moment occurs.</p>
+        <h3><a name="StackedBuoyAddedMassAndDampingMatrices"></a>Added mass and damping matrices</h3>
+        <p>In reality, added mass and damping matrices are frequency-dependent (as for OrcaFlex <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingFrequency">vessels</a>), but for buoys you can only enter the matrices for one frequency. You should give the values for the principal frequency of excitation expected.</p>
+        <p>The added mass and damping matrices are $6{\times}6$ symmetric matrices, so only the cells on and above the leading diagonal are editable. The cells below the leading diagonal are non-editable and always reflect the corresponding cell values above the diagonal.</p>
+        <p>The units of the $3{\times}3$ blocks of the added mass matrix are
+        \begin{equation} \nonumber
+            \left[
+                \begin{matrix}
+                    M &amp; ML \\
+                    ML &amp; ML^2
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $M$ and $L$ denote the <a href="Generaldata.htm">units</a> of mass and length, respectively.</p>
+        <p>The units of the $3{\times}3$ blocks of the damping matrix are
+        \begin{equation} \nonumber
+            \left[
+                \begin{matrix}
+                    \dfrac{F}{L/T}  &amp; \dfrac{F}{\rad/T}  \\
+                    \dfrac{FL}{L/T} &amp; \dfrac{FL}{\rad/T}
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $F$, $L$ and $T$ denote the <a href="Generaldata.htm#GeneralDataUnits">units</a> of force, length and time, respectively.</p>
+        <p>Because the buoy is assumed to be axisymmetric, these matrices should both have the axisymmetric form
+        \begin{equation} \nonumber
+            \left[
+                \begin{matrix}
+                    a &amp; 0 &amp; 0 &amp; 0 &amp; b &amp; 0 \\
+                    0 &amp; a &amp; 0 &amp; -b &amp; 0 &amp; 0 \\
+                    0 &amp; 0 &amp; c &amp; 0 &amp; 0 &amp; 0 \\
+                    0 &amp; -b &amp; 0 &amp; d &amp; 0 &amp; 0 \\
+                    b &amp; 0 &amp; 0 &amp; 0 &amp; d &amp; 0 \\
+                    0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; e
+                \end{matrix}
+            \right]
+        \end{equation}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

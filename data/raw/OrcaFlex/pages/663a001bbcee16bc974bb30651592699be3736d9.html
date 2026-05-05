@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Curvilinear examples</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Curvilinear examples</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a href="Constraints,Curvilinearcoordinates.htm">Curvilinear constraints</a> are an extremely versatile feature of OrcaFlex; here, we give just a few examples of how they can be used.</p>
+        <h3>Time-dependent mappings</h3>
+        <p>Time-dependent mappings can constrain the motion of the out-frame to curves and surfaces which change shape as the simulation progresses. For instance, with $x$ as a free coordinate and using the <a href="Constraints,Curvilinearcoordinates.htm#ReservedSymbols">reserved symbols</a> <![CDATA[ ]]><code>t</code> and <code>t0</code>, the following mapping defines a travelling wave with the out-frame constrained to move along its surface:</p>
+        <div class="codesection">
+            <p>v = 1 # velocity</p>
+            <p>y = 0</p>
+            <p>z = sin(x - v*(t - t0))</p>
+            <p>Rx = 0</p>
+            <p>Ry = 0</p>
+            <p>Rz = 0</p>
+        </div>
+        <p class="Figure">
+            <img src="../image/175/ConstraintsCurvilinearTravellingWave.png" width="700px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>$\boldsymbol{z = \sin[x - v(t-t_0)]}$</td>
+            </tr>
+        </table>
+        <p>This wave travels from left to right with constant velocity $v{=}1$.</p>
+        <p>Now, in <a href="Staticanalysis.htm">statics</a>, all objects have zero velocity (at least for zero <a href="Generaldata,Statics.htm#StaticsDataStartingVelocity">starting velocity</a>, which is usually the case); and so, to avoid discontinuities, the free coordinates are all given zero velocity (or the starting velocity) at the start of dynamics, when <code>t</code>$=$<code>t0</code>. This does not, however, avoid discontinuities in the <i>mapped</i> coordinates. In this example, although the initial $x$-velocity, $\dot{x}$, is forced to be zero, the initial $z$-velocity of $\dot{z}=(\dot{x}{-}v) \cos x$ is not, in general, zero.</p>
+        <p>To avoid the discontinuity between statics and dynamics that arise from mappings such as this, we recommend that the <a href="Constraints,Curvilinearcoordinates.htm#ReservedSymbols">ramping factor</a> be used to gradually phase in the time-dependence of the mapping. A better choice of mapping in this example might therefore be:</p>
+        <div class="codesection">
+            <p>v = 1 # velocity</p>
+            <p>y = 0</p>
+            <p>z = sin(x - ramp*v*(t - t0))</p>
+            <p>Rx = 0</p>
+            <p>Ry = 0</p>
+            <p>Rz = 0</p>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><a name="ConstraintTimeDependentCurvilinearAndRayleighDamping"></a>Time-dependent curvilinear constraints and <a href="Rayleighdamping.htm">Rayleigh damping</a> are not fully compatible. This may lead to unrealistic tension results for any connected lines that use <a href="Rayleighdamping.htm">Rayleigh damping</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="ImposedMotionMappings"></a>Imposed motion mappings</h3>
+        <p>Time-dependent mappings can be used to completely impose the motion of the out-frame relative to the in-frame. This can be a more convenient alternative to an <a href="Constraints,Imposedmotion.htm">imposed motion</a> constraint when the motion is a prescribed function of time. For example, consider a case where the out-frame rotates about the $y$-axis of the in-frame at a constant angular velocity, $\omega = $ 1 rad/s:</p>
+        <div class="codesection">
+            <p>omega = 1.0 # rad/s</p>
+            <p>x = 0</p>
+            <p>y = 0</p>
+            <p>z = 0</p>
+            <p>Rx = 0</p>
+            <p>Ry = omega*t</p>
+            <p>Rz = 0</p>
+        </div>
+        <p>This would be impossible to achieve exactly with a <a href="Constraints,Imposedmotion.htm">time-history</a> imposed motion constraint and would require much more work using an <a href="Constraints,Externallycalculatedimposedmotion.htm">externally calculated</a> one.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>There is no need to define free coordinates in an imposed motion mapping because the position of the out-frame relative to the in-frame is entirely prescribed.</td>
+            </tr>
+        </table>
+        <h3>Spherical polar coordinates</h3>
+        <p>Consider the case of of translational motion defined in terms of <a href="http://mathworld.wolfram.com/SphericalCoordinates.html" target="_blank">spherical polar coordinates</a>, $r$, $\theta$ and $\phi$, where for convenience we wish $\theta$ and $\phi$ to be expressed in degrees. We can use the <code>rad</code> function to define the following mapping:</p>
+        <div class="codesection">
+            <p>theta_r = rad(theta)</p>
+            <p>phi_r = rad(phi)</p>
+            <p>x = r*cos(theta_r)*sin(phi_r)</p>
+            <p>y = r*sin(theta_r)*sin(phi_r)</p>
+            <p>z = r*cos(phi_r)</p>
+            <p>Rx = 0</p>
+            <p>Ry = 0</p>
+            <p>Rz = 0</p>
+        </div>
+        <p>In this case, the out-frame has three translational degrees of freedom, just like in the case of a <a href="Constraints,CalculatedDOFs.htm">Cartesian constraint</a> with $x$, $y$ and $z$ free. The difference is that OrcaFlex will be solving the equations of motion in a different <i>coordinate system</i>, which can sometimes be convenient, either for numerical stability or for the reporting of results. Mathematically, this is known as a <i>diffeomorphism</i>. However, not all coordinate systems are equal. For instance, in the spherical polar coordinates defined above, problems may occur if the in-frame and the out-frame are coincident, such that $r\!\rightarrow\!0$. In this limit, changes to the $\theta$ and $\phi$ values lead to vanishingly small changes to values of the $x$, $y$ and $z$ coordinates, which can lead to numerical instability. This limit is an example of a <i>coordinate singularity</i>.</p>
+        <h3>Rotational coordinates</h3>
+        <p>One important point to bear in mind is that the mappings to the basic $Rx$, $Ry$ and $Rz$ DOFs are expected to be specified in <b>radians</b>, not degrees. This differs from the convention used when defining a <a href="Constraints,CalculatedDOFs.htm">Cartesian constraint</a> because it is usually more convenient to work in radians when defining mathematical formulae. User-coordinates can be expressed in any dimensions or units, so an angle coordinate could have units of either radians or degrees at the user's discretion. Often it is useful to define angle coordinates in degrees for purposes of setting coordinate initial values, in which case the <code>rad</code> function can again be of use.</p>
+        <p>Further examples of coordinate singularities arise in the parameterisation of rigid body rotations: the mapping between three rotational coordinates and the orientation of the rigid body. For <a href="Constraints,CalculatedDOFs.htm">Cartesian constraints</a>, we chose to work in terms of the rotation vector defined by the $Rx$, $Ry$ and $Rz$ coordinates. We made this choice in the expectation that these would be the most useful coordinates to work with. However, we could equally well have worked with a set of <a href="https://en.wikipedia.org/wiki/Euler_angles" target="_blank">Euler angles</a> or some other coordinate system. Rotation vectors and Euler angles both suffer from coordinate singularities (for rotation vectors, it is the limit that the magnitude of the rotation vector approaches $2\pi$) and care must be taken to avoid these. Mathematically, this means that the space of rigid body rotations cannot be exactly covered by a single choice of coordinates – a <i>coordinate chart</i> – and it may be necessary to transition between different charts to avoid singularities. For <a href="Constraints,CalculatedDOFs.htm">Cartesian constraints</a>, this chart switching logic is handled internally within OrcaFlex. For curvilinear constraints, in which you are only permitted to define a single set of coordinates within the constraint, this switching logic cannot be applied and the simulation could potentially encounter numerical difficulties at large angles of rotation. In principle, it would be possible to allow multiple coordinate charts and the transition functions between them, but this would add unnecessary complexity to an already complex feature.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>It <b>is</b> possible to define a coordinate system for rigid body rotations that does <b>not</b> have a coordinate singularity. These coordinates are known as <a href="https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation" target="_blank">quaternions</a> and provide a 2:1 mapping onto the space of rigid body rotations, known as SO(3). Whilst the use of quaternions alleviates the necessity to switch between coordinate charts, their definition and use is far from intuitive.</td>
+            </tr>
+        </table>
+        <h3>Coupled translation and rotation</h3>
+        <p>It is also possible to couple translational and rotational motion. For instance, the mapping:</p>
+        <div class="codesection">
+            <p>theta = rad(10) # slope angle = 10 degrees</p>
+            <p>R = 10 # object radius, m</p>
+            <p>x = l*cos(theta)</p>
+            <p>y = 0</p>
+            <p>z = l*sin(theta)</p>
+            <p>Rx = 0</p>
+            <p>Ry = l/R</p>
+            <p>Rz = 0</p>
+        </div>
+        <p>where $l$ is a free coordinate, could be used to model an object of radius $R$ rolling without slipping down a inclined slope: the out-frame rotates through a full 360° every time the object moves a distance along the slope equal to its circumference $(2 \pi R)$. A similar mapping could be used to model an object constrained to move along a screw thread, which would couple, for example, the $z$ and $Rz$ DOFs.</p>
+        <h3>Piecewise mappings</h3>
+        <p>Contraint surfaces made up of distinct sections can be defined by using the <a href="http://docs.sympy.org/dev/_modules/sympy/functions/elementary/piecewise.html" target="_blank">Piecewise</a> function, e.g.:</p>
+        <div class="codesection">
+            <p>y = 0</p>
+            <p>z = Piecewise((10, x &lt; -10), (-x, x &lt; 10), (-10, True))</p>
+            <p>Rx = 0</p>
+            <p>Ry = 0</p>
+            <p>Rz = 0</p>
+        </div>
+        <p>where $x$ is the only free coordinate. This will work best if the defined piecewise curve is everywhere continuous and as smooth as possible – unlike this example – otherwise the motion may not be physically realistic as the out-frame crosses a boundary between two distinct sections of the constraint surface. Technically, the curve should be $C^2$ differentiable to avoid any discontinuities in the physical velocities and accelerations. This means that the first and second derivatives should ideally be equal on either side of a boundary between piecewise sections.</p>
+        <p class="Figure">
+            <img src="../image/175/ConstraintsCurvilinearPiecewise.png" width="700px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>$z = \begin{cases} 10 &amp; x \lt -10 \\ -x &amp; -10 \leq x \leq 10 \\ -10 &amp; x \gt 10 \end{cases}$</td>
+            </tr>
+        </table>
+        <h3><a name="ReleaseConditions"></a>Release conditions example</h3>
+        <p>As an example of a release condition, consider the case in which the out-frame is sliding along the circumference of a circle in the vertical plane,</p>
+        <div class="codesection">
+            <p>R = 10 # circle radius</p>
+            <p>x = R*sin(theta)</p>
+            <p>y = 0</p>
+            <p>z = R*cos(theta)</p>
+            <p>Rx = 0</p>
+            <p>Ry = 0</p>
+            <p>Rz = 0</p>
+        </div>
+        <p>where $\theta$ (<code>theta</code>) is the only free coordinate.</p>
+        <p class="Figure">
+            <img src="../image/175/ConstraintsCurvilinearVerticalCircle.png" width="700px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>$x = R \sin \theta \quad z = R \cos \theta$</td>
+            </tr>
+        </table>
+        <p>We wish to model the motion of the out-frame starting from the initial position $\theta=\theta_0$. With no release condition specified, the out-frame is constrained to lie on the circle for the entire duration of the simulation. In reality, however, the circle can only provide an outwards pushing force; it cannot pull inwards. The out-frame will therefore remain constrained only so long as the component of the connection force in the outward normal direction to the circle is positive. If this is not the case, then the out-frame would be expected to fall off. This leads us to the following release condition:</p>
+        <div class="codesection">
+            <p>from numpy import cross</p>
+            <p>releaseCondition = cross(thetaHatT, F)[1] &gt; 0 # the connection force is in the inward normal direction when the y-component of the <a href="https://en.wikipedia.org/wiki/Cross_product" target="_blank">cross product</a> is positive</p>
+        </div>
+        <p>where $\hat{\vec{\theta}}_\mathrm{t}$ (<code>thetaHatT</code>) is a unit vector tangential to the circle at the current value of $\theta$.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The release condition is only evaluated after the dynamic simulation has started; the out-frame will never be released during the statics calculation.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>You can define that the out-frame is <a href="Constraints,CalculatedDOFs.htm#ConstraintOutFrameRelease">released at the start of a particular stage</a> <![CDATA[ ]]><b>and</b> specify a release condition: the out-frame will release as soon as the first of the two release criteria is satisfied.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

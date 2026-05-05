@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Environment theory|Waves">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Waves: Handling of current</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Waves: Handling of current</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Each of the <a href="Waves,Nonlinearwavetheories.htm">nonlinear wave theories</a> implemented allows for a uniform Eulerian current, but none are designed to deal with a current that varies with time or spatial location. As the theories are nonlinear, it is not possible to simply analyse the wave assuming zero current and then add in the current afterwards, as we do for Airy waves. Instead, we adopt the following compromise.</p>
+        <p>The current profile is defined as usual, and the current speed with which we analyse the wave is the component of <a href="Environment,Dataforregularwaves.htm#SeaCurrentSpeedInWaveDirection">current in the wave direction at the mean water level</a>, $c_\textrm{mwl}$. The wave theory thus gives us the total fluid velocity, $\vec{v}\urm{w}(\vec{x}, t; c_\textrm{mwl})$, at any given point $\vec{x}$ and time $t$, assuming a constant current velocity, $c_\textrm{mwl} \hat{\vec{w}}$, where $\hat{\vec{w}}$ is a vector in the wave direction. To adjust this value for a general current velocity profile, $\vec{c}(\vec{x}, t)$, we apply the formula
+        \begin{equation}
+            \vec{v}(\vec{x}, t) = \vec{v}\urm{w}(\vec{x}, t; c_\textrm{mwl}) - c_\textrm{mwl} \hat{\vec{w}} + \vec{c}(\vec{x}, t)
+        \end{equation}
+        so that the value of $\vec{v}(\vec{x}, t)$, the total fluid velocity at $\vec{x}$, now accounts for the general current profile. The compromise here is that the wave theory itself was applied assuming constant uniform current. In the case that $\vec{c}(\vec{x}, t) = c_\textrm{mwl} \hat{\vec{w}}$, the above formula reduces to $\vec{v}(\vec{x}, t) = \vec{v}\urm{w}(\vec{x}, t; c_\textrm{mwl})$, as we would expect.</p>
+        <p>During the <a href="Dynamicanalysis,Ramping.htm">build-up period</a>, we incorporate the ramping factor $R$
+        \begin{equation}
+            \vec{v}(\vec{x}, t) = R\,[\vec{v}\urm{w}(\vec{x}, t; c_\textrm{mwl}) - c_\textrm{mwl} \hat{\vec{w}}] + \vec{c}(\vec{x}, t)
+        \end{equation}
+        and if, in addition, the <a href="Environment,Currentdata.htm#SeaCurrentRamp">current is ramped</a>, then the whole of the current profile has the ramping factor applied, so
+        \begin{equation}
+            \vec{v}(\vec{x}, t) = R\,[\vec{v}\urm{w}(\vec{x}, t; c_\textrm{mwl}) - c_\textrm{mwl} \hat{\vec{w}} + \vec{c}(\vec{x}, t)]
+        \end{equation}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

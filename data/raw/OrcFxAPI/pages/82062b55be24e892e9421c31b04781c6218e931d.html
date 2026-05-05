@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxBitmapCanvas</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxBitmapCanvas</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>ofxBitmapCanvas</code> class is used to create a bitmap image formed from multiple snapshots from one or more models.</p>
+        <p>A canvas is created by first constructing an instance of <code>ofxBitmapCanvas</code>. The <code>Draw</code> method is then called repeatedly to draw snapshots to the canvas. When all snapshots are drawn, the <code>Save</code> or <code>SaveMem</code> methods are called to obtain the completed image. Finally, the <code>Close</code> method must be called to release memory and resources allocated by the canvas.</p>
+        <h2>Construction</h2>
+        <p>There are two ways to create an instance of the class.</p>
+        <div class="codesection">
+            <p>canvas = ofxBitmapCanvas(width, height)</p>
+            <p>canvas = ofxBitmapCanvas(sourceCanvas)</p>
+        </div>
+        <p>For the first option, the <code>width</code> and <code>height</code> parameters, measured in pixels, specify the dimensions of the canvas.</p>
+        <p>For the second option, the new <code>ofxBitmapCanvas</code> instance will be initialised with the existing image in <code>sourceCanvas</code> (another instance of <code>ofxBitmapCanvas</code>).</p>
+        <h2>Methods</h2>
+        <h3>Draw</h3>
+        <div class="codesection">
+            <p>Draw(model[, viewParameters])</p>
+        </div>
+        <p>The <code>Draw</code> method is called repeatedly to draw snapshots on the canvas.</p>
+        <p>Each snapshot is created from the OrcaFlex model specified by the <code>model</code> parameter. To draw a snapshot at a specific time in a simulation, set <code>model.simulationDrawTime</code> before calling <code>Draw</code>.</p>
+        <p>The <code>viewParameters</code> parameter specifies the 3D view parameters for the frame. If the parameter is omitted then default view parameters for the model are used. Note that the <code>Height</code> and <code>Width</code> fields of the view parameters are ignored since they are specified for the canvas in the <code>ofxBitmapCanvas</code> constructor. Similarly, the <code>FileFormat</code> and <code>JpegCompressionQuality</code> fields of the view parameters are ignored because they are specified in the calls to <code>Save</code> or <code>SaveMem</code>.</p>
+        <h3>Save</h3>
+        <div class="codesection">
+            <p>Save(fileName, fileFormat[, jpegCompressionQuality])</p>
+        </div>
+        <p>Saves the completed image to the file named <code>fileName</code>.</p>
+        <p>The <code>fileFormat</code> parameter determines the image file format and should be one of the following: <code>bffWindowsBitmap</code>, <code>bffPNG</code>, <code>bffGIF</code>, <code>bffJPEG</code>, <code>bffPDF</code> or <code>bffRGB</code>.</p>
+        <p>The <code>jpegCompressionQuality</code> parameter is a value between 1 and 100 that determines the quality of JPEG files. Lower values have poorer visual quality, but greater compression (i.e. smaller file size). Higher values have better visual quality, but less compression (i.e. larger file size). If the parameter is omitted then a default value of 95 is used.</p>
+        <h3>SaveMem</h3>
+        <div class="codesection">
+            <p>SaveMem(fileFormat[, jpegCompressionQuality])</p>
+        </div>
+        <p>Saves the completed image file returning it as an array of bytes.</p>
+        <p>The <code>fileFormat</code> and <code>jpegCompressionQuality</code> parameters are treated in the same way as for the <code>Save</code> method.</p>
+        <h3>Close</h3>
+        <div class="codesection">
+            <p>Close()</p>
+        </div>
+        <p>Call this method after the image has been saved, to release memory and resources allocated by the canvas.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

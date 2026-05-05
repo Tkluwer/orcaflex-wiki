@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: Motions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: Motions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Velocity, GX velocity, GY velocity, GZ velocity,<br />Acceleration, GX acceleration, GY acceleration, GZ acceleration</h3>
+        <p>Available at nodes. The magnitude and components, with respect to global axes, of the velocity and acceleration of the node, relative to earth.</p>
+        <h3>x velocity,y velocity, z velocity,<br />x acceleration, y acceleration, z acceleration</h3>
+        <p>Available at nodes. The components, with respect to the <a href="Coordinatesystems.htm">node axes directions</a>, of the velocity and acceleration of the node, relative to earth.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>If <a href="Linedata,Results.htm#LineDataLogVelocity">velocity or acceleration</a> are not logged, then the corresponding results are derived by numerically differentiating the logged positions of the node with respect to time. The accuracy of the results will therefore depend on the <a href="Generaldata,Logging.htm">log sample interval</a>. If the log sample interval is large, then the results will not show higher frequency components of velocity and acceleration; if it is small, then results may be inaccurate due to loss of precision in subtraction.</td>
+            </tr>
+        </table>
+        <h3><a name="LineAccelerationRelg"></a>Acceleration rel. g, x acceleration rel. g, y acceleration rel. g, z acceleration rel. g</h3>
+        <p>Available at nodes. The magnitude and components, with respect to the <a href="Coordinatesystems.htm">node axes directions</a>, of the acceleration vector, $\vec{a}$, of the node, relative to the vertically downwards acceleration due to gravity, $g$. That is, these results report the vector $\vec{a} - g\vec{Z}$.</p>
+        <p>This relative acceleration can be thought of as the acceleration of the node relative to the free-falling state. This is the acceleration that would be reported by an accelerometer attached to the node (since an accelerometer reading of zero corresponds to free-falling), with its measurement directions aligned with the <a href="Coordinatesystems.htm">node axes directions</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

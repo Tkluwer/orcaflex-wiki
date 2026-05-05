@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Wave calculation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Wave calculation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2><a name="WaveCalculationMethod"></a>Wave calculation method</h2>
+        <p>OrcaFlex offers you a choice of methods for calculating wave kinematics,</p>
+        <ul>
+            <li value="1"><a href="#InstantaneousExact">Instantaneous position (exact)</a>
+            </li>
+            <li value="2"><a href="#InstantaneousInterpolated">Instantaneous position (interpolated)</a>
+            </li>
+            <li value="3"><a href="#StaticInterpolated">Static position (interpolated)</a>
+            </li>
+        </ul>
+        <p><a name="RelevantObjects"></a>By default, the choice you make here for the wave calculation method applies to all <a href="3Dbuoys,Data.htm">3D buoys</a>, <a href="6Dbuoys,Commondata.htm">6D buoys</a> and <a href="Linedata.htm">lines</a> in the model; it is possible, however, to override this choice and specify that an individual 3D buoy, 6D buoy or line should use a different wave calculation method. Further details can be found in the help for the relevant model objects.</p>
+        <p>The <i>instantaneous position (exact)</i> method calculates the fluid kinematics at the instantaneous position of each relevant model object, at every time step of the simulation. This method has always been used historically by OrcaFlex, and can be regarded as the 'exact', most accurate method. The other two methods apply differing optimisations, and may lead to a considerable performance gain when the number of wave components is large.</p>
+        <p>The likelihood is that the <i>static position (interpolated)</i> method will yield the fastest runtime of the three methods, but this performance gain may come at the cost of reduced accuracy, especially if the static position assumption is not a good one. The <i>instantaneous position (interpolated)</i> option has more general applicability, yet can still result in significant performance improvements. When using either optimisation, care must be taken to ensure that the predicted wave kinematics are an acceptable approximation to those predicted by the <i>exact</i> method.</p>
+        <p>The relative performance of the <i>instantaneous position (interpolated)</i> and <i>static position (interpolated)</i> methods in comparison with the <i>exact</i> method depends heavily upon the number of wave components in the model. With just a few wave components present, the expectation is that the bulk of the computational work will be unrelated to wave kinematics. In this scenario we expect the performance benefit to be minor and it will be better to use the more accurate <i>instantaneous position (exact)</i> method. However, in a model containing a large number of wave components (several hundred or more), the performance gain of the <i>instantaneous position (interpolated)</i> and <i>static position (interpolated)</i> methods may be considerable.</p>
+        <h3><a name="InstantaneousExact"></a>Instantaneous position (exact)</h3>
+        <p>Wave kinematics (sea surface elevation, fluid velocity and fluid acceleration) are calculated fully for each <a href="#RelevantObjects">relevant model object</a>, at every time step of the simulation and at the object's instantaneous position.</p>
+        <h3><a name="InstantaneousInterpolated"></a>Instantaneous position (interpolated)</h3>
+        <p>The wave kinematics are computed only at the vertices of a regular grid, which extends in both time and space. The kinematics at all other times and positions are then determined approximately by linear interpolation, based on the values at nearby grid vertices.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <i>instantaneous position (interpolated)</i> optimisation cannot be used in conjunction with <a href="Waves,Kinematicstretching.htm">extrapolation stretching</a>. It is also not compatible with <a href="Vesseltypes,SeastatedisturbanceRAOs.htm">sea state disturbance RAOs</a>; any objects that experience sea state disturbance will use the <i>instantaneous position (exact)</i> method to compute their wave kinematics instead.</td>
+            </tr>
+        </table>
+        <h3><a name="StaticInterpolated"></a>Static position (interpolated)</h3>
+        <p>The standard wave kinematics calculation will be performed once at the start of the simulation for each <a href="#RelevantObjects">relevant model object</a> (i.e. when each object is in its static position). The kinematics at future times will then be computed <i>for the same positions</i>, i.e. assuming that each object remains stationary throughout the simulation, which can be done without repeating the full calculation. This can be a useful approximation for models containing objects that remain relatively still during the course of a simulation.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <i>static position (interpolated)</i> optimisation cannot be used in conjunction with either <a href="Waves,Kinematicstretching.htm">Wheeler stretching</a> or <a href="Waves,Kinematicstretching.htm">extrapolation stretching</a>.</td>
+            </tr>
+        </table>
+        <p>Both of the interpolated options have a user-defined <a href="#WaveCalculationTimeInterval">time interval</a> and <a href="#WaveCalculationSpatialInterval">spatial interval</a> associated with them. The interpretation of these parameters varies slightly, depending upon the optimisation being used, as described below.</p>
+        <h2><a name="WaveCalculationTimeInterval"></a>Wave calculation time interval</h2>
+        <ul>
+            <li value="1"><i>Instantaneous position (interpolated)</i>: the time interval determines the temporal separation between the vertices of the regular grid used for interpolating the wave kinematics.</li>
+            <li value="2"><i>Static position (interpolated)</i>: the time interval determines how often the wave kinematics shall be recalculated. At intermediate times the kinematics will be estimated by linear interpolation. Note that, even when recalculating at every time step, the <i>static position (interpolated)</i> method will usually still be faster than the <i>instantaneous position (exact)</i> method because of the static position assumption.</li>
+        </ul>
+        <p>The default value of this parameter is zero, which means that the wave kinematics will be recalculated at every time step and no interpolation between times will be employed. Care should be taken when choosing the time interval to ensure that it is sufficiently small, such that the interpolation between times gives a good approximation to the true kinematics. This choice could possibly be based on the specific wave periods present in the sea state. The time interval can be ignored when all objects use the <i>instantaneous position (exact)</i> calculation method: it has no meaning in this context.</p>
+        <h2><a name="WaveCalculationSpatialInterval"></a>Wave calculation spatial interval</h2>
+        <ul>
+            <li value="1"><i>Instantaneous position (interpolated)</i>: the spatial interval determines the spatial separation between the vertices of the regular grid used for interpolating the wave kinematics. This parameter is not permitted to be zero; OrcaFlex will report an error at the start of dynamics if this is the case.</li>
+            <li value="2"><i>Static position (interpolated)</i>: the spatial interval is only relevant for <a href="Linedata.htm">lines</a>; it has no meaning for <a href="3Dbuoys,Data.htm">3D buoys</a> or <a href="6Dbuoys,Commondata.htm">6D buoys</a>. It is used to reduce the number of nodes at which the wave kinematics are explicitly calculated. These nodes are known as <i>key nodes</i> and are chosen such that the spacing between them (defined as the arc length between the nodes when the line is in its static position) is approximately equal to the spatial interval. At other nodes the wave kinematics are linearly interpolated based on the key nodes on either side, the interpolation parameter being based upon the arc length along the line. The default value of this parameter is zero, which means that the wave kinematics will be recalculated at every node and no interpolation will be employed.</li>
+        </ul>
+        <p>Care should be taken when choosing this parameter to ensure that it is sufficiently small, such that the interpolation between nodes gives a good approximation to the true kinematics. This choice could possibly be based on the specific wavelengths present in the sea state. It may also be related to the geometric properties of the lines in the model (e.g. curvature) if the <i>static position (interpolated)</i> calculation method is being used. The spatial interval can be ignored when all objects use the <i>instantaneous position (exact)</i> calculation method: it has no meaning in this context.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <i>instantaneous position (interpolated)</i> and <i>static position (interpolated)</i> optimisations only apply to wave trains comprising linear wave components; the fluid kinematics of nonlinear wave trains are always computed using the <i>instantaneous position (exact)</i> method.</td>
+            </tr>
+        </table>
+        <h2><a name="WaveKinematicsCutoffDepth"></a>Wave kinematics cutoff depth</h2>
+        <p>In addition to the choice of <a href="#WaveCalculationMethod">wave calculation</a>, OrcaFlex provides the option of specifying a cutoff depth below which the wave kinematic fluid velocity and acceleration are taken to be zero. This may reduce the computational effort associated with model objects in regions where the wave-induced fluid motion is negligible. This saving may be especially noticeable for models containing a large number of wave components.</p>
+        <p>The cutoff depth is measured downwards from the mean sea surface. The default value is infinity, which is equivalent to not having a cutoff depth at all.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <i>wave kinematics cutoff depth</i> has no effect on fluid velocity due to current. A vertical <a href="Environment,Currentdata.htm">current profile</a> may also be defined  independently of this cutoff depth if required, but any efficiency gains from applying the cutoff depth to wave kinematics will be made regardless of whether or not there is any current below that depth.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

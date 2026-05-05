@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxExtremeStatistics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxExtremeStatistics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ofxExtremeStatistics</code> is the MATLAB interface to the OrcaFlex extreme statistics results analysis functions. This class encapsulates the following functions from the C API:</p>
+        <ul>
+            <li value="1"><code><a href="C_OpenExtremeStatistics.htm">C_OpenExtremeStatistics</a></code>
+            </li>
+            <li value="2"><code><a href="C_CalculateExtremeStatisticsExcessesOverThreshold.htm">C_CalculateExtremeStatisticsExcessesOverThreshold</a></code>
+            </li>
+            <li value="3"><code><a href="C_SimulateToleranceIntervals.htm">C_SimulateToleranceIntervals</a></code>
+            </li>
+            <li value="4"><code><a href="C_FitExtremeStatistics.htm">C_FitExtremeStatistics</a></code>
+            </li>
+            <li value="5"><code><a href="C_QueryExtremeStatistics.htm">C_QueryExtremeStatistics</a></code>
+            </li>
+            <li value="6"><code><a href="C_CloseExtremeStatistics.htm">C_CloseExtremeStatistics</a></code>
+            </li>
+        </ul>
+        <p>The documentation for <code><a href="C_OpenExtremeStatistics.htm">C_OpenExtremeStatistics</a></code> describes the process of performing an extreme statistics analysis. In the MATLAB interface the typical call sequence would be:</p>
+        <ul>
+            <li value="1">Create an <code>ofxExtremeStatistics</code> object.</li>
+            <li value="2">Optionally make several calls to <code>ExcessesOverThreshold</code> to determine a suitable threshold value for the Weibull and GPD distributions.</li>
+            <li value="3">Call <code>Fit</code> to fit the distribution to the data.</li>
+            <li value="4">Call <code>Query</code> to extract results (this can be called more than once).</li>
+        </ul>
+        <h2>Construction</h2>
+        <p>This class is normally created by calling the <code>ofxObject</code> function <code><a href="MATLABreference,ofxObject.htm#ExtremeStatistics">ExtremeStatistics</a></code>, for example:</p>
+        <div class="codesection">
+            <p>extremeStats = line.ExtremeStatistics('Elevation', ofx.oeEnvironment(0,0,0))</p>
+        </div>
+        <p>This call would create an <code>ofxExtremeStatistics</code> object from a wave elevation time history. This class can also be created directly:</p>
+        <div class="codesection">
+            <p>extremeStats = ofx.ExtremeStatistics(values, sampleInterval)</p>
+        </div>
+        <p>Here, the <code>values</code> parameter is an array of values and <code>sampleInterval</code> the time interval (in seconds) between them. The constructor calls the C API function <code><a href="C_OpenExtremeStatistics.htm">C_OpenExtremeStatistics</a></code>.</p>
+        <h2>Properties and functions</h2>
+        <h3>Fit</h3>
+        <div class="codesection">
+            <p>extremeStats.Fit(specification)</p>
+        </div>
+        <p>This function fits the distribution specified in the <code>specification</code> parameter. The <code>specification</code> parameter is a structure that represents the C API structure <code><a href="TExtremeStatisticsSpecification.htm">TExtremeStatisticsSpecification</a></code> and has the same fields. A specification structure is obtained by calling the helper functions <code><a href="MATLABreference,ofx.htm#RayleighStatisticsSpecification">ofx.RayleighStatisticsSpecification</a></code> and <code><a href="MATLABreference,ofx.htm#LikelihoodStatisticsSpecification">ofx.LikelihoodStatisticsSpecification</a></code>. This function calls the C API function <code><a href="C_FitExtremeStatistics.htm">C_FitExtremeStatistics</a></code>.</p>
+        <h3>ExcessesOverThresholdCount</h3>
+        <div class="codesection">
+            <p>count = extremeStats.ExcessesOverThresholdCount(specification)</p>
+        </div>
+        <p>This function returns the number of excesses over the threshold specified in <code>specification</code>. If <code>ofxExtremeStatistics.Fit</code> has just been called then the <code>specification</code> parameter can be omitted. This function calls the C API function <code><a href="C_CalculateExtremeStatisticsExcessesOverThreshold.htm">C_CalculateExtremeStatisticsExcessesOverThreshold</a></code>.</p>
+        <h3>ExcessesOverThreshold</h3>
+        <div class="codesection">
+            <p>excesses = extremeStats.ExcessesOverThreshold(specification)</p>
+        </div>
+        <p>This function returns an array of excess values over the threshold specified in <code>specification</code>. If <code>ofxExtremeStatistics.Fit</code> has just been called then the <code>specification</code> parameter can be omitted. This function calls the C API function <code><a href="C_CalculateExtremeStatisticsExcessesOverThreshold.htm">C_CalculateExtremeStatisticsExcessesOverThreshold</a></code>.</p>
+        <h3>ToleranceIntervals</h3>
+        <div class="codesection">
+            <p>intervals = extremeStats.ToleranceIntervals([simulatedDataSetCount])</p>
+        </div>
+        <p>This function calls the C API function <code><a href="C_SimulateToleranceIntervals.htm">C_SimulateToleranceIntervals</a></code>  to simulate tolerance intervals for the fitted distribution. The <code>simulatedDataSetCount</code> parameter specifies the number of simulated data sets used to generate the tolerance intervals. If omitted the default value of 1000 is used, which is the  value used by OrcaFlex. The function returns an array of interval structures that correspond to the C API <code><a href="TInterval.htm">TInterval</a></code>.</p>
+        <h3>Query</h3>
+        <div class="codesection">
+            <p>extremeStatsOutput = extremeStats.Query(query)</p>
+        </div>
+        <p>This function is called to query the extreme statistics data once the distribution has been fitted. The <code>query</code> parameter is a structure that represents the C API structure <code><a href="TExtremeStatisticsQuery.htm">TExtremeStatisticsQuery</a></code>. This structure is obtained by calling the helper functions <code><a href="MATLABreference,ofx.htm#RayleighStatisticsQuery">ofx.RayleighStatisticsQuery</a></code> and <code><a href="MATLABreference,ofx.htm#LikelihoodStatisticsQuery">ofx.LikelihoodStatisticsQuery</a></code>. The result returned by this function is a structure with the same fields as the C API structure <code><a href="TExtremeStatisticsOutput.htm">TExtremeStatisticsOutput</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

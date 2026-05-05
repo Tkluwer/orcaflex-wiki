@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types: Other damping</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types: Other damping</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>There are various sources of drag or damping (the terms are often used interchangeably) on <a href="Vessels.htm">vessel</a> motion. OrcaFlex models most of these explicitly, using data on the <a href="Vesseltypes.htm">vessel type</a> data form for each form of damping: <a href="Vesseltypes,Currentandwindloads.htm">current and wind loads</a>, <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeDamping">wave radiation damping</a>, <a href="Vesseltheory,Wavedriftandsumfrequencyloads.htm#WaveDriftDampingTheory">wave drift damping</a>. In addition to these, OrcaFlex also offers <b>other damping</b>, as a way to incorporate other sources of damping which do not fall into any of these categories. Viscous roll damping, for example, is a wave frequency effect which is not covered by any of these specific damping forms and so could be modelled using other damping.</p>
+        <p>Other damping is specified using the following data on the vessel type data form, all of which are <a href="Vesseldata.htm#VesselDataLength">automatically Froude scaled</a> to the vessel length if it differs from that of the vessel type. The other damping load will only be applied if other damping is <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included</a>.</p>
+        <h3><a name="OtherDampingOrigin"></a>Reference origin</h3>
+        <p>The point on the vessel to which the <b>damping coefficients</b> refer. The relative velocity used to <a href="Vesseltheory,Otherdamping.htm">calculate the other damping load</a> is the value at this reference origin, and the other damping load is applied at this point. It is given relative to <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The other damping coefficients are the diagonal terms of the damping matrix, so no coupling effects (surge-pitch, sway-roll, etc.) are applied at the <b>reference origin</b>, and coupling effects will only be included due to the offset of the reference origin from the vessel origin. The <b>reference origin</b> should therefore be close to the overall centre of damping load, where such coupling effects are small.</td>
+            </tr>
+        </table>
+        <h3><a name="CalculatedFromPrimary"></a>Calculated from primary</h3>
+        <p>Specifies the part of primary motion velocity used to calculate the other damping load, which in turn determines which part of the response is to be damped. This can be <b>wave frequency motion</b>, <b>low frequency motion</b> or <b>total motion</b>. How this data is interpreted is described in full detail in the <a href="Vesseltheory,Otherdamping.htm">other damping theory</a>.</p>
+        <h3><a name="ReferenceFrame"></a>Frame of reference</h3>
+        <p>The axis directions used when calculating the damping load. For an illustration, consider the $x$-component of damping force. This direction receives a damping load calculated using the linear and quadratic damping coefficients labelled 'surge'.</p>
+        <p>If <b>primary low frequency heading</b> is chosen, the surge damping coefficient is applied to the component of input velocity along a vessel $x$-axis which only swings in the horizontal plane following vessel <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">low frequency</a> yaw. The resulting force then acts along that slowly-yawing direction.</p>
+        <p>By contrast, if <b>diffraction</b> is chosen as the damping frame of reference, then the $x$ input velocity component is taken along a vessel $x$-axis that rotates with <i>the whole</i> of the vessel angular motion: roll, pitch and yaw. This component is scaled by the surge coefficient, and the resulting force applied using the same, unfiltered $x$ direction.</p>
+        <p>The remaining option, <b>matching calculation mode</b>, will base the other damping frame of reference on the <a href="Vesseldata,Calculationdata.htm#VesselCalculationMode">calculation mode</a> chosen for each vessel. In filtering mode, the primary low frequency heading frame will be used, and in QTF modification mode the diffraction frame will be used.</p>
+        <p>Other damping is unusual, because there is no specific physical model represented by these data. Once you have a model that will provide damping coefficients, a frame of reference must also be selected.</p>
+        <p>The effect of changing frame of reference is discussed on the vessel <a href="Vesseltheory,Framesofreference.htm#LoadFrameOfReference">frames of reference</a> theory page. You might find it useful to consider the data source from which you obtained the other damping coefficients, as sometimes the physics represented by your damping model will suggest an appropriate frame of reference for the OrcaFlex calculation.</p>
+        <p>In the absence of any other guidance, it is simplest to try to use a single consistent set of axes for your vessel effects. However, the frames of reference for vessel <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included effects</a> derived from diffraction analysis all depend on vessel calculation mode, so we have provided a choice for other damping frame consistent with this.</p>
+        <h3><a name="DampingCoefficients"></a>Damping coefficients</h3>
+        <p><a href="Vesseltheory,Otherdamping.htm">Damping</a> coefficients may be given for all six vessel degrees of freedom, and are given relative to the frame of reference described above. Two sets of coefficients are available, one for <b>linear</b> damping and one for <b>quadratic</b>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The vessel type <a href="Vesseltypes,Conventions.htm#VesselTypeSymmetryConventions">symmetry convention</a> affects the way in which the quadratic coefficients are used. If the symmetry is <b>circular</b>, then a <a href="Vesseltheory,Otherdamping.htm#CrossFlowModel">cross-flow drag model</a>, with a vertical axis, is applied for the quadratic term. For other symmetries, the quadratic coefficients are used with a drag model that treats each direction of motion independently.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

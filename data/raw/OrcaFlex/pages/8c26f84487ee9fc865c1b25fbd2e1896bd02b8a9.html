@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line types: Drag &amp; lift data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line types: Drag &amp; lift data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Ct}{C\urm{t}}$
+        </div>
+        <h2><a name="LineTypeDrag"></a>Drag coefficients</h2>
+        <p>Drag coefficients are given for the normal ($x$ and $y$) directions and axial $(z)$ direction. The $z$ coefficient is constant, while the $x$ and $y$ coefficients may take, independently, the form of:</p>
+        <ul>
+            <li value="1">a fixed constant value</li>
+            <li value="2">a value that <a href="Variabledata.htm">varies</a> with <a href="Environment,Seadata.htm#ReynoldsNumberCalculation">Reynolds number</a></li>
+            <li value="3">a value that varies with height above seabed</li>
+            <li value="4">a value that varies with both Reynolds number and height above seabed</li>
+        </ul>
+        <p>The $x$ and $y$ coefficients often take the same value; this can be indicated conveniently by setting ~ for the $y$ coefficient, to mean 'same as the $x$ coefficient'. OrcaFlex also offers a choice, on the line data form, of formulation of the way in which <a href="Linedata,Fluidloads.htm#LineDragFormulation">drag force components vary with the incidence angle</a>.</p>
+        <p>If <a href="Linedata,Fluidloads.htm#WakeInterference">wake interference effects</a> are being modelled for a given line, then these normal drag coefficients represent the <i>undisturbed</i> drag coefficients: the drag force will be calculated based on a drag coefficient modified according to the <a href="Linedata,Fluidloads.htm#WakeInterference">wake model</a> used.</p>
+        <p>Full <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryDrag">details of the drag calculation</a> are given in the line theory section.</p>
+        <h3><a name="DragVaryingWithRe"></a>Typical drag coefficient values</h3>
+        <p>For circular cylinders, the drag coefficient for normal flow depends on <a href="Environment,Seadata.htm#ReynoldsNumberCalculation">Reynolds number</a> $\Reyn$ and surface finish. For values of $\Reyn$ between 2e4 and 3e5 the drag coefficient takes the value 1.2 and is independent of surface roughness. $\Reyn$ values below this range are unlikely to occur in practice. For values of $\Reyn$ greater than 3e5, the drag coefficient is strongly dependent on both $\Reyn$ and surface roughness.</p>
+        <p>For very smooth cylinders the drag coefficient falls rapidly to 0.28 at $\Reyn$ of about 6e5 before recovering to a value of 0.5 for $\Reyn$ values above 2e6. For rough cylinders the effect is less marked, but remains significant.</p>
+        <p>In view of this behaviour, the use of <a href="Variabledata.htm">variable data</a> for normal drag coefficients is strongly recommended. OrcaFlex will then use the value of drag appropriate to the instantaneous local value of Reynolds number throughout the simulation.</p>
+        <p>The functional form of this dependence is well documented in the open literature and also in proprietary data sources, such as <a href="Referencesandlinks.htm#ESDU80025">ESDU 80025</a>. Note that some of these sources take account of the effect of the amount of turbulence in the incoming flow by defining an <i>effective</i> Reynolds number, so care is needed to ensure that the data are presented in a form that is consistent with the <a href="Environment,Seadata.htm#ReynoldsNumberCalculation">definition of Reynolds number</a> used by OrcaFlex.</p>
+        <p>The above values apply where vortex-induced vibration (VIV) is expected to be negligible. If significant VIV is anticipated, then drag coefficients may be increased significantly. If this is the case, a more detailed <a href="VIVanalysis.htm">VIV analysis</a> should be carried out.</p>
+        <p><i>Axial</i> drag results from skin friction only. In subcritical flow $(\Reyn \lt 3.8\text{E}5)$, the drag coefficient for axial flow, $\Ct$, is 0.008 for a smooth cylinder and 0.011 for a rough cylinder, based on ESDU data. At higher $\Reyn$, ESDU suggest that skin friction may be neglected, i.e. $\Ct{=}0$. In practice, axial drag is often negligible and $\Ct{=}0$ is therefore often acceptable.</p>
+        <p>Both <a href="Lineresults,Fluidloads.htm#LineReynoldsNumber">Reynolds number</a> and <a href="Lineresults,Fluidloads.htm#LineResultsDragLiftCoefficients">drag coefficient</a> are available as <a href="Results,TimehistoryandXYgraphs.htm">time history results</a>.</p>
+        <h2><a name="LineTypeLift"></a>Lift coefficient</h2>
+        <p>Used in the calculation of lift force, which acts in the direction normal to the line axis and in the plane of that axis and the seabed normal. The coefficient may take the form of:</p>
+        <ul>
+            <li value="1">a fixed constant value</li>
+            <li value="2">a value that <a href="Variabledata.htm">varies</a> with <a href="Environment,Seadata.htm#ReynoldsNumberCalculation">Reynolds number</a></li>
+            <li value="3">a value that varies with height above seabed</li>
+            <li value="4">a value that varies with both Reynolds number and height above seabed</li>
+        </ul>
+        <p>For further details see the <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryLift">theory on lift force calculation</a>.</p>
+        <h2><a name="LineTypeDragLiftDiameters"></a>Drag / lift diameters</h2>
+        <p>These diameters are used when calculating <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryDrag">drag area</a> and <a href="Linetheory,Hydrodynamicandaerodynamicloads.htm#LineTheoryLift">lift area</a>. They are also used in <a href="Linedata,Fluidloads.htm#WakeInterference">wake interference</a> and <a href="VIVanalysis.htm">VIV</a> modelling if the <a href="Timedomainmodels.htm#TimeDomainModelsVIVDiameter">VIV diameter</a> is '~'. A drag diameter of ~ tells OrcaFlex to use the value of the <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">outer diameter</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>OrcaFlex calculates the normal drag / lift area as $d_\mathrm{n} l$ and the axial drag area as $\pi d_\mathrm{a} l$ where $d_\mathrm{n}$ is the normal drag / lift diameter, $d_\mathrm{a}$ the axial diameter and $l$ the element length. Note that different programs handle these calculations in different ways: it is common for programs to use a single drag / lift area for both normal and axial flow, and some other programs do not include the factor of $\pi$ in the axial drag area. You must take care when comparing or transferring these data between different programs.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

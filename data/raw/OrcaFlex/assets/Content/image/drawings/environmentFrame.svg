@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1891.000" height="308.012" viewbox="0 0 1891.000 308.012">
+  <!--Original dimensions (w,h) 1891.000 1059.000
+Desired dimensions 550.000 308.012-->
+  <ns0:g transform="scale(0.291) matrix(1 0 0 1 0 -165)">
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1484.43 270)">Wave Direction</ns0:text>
+    <ns0:path d="M340.229 461.898 341.208 776.09 337.771 776.101 336.792 461.909ZM321.067 488.592 338.5 458.492 356.12 488.482C356.601 489.301 356.327 490.354 355.509 490.835 354.69 491.316 353.637 491.042 353.156 490.224L337.029 462.774 339.998 462.765 324.042 490.314C323.566 491.136 322.515 491.416 321.693 490.94 320.872 490.465 320.592 489.413 321.067 488.592ZM356.933 749.409 339.5 779.508 321.88 749.518C321.4 748.699 321.673 747.646 322.492 747.165 323.31 746.684 324.363 746.958 324.844 747.776L340.971 775.226 338.002 775.236 353.958 747.686C354.434 746.864 355.485 746.584 356.307 747.06 357.128 747.536 357.408 748.587 356.933 749.409Z" />
+    <ns0:rect x="469" y="779" width="66" height="99" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 473.229 845)">G</ns0:text>
+    <ns0:rect x="143" y="323" width="264" height="132" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 147.812 376)">Still water </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 147.812 437)">surface</ns0:text>
+    <ns0:path d="M533.5 777.208 991.963 777.209 991.963 781.792 533.5 781.792ZM965.617 761.479 996.511 779.5 965.617 797.522C964.524 798.159 963.121 797.79 962.483 796.697 961.845 795.604 962.215 794.2 963.308 793.563L990.808 777.521 990.808 781.48 963.308 765.438C962.215 764.801 961.845 763.397 962.483 762.304 963.121 761.211 964.524 760.842 965.617 761.479Z" />
+    <ns0:path d="M1.4369-1.78523 161.903 127.37 159.029 130.941-1.4369 1.78523ZM151.241 98.5975 164.008 132.007 128.642 126.675C127.391 126.486 126.529 125.319 126.718 124.067 126.907 122.816 128.074 121.954 129.326 122.143L160.807 126.889 158.325 129.973 146.96 100.234C146.508 99.0513 147.1 97.7267 148.283 97.2749 149.465 96.8231 150.79 97.4152 151.241 98.5975Z" transform="matrix(1 0 0 -1 533.5 781.5)" />
+    <ns0:path d="M2.29167-0.00252951 3.28669 901.464-1.29664 901.469-2.29167 0.00252951ZM18.9871 875.097 1.00004 906.011-17.0552 875.137C-17.6941 874.045-17.3264 872.641-16.2339 872.002-15.1413 871.363-13.7377 871.731-13.0988 872.823L2.97324 900.306-0.985742 900.31 15.0256 872.792C15.6621 871.698 17.0649 871.328 18.1588 871.964 19.2528 872.601 19.6236 874.003 18.9871 875.097Z" transform="matrix(1 0 0 -1 533.5 1196.5)" />
+    <ns0:rect x="501" y="193" width="66" height="99" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 505.312 259)">Z</ns0:text>
+    <ns0:rect x="696" y="583" width="94.9999" height="99" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 700.677 650)">Y</ns0:text>
+    <ns0:rect x="1039" y="726" width="66.9996" height="99" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 1043.85 792)">X</ns0:text>
+    <ns0:path d="M11.4998 458.5 1828.5 458.5" stroke="#0000FF" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:rect x="547" y="798" width="297" height="81.0001" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 551.719 851)">Global Axes</ns0:text>
+    <ns0:path d="M51.5001 1098.5 1828.5 1098.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="18.3333 13.75" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M913 1099.5C913 1091.49 919.492 1085 927.5 1085 935.508 1085 942 1091.49 942 1099.5 942 1107.51 935.508 1114 927.5 1114 919.492 1114 913 1107.51 913 1099.5Z" fill-rule="evenodd" />
+    <ns0:path d="M0.557814-2.22274 518.153 127.672 517.038 132.117-0.557814 2.22274ZM496.433 106.004 522.01 131.003 487.66 140.962C486.444 141.314 485.173 140.615 484.82 139.399 484.468 138.183 485.168 136.912 486.383 136.56L516.961 127.694 515.997 131.534 493.229 109.281C492.324 108.397 492.307 106.946 493.192 106.041 494.077 105.136 495.528 105.119 496.433 106.004Z" transform="matrix(1 0 0 -1 926.5 1098.5)" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 669.167 1060)">Seabed Origin</ns0:text>
+    <ns0:path d="M0.619264-2.20641 477.254 131.569 476.016 135.981-0.619264 2.20641ZM456.136 109.304 481.01 135.003 446.396 144.006C445.171 144.324 443.92 143.589 443.602 142.365 443.283 141.14 444.018 139.888 445.243 139.57L476.054 131.556 474.985 135.368 452.842 112.492C451.962 111.582 451.986 110.132 452.895 109.251 453.805 108.371 455.255 108.395 456.136 109.304Z" fill="#0000FF" transform="matrix(1 0 0 -1 769.5 458.5)" />
+    <ns0:path d="M1030.88 386.5C1079.91 389.803 1117.5 421.051 1117.5 458.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1.21393-1.94373 266.364 163.652 263.937 167.54-1.21393 1.94373ZM252.352 136.356 269.009 168.006 233.26 166.926C231.995 166.888 231 165.831 231.038 164.566 231.076 163.301 232.133 162.307 233.398 162.345L265.22 163.306 263.123 166.664 248.296 138.49C247.707 137.37 248.137 135.985 249.257 135.395 250.377 134.806 251.762 135.236 252.352 136.356Z" fill="#0000FF" transform="matrix(1 0 0 -1 1436.5 458.5)" />
+    <ns0:path d="M1545.5 392.5C1600.73 392.5 1645.5 422.047 1645.5 458.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1091.41 246)">Datum Current </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1091.41 307)">Direction</ns0:text>
+    <ns0:path d="M1261.2 1015.5C1305 1030.69 1332.5 1060.96 1332.5 1093.99 1332.5 1095.49 1332.44 1096.99 1332.32 1098.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1218.02 890)">Seabed Direction </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1218.02 951)">of Slope</ns0:text>
+    <ns0:path d="M1764.22 461.897 1764.22 1095.1 1760.78 1095.1 1760.78 461.897ZM1744.97 488.537 1762.5 458.492 1780.03 488.537C1780.5 489.357 1780.23 490.41 1779.41 490.888 1778.59 491.366 1777.54 491.089 1777.06 490.269L1761.02 462.769 1763.98 462.769 1747.94 490.269C1747.46 491.089 1746.41 491.366 1745.59 490.888 1744.77 490.41 1744.5 489.357 1744.97 488.537ZM1780.03 1068.46 1762.5 1098.51 1744.97 1068.46C1744.5 1067.64 1744.77 1066.59 1745.59 1066.11 1746.41 1065.63 1747.46 1065.91 1747.94 1066.73L1763.98 1094.23 1761.02 1094.23 1777.06 1066.73C1777.54 1065.91 1778.59 1065.63 1779.41 1066.11 1780.23 1066.59 1780.5 1067.64 1780.03 1068.46Z" />
+    <ns0:path d="M241.5 779.5 534.5 779.5" stroke="#000000" stroke-width="3.4375" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="13.75 10.3125" fill="none" fill-rule="evenodd" />
+    <ns0:rect x="241" y="551" width="195" height="130" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 245.208 604)">Surface </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 245.208 665)">Z</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 276.146 665)">-</ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 292.76 665)">level</ns0:text>
+    <ns0:rect x="1671" y="680" width="162" height="131" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1675.21 734)">Water </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1675.21 795)">Depth</ns0:text>
+    <ns0:rect x="2.4999" y="167.5" width="1885" height="1054" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" />
+  </ns0:g>
+</ns0:svg>

@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SimulateToleranceIntervals</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SimulateToleranceIntervals</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_SimulateToleranceIntervals</code> simulates tolerance intervals for the fitted distribution.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The method for producing tolerance intervals involves simulation, i.e. sampling from the fitted distribution. Successive calls to this function will therefore produce different results due to sampling variation.</td>
+            </tr>
+        </table>
+        <div class="codesection">
+            <p><b>void</b> C_SimulateToleranceIntervals(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ExtremeStatisticsHandle,</p>
+                <p><b>int</b> SimulatedDataSetCount,</p>
+                <p><a href="TInterval.htm">TInterval</a> *lpToleranceIntervals,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ExtremeStatisticsHandle (IN)</h3>
+        <p>The extreme statistics handle returned by <code><a href="C_OpenExtremeStatistics.htm">C_OpenExtremeStatistics</a></code>.</p>
+        <h3>SimulatedDataSetCount (IN)</h3>
+        <p>The number of simulated data sets used to generate the tolerance intervals. We recommend that you use a value of 1000 which matches the value used by OrcaFlex.</p>
+        <h3>lpToleranceIntervals (OUT)</h3>
+        <p>Points to an array of <code><a href="TInterval.htm">TInterval</a></code> structures. The array is allocated by the caller and must have length of at least $N$, where $N$ is the number of threshold excesses. The number of threshold excesses is obtained by calling <code><a href="C_CalculateExtremeStatisticsExcessesOverThreshold.htm">C_CalculateExtremeStatisticsExcessesOverThreshold</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_OpenExtremeStatistics.htm">C_OpenExtremeStatistics</a></code>, <code><a href="C_FitExtremeStatistics.htm">C_FitExtremeStatistics</a></code>, <code><a href="C_CalculateExtremeStatisticsExcessesOverThreshold.htm">C_CalculateExtremeStatisticsExcessesOverThreshold</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

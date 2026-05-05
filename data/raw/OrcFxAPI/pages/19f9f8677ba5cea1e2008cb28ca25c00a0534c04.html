@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Drawing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SetSimulationDrawTime</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SetSimulationDrawTime</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_SetSimulationDrawTime</code> sets the model's simulation draw time.</p>
+        <p>The simulation draw time controls the way drawing functions (<code><a href="C_CreateModel3DViewBitmap.htm">C_CreateModel3DViewBitmap</a></code>, <code><a href="C_SaveModel3DViewBitmapToFile.htm">C_SaveModel3DViewBitmapToFile</a></code>, etc.) behave. These functions draw an OrcaFlex model and the simulation time used for this drawing is controlled by this function. This allows you to produce drawings of the OrcaFlex model at a number of different points of a simulation. The <code><a href="C_GetSimulationDrawTime.htm">C_GetSimulationDrawTime</a></code> function can be called to retrieve the current value of simulation draw time.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SetSimulationDrawTime(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p><b>double</b> Value,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>Value (IN)</h3>
+        <p>The simulation time used by drawing functions. Subsequent calls to drawing functions will use the time specified by this parameter when drawing the model.</p>
+        <p>If the simulation draw time is before the start of the simulation then the model will be drawn at the simulation start (i.e. the beginning of the build-up period). Likewise if the simulation draw time is after the end of the simulation then the model will be drawn at the simulation end.</p>
+        <p>If you wish to draw the model in its latest state then you should pass <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code> for this parameter. By latest state we mean the configuration of the model after the latest calculation. In more detail this is:</p>
+        <ol>
+            <li value="1">If the model is in reset state then the reset model configuration is used.</li>
+            <li value="2">If the model is calculating statics then the configuration of the model after the latest iteration of the static calculation is used.</li>
+            <li value="3">if the model has successfully completed statics and the simulation has not been started then the static configuration is used.</li>
+            <li value="4">If a simulation is active (i.e. if <code><a href="C_GetModelState.htm">C_GetModelState</a></code> returns a value ≥ <code>msRunningSimulation</code>) then the configuration of the model after the latest time step of the simulation is used.</li>
+        </ol>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See Also</h2>
+        <p><code><a href="C_CreateModel3DViewBitmap.htm">C_CreateModel3DViewBitmap</a></code>, <code><a href="C_DrawModel3DViewToBitmapCanvas.htm">C_DrawModel3DViewToBitmapCanvas</a></code>, <code><a href="C_GetSimulationDrawTime.htm">C_GetSimulationDrawTime</a></code>, <code><a href="C_SaveModel3DViewBitmapMem.htm">C_SaveModel3DViewBitmapMem</a></code>, <code><a href="C_SaveModel3DViewBitmapToFile.htm">C_SaveModel3DViewBitmapToFile</a></code>, <code><a href="C_SaveModel3DViewMetafileMem.htm">C_SaveModel3DViewMetafileMem</a></code>, <code><a href="C_SaveModel3DViewMetafileToFile.htm">C_SaveModel3DViewMetafileToFile</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

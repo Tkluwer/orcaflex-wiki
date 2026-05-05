@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|3D views">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Dragging objects</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Dragging objects</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>An <a href="Toolsmenu.htm#MenuToolsLockUnlockObjects">unlocked</a> object may be dragged to relocate it by pressing the mouse button down and holding it down while moving the mouse. When the mouse button is released, then the object will be positioned at the new location. The current coordinates of the object are shown in the <a href="Statusbar.htm">status bar</a> during the drag operation.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Objects must be dragged a certain minimum distance (as specified on the <a href="Preferences.htm">preferences</a> form) before the drag operation is started. This prevents accidental movement of objects when double-clicking etc.</td>
+            </tr>
+        </table>
+        <p>Objects may be <a href="Toolsmenu.htm#MenuToolsLockUnlockObjects">locked</a> to prevent unintended drag operations moving them. Their coordinates may still be edited on their data form.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Child objects that are connected are moved relative to their parent's local origin. Other objects are moved in the global coordinate frame.</td>
+            </tr>
+        </table>
+        <p>Dragging is only allowed in reset or statics complete states, and when the object is not locked.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

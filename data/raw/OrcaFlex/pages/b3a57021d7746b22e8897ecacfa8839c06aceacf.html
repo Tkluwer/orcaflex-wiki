@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Winches">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Winches: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Winches: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="WinchName"></a>Name</h3>
+        <p>Used to refer to the winch.</p>
+        <h3><a name="WinchType"></a>Type</h3>
+        <p>May be either <b>simple</b> or <b>detailed</b>. See <a href="Winches.htm#Types">winches</a> for more details.</p>
+        <h3><a name="WinchConnections"></a>Connect to object and position</h3>
+        <p>The (massless) winch wire connects at least two objects, one at each end of the wire.</p>
+        <p>If more than two are specified, then the winch wire passes from the first connection point to the last via the given intermediate points. At intermediate connections, the winch wire slides freely through these points as if passing via small frictionless pulleys mounted there. The winch wire tension on either side then pulls on the intermediate points, so applying forces and (if the points are offset) moments to the objects concerned.</p>
+        <p>Each connection can be <b>fixed</b>, <b>anchored</b> or <a href="Objectconnections.htm">connected to another object</a>. Each connection point has $x$, $y$ and $z$ <a href="Objectconnections.htm#ConnectionCoordinates">connection coordinates</a> that determines its initial positions.</p>
+        <h3><a name="WinchRelease"></a>Release at start of stage</h3>
+        <p>The winch wire can be <a href="Generaldata,Analysis.htm#AnalysisStageRelease">released</a> at the start of a given stage of the simulation, by setting this number to the stage number required. Once released the winch no longer applies any forces to the objects it connects. If no release is required, then set this item to '~'.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

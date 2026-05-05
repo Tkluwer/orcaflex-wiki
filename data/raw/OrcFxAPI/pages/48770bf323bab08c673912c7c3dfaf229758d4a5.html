@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SaveSpreadsheet</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SaveSpreadsheet</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_SaveSpreadsheet</code> to save a spreadsheet containing one of the output types listed below for the <code>SpreadsheetType</code> parameter.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SaveSpreadsheet(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>int</b> SpreadsheetType,</p>
+                <p>void *lpParameters,</p>
+                <p>LPCTSTR lpFileName,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3><a name="ObjectHandle"></a>ObjectHandle (IN)</h3>
+        <p>The handle of the object.</p>
+        <ul>
+            <li value="1">For spreadsheet type of <code>sptWaveSearch</code>, <code>sptLineTypesPropertiesReport</code>, <code>sptCodeChecksReport</code> and <code>sptReferencesReport</code> this must the handle of the model.</li>
+            <li value="2">For spreadsheet type of <code>sptConnectionsReport</code> this must be the handle of the object for which output is desired, or the handle of the model.</li>
+            <li value="3">For spreadsheet type of <code>sptDiffractionResults</code>, <code>sptDiffractionMeshDetails</code> and <code>sptDiffractionWaveComponents</code> this must be the handle of the diffraction object.</li>
+            <li value="4">For spreadsheet type of <code>sptAddedMassDampingData</code> this must be the handle of a vessel type or a multibody group. In the case of a vessel type, the reported data is for the selected draught.</li>
+            <li value="5">Otherwise it must be the handle of the object for which output is desired, e.g. line, vessel, link etc.</li>
+        </ul>
+        <h3><a name="SpreadsheetType"></a>SpreadsheetType (IN)</h3>
+        <p>Identifies the type of spreadsheet to be saved. This can be one of the following constants defined in <code>OrcFxAPI.h</code>:</p>
+        <ul>
+            <li value="1"><code>sptSummaryResults</code>
+            </li>
+            <li value="2"><code>sptFullResults</code>
+            </li>
+            <li value="3"><code>sptWaveSearch</code>
+            </li>
+            <li value="4"><code>sptVesselDisplacementRAOs</code>
+            </li>
+            <li value="5"><code>sptVesselSpectralResponse</code>
+            </li>
+            <li value="6"><code>sptLineClashingReport</code>
+            </li>
+            <li value="7"><code>sptDetailedProperties</code>
+            </li>
+            <li value="8"><code>sptLineTypesPropertiesReport</code>
+            </li>
+            <li value="9"><code>sptCodeChecksReport</code>
+            </li>
+            <li value="10"><code>sptSupportGeometryTable</code>
+            </li>
+            <li value="11"><code>sptAirGapReport</code>
+            </li>
+            <li value="12"><code>sptDiffractionResults</code>
+            </li>
+            <li value="13"><code>sptDiffractionMeshDetails</code>
+            </li>
+            <li value="14"><code>sptDiffractionWaveComponents</code>
+            </li>
+            <li value="15"><code>sptAddedMassDampingData</code>
+            </li>
+            <li value="16"><code>sptConnectionsReport</code>
+            </li>
+            <li value="17"><code>sptReferencesReport</code>
+            </li>
+        </ul>
+        <h3><a name="lpParameters"></a>lpParameters (IN)</h3>
+        <p>Depending on the spreadsheet type this parameter should be:</p>
+        <ul>
+            <li value="1">A pointer to a <code><a href="TLineClashingReportParameters.htm">TLineClashingReportParameters</a></code> structure if <code>SpreadsheetType</code> is <code>sptLineClashingReport</code>.</li>
+            <li value="2">A pointer to a <code><a href="TAirGapReportParameters.htm">TAirGapReportParameters</a></code> structure if <code>SpreadsheetType</code> is <code>sptAirGapReport</code>.</li>
+            <li value="3"><code>NULL</code> otherwise.</li>
+        </ul>
+        <h3>lpFileName (IN)</h3>
+        <p>Points to a null-terminated string containing the name of the file to be saved. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_SaveSpreadsheetW</code> and the ANSI function name is <code>C_SaveSpreadsheetA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_SaveSpreadsheetMem.htm">C_SaveSpreadsheetMem</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

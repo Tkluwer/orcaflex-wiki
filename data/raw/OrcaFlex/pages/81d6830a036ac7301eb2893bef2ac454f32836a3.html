@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Code checks">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Code checks: DNV functional load</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Code checks: DNV functional load</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="DNVFunctionalLoadSpecifiedBy"></a>Functional load specified by</h3>
+        <p>To facilitate the requirement to separate the functional load from the environmental load, in the <a href="Codechecks,DNVSTF101.htm">DNV ST F101</a> and <a href="Codechecks,DNVOSF201.htm">DNV OS F201</a> code checks, you must specify the functional load case. This is done by selecting either <b>current model</b> or <b>simulation file</b>.</p>
+        <p>If <b>current model</b> is selected then the static state of the currently active model will be used as the functional load case.</p>
+        <p>If <b>simulation file</b> is selected then you must supply the path (either full path or <a href="Relativepaths.htm">relative</a>) of a <a href="Simulationfiles.htm">simulation file</a> which represents the functional load case. Typically this will be a static state simulation. If you do specify a dynamic simulation file, the dynamic part will be ignored: the functional loads will be calculated from the static state.</p>
+        <p>The functional load case should only include contributions from functional loads, i.e. loads arising from the physical existence of the system, so it should not include any form of environmental loading, such as drag from wind and current or a static vessel initial position representing a mean offset due to wave, wind and current. If the functional load is specified by a simulation file, the file model must be consistent with the currently active model. Any line for which a <a href="Codechecks,DNVSTF101.htm">DNV ST F101</a> or <a href="Codechecks,DNVOSF201.htm">DNV OS F201</a> code check result is required must exist, with the same name, in both the currently active model and the functional load case, and must have the same segmentation in both models.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

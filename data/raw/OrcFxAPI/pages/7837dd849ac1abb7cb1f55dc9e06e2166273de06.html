@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetTimeHistory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetTimeHistory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td><code>C_GetTimeHistory</code> has been superseded by <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>. We recommend that any new code you write uses <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</td>
+            </tr>
+        </table>
+        <p>Call <code>C_GetTimeHistory</code> to extract time history results. To find the what simulation times which correspond to time history results call <code><a href="C_GetSampleTimes.htm">C_GetSampleTimes</a></code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetTimeHistory(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectExtra.htm">TObjectExtra</a> *lpObjectExtra,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TPeriod.htm">TPeriod</a> *lpPeriod,</p>
+                <p><b>int</b> VarID,</p>
+                <p><b>double</b> *lpValues,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>See the <code><a href="C_GetTimeHistory2.htm#C_GetTimeHistory2_ObjectHandle">ObjectHandle</a></code> parameter of <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <h3>lpObjectExtra (IN)</h3>
+        <p>Points to a <code><a href="TObjectExtra.htm">TObjectExtra</a></code> variable which specifies additional information, e.g. where on the object results are required. Can be <code>NULL</code> if no additional information is needed.</p>
+        <h3>lpPeriod (IN)</h3>
+        <p>See the <code><a href="C_GetTimeHistory2.htm#C_GetTimeHistory2_lpPeriod">lpPeriod</a></code> parameter of <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <h3>VarID (IN)</h3>
+        <p>See the <code><a href="C_GetTimeHistory2.htm#C_GetTimeHistory2_VarID">VarID</a></code> parameter of <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <h3>lpValues (OUT)</h3>
+        <p>See the <code><a href="C_GetTimeHistory2.htm#C_GetTimeHistory2_lpValues">lpValues</a></code> parameter of <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>See the <code><a href="C_GetTimeHistory2.htm#C_GetTimeHistory2_lpStatus">lpStatus</a></code> parameter of <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TObjectExtra.htm">TObjectExtra</a></code>, <code><a href="TPeriod.htm">TPeriod</a></code>, <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

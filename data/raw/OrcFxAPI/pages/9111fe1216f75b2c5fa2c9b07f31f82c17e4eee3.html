@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB interface: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB interface: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Time Histories</h2>
+        <p>To obtain a time history for a variable, call:</p>
+        <div class="codesection">
+            <p>timehistory = myobject.TimeHistory(variableName, objectExtra, period)</p>
+        </div>
+        <p><code>variableName</code> is the name of a variable from the list in the OrcaFlex results form for the selected object. Available time history result variable names for an object can be obtained from within MATLAB using the following function:</p>
+        <div class="codesection">
+            <p>resultVars = myobject.vars(ofx.rtTimeHistory, objectExtra)</p>
+        </div>
+        <p>See <code><a href="MATLABreference,ofxObject.htm#vars">ofxObject.vars</a></code> for more information on this function.</p>
+        <p>The <code>period</code> parameter is a MATLAB structure representing the C API structure <code><a href="TPeriod.htm">TPeriod</a></code>. For the whole simulation, use <code>ofx.Period(ofx.pnWholeSimulation)</code> or for part of a simulation use <code>ofx.Period(fromtime, totime)</code>, see <a href="MATLABreference,ofx.htm#Period">MATLAB interface: ofx</a>. If the period parameter is omitted, then the default period depends on the model state (<code><a href="MATLABreference,ofxModel.htm#state">ofxModel.state</a></code>). If the model is in static state then the period will default to <code>ofxPeriod(ofx.pnStaticState)</code>, otherwise for a completed simulation (state is <code>ofx.msSimulationStopped</code>) the period will be <code>ofx.Period(ofx.pnWholeSimulation)</code>.</p>
+        <p><code>objectExtra</code> is a MATLAB structure representing the C API structure <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>. The MATLAB interface provides some helper functions for constructing this structure, see <a href="MATLABreference,ofx.htm#ObjectExtra">MATLAB interface: ofx</a>. The <code>objectExtra</code> parameter is only required for certain OrcaFlex object types and results.</p>
+        <p><b>Time History Examples</b>
+        </p>
+        <p>Line end moment time history for <code>EndA</code> for the whole simulation:</p>
+        <div class="codesection">
+            <p>model = ofxModel('MyFile.sim')</p>
+            <p>line = model('Line1')</p>
+            <p>EndMoment_TH = line.TimeHistory('End Moment', ofx.oeEndA)</p>
+        </div>
+        <p>Bend moment at a specified arc length for a specified period:</p>
+        <div class="codesection">
+            <p>BendMoment_TH = line.TimeHistory('Bend Moment', ofx.Period(-1.5, 3.4), ofx.oeArcLength(34.5))</p>
+        </div>
+        <h2>Range Graphs</h2>
+        <p>Range graphs are obtained from line objects with the <code><a href="MATLABreference,ofxLineObject.htm#RangeGraph">RangeGraph</a></code> function. The call is of the form:</p>
+        <div class="codesection">
+            <p>line = model('MyLine')</p>
+            <p>RangeGraphResults = line.RangeGraph(variableName, period, objectExtra, arclengthRange)</p>
+        </div>
+        <p>The parameters <code>variableName</code>, <code>period</code> and <code>objectExtra</code> are as described for time histories above. If period is not specified the default is used (see above), <code>objectExtra</code> is only required for certain OrcaFlex object types and results. <code>arclengthRange</code> is a MATLAB structure representing the C API <code><a href="TArclengthRange.htm">TArclengthRange</a></code>, this parameter is optional, the default is the entire line. The MATLAB interface provides three helper functions for creating an <code>ArclengthRange</code> structure, see <a href="MATLABreference,ofx.htm#ArclengthRange">MATLAB interface: ofx</a>. The <code>RangeGraph</code> function returns a structure whose fields are the desired range graph arrays. For instance to get an array of the maximum values:</p>
+        <div class="codesection">
+            <p>max_values = RangeGraphResults.Max</p>
+        </div>
+        <p><b>Range Graph examples</b>
+        </p>
+        <p>Range graph of curvature over for the whole simulation:</p>
+        <div class="codesection">
+            <p>RangeGraphResults = line.RangeGraph('Curvature')</p>
+        </div>
+        <p>Bend moment range graph for a specified period:</p>
+        <div class="codesection">
+            <p>RangeGraphResults = line.RangeGraph('Bend Moment', ofx.Period(5.0, 7.0))</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

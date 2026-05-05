@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external functions: ExternallyCalculatedScalarImposedMotion</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external functions: ExternallyCalculatedScalarImposedMotion</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This class is a Python equivalent of the C external function type <code><a href="TScalarStructValue.htm">TScalarStructValue</a></code>. OrcaFlex itself creates this type in the Python namespace and passes an instance of this class as an attribute of the <code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code> parameter to the Python external function methods if the external function is being used to calculate turbine generator motion or turbine blade pitch motion. The Python external function can modify the values of the instance attributes to return motion data to OrcaFlex.</p>
+        <h2>Construction</h2>
+        <p>Instances of this class are created by OrcaFlex.</p>
+        <h2>Attributes and methods</h2>
+        <p>See the documentation for the C external function type <code><a href="TScalarStructValue.htm">TScalarStructValue</a></code> for a description of each field.</p>
+        <h3>Value, Velocity, Acceleration</h3>
+        <p>These scalar attributes are Python <code>float</code> values.</p>
+        <h2>See also</h2>
+        <p><code><a href="TScalarStructValue.htm">TScalarStructValue</a></code>, <code><a href="Pythonexternalfunctions,ExternalFunctionInfo.htm">ExternalFunctionInfo</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

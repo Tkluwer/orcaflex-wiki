@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_GetRequiredObjectExtraFields</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_GetRequiredObjectExtraFields</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Call <code>C_GetObjectExtraFieldRequired</code> to determine which object extra fields are required for a specified results variable.</p>
+        <div class="codesection">
+            <p><b>void</b> C_GetRequiredObjectExtraFields(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>int</b> VarID,</p>
+                <p><b>int</b> *lpFields,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ObjectHandle (IN)</h3>
+        <p>The handle of the object which owns the data.</p>
+        <h3>VarID (IN)</h3>
+        <p>Specifies the OrcaFlex results variable. Call <code><a href="C_GetVarID.htm">C_GetVarID</a></code> to obtain a <code>VarID</code> from a variable name.</p>
+        <h3>lpFields (OUT)</h3>
+        <p>Points to a variable in which the function's result is stored.</p>
+        <p>This value is a bitset of the object extra field identifiers used by the <code>Field</code> parameter of <code><a href="C_GetObjectExtraFieldRequired.htm#C_GetObjectExtraFieldRequired_Field">C_GetObjectExtraFieldRequired</a></code>. Use bitwise operators to test for membership of the set. For example:</p>
+        <div class="codesection">
+            <p>int Fields;</p>
+            <p>C_GetRequiredObjectExtraFields(Handle, VarID, &amp;Fields, &amp;Status);</p>
+            <p>if (Status != stOK)</p>
+            <div class="indent">
+                <p>/* handle error */</p>
+            </div>
+            <p>if (Fields &amp; 1 &lt;&lt; oefRigidBodyPos)</p>
+            <div class="indent">
+                <p>/* rigid body position field is required</p>
+            </div>
+        </div>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetLineResultPoints.htm">C_GetLineResultPoints</a></code>, <code><a href="C_GetObjectExtraFieldRequired.htm">C_GetObjectExtraFieldRequired</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

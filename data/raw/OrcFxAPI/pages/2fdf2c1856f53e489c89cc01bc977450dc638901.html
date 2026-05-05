@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|General">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_SetLibraryPolicy</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_SetLibraryPolicy</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_SetLibraryPolicy</code> is used to specify module wide policies.</p>
+        <div class="codesection">
+            <p><b>void</b> C_SetLibraryPolicy(</p>
+            <div class="indent">
+                <p>LPCTSTR lpName,</p>
+                <p>LPCTSTR lpValue,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>lpName (IN)</h3>
+        <p>Points to a null-terminated string containing the policy name.</p>
+        <h3>lpValue (IN)</h3>
+        <p>Points to a null-terminated string containing the policy value.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Remarks</h2>
+        <p>The following policies are supported:</p>
+        <table>
+            <col style="width:15em;" />
+            <col style="width:20em;" />
+            <tr>
+                <td><b>Name</b>
+                </td>
+                <td><b>Value</b>
+                </td>
+                <td><b>Comments</b>
+                </td>
+            </tr>
+            <tr>
+                <td><code>ThickLines</code>
+                </td>
+                <td>Minimum thickness of lines drawn in wire frame views, non-negative integer</td>
+                <td>Although an integer value is required, because the function accepts string values, you must convert the integer to a string, and then pass that string.</td>
+            </tr>
+            <tr>
+                <td><code>JpegCompressionQuality</code>
+                </td>
+                <td>An integer value, between 1 and 100 inclusive, that determines the quality of exported JPEG files.</td>
+                <td>Although an integer value is required, because the function accepts string values, you must convert the integer to a string, and then pass that string.</td>
+            </tr>
+            <tr>
+                <td><code>MinDigitsAfterDecimalSeparator</code>
+                </td>
+                <td>Minimum number of digits after the decimal separator, integer between 0 and 3 inclusive</td>
+                <td>Controls the formatting of floating point values. OrcaFlex attempts to show at least the specified number of digits after the decimal separator. This may not always be achieved if there are too many digits before the decimal separator, or if engineering notation is used. Although an integer value is required, because the function accepts string values, you must convert the integer to a string, and then pass that string.</td>
+            </tr>
+            <tr>
+                <td><code>DisableDynamics</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>Only search for statics OrcaFlex licences. This is equivalent to calling <code><a href="C_DisableModule.htm">C_DisableModule</a></code> passing <code>moduleDynamics</code>.</td>
+            </tr>
+            <tr>
+                <td><code>RequireDynamics</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>Only search for full OrcaFlex licences.</td>
+            </tr>
+            <tr>
+                <td><code>FlexNetOnly</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>Only search for <b>FlexNet</b> licences. No search will be made for dongle licences.</td>
+            </tr>
+            <tr>
+                <td><code>DongleOnly</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>Only search for dongle licences. No search will be made for <b>FlexNet</b> licences.</td>
+            </tr>
+            <tr>
+                <td><code>FlexNetFirst</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>Search for <b>FlexNet</b> licences before dongle licences. This policy is ignored if <i><code>FlexNetOnly</code></i> or <i><code>DongleOnly</code></i> has been specified.</td>
+            </tr>
+            <tr>
+                <td><code>DongleFirst</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>Search for dongle licences before dongle licences. This policy is ignored if <i><code>FlexNetOnly</code></i> or <i><code>DongleOnly</code></i> has been specified.</td>
+            </tr>
+            <tr>
+                <td><code>LocalDongle</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>Only search for licences on a local dongle. This policy is ignored if <i><code>FlexNetOnly</code></i> has ben specified.</td>
+            </tr>
+            <tr>
+                <td><code>NetworkDongle</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>Only search for licences on a network dongle. This policy is ignored if <i><code>FlexNetOnly</code></i> has ben specified.</td>
+            </tr>
+            <tr>
+                <td><code>EnableBooleanDataType</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>Enables the <code>dtBoolean</code> <![CDATA[ ]]><a href="C_GetDataType.htm">data type</a>.</td>
+            </tr>
+            <tr>
+                <td><code>SuppressProcessorGroupingMapSupport</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>This policy is only applicable to 64 bit processes on machines with <a href="https://learn.microsoft.com/en-us/windows/win32/procthread/processor-groups" target="_blank">processor groups</a>. By default, when performing calculations with multiple threads, threads will be assigned evenly between all processor groups. This behaviour is suppressed when this policy is active. If group mapping support is suppressed then all threads will run on the same processor group, and will respect the affinity mask of the process.</td>
+            </tr>
+            <tr>
+                <td><code><a name="EnableMultipleOrcFxAPIPythonModuleSupport"></a>EnableMultipleOrcFxAPIPythonModuleSupport</code>
+                </td>
+                <td><i>(not required)</i>
+                </td>
+                <td>This policy is needed for any process that hosts multiple instances of the OrcFxAPI DLL and uses those DLL instances to run embedded Python (<a href="Pythonexternalfunctions.htm">external functions</a>, <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Postcalculationactions.htm" target="_blank">post calculation actions</a>, <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?Generaldata,Userdefinedresults.htm" target="_blank">user defined results</a>, etc.) The policy must be enabled for each OrcFxAPI DLL that is loaded into the process.<br />The canonical example of a process which needs to enable this policy is the Distributed OrcaFlex client. However, it is very rare for a process to host multiple instances of the OrcFxAPI DLL, and so, for the majority of cases, this policy should not be enabled. Enabling this policy has implications for how the <code>OrcFxAPI</code> module is accessed from your embedded Python code, as detailed in the <a href="Pythoninterface,Installation.htm#ImportingOrcFxAPIForEmbeddedPythonCode">Python installation topic</a>.</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Many of these policies correspond to <a href="https://www.orcina.com/webhelp/OrcaFlex/Redirector.htm?RunningOrcaFlex.htm" target="_blank">OrcaFlex command line parameters</a>.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>The policies relating to licence search must be specified before the first licence search is performed.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>The <code>SuppressProcessorGroupingMapSupport</code> policy must be called before any models are created.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

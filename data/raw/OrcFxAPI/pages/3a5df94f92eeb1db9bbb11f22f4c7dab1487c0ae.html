@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TWaveComponent2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TWaveComponent2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TWaveComponent2</code> structure is used to store information about a single wave component. This information is returned from <code><a href="C_GetWaveComponents2.htm">C_GetWaveComponents2</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> WaveTrainIndex;</p>
+                <p><b>double</b> Frequency;</p>
+                <p><b>double</b> FrequencyLowerBound;</p>
+                <p><b>double</b> FrequencyUpperBound;</p>
+                <p><b>double</b> Amplitude;</p>
+                <p><b>double</b> PhaseLagWrtWaveTrainTime;</p>
+                <p><b>double</b> PhaseLagWrtSimulationTime;</p>
+                <p><b>double</b> WaveNumber;</p>
+                <p><b>double</b> Direction;</p>
+            </div>
+            <p>} TWaveComponent2;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>WaveTrainIndex</h3>
+        <p>The index of the wave train to which this component belongs. The index is zero-based so that the first wave train has index 0.</p>
+        <h3>Frequency</h3>
+        <p>The frequency of the wave component.</p>
+        <h3>FrequencyLowerBound, FrequencyUpperBound</h3>
+        <p>For a wave component in a random wave train (e.g. a wave train defined by a frequency spectrum) the component represents a frequency interval. The <code>FrequencyLowerBound</code> and <code>FrequencyUpperBound</code> fields define this interval. For wave trains that are not defined by a frequency spectrum (e.g. regular waves, user-specified components) then these fields are set to <code><a href="OrcinaUndefinedReal.htm">OrcinaUndefinedReal()</a></code>.</p>
+        <h3>Amplitude</h3>
+        <p>The amplitude of the wave component.</p>
+        <h3>PhaseLagWrtWaveTrainTime</h3>
+        <p>The phase lag of the wave component. This value is measured for the wave crest at the wave origin, in degrees, and is with respect to the wave train time origin.</p>
+        <h3>PhaseLagWrtSimulationTime</h3>
+        <p>The phase lag of the wave component. This value is measured for the wave crest at the wave origin, in degrees, and is with respect to the simulation time origin.</p>
+        <h3>WaveNumber</h3>
+        <p>The wave number of the wave component. This is defined as $2 \pi / L$ where $L$ is the wave length for this component.</p>
+        <h3>Direction</h3>
+        <p>The direction of the wave component. This value is measured in degrees and is equal to the wave train direction data item in OrcaFlex.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetWaveComponents2.htm">C_GetWaveComponents2</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

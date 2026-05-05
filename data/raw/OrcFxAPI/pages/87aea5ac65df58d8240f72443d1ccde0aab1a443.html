@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxLineObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxLineObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ofxLineObject</code> is the MATLAB interface representation of an OrcaFlex line. This class subclasses <code><a href="MATLABreference,ofxObject.htm">ofxObject</a></code> so offers the same Properties and functions, with the addition of line specific functions described here.</p>
+        <h2>Construction</h2>
+        <p>A new <code>ofxLineObject</code> is created from an <code><a href="MATLABreference,ofxModel.htm">ofxModel</a></code> object like this:</p>
+        <div class="codesection">
+            <p>model = ofxModel</p>
+            <p>line = model.CreateObject(ofx.otLine, 'line2') % Create a new line object called 'line2'</p>
+        </div>
+        <p>Or, where the OrcaFlex line already exists, like this:</p>
+        <div class="codesection">
+            <p>line = model('line2')</p>
+        </div>
+        <h2>Properties and functions</h2>
+        <h3>lineTypeAt</h3>
+        <div class="codesection">
+            <p>lineTypeAt(arclength)</p>
+        </div>
+        <p>This returns the line type corresponding to the line position defined by <code>arclength</code>.</p>
+        <h3>EulerBucklingLimitExceeded</h3>
+        <div class="codesection">
+            <p>EulerBucklingLimitExceeded</p>
+        </div>
+        <p>Indicates whether the line has exceeded its Euler buckling limit during the simulation.</p>
+        <h3>NearestNodeArclength</h3>
+        <div class="codesection">
+            <p>NearestNodeArclength(targetArclength)</p>
+        </div>
+        <p>Returns the reference arc length of the nearest node to <code>targetArclength</code>.</p>
+        <h3>NodeArclengths</h3>
+        <div class="codesection">
+            <p>NodeArclengths</p>
+        </div>
+        <p>Returns an array containing the reference arc length of each node in the line.</p>
+        <h3>NodeSeabedFrictionTargetPositions</h3>
+        <div class="codesection">
+            <p>NodeSeabedFrictionTargetPositions</p>
+        </div>
+        <p>Returns an array containing the seabed friction target position of each node in the line. The model must have performed a calculation before this property can be accessed.</p>
+        <h3>NodePreBendGeometry</h3>
+        <div class="codesection">
+            <p>NodePreBendGeometry</p>
+        </div>
+        <p>Returns a structure array containing the node positions and orientations of the line, assuming that it adopts its unstressed position as determined by the pre-bend data. The array contains one entry per node, and has the following fields: <code>Arclength</code>, <code>Pos</code>, <code>Orientation</code>, <code>Attitude</code>. For more details on the content of these fields, refer to the C API structure <code><a href="TNodePreBendGeometry.htm">TNodePreBendGeometry</a></code>.</p>
+        <h3>SetLayAzimuthFromEndPositions</h3>
+        <div class="codesection">
+            <p>SetLayAzimuthFromEndPositions</p>
+        </div>
+        <p>Sets the line lay azimuth data to be the direction from the bottom end towards the top end, based on their current positions.</p>
+        <h3>RangeGraphXaxis</h3>
+        <div class="codesection">
+            <p>RangeGraphXaxis(varName[, arclengthRange][, [period])</p>
+        </div>
+        <p>Returns an array of the <code>RangeGraph</code> X values only, see the <code>RangeGraph</code> function below. The <code>arclengthRange</code> parameter can be omitted if values for the entire line are required. The <code>period</code> is only used when line payout is non-zero.</p>
+        <h3><a name="RangeGraph"></a>RangeGraph</h3>
+        <div class="codesection">
+            <p>RangeGraph(varName[, period][, objectExtra][, arclengthRange][, stormDurationHours])</p>
+        </div>
+        <p>The <code>varName</code> parameter is the name of the result variable required.</p>
+        <p>The optional <code>period</code> parameter is a <a href="MATLABreference,ofx.htm#Period">Period</a> structure, if this is omitted the default is used (see <a href="MATLABinterface,Results.htm">MATLAB interface: Results)</a>.</p>
+        <p><code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is only required for specific <code>varNames</code>, see <code><a href="C_GetRangeGraph4.htm">C_RangeGraph4</a></code>.</p>
+        <p><code>arclengthRange</code> is an <code><a href="MATLABreference,ofx.htm#ArclengthRange">ArclengthRange</a></code> structure that is used to specfiy a sub-section of the line, if this is omitted the default is the entire line.</p>
+        <p><code>stormDurationHours</code> is only used with frequency domain dynamics, and specifies the storm duration in hours used for the calculation of the MPM.</p>
+        <p>For static state, time domain dynamics or frequency domain dynamics for specified period, this method returns a structure with the following fields: <code>X</code>, <code>Min</code>, <code>Max</code>, <code>Mean</code>, <code>StdDev</code>, <code>Upper</code>, <code>Lower</code>. These are accessed like this:</p>
+        <div class="codesection">
+            <p>rangegraph = line.RangeGraph('Effective Tension')</p>
+            <p>rangegraph_MaxValues = rangegraph.Max</p>
+        </div>
+        <p>For frequency domain dynamics of a specified period, the output is based on <a href="MATLABreference,ofxObject.htm#TimeHistory">synthesised time histories</a>.</p>
+        <p>For frequency domain dynamics, if the period specifies the whole simulation, this method returns an object with the following fields: <code>X</code>, <code>StaticValue</code>, <code>StdDev</code>, <code>Upper</code>, <code>Lower</code>. If <code>stormDurationHours</code> is specified, then the returned object has an additional <code>MPM</code> field, calculated in the same manner as by the <code><a href="MATLABreference,ofxObject.htm#FrequencyDomainMPM">FrequencyDomainMPM</a></code> method.</p>
+        <h3>RangeGraphCollated</h3>
+        <div class="codesection">
+            <p>RangeGraphCollated(varName[, period][, objectExtra][, arclengthRange][, restartModels])</p>
+        </div>
+        <p>Returns a range graph for the specified period, collated for the specified restart models.</p>
+        <p>The <code>varName</code> parameter is the name of the result variable required.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="MATLABreference,ofx.htm#Period">specified period</a>, a value of <code><a href="MATLABreference,ofx.htm#SpecialValues">ofx.OrcinaDefaultReal</a></code> for <code>from</code> or <code>to</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p><code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is only required for specific <code>varNames</code>, see <code><a href="C_GetRangeGraph4.htm">C_RangeGraph4</a></code>.</p>
+        <p><code>arclengthRange</code> is an <code><a href="MATLABreference,ofx.htm#ArclengthRange">ArclengthRange</a></code> structure that is used to specfiy a sub-section of the line, if this is omitted the default is the entire line.</p>
+        <p>The <code>restartModels</code> argument is an array of integer indices specifying which models are to be included. You can use <code><a href="MATLABreference,ofxModel.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <p>The return value is the same as for <code><a href="#RangeGraph">RangeGraph</a></code>.</p>
+        <h3>SaveShear7datFile, SaveShear7mdsFile, SaveShear7outFile, SaveShear7pltFile, SaveShear7anmFile, SaveShear7dmgFile, SaveShear7fatFile, SaveShear7strFile, SaveShear7curvFile, SaveShear7zetahystFile, SaveShear7sthFile, SaveShear7dthFile, SaveShear7cthFile, SaveShear7out1File, SaveShear7out2File, SaveShear7allOutputFiles, SaveVIVAInputFiles, SaveVIVAOutputFiles, SaveVIVAModesFiles</h3>
+        <div class="codesection">
+            <p>SaveShear7datFile(filename)</p>
+            <p>SaveShear7mdsFile(filename[, firstMode, lastMode][, includeCoupledObjects])</p>
+            <p>SaveShear7outFile(filename)</p>
+            <p>SaveShear7pltFile(filename)</p>
+            <p>SaveShear7anmFile(filename)</p>
+            <p>SaveShear7dmgFile(filename)</p>
+            <p>SaveShear7fatFile(filename)</p>
+            <p>SaveShear7strFile(filename)</p>
+            <p>SaveShear7curvFile(filename)</p>
+            <p>SaveShear7zetahystFile(filename)</p>
+            <p>SaveShear7sthFile(filename)</p>
+            <p>SaveShear7dthFile(filename)</p>
+            <p>SaveShear7cthFile(filename)</p>
+            <p>SaveShear7out1File(filename)</p>
+            <p>SaveShear7out2File(filename)</p>
+            <p>SaveShear7allOutputFiles(basename)</p>
+            <p>SaveVIVAInputFiles(dirname)</p>
+            <p>SaveVIVAOutputFiles(basename)</p>
+            <p>SaveVIVAModesFiles(dirname[, firstMode, lastMode][, includeCoupledObjects])</p>
+        </div>
+        <p>These methods call <code><a href="C_SaveExternalProgramFile.htm">C_SaveExternalProgramFile</a></code> to save SHEAR7 and VIVA input and output files. All of these methods require that the statics calculation has been performed.</p>
+        <p>With <code>SaveShear7mdsFile</code> and <code>SaveVIVAModesFiles</code> you must also specify the first and last transverse (or inline) modes to be exported. A value of -1 for the first mode is interpreted as the lowest numbered transverse (or inline) mode. A value of -1 for the last mode is interpreted as the highest numbered transverse (or inline) mode. The default value for these parameters is -1.</p>
+        <p>By transverse we mean that the modal analysis classifies the mode as either Transverse or Mostly Transverse. By inline we mean that the modal analysis classifies the mode as either Inline or Mostly Inline. Whether transverse or inline modes are exported is determined by the setting of the <i>response</i> data item on the SHEAR7 data form. For <code>SaveVIVAModesFiles</code>, transverse modes are always exported because VIVA does not have the ability to perform inline VIV analysis.</p>
+        <p>Additionally, the <code>includeCoupledObjects</code> parameter determines whether or not coupled objects are included in the modal analysis. The default value is <code>false</code>.</p>
+        <p>These parameters are interpreted in exactly the same way as analogous parameters to the SHEAR7MdsFile batch script command.</p>
+        <h3>SaveLineClashingReport</h3>
+        <div class="codesection">
+            <p>vessel.SaveLineClashingReport(filename[, period])</p>
+        </div>
+        <p>Saves the line clashing report spreadsheet for the specified <code>period</code> to <code>filename</code>. If no period is specified the whole simulation period is used. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

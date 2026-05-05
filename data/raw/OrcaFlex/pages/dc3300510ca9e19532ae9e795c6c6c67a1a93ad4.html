@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Calculation stage 3 shear forces</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Calculation stage 3 shear forces</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a name="LinesCalculatingShearForces"></a>Having <a href="Linetheory,Calculationstage2bendmoments.htm#LinesCalculatingBendMoments">calculated the bend moments</a> at each end of the segment, the shear force in the segment can be then calculated.</p>
+        <p>Each line segment is a straight stiff rod in which the bend moment vector varies from $\vec{m}_1$ at one end (the end nearest end A of the line) to $\vec{m}_2$ at the other end. Because the segment is stiff in bending, the bend moment varies linearly along it; the shear force in the segment is then the constant vector representing the rate of change of bend moment along the length. The shear force $f_\mathrm{s}$ is therefore given by
+        \begin{equation}
+            \vec{f}_\mathrm{s} = \vec{s}_\mathrm{z} \times \frac1l(\vec{m}_2 - \vec{m}_1)
+        \end{equation}
+        where $l$ is the instantaneous length of the segment. Note that $\vec{s}_\mathrm{z}$, $\vec{m}_1$ and $\vec{m}_2$ are vectors, as defined in <a href="Linetheory,Calculationstage2bendmoments.htm#LinesCalculatingBendMoments">calculation stage 2 bend moments</a>, so this is a vector formula that defines both the magnitude and direction of the shear force.</p>
+        <p>This shear force vector is applied (with opposite signs) to the nodes at each end of the segment.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

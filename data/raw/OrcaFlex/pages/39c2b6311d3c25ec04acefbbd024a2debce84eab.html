@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Chain">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Chain</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Chain</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A chain can be modelled in OrcaFlex by a <a href="Linetypes,Data.htm">line type</a> with its various properties set to suitable values. Anchor chain is characterised by its nominal (bar) diameter $d$:</p>
+        <p class="Figure">
+            <img src="../image/drawings/chainGeometry.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Chain geometry</td>
+            </tr>
+        </table>
+        <p>The properties of a line type to represent such a chain are given below. For the derivations of these values, click the name of the corresponding property.</p>
+        <table class="leftAlign">
+            <col style="width:16em;" />
+            <col style="width:8em;" />
+            <tr>
+                <td />
+                <th>Studless</th>
+                <th>Studlink</th>
+            </tr>
+            <tr>
+                <td><a href="Chain,Outer,innerandcontactdiameters.htm">OD</a>
+                </td>
+                <td>$1.80 d$</td>
+                <td>$1.89 d$</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Outer,innerandcontactdiameters.htm">ID</a>
+                </td>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Outer,innerandcontactdiameters.htm">Outer contact diameter</a>
+                </td>
+                <td>$3.35 d$</td>
+                <td>$3.6 d$</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Outer,innerandcontactdiameters.htm">Inner contact diameter</a>
+                </td>
+                <td>~</td>
+                <td>~</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Mechanicalproperties.htm">Mass/length</a>
+                </td>
+                <td>$19.9 d^2$</td>
+                <td>$21.9 d^2$ (te/m for&#160;$d$&#160;in&#160;m)</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Axialandbendingstiffness.htm">Axial stiffness</a>
+                </td>
+                <td>$0.854{\times}10^8 d^2$</td>
+                <td>$1.01{\times}10^8 d^2$ (kN for&#160;$d$&#160;in&#160;m)</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Axialandbendingstiffness.htm">Bend stiffness</a>
+                </td>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Axialandbendingstiffness.htm">Compression is limited</a>
+                </td>
+                <td>yes</td>
+                <td>yes</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Drag.htm">Normal drag coefficient</a>
+                </td>
+                <td>$2.4$</td>
+                <td>$2.6$</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Drag.htm">Normal drag diameter</a>
+                </td>
+                <td>$d$</td>
+                <td>$d$</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Drag.htm">Axial drag coefficient</a>
+                </td>
+                <td>$1.15$</td>
+                <td>$1.4$</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Drag.htm">Axial drag diameter</a>
+                </td>
+                <td>$d/\pi$</td>
+                <td>$d/\pi$</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Addedmass.htm">Normal added mass coefficient</a>
+                </td>
+                <td>$1.0$</td>
+                <td>$1.0$</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Addedmass.htm">Axial added mass coefficient</a>
+                </td>
+                <td>$0.5$</td>
+                <td>$0.5$</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Stressdiametersandallowablestress.htm">Stress diameters</a>
+                </td>
+                <td>~</td>
+                <td>~</td>
+            </tr>
+            <tr>
+                <td><a href="Chain,Stressdiametersandallowablestress.htm">Allowable stress</a>
+                </td>
+                <td>~</td>
+                <td>~</td>
+            </tr>
+            <tr>
+                <td>Friction coefficient</td>
+                <td colspan="2">typically 0.4 to 0.8 depending on the seabed</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

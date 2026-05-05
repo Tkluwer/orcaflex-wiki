@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel mooring stiffness calculation</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel mooring stiffness calculation</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\rad}{\textrm{rad}}$
+        </div>
+        <p>Mooring stiffness reports are available when the model is in <a href="Modelstates.htm">statics complete state</a>.</p>
+        <p>To show the mooring stiffness report, select one or more vessels in the <a href="Modelbrowser.htm">model browser</a> and click <i>report mooring stiffness</i> from the popup menu. The mooring stiffness is reported in a <a href="Spreadsheets.htm">spreadsheet window</a>. For example:</p>
+        <p class="Figure">
+            <img src="../image/175/MooringStiffness.png" width="775px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Mooring stiffness calculation output</td>
+            </tr>
+        </table>
+        <p>If a single vessel is selected, then the $6{\times}6$ stiffness matrix is reported with respect to both global and vessel axes, as shown above.</p>
+        <p>The units of the $3{\times}3$ blocks of the stiffness matrix are
+        \begin{equation} \nonumber
+            \left[
+                \begin{matrix}
+                    \dfrac{F}{L}  &amp; \dfrac{F}{\rad}  \\
+                    \dfrac{FL}{L} &amp; \dfrac{FL}{\rad}
+                \end{matrix}
+            \right]
+        \end{equation}
+        where $F$ and $L$ denote the force and length <a href="Generaldata.htm">units</a> respectively.</p>
+        <p>If $N$ vessels are selected, then the $6N{\times}6N$ stiffness matrix is reported with respect to global axes. The units of each $6{\times}6$ block are given by the expressions above.</p>
+        <p>The mooring stiffness includes all stiffness effects from all objects connected to a vessel, but it excludes the hydrostatic stiffness of vessels. Specifically, it excludes the hydrostatic stiffness of the selected vessel <i>and</i> that of any connected vessels. The full system stiffness matrix is calculated on this basis and then reduced to $6N{\times}6N$ by the method of <a href="https://en.wikipedia.org/wiki/Reduction_(mathematics)" target="_blank">Guyan reduction</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Owing to technical considerations, it is not possible to compute the mooring stiffness matrix for vessels connected together via <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect constraints</a> or constraints with free <a href="Constraints,CalculatedDOFs.htm#ConstraintDOFs">internal degrees of freedom</a>. It is also not possible to compute the mooring stiffness matrix when a <a href="Constraints,Solutionmethod.htm#DoubleSidedConnections">double-sided constraint</a> has been connected to one of the selected vessels.</td>
+            </tr>
+        </table>
+        <p>This functionality can be used to produce mooring stiffness matrices for input to external diffraction analyses: build an OrcaFlex model which includes the full mooring system and run the statics calculation, report the mooring stiffness, and export the resultant mooring stiffness matrix. This matrix may now be used as input to the diffraction analysis step that generates displacement RAOs. This explains why OrcaFlex excludes vessel hydrostatic stiffness from its mooring stiffness calculation: the hydrostatic contribution is calculated separately in a diffraction analysis and should <i>not</i> be included in the mooring stiffness matrix passed to the diffraction analysis program.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

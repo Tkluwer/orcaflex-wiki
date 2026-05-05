@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TArclengthRange</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TArclengthRange</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TArclengthRange</code> data structure is used to specify arclength ranges for range graph results functions. It is used when calling <code><a href="C_GetRangeGraphNumOfPoints3.htm">C_GetRangeGraphNumOfPoints3</a></code> and <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>int</b> Mode;</p>
+                <p><b>double</b> FromArclength;</p>
+                <p><b>double</b> ToArclength;</p>
+                <p><b>int</b> FromSection;</p>
+                <p><b>int</b> ToSection;</p>
+            </div>
+            <p>} TArclengthRange;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TArclengthRange)</code> before calling a function with a <code>TArclengthRange</code> parameter.</p>
+        <h3>Mode</h3>
+        <p>Can be one of:</p>
+        <ul>
+            <li value="1"><code>armEntireRange</code>: range graph results will be produced for the entire arclength range.</li>
+            <li value="2"><code>armSpecifiedArclengths</code>: range graph results will be produced for arclengths between <code>FromArclength</code> and <code>ToArclength</code>.</li>
+            <li value="3"><code>armSpecifiedSections</code>: range graph results will be produced for sections between <code>FromSection</code> and <code>ToSection</code>.</li>
+        </ul>
+        <h3>FromArclength</h3>
+        <p>Only used when Mode equals <code>armSpecifiedArclengths</code>. A value of <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code> is interpreted to mean the beginning of the line.</p>
+        <h3>ToArclength</h3>
+        <p>Only used when Mode equals <code>armSpecifiedArclengths</code>. A value of <code><a href="OrcinaDefaultReal.htm">OrcinaDefaultReal()</a></code> is interpreted to mean the end of the line.</p>
+        <h3>FromSection</h3>
+        <p>Only used when Mode equals <code>armSpecifiedSections</code>. A value ≤ 0 is interpreted to mean the beginning of the line.</p>
+        <h3>ToSection</h3>
+        <p>Only used when Mode equals <code>armSpecifiedSections</code>. A value ≤ 0 is interpreted to mean the end of the line.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetRangeGraphNumOfPoints3.htm">C_GetRangeGraphNumOfPoints3</a></code>, <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

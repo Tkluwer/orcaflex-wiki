@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python interface: Creating objects</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python interface: Creating objects</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>To create an empty OrcaFlex model, create an instance of the class <code><a href="Pythonreference,Model.htm">Model</a></code> with no parameters:</p>
+        <div class="codesection">
+            <p>import OrcFxAPI</p>
+            <p>model = OrcFxAPI.Model()</p>
+        </div>
+        <p>This empty model already contains some objects created for you. Conveniently this includes the environment and the general model objects, these are available as properties of the model object:</p>
+        <div class="codesection">
+            <p>general = model.general</p>
+            <p>environment = model.environment</p>
+        </div>
+        <p>If an existing model is opened then the model objects within can be accessed by name:</p>
+        <div class="codesection">
+            <p>line = model["MyLineName"]</p>
+            <p>linetype = model["LineType1"]</p>
+        </div>
+        <p>A list of all the objects in a model is returned by calling:</p>
+        <div class="codesection">
+            <p>modelobjects = model.objects</p>
+        </div>
+        <p>These objects are instances of <code><a href="Pythonreference,OrcaFlexObject.htm">OrcaFlexObject</a></code> or one of its <a href="Pythonreference,OrcaFlexObject.htm">subclasses</a>, according to the object type requested.</p>
+        <p>To add more model objects to your model you need to call the <code><a href="Pythonreference,Model.htm#CreateObject">CreateObject</a></code> method which itself calls the C API <code><a href="C_CreateObject.htm">C_CreateObject</a></code> function. The Python interface method also allows you to set an object name in the same method call. For example, Python code to create a line type, line and a vessel is shown below:</p>
+        <div class="codesection">
+            <p>linetype = model.CreateObject(OrcFxAPI.ObjectType.LineType, "Line type1")</p>
+            <p>line = model.CreateObject(OrcFxAPI.ObjectType.Line, "Line1")</p>
+            <p>vessel = model.CreateObject(OrcFxAPI.ObjectType.Vessel, "FPSO1")</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

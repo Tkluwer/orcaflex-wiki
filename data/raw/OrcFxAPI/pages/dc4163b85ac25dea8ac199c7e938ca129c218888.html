@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_EnumerateVars2</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_EnumerateVars2</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_EnumerateVars2</code> is called to obtain a list of all available results variables.</p>
+        <p>You specify the object and the type of result (time history, range graph or linked statistics). Then the callback function <code><a href="EnumerateVarsProc.htm">EnumerateVarsProc</a></code> is called once for each available results variable and passed details of that results variable. If you just wish to find out how many available results variables there are then pass <code>NULL</code> for the <code>EnumerateVarsProc</code> parameter.</p>
+        <div class="codesection">
+            <p><b>void</b> C_EnumerateVars2(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ObjectHandle,</p>
+                <p><b>const</b> <![CDATA[ ]]><a href="TObjectExtra2.htm">TObjectExtra2</a> *lpObjectExtra,</p>
+                <p><b>int</b> ResultType,</p>
+                <p>TEnumerateVarsProc <a href="EnumerateVarsProc.htm">EnumerateVarsProc</a>,</p>
+                <p><b>int</b> *lpNumberOfVars,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3><a name="C_EnumerateVars2_ObjectHandle"></a>ObjectHandle (IN)</h3>
+        <p>The handle of the object for which you want available results variable information.</p>
+        <h3>lpObjectExtra (IN)</h3>
+        <p>Points to a <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code> variable which specifies additional information, e.g. where on the object results are required. Can be <code>NULL</code> if no additional information is needed.</p>
+        <p>This information is only needed if <b>both</b> the following conditions hold:</p>
+        <ol>
+            <li value="1">The object is the <b>environment</b> or a <b>line</b>, or if you want results for a <b>wing</b> attached to a <b>6D buoy</b>, or if you want position results for a <b>winch</b>.</li>
+            <li value="2"><code>ResultType</code> is <code>rtTimeHistory</code>, <code>rtLinkedStatistics</code> or <code>rtFrequencyDomain</code>.</li>
+        </ol>
+        <p>Otherwise pass <code>NULL</code>.</p>
+        <h3><a name="C_EnumerateVars2_ResultType"></a>ResultType (IN)</h3>
+        <p>One of <code>rtTimeHistory</code>, <code>rtRangeGraph</code>, <code>rtLinkedStatistics</code> or <code>rtFrequencyDomain</code>. These constants are defined in the C++ header file <code>OrcFxAPI.h</code>.</p>
+        <h3><a name="C_EnumerateVars2_EnumerateVarsProc"></a>EnumerateVarsProc (IN)</h3>
+        <p>A callback function to handle enumeration of the results variables. This callback function is called once for each available results variable. You can pass <code>NULL</code> for this parameter if you only want to find out how many available results variables there are.</p>
+        <h3><a name="C_EnumerateVars2_lpNumberOfVars"></a>lpNumberOfVars (OUT)</h3>
+        <p>Points to a variable in which the number of available results variables is returned. The callback function <code><a href="EnumerateVarsProc.htm">EnumerateVarsProc</a></code> will be called this many times – once for each available results variable.</p>
+        <h3><a name="C_EnumerateVars2_lpStatus"></a>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_EnumerateVars2W</code> and the ANSI function name is <code>C_EnumerateVars2A</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>, <code><a href="TVarInfo.htm">TVarInfo</a></code>, <code><a href="EnumerateVarsProc.htm">EnumerateVarsProc</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

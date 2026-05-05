@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1791.000" height="317.525" viewbox="0 0 1791.000 317.525">
+  <!--Original dimensions (w,h) 1791.000 959.000
+Desired dimensions 593.000 317.525-->
+  <ns0:g transform="scale(0.331) translate(1 -164)">
+    <ns0:rect x="0.499836" y="165.5" width="1788" height="956" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" />
+    <ns0:rect x="220.5" y="446.5" width="1122" height="594" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="#FFFFFF" />
+    <ns0:path d="M220.5 545.5 1342.5 545.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M220.5 611.5 1342.5 611.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M55.5012 742.208 1702.04 743.205 1702.03 747.789 55.4984 746.792ZM1675.63 727.46 1706.51 745.5 1675.61 763.502C1674.51 764.139 1673.11 763.769 1672.47 762.675 1671.84 761.582 1672.21 760.179 1673.3 759.542L1700.81 743.517 1700.81 747.476 1673.32 731.417C1672.22 730.779 1671.85 729.376 1672.49 728.283 1673.13 727.19 1674.54 726.821 1675.63 727.46Z" />
+    <ns0:path d="M2.29167-1.66743e-06 2.29202 491.463-2.29131 491.463-2.29167 1.66743e-06ZM18.0215 465.117 0.000360415 496.011-18.0208 465.117C-18.6585 464.024-18.2893 462.621-17.196 461.983-16.1028 461.345-14.6996 461.715-14.0618 462.808L1.97985 490.308-1.97914 490.308 14.0625 462.808C14.7002 461.715 16.1035 461.345 17.1967 461.983 18.29 462.621 18.6592 464.024 18.0215 465.117Z" transform="matrix(1 0 0 -1 781.5 744.5)" />
+    <ns0:path d="M1408.5 611.5 1541.5 611.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1408.5 545.5 1541.5 545.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M1476.79 446.477 1477.75 540.94 1473.16 540.986 1472.21 446.523ZM1493.21 514.437 1475.5 545.511 1457.17 514.801C1456.52 513.714 1456.87 512.307 1457.96 511.658 1459.05 511.01 1460.45 511.365 1461.1 512.452L1477.42 539.788 1473.46 539.828 1489.23 512.167C1489.85 511.068 1491.25 510.684 1492.35 511.311 1493.45 511.938 1493.83 513.337 1493.21 514.437Z" />
+    <ns0:path d="M2.29155-0.0231477 3.24575 94.4396-1.33735 94.4859-2.29155 0.0231477ZM18.7083 67.9368 1.00014 99.0106-17.3321 68.3008C-17.9809 67.2141-17.6258 65.8072-16.5391 65.1584-15.4523 64.5097-14.0454 64.8648-13.3967 65.9515L2.92193 93.2881-1.03686 93.3281 14.7262 65.6675C15.3529 64.5678 16.7523 64.1844 17.8519 64.8111 18.9516 65.4377 19.335 66.8371 18.7083 67.9368Z" transform="matrix(1 0 0 -1 1474.5 710.5)" />
+    <ns0:rect x="1606" y="545" width="100" height="67.0001" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1611.04 599)">dz</ns0:text>
+    <ns0:rect x="814" y="215" width="67" height="99" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 818.698 281)">z</ns0:text>
+    <ns0:rect x="748" y="776" width="67" height="99" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 752.812 842)">B</ns0:text>
+    <ns0:rect x="1672" y="776" width="67" height="99" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="64" transform="matrix(1 0 0 1 1676.93 843)">x</ns0:text>
+  </ns0:g>
+</ns0:svg>

@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface|Python reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python reference: OrcaFlex6DBuoyObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python reference: OrcaFlex6DBuoyObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class OrcaFlex6DBuoyObject is the Python interface representation of an OrcaFlex 6D buoy. This class subclasses <code><a href="Pythonreference,OrcaFlexObject.htm">OrcaFlexObject</a></code> so offers the same attributes and methods, with the addition of 6D buoy specific methods described here.</p>
+        <h2>Construction</h2>
+        <p>A new OrcaFlex6DBuoyObject is created from a <code><a href="Pythonreference,Model.htm">Model</a></code> object like this:</p>
+        <div class="codesection">
+            <p>model = OrcFxAPI.Model()</p>
+            <p>buoy = model.CreateObject(OrcFxAPI.ObjectType.Buoy6D, "buoy2") # Create a new 6D buoy object called "buoy2"</p>
+        </div>
+        <p>Or, where the OrcaFlex 6D buoy already exists, like this:</p>
+        <div class="codesection">
+            <p>buoy = model["buoy2"]</p>
+        </div>
+        <h2>Attributes and methods</h2>
+        <h3>SaveSupportGeometryTable</h3>
+        <div class="codesection">
+            <p>buoy.SaveSupportGeometryTable(filename)</p>
+        </div>
+        <p>Saves the support geometry report for an OrcaFlex 6D buoy to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveSupportGeometryTableMem</h3>
+        <div class="codesection">
+            <p>buoy.SaveSupportGeometryTableMem(spreadsheetFileType=SpreadsheetFileType.Xlsx)</p>
+        </div>
+        <p>Saves the support geometry report for an OrcaFlex 6D buoy, returning it as a <code>bytearray</code> object. The <code>spreadsheetFileType</code> parameter can be either <code>SpreadsheetFileType.Csv</code>, <code>SpreadsheetFileType.Tab</code> or <code>SpreadsheetFileType.Xlsx</code> to specify the spreadsheet format. This method is implemented by calling <code><a href="C_SaveSpreadsheetMem.htm">C_SaveSpreadsheetMem</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|OrcaFlex files">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Relative paths</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Relative paths</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>A full path to a file is one which fully and uniquely defines the file's location, e.g. <code>C:\My Documents\Temp.dat</code> or <code>D:\My Documents\Project1\Temp.dat</code>.</p>
+        <p>A <i>relative</i> path omits the leading drive and (optionally) some or all of the directories preceding the file name, e.g. <code>Temp.dat</code> or <code>Project1\Temp.dat</code>.</p>
+        <p>A relative path has to be relative to something, and OrcaFlex takes it to be relative to the directory containing the <i>parent file</i>. How this parent is defined depends on the context within which the relative path is used.</p>
+        <ul>
+            <li value="1">For file names in <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheets</a>, the parent file is the spreadsheet file.</li>
+            <li value="2">For file names in <a href="Batchscript,Introduction.htm">batch script files</a>, the parent file is the batch script file.</li>
+            <li value="3">For file names used by the <a href="Customreplaywizard.htm">custom replay wizard</a>, the parent file is the custom replay file.</li>
+            <li value="4">For <a href="Timehistorydata.htm">time history file names</a>, <a href="Externalfunctions.htm">external function file names</a>, <a href="Environment,Tabularcurrentdata.htm#SeaCurrentExternalTabularDataFileName">external tabular current data</a>, <a href="Environment,Winddata.htm#WindFullField">external full field wind files</a>, <a href="Linedata,Contents.htm#LineTabularContents">external tabular contents data</a>, <a href="Generaldata,Postcalculationactions.htm#PostCalculationActionScriptFileName">post calculation action scripts</a>, <a href="Generaldata,Userdefinedresults.htm#UserDefinedResultScriptFileName">user defined results scripts</a>, <a href="SHEAR7.htm">SHEAR7 file names</a>, <a href="VIVAdata.htm">VIVA file names</a> and <a href="Shadedgraphics.htm#ShadedGraphicsImporting3DModels">imported 3D models for shaded graphics</a>, the parent file is the latest file (<code>.dat</code>, <code>.yml</code> or <code>.sim</code>) that you have opened or saved to.</li>
+            <li value="5">For load case file names in a <a href="Fatigueanalysis,Introduction.htm">fatigue analysis</a>, the parent file is the latest <code>.ftg</code> file that you have opened or saved to.</li>
+            <li value="6">For <a href="Codechecks,DNVfunctionalload.htm">functional load case file names</a> in an OrcaFlex model, the parent file is the OrcaFlex model file.</li>
+            <li value="7">For file names in a <a href="Textdatafiles.htm">text data file</a>, the parent file is the text data file.</li>
+            <li value="8">For file names in a <a href="Automation,Batchprocessing.htm">list of batch files</a>, the parent file is the list file.</li>
+        </ul>
+        <p>If the parent file is undefined (such as with a new model or fatigue analysis which has not yet been saved), OrcaFlex uses the Windows working directory when OrcaFlex was started. In all other cases OrcaFlex uses the working directory.</p>
+        <p>Relative paths are usually more convenient than full paths. For example, if all the files referred to in a batch script file are placed in (or below) the same directory as that script file, then using relative paths means that the script file will still work if you rename the directory or copy it to another location.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

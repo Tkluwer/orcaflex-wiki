@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Time history data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Time history data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Some data items allow you to specify time-varying values in the form of a time history. The time history data can be given either in an external file or as an internal table of data.</p>
+        <p>This functionality is available for <a href="Environment,Datafortimehistorywaves.htm#TimeHistoryWaveData">wave elevation</a>, <a href="Environment,Winddata.htm">wind speed and direction</a>, <a href="Vesseldata,Timehistory.htm">vessel motion</a> and <a href="Constraints,Imposedmotion.htm">constraint imposed motion</a>, and allows you full control over how the variable changes with time.</p>
+        <p>When using external files to specify time-varying data for more than one object (e.g. for both the wave and wind, or for the wave and a vessel), you can have all the data in a single file (using multiple columns in a single table) or you may use separate time history files for the different objects.</p>
+        <p>Time history data are specified on a page control like this:</p>
+        <p class="Figure">
+            <img src="../image/175/TimeHistoryData.png" width="681px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Time history data</td>
+            </tr>
+        </table>
+        <h2><a name="TimeHistoryDataSource"></a>Source page</h2>
+        <p>The <b>data source</b> determines whether the data are specified in an <i>internal</i> table, or in an <i>external</i> file. In the case of external data, the <b>input file</b> is the name of the time history input file that contains the data. You can give here either the full path or a <a href="Relativepaths.htm">relative path</a>.</p>
+        <p><a href="Vesseldata,Timehistory.htm">Vessel motion</a> and <a href="Constraints,Imposedmotion.htm">constraint imposed motion</a> time history data offer you a choice of <a href="Interpolationmethods.htm">interpolation method</a>. For most purposes we recommend using <i>cubic spline</i> interpolation, since it gives continuity of velocity and acceleration. <i>Cubic Bessel</i> interpolation typically gives step changes in acceleration at the specified time samples, and <i>linear</i> interpolation gives zero acceleration between the times specified and then an infinite acceleration when the velocity changes at a specified time sample. Such acceleration effects can manifest themselves as steps or spikes in the inertial forces on any connected child objects.</p>
+        <p><a name="TimeHistoryTimeOrigin"></a>The <b>time origin</b> gives you control of how the times given in the time history data relate to the times in OrcaFlex. This time origin specifies the simulation time that corresponds to zero time in the time history data. You can apply different periods of the time history by adjusting the time origin.</p>
+        <p>For example, if the time history time origin is 100s, then a simulation consisting of 40s of build-up (i.e. simulation time -40 to 0) followed by 200s of simulation (simulation time 0 to 200) will cover time history time from 60s to 300s. Note that the time history data must cover the whole of the simulation, and, depending on the <a href="Generaldata,Analysis.htm#TimeHistoryImportRange">time history import range data</a>, may need to cover a wider range of times.</p>
+        <p><a name="VesselTimeHistoryDatumPoint"></a>For vessel time history data the <b>datum point</b> specifies, with respect to vessel local axes, the <a href="Vesseldata,Timehistory.htm">point on the vessel at which the motion time history applies</a>.</p>
+        <p>For wave time history data the <b>minimum number of components</b> determines how many <a href="Environment,Datafortimehistorywaves.htm">components are used for the Fourier representation of the time history wave</a>.</p>
+        <p>For constraint time history data the <b>ramping</b> data are applied to <a href="Constraints,Imposedmotion.htm">smooth the transition between statics and dynamics</a>.</p>
+        <p><a name="TimeHistoryMinimumTimeSampleInterval"></a>The <b>minimum time sample interval</b> can help to smooth time history data in some situations:</p>
+        <ul>
+            <li value="1">if the time history values have been truncated to a small number of significant figures, or</li>
+            <li value="2">if the sample interval in the data is very small.</li>
+        </ul>
+        <p>If either of these conditions hold (or worse, if both do) then you may find that the interpolated time history values cause the simulation to contain unrealistic noise.</p>
+        <p>Using a non-zero minimum time sample interval results in the time history data being sub-sampled at the specified period. For example if the time history contained data sampled at 0.01s intervals and the minimum time sample interval was 0.2s then OrcaFlex would use every 20<sup>th</sup> row of time history data.</p>
+        <p>This sub-sampling technique has proved to be very effective at smoothing noisy interpolated time histories and so improving the quality and stability of simulations.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If you do not wish to sub-sample the time history input data then you should set this value to 0.</td>
+            </tr>
+        </table>
+        <h2><a name="TimeHistoryDataInternal"></a>Data page (internally specified)</h2>
+        <p>The time history data are held in a single table, with each row containing a time value and the corresponding data for that time. The columns of the table are as follows:</p>
+        <ul>
+            <li value="1">Wave elevation data contain time and elevation columns.</li>
+            <li value="2">Wind data contain time and speed columns, and optionally a direction column.</li>
+            <li value="3">Vessel and constraint imposed motion data are made up of a time column, and six columns for the degrees of freedom.</li>
+        </ul>
+        <p>For a wave time history the time values must be equally spaced, since this is required by the fast Fourier transform (FFT) used. Other time histories do not have this limitation: variable time intervals can be used, since they use <a href="Interpolationmethods.htm">interpolation methods</a> rather than FFT.</p>
+        <h2><a name="TimeHistoryDataExternal"></a>Data page (externally specified)</h2>
+        <p>You must tell OrcaFlex which columns in the time history file correspond to time, X, Y, Z etc. This is done on the data page using a series of drop down lists.</p>
+        <p>You can also indicate that degrees of freedom (X, Y, Z etc.) are fixed by selecting <b>none</b> in the drop down list. For a vessel primary motion time history, the degree of freedom will be fixed at the value at the end of the statics calculation. For a vessel superimposed motion or a constraint imposed motion time history, the degree of freedom will be fixed at zero.</p>
+        <h3><a name="TimeHistoryFileFormat"></a>Time history file format</h3>
+        <p>Time history files <i>must</i> conform to the following formatting rules:</p>
+        <ul>
+            <li value="1">The file must be a tab-delimited text file; in other words it must be a text file in which the time history data columns are separated by single tab characters. Files of this format can usually be exported from a spreadsheet in tab-delimited text format.</li>
+            <li value="2">The data must be in standard decimal or scientific form.</li>
+            <li value="3">One column must contain the time values; these must be given in ascending order.</li>
+            <li value="4">The data must be given in the same <a href="Generaldata.htm#GeneralDataUnits">units</a> as are used in the OrcaFlex model. Note that angles must be in degrees.</li>
+        </ul>
+        <p>The data are assumed to start at the first numeric entry in the time column and blank rows are not allowed below this first entry. This means that textual information about the file (titles etc.) can precede the data but not be interspersed within it.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If you generate your time history text file from a spreadsheet such as Excel, beware that the number of significant figures in the text file will correspond to the number format of the cells in the spreadsheet. Before saving the text file, you should set the number format to display all the significant figures, otherwise the time history text file will lose some precision. In Excel you can do this by first selecting all the cells and then using the format cells command (on the format menu) to set the number format to scientific with 15 decimal places.</td>
+            </tr>
+        </table>
+        <h2><a name="TimeHistoryDataPreview"></a>Preview page</h2>
+        <p>The preview page presents graphs of the data contained in the time history, to provide you with a quick check on the data. The time axis of the graphs shows the raw data and each graph has superimposed on it two vertical lines indicating the beginning and end of the simulation. As <a href="#TimeHistoryTimeOrigin">described above</a>, the time history time origin and the simulation time origin can be used to control the relationship between times given in the time history and time in OrcaFlex: these preview graphs alow you to confirm that the time origin data items are set correctly.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The <a href="#TimeHistoryMinimumTimeSampleInterval">minimum time sample interval</a> is not taken into account when OrcaFlex displays a time history preview graph; all the data are used.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

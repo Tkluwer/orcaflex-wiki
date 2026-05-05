@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Turbines|Turbine data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Turbine data: Hub</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Turbine data: Hub</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Radius</h3>
+        <p>The radius of the hub. It specifies the offset of the blade root, from the turbine's origin, along the <a href="Turbinedata,Blades.htm#TurbinePrecone">pre-coned</a> blade direction.</p>
+        <h3>Mass and moments of inertia</h3>
+        <p>The mass and the mass moments of inertia of the hub about the centre of mass. The axial moment of inertia is about the main shaft. The transverse moment of inertia is about any axis through the centre of mass and perpendicular to the main shaft.</p>
+        <h3>Centre of mass</h3>
+        <p>The offset of the centre of mass, relative to the turbine frame, along the main rotor shaft. This value is positive in the turbine $z$-axis direction.</p>
+        <h3><a name="TurbineMainShaftStiffnessAndDamping"></a>Main shaft stiffness and damping</h3>
+        <p>The linear rotational stiffness and damping of the main shaft. If the stiffness is infinity, a rigid connection is made between the hub and the gearbox's main shaft output. In this case, the damping value is unused. If the stiffness is finite, a degree of freedom is introduced and the hub can rotate, about the main shaft axis, relative to the gearbox's main shaft output.</p>
+        <h3><a name="TurbineInitialRotorAngle"></a>Initial rotor state</h3>
+        <p>The turbine's initial rotor angle and angular velocity, in the direction of the <a href="Turbinedata.htm#RotationSense">rotation sense</a>, used in <a href="Staticanalysis.htm">statics</a>. The <b>initial rotor angle</b> is defined as the angle between the blade 1 root $z$-axis, projected onto the turbine $xy$-plane, and the turbine $x$-axis. The <b>initial rotor angular velocity</b> is the speed of the main shaft. If non-zero, then in <a href="Staticanalysis.htm">statics</a> the turbine is no longer in a true static equilibrium. Instead, the <a href="Turbinetheory,Blades.htm">blade degrees of freedom</a> and the <a href="Turbinetheory,Aerodynamicload.htm">aerodynamic load</a> are evaluated in the non-inertial hub frame, rotating with the initial rotor angular velocity. In this way, the equilibrium can be thought of as being <i>quasi-dynamic</i>, fully capturing the steady-state aerodynamic and inertial loading associated with the rotation. This allows for the full system to find an equilibrium in statics that accounts for the rotating turbine loads, which leads to a smooth transition between statics and dynamics.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>For a turbine with anticlockwise <a href="Turbinedata.htm#RotationSense">rotation sense</a>, the sign convention for initial rotor state (for which a positive value defines an <i>anticlockwise</i> rotation about the turbine's $z$-axis) is contrary to the <a href="Coordinatesystems.htm">usual OrcaFlex convention</a>.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

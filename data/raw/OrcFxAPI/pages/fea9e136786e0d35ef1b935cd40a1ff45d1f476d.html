@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TRangeGraphCurveNames</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TRangeGraphCurveNames</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TRangeGraphCurveNames</code> data structure is used by <code><a href="C_GetRangeGraphCurveNames.htm">C_GetRangeGraphCurveNames</a></code> and <code><a href="C_GetRangeGraphCurveNamesCollated.htm">C_GetRangeGraphCurveNamesCollated</a></code> to obtain display names for the curves returned by calls to <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code> and <code><a href="C_GetRangeGraphCollated.htm">C_GetRangeGraphCollated</a></code>.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><a href="TCurveName.htm">TCurveName</a> Min;</p>
+                <p><a href="TCurveName.htm">TCurveName</a> Max;</p>
+                <p><a href="TCurveName.htm">TCurveName</a> Mean;</p>
+                <p><a href="TCurveName.htm">TCurveName</a> StdDev;</p>
+                <p><a href="TCurveName.htm">TCurveName</a> Upper;</p>
+                <p><a href="TCurveName.htm">TCurveName</a> Lower;</p>
+            </div>
+            <p>} TRangeGraphCurveNames;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TRangeGraphCurveNames)</code> before calling <code>C_GetRangeGraphCurveNames</code>.</p>
+        <h3>Min, Max, Mean, StdDev, Upper, Lower</h3>
+        <p>The display name for the curves returned by <code><a href="C_GetRangeGraph4.htm">C_GetRangeGraph4</a></code> or <code><a href="C_GetRangeGraphCollated.htm">C_GetRangeGraphCollated</a></code>.</p>
+        <p>Not all of these curves are meaningful for all range graphs. For example, effective tension results have upper and lower limits defined. However position results, for example, have no limits defined. If one of these members is the empty string then is to be interpreted to mean that the curve is not defined.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> structure name is <code>TRangeGraphCurveNamesW</code> and the ANSI structure name is <code>TRangeGraphCurveNamesA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="TCurveName.htm">TCurveName</a></code>, <code><a href="C_GetRangeGraphCurveNames.htm">C_GetRangeGraphCurveNames</a></code>, <code><a href="C_GetRangeGraphCurveNamesCollated.htm">C_GetRangeGraphCurveNamesCollated</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

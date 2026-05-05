@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions|Native external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Native external function examples: Line type bend stiffness</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Native external function examples: Line type bend stiffness</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Nativeexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/NativeExternalFunctionExamples.zip"><button>Download native external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the native external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>OrcaFlex line types allow the bend stiffness data to be externally calculated. This example is intended to be one of the simplest implementations of external bend stiffness that can be achieved.</p>
+        <p>The external function use by OrcaFlex for a line type stiffness is more complicated than for other external functions. For more information on that topic, see <a href="Externallycalculatedbendstiffness.htm">this page</a>. Here we restrict ourselves to commentary of the example code, and it is assumed that you have already read about <a href="Externallycalculatedbendstiffness.htm">externally calculated bend stiffness</a> in general.</p>
+        <h3>Initialise</h3>
+        <p>Instances of an external function for bend stiffness may be associated with both line types and line nodes within an OrcaFlex model. The stiffness is a property of the line type, while the application of that stiffness to generate bend moment is the responsibility of the line nodes.</p>
+        <p>In our initialise action, we only want to set up the stiffness associated with the line type. The line type in the OrcaFlex model is required to provide a tag for the x-component of bend stiffness, and may optionally also provide a tag to specify a stiffness for the y-component of bending.</p>
+        <p>Note that the code that reads the object tags uses <code>info.DataObjectHandle</code> instead of <code>info.ObjectHandle</code>. When we are initialising an instance of this function for a line node, <code>info.ObjectHandle</code> represents the line object. However, the object tags that we want to use are defined in the line type data. The <code>info.DataObjectHandle</code> field refers to the line type and so gives us access to the required tags.</p>
+        <h3>Nominal bend stiffness</h3>
+        <p>The OrcaFlex calculation needs to know a nominal value of bend stiffness for various auxiliary requirements. The principal of these is for calculation of the Euler buckling limit which is defined as $\pi^2 EI / l_0^2$, where $EI$ is the bending stiffness of the segment and $l_0$ the unstretched segment length.</p>
+        <p>To be conservative, the nominal value of bend stiffness is taken to be the minimum of $EI_x$ and $EI_y$. The value is returned to OrcaFlex in the <code>info.Value</code> field, just as for the calculate action.</p>
+        <p>The action <code>eaCalculateNominalValue</code> is called once for each line type that has externally calculated bend stiffness. In this example it is called only once, as there is only one line using a single line type. Although there are two components, x and y, nominal value calculation is only called for the x component so <code>lpDataName</code> will always be <code>vdnXBendStiffness</code>. OrcaFlex assumes the line is isotropic for the nominal bend stiffness calculations. In fact, <code>vdnYBendStiffness</code> is not defined.</p>
+        <h3>Bend moment calculation</h3>
+        <p>The <code>eaCalculate</code> action is more complicated and will be called four times for each node, once for each of the components of bend moment required (<code>vdnXbendMomentIn</code>, <code>vdnYbendMomentIn</code>, <code>vdnXbendMomentOut</code> or <code>vdnYbendMomentOut</code>). Within the <code>eaCalculate</code> action, we determine which bend stiffness is required by checking <code>info.lpDataName</code>.</p>
+        <p>For each component of bend moment, we must know the associated component of node curvature. The in/out curvatures at nodes are not OrcaFlex result variables. Other external functions sometimes call <code>TimeHistory</code> to get instantaneous values of results, but only overall curvature is available via this route. Instead you use the <code>info.lpInstantaneousCalculationData</code>. As we know that the <code>eaCalculate</code> action is for a node, we can safely cast <code>lpInstantaneousCalculationData</code> to a <code>TNodeInstantaneousCalculationData</code>. The <code>TNodeInstantaneousCalculationData</code> structure contains the in and out values of curvature at this node.</p>
+        <p>Finally the bend moment is calculated by multiplying the bend stiffness value by the correct in or out curvature value and is returned to OrcaFlex in the <code>info.Value</code> field.</p>
+        <p>It should be noted that <code>eaCalculateNominalValue</code> requires a <b>bend stiffness</b> value to be returned, but <code>eaCalculate</code> requires a <b>bend moment</b>.</p>
+        <h3>Line ends</h3>
+        <p>For an end node the <code>eaCalculate</code> action is only called twice (for the two components X and Y), as an end A node has no <b>in</b> bend moment and an end B node has no <b>out</b> bend moment.</p>
+        <h3>OrcaFlex Statics Calculation</h3>
+        <p>Bend stiffness external functions are required to update their values during statics.</p>
+        <p>Externally calculated bend stiffness allows you to potentially implement hysteretic bend moment / curvature relationships, including features like plasticity, layer slippage etc. For such relationships you would typically disable the hysteretic effects during statics. To achieve this you can call wrapper functions <code>OrcaFlexModel::getState</code> or <code>OrcaFlexObject::getModelState</code> which will return <code>msCalculatingStatics</code> if the model is calculating statics.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

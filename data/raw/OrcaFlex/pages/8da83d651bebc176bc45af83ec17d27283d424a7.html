@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This section describes the line results that are available for the static and dynamic analyses. These results are available using the <a href="Results,Producingresults.htm">results selection form</a>. Results for <a href="Modalanalysis,Dataandresults.htm">modal analysis</a> and <a href="Fatigueanalysis,Introduction.htm">fatigue analysis</a> are described under their respective topics.</p>
+        <h2>Selecting which categories of line results are shown</h2>
+        <p>There are a large number of <a href="Lines.htm">line</a> results available on the <a href="Results,Producingresults.htm">results selection form</a>, so we group them into the following categories:</p>
+        <ul>
+            <li value="1"><a href="Lineresults,Positions.htm">Positions</a>
+            </li>
+            <li value="2"><a href="Lineresults,Motions.htm">Motions</a>
+            </li>
+            <li value="3"><a href="Lineresults,Angles.htm">Angles</a>
+            </li>
+            <li value="4"><a href="Lineresults,Forces.htm">Forces</a>
+            </li>
+            <li value="5"><a href="Lineresults,Moments.htm">Moments</a>
+            </li>
+            <li value="6"><a href="Lineresults,Contact.htm">Contact</a>
+            </li>
+            <li value="7"><a href="Lineresults,Stressstrain.htm">Pipe stress / strain</a>
+            </li>
+            <li value="8"><a href="Lineresults,Codechecks.htm">Code checks</a>
+            </li>
+            <li value="9"><a href="Lineresults,Fluidloads.htm">Fluid loads</a>
+            </li>
+            <li value="10"><a href="Lineresults,Endloads.htm">End loads</a>
+            </li>
+            <li value="11"><a href="Generaldata,Userdefinedresults.htm">User defined</a>
+            </li>
+        </ul>
+        <p>To ease results selection the <b>show</b> controls on the results form allow you to choose which of these categories of variables are shown in the <b>variable</b> list. You can get the full list of available variables by simply selecting all the categories, but there will usually be several categories of variable that you do not currently need, in which case de-selecting them reduces the displayed list of variables to a more manageable size.</p>
+        <p>For lines that use the <a href="Lines,Analyticcatenary.htm">analytic catenary</a> representation, only a <a href="Lineresults,Analyticcatenary.htm">limited number</a> of these results are available, as well as a few  <a href="Lineresults,Analyticcatenary.htm">additional results</a> that are not applicable to the <a href="Linetheory,Overview.htm">finite element</a> representation.</p>
+        <h2><a name="LineResultsSpecifyingPosition"></a>Specifying the position on the line</h2>
+        <p>For line results you need to specify the position on the line at which you want results reported. This is done by setting the entries in the <b>position</b> table on the <a href="Results,Producingresults.htm">results form</a>. You are then offered the available <b>variables</b> for the point in the currently-selected row.</p>
+        <p>Each row in the table defines one point on the line. There are multiple rows in the table, so you can set up rows specifying a number of different points of interest and then easily switch between them by selecting the row of interest. In a row that you do not want to use you can set the node or arc length to '~', meaning 'unspecified'.</p>
+        <p>Three rows in the table are dedicated to special arc lengths on the line:</p>
+        <ul>
+            <li value="1">The first and last rows in the <b>position</b> table are dedicated to the line ends, <a href="Lines.htm">end A and end B</a>.</li>
+            <li value="2">The next to last row in the table is dedicated to the <i>touchdown</i> point. This is defined to be the first node on the seabed (starting from the <a href="Linedata.htm#LineTopEnd">top end</a>). If the result selected is a segment result (i.e. is available only at mid-segment points and not at nodes) then the value reported for the touchdown point is the mid-segment value in the segment that <i>precedes</i> the touchdown node. When there are no nodes on the seabed then the result is reported as N/A (not available) and the graph shows no value.</li>
+        </ul>
+        <h3>Arc length and node</h3>
+        <p>The <b>arc length</b> value specifies how far along the line the result point is, measured from zero at end A of the <a href="Modellinglinefeeding.htm">full line</a> as defined on the <a href="Linedata,Structure.htm">structure</a> page of the line data form. If you set the arc length in the <b>position</b> table, then the adjacent value in the <b>node</b> column is set to the number of the node whose <a href="Lineresults,Positions.htm#ReferenceArclength">reference arc length</a> is nearest to the value specified.</p>
+        <p>Alternatively, you can set the <b>node</b> value in the table to the <a href="Linetheory,Overview.htm">number of a node</a> on the line, and the adjacent arc length value will be given the reference arc length corresponding to that node. The node number must be in the range $1$ (the node at end A) to $N{+}1$ (the node at end B), where $N$ is the total number of segments in the line.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The actual arc length for which line results are reported may not be exactly the specified arc length. OrcaFlex reports results for the nearest appropriate result point. See <a href="#ResultPoints">result points</a> below.</td>
+            </tr>
+        </table>
+        <h3><a name="CrossSectionRTheta"></a>Radial position and theta</h3>
+        <p>For some variables (e.g. <a href="Lineresults,Stressstrain.htm#LineStressComponentResults">stress components</a>) you must also specify the position of the result point within the cross section through the specified arc length. Whenever one of these variables is selected in the <b>variables</b> list, extra columns become visible in the <b>position</b> table. These extra columns specify the polar coordinates ($r$, $\theta$) of the point within the cross section; see the <a href="Linetheory,Pipestresscalculation.htm">pipe stress calculation</a> diagram for a definition.</p>
+        <p>The radial position is determined by the <b>location</b> which may be one of <b>inner</b>, <b>outer</b>, <b>mid</b> and <b>specified</b>. These correspond to a radius $r$ based on <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameters</a> as follows:</p>
+        <ul>
+            <li value="1"><b>Inner</b>: $r = \frac12 I\!D_\textrm{stress}$</li>
+            <li value="2"><b>Outer</b>: $r = \frac12 O\!D_\textrm{stress}$</li>
+            <li value="3"><b>Mid</b>: $r = \frac12 (I\!D_\textrm{stress} + O\!D_\textrm{stress})$</li>
+            <li value="4"><b>Specified</b>: $r = \textrm{user-specified value}$</li>
+        </ul>
+        <h2><a name="LineResultsClearanceLine"></a>Clearance results</h2>
+        <p><a href="Lineresults,Contact.htm#LineResultsClearance">Clearance results</a> can be reported either as clearances from this line to all other lines or from this line to a specified other line, according to the choice you make under <b>clearances are reported as clearances from</b>.</p>
+        <h2><a name="ResultPoints"></a>Result points</h2>
+        <p>OrcaFlex lines use a <a href="Lines.htm">discretised model</a> and so results are only available at nodes, mid-segment points and line ends; we call these points <i>result points</i>. The available result points depend on which result you request – some results are only available at nodes, some only at mid-segment points and some at mid-segment and line end points. The available result points are documented in the description of each result.</p>
+        <p>When you ask for a result at a particular arc length, OrcaFlex gives the value for the <i>nearest appropriate</i> result point, by which we mean that OrcaFlex considers the available result points that are in the same <a href="Lines.htm">segment</a> as the arc length you specified and, from these, chooses the one that is nearest to that arc length. If you use an arc length exactly at the boundary of two segments, OrcaFlex uses the segment that starts at that arc length.</p>
+        <p>OrcaFlex always labels results with the actual arc length of the result point to which they apply, so you can check that you are getting results at the result point you expect.</p>
+        <h3>Special considerations for line feeding or have partly inactive lines.</h3>
+        <p>If a line uses <a href="Modellinglinefeeding.htm">line feeding</a> or is partly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>, this introduces extra complexity when defining result points. The arc lengths specified in the <a href="#LineResultsSpecifyingPosition">position table</a> are technically <a href="Lineresults,Positions.htm#ReferenceArclength">reference arc lengths</a>, which are invariant labels ascribed to the nodes; usually, there is no distinction between reference arc length and <a href="Lineresults,Positions.htm#ActualArclength">actual arc length</a>, so the two can be used interchangeably and are generally just referred to as the <a href="Lineresults,Positions.htm#Arclength">arc length</a>. When a line uses <a href="Modellinglinefeeding.htm">line feeding</a> or is partly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>, however, we must be more precise in the meaning of arc length. In this case, asking for results at, e.g. arc length 50m, will give the results at the node whose <i>reference</i> arc length is closest to 50m along the full line. The <i>actual</i> arc length of this node might not necessarily be 50m, and could even vary with time.</p>
+        <p>When line feeding is in use, then it is possible for certain nodes to become <a href="Modellinglinefeeding.htm">inactive</a> for part or all of the simulation. If this happens, then it will not be possible to extract <a href="Results,TimehistoryandXYgraphs.htm">time history or XY graph</a> results at such times, although the results at other times will still be available. Another complication, is that a node's actual arc length on the full line can vary with time. If this happens, then you can still access time history and XY graph results for that node at such times, but you should be aware that some or all of the results given will be for arc lengths which are not stationary on the <a href="Modellinglinefeeding.htm">full line</a>. The periods in which a node's actual arc length varies will, however, usually be short-lived and confined to the times that the node is at, or next to, a feeding line end.</p>
+        <p>Selecting the first and last rows in the positions table – those that are dedicated to the line ends, <a href="Lines.htm">end A and end B</a> – gives special behaviour for lines that use <a href="Modellinglinefeeding.htm">line feeding</a> or are partly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>. In this case, <a href="Results,TimehistoryandXYgraphs.htm">time history or XY graph</a> results are given for the <i>instantaneous</i> <![CDATA[ ]]><a href="Modellinglinefeeding.htm">active end node</a> which, over time, moves along the <a href="Modellinglinefeeding.htm">full line</a>. As line is paid out or hauled in, not only does this node's actual arc length vary, but the active end node itself may change; the results will always be given for whichever node is at the active line end as the simulation progresses.</p>
+        <p><a href="Results,Rangegraphs.htm">Range graph</a> behaviour is also more complicated for lines that use <a href="Modellinglinefeeding.htm">line feeding</a> or are partly <a href="Modellinglinefeeding.htm#Inactive">inactive</a>. See the range graphs topic for <a href="Results,Rangegraphs.htm#RangeGraphLineFeeding">more information on this</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Frequency domain models|VIVA">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>VIVA data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>VIVA data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Some data needed by VIVA cannot be derived automatically by OrcaFlex from the ordinary OrcaFlex data. These are described below and appear usually on the VIVA data form, or (exceptionally) on the VIV page of the <a href="Linedata.htm">line data form</a>.</p>
+        <h2>Model-wide properties</h2>
+        <h3><a name="VIVAIncludeDataInTextDataFile"></a>Include VIVA data in text data file</h3>
+        <p>By default the VIVA data are not included in <a href="Datafiles.htm">text data files</a> saved by OrcaFlex. This option allows you to override that default.</p>
+        <p>If you are using the <a href="VIVA.htm">coupled VIVA interface</a>, then the VIVA data are always included in text data files irrespective of this setting.</p>
+        <h3><a name="VIVAExecutableLocation"></a>VIVA executable location</h3>
+        <p>In order for OrcaFlex to run VIVA, the location of the VIVA executable file <code>viva.exe</code> must be defined. This file location may be given either as a <a href="Relativepaths.htm">relative</a> or full path.</p>
+        <h2>Whole line properties</h2>
+        <h3><a name="VIVATolerance"></a>Convergence tolerance (line data form)</h3>
+        <p>The tolerance to use in the <a href="VIVA.htm#CalculationProcedure">coupled statics iteration</a>.</p>
+        <h3><a name="VIVATargetMode"></a>Target mode (line data form)</h3>
+        <p>VIVA predicts which modes of oscillation might be excited and it gives separate VIV results for each possible excited mode. In addition it gives VIV results for <i>multi-mode</i> response, i.e. response that is a mixture of the possible modes.</p>
+        <p>You select which set of VIVA $\CD$ results to use, based on the type of response you expect, by setting the target mode. This can be a mode number, to use the single mode results for that mode number, or it can be set to ~ to use the multi-mode results.</p>
+        <p>If you set the target mode to a mode number that VIVA does not predict will be excited, then OrcaFlex will report a warning and use the OrcaFlex line type $\CD$ values.</p>
+        <h3><a name="VIVANumberOfPoints"></a>Number of points (NP)</h3>
+        <p>VIVA requires an equally-spaced discretisation of the line. The data supplied to VIVA will contain NP equally-spaced points covering the line. OrcaFlex may need to use interpolation to produce the VIVA input data, for instance if the OrcaFlex line is not uniformly segmented, or if the number of nodes in the line differs from NP.</p>
+        <p>For some input files, VIVA detects that the discretisation may be too coarse. IF so, OrcaFlex will report a warning which can usually be resolved by increasing the value of NP.</p>
+        <h3><a name="VIVADampingType"></a>Damping type</h3>
+        <p>The VIVA damping type data, taking a value of either <i>modal</i> or <i>constant</i>. For details see the VIVA documentation, where it is referred to as G_M.</p>
+        <h3><a name="VIVATransverseDampingRatio"></a>Transverse damping ratio</h3>
+        <p>The structural damping ratio that VIVA should use. It is a single value that applies to the whole line. For details see the VIVA documentation, where it is referred to as ZETA.</p>
+        <h3><a name="VIVUseRelativeVelocity"></a>Use relative fluid velocity</h3>
+        <p>VIVA needs to know the flow velocity at each point along the line. You can choose to use either the relative velocity (including the velocity of the line) or only the fluid velocity (ignoring any velocity of the line). Since VIVA is only called from the OrcaFlex static analysis, this data item only has any effect if the model <a href="Generaldata,Statics.htm#StaticsDataStartingVelocity">starting velocity</a> is non-zero. We recommend that the relative velocity should be used, since it is the total relative velocity that generates vortices.</p>
+        <h3><a name="VIVAFatigueData"></a>Fatigue</h3>
+        <p>The S-N data and stress concentration factor used by VIVA's fatigue calculations. The S-N curve is specified in the usual OrcaFlex way
+        \begin{equation}
+            N = a S^{-m}
+        \end{equation}
+        The values on the data form are those of $\log_{10} a$ and $m$.</p>
+        <h2><a name="VIVSectionData"></a>Section-Specific properties</h2>
+        <p>For each <a href="Lines.htm">section</a> of the line, you must specify the VIVA section type and its properties. The OrcaFlex <a href="Linedata,Structure.htm#LineSectionLineType">line type</a> and <a href="Linedata,Structure.htm#LineSectionLength">length</a> of the sections are displayed for information, but they are not editable here (they may be edited on the structure page on the OrcaFlex line data form).</p><a name="VIVAVIVDiameter"></a>
+        <h3>VIV Diameter</h3>
+        <p>The VIV diameter specifies the diameter used by the VIV model. Separate values can be specified for each section. The value specified is used for all nodes in that section. For a node at the intersection of two sections the VIV diameter of the following section is used. The VIV Diameter can be set to '~', which is taken to mean <i>same as the section <a href="Linetypes,Dragliftdata.htm#LineTypeDragLiftDiameters">normal drag diameter</a></i>.</p>
+        <h3><a name="VIVStrakeHtToDiamRatio"></a><a name="VIVFairingChordLength"></a><a name="VIVFairingThickness"></a><a name="VIVSectionType"></a>Section type</h3>
+        <p>The VIVA <b>section type</b> may be one of the following:</p>
+        <ul>
+            <li value="1"><b>Smooth</b>. No further VIVA section data are needed.</li>
+            <li value="2"><b>Staggered buoyancy/bare</b>. No further VIVA section data are needed.</li>
+            <li value="3"><b>Strake (general)</b>. You must also specify the <b>height to diameter ratio</b> for the strakes.</li>
+            <li value="4"><b>Strake (P/D=17, h/D=0.2)</b>. No further VIVA section data are needed.</li>
+            <li value="5"><b>Fairing</b>: You must also specify the <b>chord length</b> and <b>thickness</b> of the fairing.</li>
+            <li value="6"><b>Vetco 0 deg, Vetco 30 deg, Vetco 60 deg, Vetco 90 deg, Vetco 120 deg or Vetco 150 deg</b>: No further VIVA section data are needed.</li>
+        </ul>
+        <p>For details of these VIVA data see the VIVA documentation.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

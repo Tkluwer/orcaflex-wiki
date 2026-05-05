@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Python external functions|Python external function examples">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python external function examples: Line type bend stiffness</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python external function examples: Line type bend stiffness</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>This topic is intended to be read in conjunction with the <a href="Pythonexternalfunctions.htm">main external function documentation</a>, and the example source code.</p>
+        <p><a href="../resources/PythonExternalFunctionExamples.zip"><button>Download Python external function examples</button></a>
+        </p>
+        <p>This ZIP file contains all of the Python external function examples, with each example contained in the appropriately named sub-folder.</p>
+        <p>In this example we present a linear line type bending stiffness, implemented by external function. Inside the sub-folder there is only OrcaFlex data file <code>LinearEI.dat</code>, the external function code is embedded in the data file.</p>
+        <p>This example has a lot of common features with the <a href="Pythonexternalfunctionexamples,Linetypeaxialstiffness.htm">line type axial stiffness</a> example. You should read the documentation page for that example, while referring to either the axial or the bend stiffness example data file, before continuing to read here.</p>
+        <p>One difference between this bend stiffness and the axial stiffness example is that the nominal bend stiffness value returned by our function is used in the OrcaFlex calculation of Euler buckling limit for your line segments. This is an important consideration when you are deciding what value to return to the program, so we mention this usage explicitly.</p>
+        <h3>Code details</h3>
+        <p>Our comments in this section that go beyond the documentation for the axial stiffness script are all relevant to the <code>Calculate</code> method in our <code>LinearEI</code> class. In <code>Calculate</code>, we assign a moment to <code>info.Value</code>, by multiplying the EI from our script by curvature values provided by OrcaFlex.</p>
+        <p>OrcaFlex reports results for line curvature and bend moment at line ends and mid-segment points. However, the line bending calculations during simulation require bend moments at line nodes. For an overview of the OrcaFlex line model, and the details of precisely where within OrcaFlex your bend stiffness external function is applied, see the <a href="Externalfunctions.htm#ExternalFunctionLineTypeStiffnesses">line type stiffnesses</a> section.</p>
+        <p>In the line model documentation, we note that each mid-node should calculate four components of bend moment. Those four bend moment components correspond to the keys of dictionary <code>curvComponent</code>. We hope that the OrcFxAPI attribute names, such as <code>vdnXBendMomentIn</code>, make it clear which of the node moment components is required at each evaluation. The <code>info.DataName</code> attribute contains this request from OrcaFlex, and in our example script is used to index into the dictionary <code>curvComponent</code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Spar buoy and towed fish drawing</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Spar buoy and towed fish drawing</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Spar buoys and towed fish may be drawn in one of two ways in a wire frame 3D view.</p>
+        <p><b>Draw square cylinders</b>. Each cylinder is drawn as a square-based cuboid. OrcaFlex automatically generates the vertices and edges. There are eight vertices per cylinder and the square base has a side length equal to the <a href="6Dbuoys,Sparbuoyandtowedfishproperties.htm#StackedBuoyCylinders">outer diameter</a> of the actual circular cylinder. Hollow cylinders do not have their bore depicted.</p>
+        <p><b>Draw circular cylinders</b>. The circular cylinders are drawn as such, with separate pens for the outside and inside of the cylinders. An (editable) number of lines are drawn in the axial direction to represent the cylinder surface:  increasing this number makes the buoy drawing more realistic but increases the time taken to draw the buoy.</p>
+        <p>The buoy calculations are entirely independent of the choice of cylinder drawing method. In general, you may find that circular cylinders give a more natural presentation. The vertices of the square cylinders, however, correspond to those  used for calculation of any <a href="6Dbuoytheory,Contactforces.htm#6DBuoyContactForces">contact with the seabed or shapes</a> (even if you choose to draw circular cylinders); drawing square cylinders can, therefore, be helpful in understanding the buoy behaviour in these circumstances.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

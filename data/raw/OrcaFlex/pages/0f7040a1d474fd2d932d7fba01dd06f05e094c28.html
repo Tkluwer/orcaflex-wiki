@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Sea density data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="SeaDensity"></a><a name="NominalSeaDensity"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Sea density data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Sea density</h3>
+        <p>The sea density can be constant at all positions in the sea or it can vary with <a href="#VerticalDensityVariation">depth</a> and/or <a href="#HorizontalDensityVariation">horizontal position</a>.</p>
+        <p>By default the sea density is constant. This is the most common value to use, since in most models the effects of density variation are not significant. For some systems, however, density variation is important because it causes <a href="Buoyancyvariationwithdepth.htm">buoyancy variation</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Density variation only affects the buoyancy of objects. OrcaFlex does <b>not</b> allow for density variation when calculating hydrodynamic effects such as drag, added mass, etc. For these effects, and for <a href="Dataforms.htm#DataFormProperties">object properties reports</a> (where the object position is not known), a <b>nominal sea density</b> value is used, which is taken to be the density value at the <a href="#SeaDensityOrigin">sea density origin</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="VerticalDensityVariation"></a>Vertical density variation</h3>
+        <p>Vertical density variation governs whether, and how, the water density varies with depth. The vertical density variation may be set to one of the following:</p>
+        <ul>
+            <li value="1"><b>Constant</b> allows you to specify a single density value which applies at all depths.</li>
+            <li value="2"><b>Bulk modulus</b> indicates that the density varies with depth purely due to the compressibility of the water. You must specify the water's surface density and bulk modulus. The bulk modulus quantifies the degree to which a given mass of water shrinks under pressure, using the same <a href="Buoyancyvariationwithdepth.htm#BulkModulus">volume formula as for buoys and line types</a>; OrcaFlex derives the density variation with depth assuming that the water column has the given bulk modulus and is at uniform temperature and salinity.</li>
+            <li value="3"><b>Interpolated</b> allows you to specify a density profile as a table of density against depth. <a href="Interpolationmethods.htm">Linear interpolation</a> is used to obtain the density at intermediate levels, and the data are <a href="Variabledata.htm#VariableDataExtension">truncated</a> at both ends of the table.</li>
+        </ul>
+        <p>It is possible to model a dry land system in OrcaFlex by using constant density with value zero.</p>
+        <h3><a name="HorizontalDensityVariation"></a>Horizontal density variation</h3>
+        <p>Modelling density variation with horizontal position requires you to define a <a href="Variabledata.htm#HorizontalVariationFactorVariableData">horizontal variation factor variable data source</a>, which specifies the variation along a given axis. The horizontal variation factor is assumed to be constant in the direction normal to the axis. The variation is presented as a dimensionless multiplicative factor. Where variation of density with depth has been defined, the factor will be applied at all depths.</p>
+        <p>You may also give a constant numeric value here, which will be applied to the density throughout as a uniform scaling factor. This allows you to, for example, scale a vertical density profile given non-dimensionally. The default value of ~ indicates that no horizontal variation or scaling is performed.</p>
+        <h3><a name="SeaDensityOrigin"></a>Sea density origin</h3>
+        <p>As explained <a href="#NominalSeaDensity">above</a>, for all hydrodynamic calculations other than buoyancy OrcaFlex uses a single sea density value, that at the sea density origin. We define the sea density origin as follows:</p>
+        <p>If there is no horizontal density variation, then the sea density origin is at $(0, 0, \text{Sea Surface Z})$. The $X$ and $Y$ coordinates are arbitrary; the sea density value used is that at the still water level, which is the same anywhere in the horizontal plane.</p>
+        <p>If horizontal density <i>does</i> vary, then the sea density origin is at $(X, Y, \text{Sea Surface Z})$, where $X$ and $Y$ are the origin coordinates for the horizontal variation axis.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

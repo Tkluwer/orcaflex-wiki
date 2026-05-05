@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|3D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>3D buoys: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>3D buoys: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For general information on selecting and producing results, see the <a href="Results,Producingresults.htm">producing results</a> topic.</p>
+        <p>If the buoy experiences <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateDisturbedObjects">sea state disturbance</a> this will be accounted for in any results that depend on wave elevation and kinematics.</p>
+        <h3>X, Y, Z</h3>
+        <p>Positions of the buoy origin, relative to global axes.</p>
+        <h3><a name="3DBuoySeaVelAccelResults"></a>Velocity, GX velocity, GY velocity, GZ velocity,<br />Acceleration, GX acceleration, GY acceleration, GZ acceleration</h3>
+        <p>The magnitude and components (with respect to global axes) of the velocity and acceleration of the buoy.</p>
+        <h3>Dry length</h3>
+        <p>Length of buoy above the water surface, measured along the buoy $z$-axis. For this purpose, the $z$-extent of a 3D buoy is taken to be <a href="3Dbuoys,Data.htm#Buoy3DHeight">height</a>/2 either side of its volume centre.</p>
+        <h3><a name="3DBuoyWettedVolumeResult"></a>Wetted volume</h3>
+        <p>The volume of buoy submerged below the instantaneous water surface, calculated as $\PW V$ where $\PW$ is the <a href="3Dbuoytheory.htm#3DBuoyProportionWet">proportion wet</a> and $V$ the <a href="3Dbuoys,Data.htm#Buoy3DVolume">buoy volume</a>.</p>
+        <h3>Sea surface Z</h3>
+        <p>The global $Z$-coordinate of the sea surface directly above or below the instantaneous position of the buoy origin.</p>
+        <h3><a name="3DBuoySeaSurfaceClearanceResult"></a>Sea surface clearance</h3>
+        <p>The vertical clearance from the buoy origin to the instantaneous sea surface. Negative values indicate submergence.</p>
+        <h3>Sea velocity, sea X velocity, sea Y velocity, sea Z velocity,<br />Sea acceleration, sea X acceleration, sea Y acceleration, sea Z acceleration</h3>
+        <p>The magnitude and components (with respect to global axes) of the water particle velocity (due to current and waves) and acceleration (due to waves) at the position of the buoy. If the buoy is above the water surface then the value at the water surface is reported.</p>
+        <h3><a name="3DBuoyConnectionForceResults"></a>Connection force, connection GX force, connection GY force, connection GZ force</h3>
+        <p>These connection force results are only available for buoys that are <a href="3Dbuoys,Data.htm#Buoy3DConnection">connected</a> to other objects. They report the total force applied to the buoy by the object to which it is connected, <i>including</i> structural inertia loads and added inertia loads.</p>
+        <p><b>Connection force</b> reports the magnitude of the connection force. The $GX$, $GY$ and $GZ$ results report the components of the connection force in the global axes directions.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

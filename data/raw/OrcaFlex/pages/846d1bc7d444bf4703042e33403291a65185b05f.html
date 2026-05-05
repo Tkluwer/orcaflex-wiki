@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Libraries">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Using libraries</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Using libraries</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Libraries allow you to easily import objects from one OrcaFlex model to another. To do this run OrcaFlex and open the <a href="Modelbrowser.htm">model browser</a> by clicking the model browser button <img src="../image/175/Model Browser.png" width="22px" /> or the <a href="Modelmenu.htm#MenuModelModelBrowser">Model | Model browser</a> menu item, or pressing <span class="KeyPress">F6</span>. The model browser should look like this,</p>
+        <p>
+            <img src="../image/175/BlankModelBrowser.png" width="245px" />
+        </p>
+        <p>Now open a library file, by clicking the open button <img src="../image/175/Open.png" width="22px" /> on the model browser (or use the popup menu with a <a href="Modelbrowser.htm#FloatingDocked">docked</a> model browser) and selecting your data file. The model browser will look something like this,</p>
+        <p>
+            <img src="../image/175/LibraryDataFile1.png" width="471px" />
+        </p>
+        <p>We are now going to copy some objects from the right-hand pane to the left-hand pane. To do so select the required line types and click the import button <img src="../image/175/Import.png" width="22px" />. As an alternative to the import button the objects can be dragged from the right-hand pane to the left-hand pane or the <b>Library | Import</b> menu item can be used.</p>
+        <p>Note that you can select a number of objects and import them all in one go. You do this by using the standard Windows key presses <span class="KeyPress">CTRL</span>+click to add to a selection and <span class="KeyPress">SHIFT</span>+click to extend a selection. For example,</p>
+        <p>
+            <img src="../image/175/LibraryDataFileObjectsSelected.png" width="471px" />
+        </p>
+        <p>Once you have imported the required objects you can close the library by selecting the <b>Library | Close</b> menu item on the <a href="Modelbrowser.htm">model browser</a>. Now the model browser looks like:</p>
+        <p>
+            <img src="../image/175/ModelBrowserObjectsImported.png" width="213px" />
+        </p>
+        <p>Some other points related to library files:</p>
+        <ul>
+            <li value="1">Because library files are simply ordinary OrcaFlex data files, you can temporarily treat any OrcaFlex data file as a library. This allows you to import objects from one OrcaFlex data file to another.</li>
+            <li value="2">You can re-size the model browser by dragging its border. You can also control the relative sizes of its two panes, by dragging the right border of the left pane.</li>
+            <li value="3">You can view, but not edit, the data for a library object, by double clicking it in the model browser or by selecting it and using the popup menu.</li>
+            <li value="4">When an object is imported from a library, the current model may already have an object of that name. In this case OrcaFlex automatically gives the object a new name based on the old name.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

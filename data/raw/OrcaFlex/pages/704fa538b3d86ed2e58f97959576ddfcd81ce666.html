@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Environment theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Seabed nonlinear soil model theory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Seabed nonlinear soil model theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Kmax}{K_\mathrm{max}}$
+            $\newcommand{\Pu}{P_\mathrm{u}}$
+            $\newcommand{\Pusuc}{P_\textrm{u-suc}}$
+            $\newcommand{\EULz}{E_\mathrm{UL}\!(z)}$
+            $\newcommand{\ERPz}{E_\mathrm{RP}\!(z)}$
+        </div>
+        <p>The nonlinear soil model has been developed in collaboration with Prof. Mark Randolph FRS (<a href="http://www.cofs.uwa.edu.au/" target="_blank">Centre for Offshore Foundation Systems</a>, University of Western Australia). It is a development from earlier models that used a hyperbolic secant stiffness formulation, such as those proposed by <a href="Referencesandlinks.htm#BridgeLaverClukeyEvans2004">Bridge <i>et al.</i></a> and <a href="Referencesandlinks.htm#AubenyBiscontinZhang2006">Aubeny <i>et al.</i></a>.</p>
+        <p>The data used by the nonlinear soil model, and its suitability for different seabed types, are discussed under the <a href="Environment,Seabeddata.htm#SeabedNonLinearModel">seabed data</a> topic.</p>
+        <p>Full details of the nonlinear soil model are given in <a href="Referencesandlinks.htm#RandolphQuiggin2009">Randolph and Quiggin (2009)</a>. The main aspects of the model are:</p>
+        <ul>
+            <li value="1">It models the seabed normal resistance using four penetration modes, as shown in the diagram below.</li>
+            <li value="2">In each penetration mode the seabed reaction force per unit length, $P(z)$, is modelled using an analytic function of the non-dimensionalised penetration $z/D$, where $z=$ penetration and $D=$ penetrator contact diameter. See <a href="#SoilModelPenetrationResistance">penetration resistance formulae</a> below.</li>
+            <li value="3">In <b>not in contact</b> mode the resistance $P(z)$ is zero. In the other three modes the formula for $P(z)$ uses a term of hyperbolic form: this provides a high stiffness response for small reversals of motion, but ensures that as the penetration $z$ increases or decreases from its value when this episode of penetration or uplift started, then the resistance $P(z)$ asymptotically approaches the soil ultimate penetration resistance  (for penetration) or ultimate suction resistance (for uplift) at that penetration depth.</li>
+        </ul>
+        <p>These features are described in more detail below.</p>
+        <h2>Penetration modes</h2>
+        <p class="Figure">
+            <img src="../image/drawings/SeabedSoilModelModes.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Soil model penetration modes</td>
+            </tr>
+        </table>
+        <p>The penetration mode of a given penetrator  (e.g. a <a href="Lines.htm">node on a line</a>, a <a href="6Dbuoytheory,Contactforces.htm">vertex of a 6D buoy</a> or the origin of a <a href="3Dbuoys.htm">3D buoy</a>) is determined by its penetration, $z$, and (in the dynamic analysis) by whether the penetration has increased or decreased since the previous time step. The details are as follows.</p>
+        <ul>
+            <li value="1">In the <a href="Staticanalysis.htm">static analysis</a> the <b>uplift</b> and <b>repenetration</b> modes are not used and the penetration mode is set to <b>initial penetration</b> if the penetration is positive, or to <b>not in contact</b> otherwise. The effect of this is that the static position found is based on the assumption that any static penetration occurred as a single progressive penetration, and it does not allow for the effect any of uplift and repenetration that might have occurred during first installation. OrcaFlex cannot allow for such effects since it only has limited information about how, for example, the line was originally laid.</li>
+            <li value="2">The <a href="Dynamicanalysis.htm">dynamic simulation</a> starts from the results of the static analysis, so the penetrator starts the simulation in either <b>not in contact</b> mode or <b>initial penetration</b> mode. If it starts in <b>not in contact</b> mode then it changes to <b>initial penetration</b> mode the first time the penetration becomes positive.</li>
+            <li value="3">Once initial penetration has occurred in the dynamic simulation, the penetrator then stays in <b>initial penetration</b> mode until it starts to lift up, and it then changes to <b>uplift</b> mode.</li>
+            <li value="4">The penetrator then stays in <b>uplift</b> mode until either the penetration falls to zero, in which case it breaks contact and changes to <b>not in contact</b> mode, or until the penetration starts to increase again, in which case it changes to <b>repenetration</b> mode. Similarly, <b>repenetration</b> mode persists until the penetrator starts to lift up again, when it changes to <b>uplift</b> mode. So if the penetrator stays in contact with the seabed but oscillates up and down then it switches back and forth between <b>uplift</b> and <b>repenetration</b> modes.</li>
+            <li value="5">If the penetrator breaks contact and then later makes contact again then it enters <b>repenetration</b> mode, <i>not</i> <![CDATA[ ]]><b>initial penetration</b> mode. The assumption here is that second and subsequent periods of contact are making contact with the same area of seabed as was previously disturbed by the initial penetration.</li>
+        </ul>
+        <h2><a name="SoilModelUltimatePenetrationResistance"></a><a name="SoilModelUltimateSuctionResistance"></a>Ultimate resistance limits</h2>
+        <p>The resistance formulae are arranged so that as penetration $z$ increases (for penetration) or decreases (for uplift) then the resistance asymptotically approaches the ultimate penetration resistance $\Pu(z)$ (for penetration) or the ultimate suction resistance $\Pusuc(z)$ (for uplift). These ultimate penetration and suction asymptotic limits are given by
+        \begin{align*}
+            \Pu(z)    &amp;= N_\mathrm{c}(z/D)\ s_\mathrm{u}(z)\ D  \\
+            \Pusuc(z) &amp;= -f_\textrm{suc}\ \Pu(z)
+        \end{align*}
+        </p>
+        <p>where</p>
+        <p class="Indented">$s_\mathrm{u}(z)=$ undrained shear strength at penetration $z$. This is given by $s_\mathrm{u}(z) = s_\mathrm{u0}+\rho z$, where $s_\mathrm{u0}$ is the undrained shear strength at the mudline and $\rho$ is the undrained shear strength gradient, both of which are specified by the <a href="Environment,Seabeddata.htm#SeabedSoilProperties">seabed soil properties</a> data.</p>
+        <p class="Indented">$D=$ penetrator contact diameter. For 3D buoys and 6D buoys, the contact diameter is taken to be the square root of the contact area (see <a href="3Dbuoys,Data.htm#Buoy3DContactArea">3D buoy contact area</a> and <a href="6Dbuoytheory,Contactforces.htm">6D buoy theory</a>). For lines, the contact diameter is as specified by the <a href="Linetypes,Contactdata.htm">line type contact data</a>.</p>
+        <p class="Indented">$N_\mathrm{c}(z/D)=$ bearing factor. For $z/D \ge 0.1$ this is modelled using the power law formula $N_\mathrm{c}(z/D) = a(z/D)^b$, where $a$ and $b$ are the non-dimensional <a href="#SoilModelParameters">penetration resistance parameters</a>. For $z/D \lt 0.1$ the formula $N_\mathrm{c}(z/D) = N_\mathrm{c}(0.1)\ (10z/D)^{1/2}$ is used instead, which gives a good approximation to the theoretical bearing factor for shallow penetration.</p>
+        <p class="Indented">$f_\textrm{suc}=$ non-dimensional <a href="#SoilModelParameters">suction resistance ratio</a> parameter.</p>
+        <h2><a name="SoilModelPenetrationResistance"></a>Penetration resistance formulae</h2>
+        <p>In <b>not in contact</b> mode the penetration resistance $P(z)$ is zero.</p>
+        <p>In the other three modes the resistance $P(z)$ is modelled using formulae that involve the following variables:</p>
+        <p class="Indented">$\zeta = \frac{z}{D/\Kmax}$. This is the penetration, but non-dimensionalised to be in units of $D/\Kmax$, where $\Kmax$ is the <a href="#SoilModelParameters">normalised maximum stiffness</a> parameter.</p>
+        <p class="Indented">$z_0$, the penetration $z$ at which the latest episode of this contact mode started, i.e. the value at the time the latest transition into this contact mode occurred.</p>
+        <p class="Indented">$\zeta_0 = \frac{z_0}{D/\Kmax}$, the non-dimensionalised penetration at which the latest episode of this contact mode started.</p>
+        <p class="Indented">$P_0$, the resistance $P(z)$ at which the latest episode of this contact mode started.</p>
+        <h3><a name="SoilModelInitialPenetrationMode"></a>Initial penetration mode</h3>
+        <p>The starting penetration and resistance values, $z_0$ and $P_0$, are both zero. The penetration resistance is then given by
+        \begin{equation} \label{PzIP}
+            P(z) = H_\mathrm{IP}\!(\zeta)\ \Pu(z)
+        \end{equation}
+        where</p>
+        <p class="Indented">$H_\mathrm{IP}\!(\zeta) = \frac{\zeta}{1+\zeta}$.</p>
+        <p>The term $H_\mathrm{IP}\!(\zeta)$ is a hyperbolic factor that takes the value 0 when $\zeta{=}0$ (when initial penetration starts), 0.5 when $\zeta{=}1$, i.e. when $z = D/\Kmax$, and asymptotically approaches 1 as penetration becomes large compared to $D/\Kmax$. The purpose of this factor is to provide a high initial stiffness while ensuring that the penetration resistance $P(z)$ rises smoothly from zero when contact first starts (when $\zeta$ and $z$ are both 0) and asymptotically approaches the ultimate penetration resistance, $\Pu(z)$ as $\zeta$ becomes large (i.e. if $z$ becomes large compared to $D/\Kmax$). This is illustrated by the blue curve in the <a href="#SoilModelCharacteristics">model characteristics diagram</a> below.</p>
+        <h3><a name="SoilModelUpliftMode"></a>Uplift mode</h3>
+        <p>The penetration resistance is given by
+        \begin{equation} \label{PzUplift} \tag{2a}
+            P(z) = P_0 - H_\mathrm{UL}\!(\zeta_0-\zeta)\ (P_0-\Pusuc(z))
+        \end{equation}
+        but (see below) subject to a suction limit. Here
+        \begin{align*}
+            H_\mathrm{UL}\!(\zeta_0-\zeta) &amp;= \frac{\zeta_0-\zeta}{A_\mathrm{UL}\!(z)+\zeta_0-\zeta} \\
+            A_\mathrm{UL}\!(z) &amp;= \frac{P_0-\Pusuc(z)}{\Pu(z_0)}
+        \end{align*}
+        </p>
+        <p>The term $H_\mathrm{UL}\!(\zeta_0-\zeta)$ is a hyperbolic factor that is 0 when $\zeta{=}\zeta_0$ at the start of this uplift, and asymptotically approaches 1 if the non-dimensional uplift $\zeta_0-\zeta$ becomes large compared to $A_\mathrm{UL}\!(z)$. So, in uplift mode, the resistance given by equation (\ref{PzUplift}) drops from the value $P_0$ it had when this uplift started, and asymptotically approaches the (negative) ultimate suction resistance $\Pusuc(z)$ as $\zeta_0-\zeta$ becomes large relative to $A_\mathrm{UL}\!(z)$. See, for example, the green curve in the <a href="#SoilModelCharacteristics">model characteristics diagram</a> below.</p>
+        <h3>Suction limit</h3>
+        <p>Experiments (<a href="Referencesandlinks.htm#BridgeLaverClukeyEvans2004">Bridge <i>et al.</i></a>) have found that suction resistance can only be sustained for a limited displacement beyond the point at which the net resistance becomes negative, and suction then decays as uplift continues further. To model this, the resistance given by equation (\ref{PzUplift}) is limited to be no less than (i.e. no more suction than) a negative lower bound $P_\textrm{min}(z)$, given by
+        \begin{equation} \label{PzMin} \tag{2b}
+            P_\textrm{min}(z) = \EULz\ \Pusuc(z)
+        \end{equation}
+        </p>in which
+        <p>\begin{equation*}
+            \EULz =
+        \exp\left(\min\left\{0, \frac{z-z_\textrm{P=0}}{\lambda_\textrm{suc} z_\textrm{max}}\right\}\right)
+        \end{equation*}
+        </p><p>where</p><p class="Indented">$z_\textrm{P=0}=$ largest penetration $z$ at which suction has started during any uplift</p><p class="Indented">$z_\textrm{max}=$ largest-ever penetration $z$ for this penetrator</p><p class="Indented">$\lambda_\textrm{suc}=$ non-dimensional <a href="#SoilModelParameters">normalised suction decay distance</a> parameter.</p><p>The exponent in the expression for $\EULz$ is zero or negative, so $\EULz \leq 1$. The value of $\EULz$ is 1 when $z \geq z_\textrm{P=0}$, but decays towards zero if the penetration $z$ is less than the largest penetration, $z_\textrm{P=0}$, at which suction has ever occurred during uplift. The effect of this is that the term $P_\textrm{min}(z)$ limits suction to be no more than $\Pusuc(z)$ when the first uplift starts, but as the penetrator lifts up higher (relative to the maximum penetration at which suction has ever occurred during uplift) then the suction is limited more. This models the suction decay effect which has been seen in experiments.</p><h3><a name="SoilModelRepenetrationMode"></a>Repenetration mode</h3><p>Here, the penetration resistance is given by
+        \begin{equation} \label{PzRepenetration} \tag{3a}
+            P(z) = P_0 + H_\mathrm{RP}\!(\zeta-\zeta_0)\ (\Pu(z)-P_0)
+        \end{equation}
+        but (see below) subject to a repenetration resistance upper bound. Here
+        \begin{align*}
+            H_\mathrm{RP}\!(\zeta-\zeta_0) &amp;= \frac{\zeta-\zeta_0}{A_\mathrm{RP}\!(z)+\zeta-\zeta_0} \\
+            A_\mathrm{RP}\!(z) &amp;= \frac{\Pu(z)-P_0}{P_\mathrm{u*}} \\
+        \end{align*}
+        \begin{equation*}
+            P_\mathrm{u*} =
+                \begin{cases}
+                    \Pu(z) &amp; \text{if $P_0\leq0$, i.e. if this repenetration started from a zero or negative resistance} \\
+                    \Pu(z^*) &amp; \text{if $P_0\gt0$, where $z^*$ is the penetration when the preceding episode of uplift started}
+                \end{cases}
+        \end{equation*}
+        </p><p>and $\zeta_0$ and $P_0$ are the non-dimensional penetration and resistance at the start of this repenetration.</p><p>The term $H_\mathrm{RP}\!(\zeta-\zeta_0)$ in equation (\ref{PzRepenetration}) is a hyperbolic factor that has the value 0 when $\zeta{=}\zeta_0$ at the start of this repenetration, and asymptotically approaches 1 if the non-dimensional repenetration $\zeta{-}\zeta_0$ becomes large compared to $A_\mathrm{RP}\!(z)$. So the repenetration mode resistance given by equation (\ref{PzRepenetration}) rises from its value $P_0$ when this repenetration starts, and asymptotically approaches the ultimate penetration resistance $\Pu(z)$ if $\zeta{-}\zeta_0$ grows large compared to $A_\mathrm{RP}\!(z)$. See the purple curve in the <a href="#SoilModelCharacteristics">model characteristics diagram</a> below.</p><h3>Repenetration resistance reduction after uplift</h3><p>Experiments (<a href="Referencesandlinks.htm#BridgeLaverClukeyEvans2004">Bridge <i>et al.</i></a>) have found that when repenetration occurs following large uplift movement, the repenetration resistance is reduced until the previous maximum penetration is approached. To model this behaviour, the repenetration resistance given by equation (3a) is limited to be no greater than an upper limit $P_\textrm{max}(z)$ given by
+        \begin{equation} \label{PzMax} \tag{3b}
+            P_\textrm{max}(z) = \ERPz\ P_\mathrm{IP}(z)
+        \end{equation}
+        in which
+        \begin{equation*}
+            \ERPz =
+        \exp\left(\min\left\{0, -\lambda_\textrm{rep} + \frac{z-z_\textrm{P=0}}{\lambda_\textrm{suc} z_\textrm{max}}\right\}\right)
+        \end{equation*}
+        </p><p>and</p><p class="Indented">$P_\mathrm{IP}(z)=$ penetration resistance that initial penetration mode would give at this penetration, as given by equation (\ref{PzIP})</p><p class="Indented">$z_\textrm{max}=$ largest-ever penetration $z$ for this penetrator</p><p class="Indented">$z_\textrm{P=0}=$ largest penetration $z$ at which suction has started during any uplift</p><p class="Indented">$\lambda_\textrm{suc}=$ non-dimensional <a href="#SoilModelParameters">normalised suction decay distance</a> parameter</p><p class="Indented">$\lambda_\textrm{rep}=$ non-dimensional <a href="#SoilModelParameters">repenetration offset after uplift</a> parameter.</p><p>The exponent in the expression for $\ERPz$ is zero or negative, so $\ERPz\leq1$. The value of $\ERPz$ will be strictly less than 1, so limiting the repenetration resistance to be less than the ultimate penetration resistance $\Pu(z)$, until the penetration $z$ exceeds $z_\textrm{P=0}$ by a certain amount quantified by $\lambda_\textrm{rep}$. This models the effect that repenetration following large uplift movement shows reduced resistance until the previous maximum penetration is approached.</p><h2><a name="SoilModelCharacteristics"></a>Model characteristics</h2><p>The following diagram illustrates the effect of the above equations, for all three modes, as penetration changes for a catenary line moving up and down on the seabed.</p><p class="Figure"><img src="../image/drawings/SeabedSoilModel.svg"/></p><table class="figureTitle"><tr><td class="caption">Figure:</td><td>Soil model characteristics</td></tr></table><p>The model starts in <a href="#SoilModelInitialPenetrationMode">initial penetration mode</a> and gives a resistance (blue curve, see note (1) in diagram) that increases as the pipe sinks into the seabed, and asymptotically approaches the <a href="#SoilModelUltimatePenetrationResistance">ultimate penetration resistance</a> $\Pu$ (upper dashed grey curve).</p><p>Then, when the pipe starts to lift up again, the model enters <a href="#SoilModelUpliftMode">uplift mode</a> and the resistance falls (green curve, see note (2) in diagram) and asymptotically approaches the <a href="#SoilModelUltimateSuctionResistance">ultimate suction resistance</a> $\Pusuc$ (lower dashed grey curve). In this case the uplift is enough that the resistance becomes negative – i.e. suction (note (3) in diagram).</p><p>If the uplift continues and the pipe lifts off the seabed, then the model stays in <a href="#SoilModelUpliftMode">uplift mode</a> and continues along the green curve (note (4) in diagram). The suction reduces as the uplift continues, and drops to zero when the penetration drops to zero.</p><p>If, however, the uplift ends and repenetration starts, then the model enters <a href="#SoilModelRepenetrationMode">repenetration mode</a> (purple curve, note (5) in diagram). The suction rapidly falls and instead soon becomes positive resistance. As repenetration continues the resistance continues to rise (note (6) in diagram) and again asymptotically approaches the ultimate penetration resistance.</p><p>Further cycles of uplift and repenetration would give further episodes of uplift and repenetration modes and so lead to hysteresis loops of seabed resistance.</p><h2><a name="SoilExtraBuoyancy"></a>Soil extra buoyancy force</h2><p>The seabed resistance formulae above model the resistance $P(z)$ due to the soil shear strength. In addition, there is an extra buoyancy force due to the fact that the penetrator displaces soil that has a higher saturated density than the water. To model this contribution, an extra buoyancy force is applied, vertically upwards, in addition to the resistance $P(z)$. This force has magnitude $b$ given by
+        \begin{equation*}
+            b = f_\mathrm{b}\ V_\textrm{disp}(\rho_\textrm{soil}-\rho_\textrm{sea})\ g
+        \end{equation*}
+        </p><p>where</p><p class="Indented">$f_\mathrm{b}$ is a non-dimensional <a href="#SoilModelParameters">soil buoyancy factor</a>.</p><p class="Indented">$V_\textrm{disp}=$ displacement volume = volume of the part of the penetrating object that is below the seabed tangent plane</p><p class="Indented">$\rho_\textrm{soil}=$ <a href="Environment,Seabeddata.htm#SeabedSoilProperties">saturated soil density</a>.</p><p class="Indented">$\rho_\textrm{sea}=$ <a href="Environment,Seadensitydata.htm#SeaDensity">sea water density</a> at the seabed origin.</p><p class="Indented">$g=$ acceleration due to gravity for the <a href="Generaldata.htm#GeneralDataUnits">units</a> being used.</p><p>The factor $f_\mathrm{b}$ is normally greater than 1. This reflects the fact that when seabed soil is displaced it does not disperse thinly across the seabed plane, but instead tends to heave locally around the penetrating object. The effect of this is that the extra buoyancy is greater than the standard theoretical buoyancy force $V_\textrm{disp}(\rho_\textrm{soil}-\rho_\textrm{sea})\ g$ that would apply if the soil was fully fluid.</p><h2><a name="SoilModelParameters"></a>Soil model parameters</h2><p>Several non-dimensional constants are used in the formulae given above for the seabed normal reaction force. These are parameters that control how the soil response is modelled by the nonlinear soil model. Their values can be edited on the <b>seabed soil model</b> page of the environment data form, but we recommend that these parameters are normally left at their default values.</p><h3>Penetration resistance parameters</h3><p>The parameters $a$ and $b$ control how the bearing factor $N_\mathrm{c}(z/D)$, and hence the ultimate penetration and suction resistance limits $\Pu(z)$ and $\Pusuc(z)$, vary with penetration $z$. See <a href="#SoilModelUltimatePenetrationResistance">ultimate resistance limits</a> above.</p><h3>Soil buoyancy factor</h3><p>The factor $f_\mathrm{b}$ that controls the modelling of the extra buoyancy effect that occurs when a penetrating object displaces soil, as described by <a href="#SoilExtraBuoyancy">soil extra buoyancy force</a> above. The buoyancy factor should normally be greater than 1, to model the fact that the displaced soil tends to heave locally around the penetrating object.</p><h3>Normalised maximum stiffness</h3><p>The factor $K_\textrm{max}$ that determines the reference penetration $D/K_\textrm{max}$ used to calculate the non-dimensional penetration values, $\zeta$ and $\zeta_0$, used in the hyperbolic factors in the formulae. It controls the maximum stiffness during initial penetration or on reversal of motion, and the speed at which the penetration resistance asymptotically approaches its limiting value. A higher value means the resistance more rapidly approaches the limit as penetration changes, and so gives a stiffer seabed model.</p><h3>Suction resistance ratio</h3><p>The factor $f_\textrm{suc}$ that controls the ultimate suction resistance $\Pusuc(z)$. See <a href="#SoilModelUltimatePenetrationResistance">ultimate resistance limits</a> above. A lower value gives less suction, a higher value gives more.</p><h3>Normalised suction decay distance</h3><p>The factor $\lambda_\textrm{suc}$ that controls the suction decay limit term $P_\textrm{min}(z)$ in equation (\ref{PzMin}) in <a href="#SoilModelUpliftMode">uplift mode</a>. A lower value gives less suction effect, by causing suction to decay after less uplift. A higher value causes suction to persist over greater uplift distances. This parameter also affects the repenetration limit term $P_\textrm{max}(z)$ in equation (\ref{PzMax}) in <a href="#SoilModelRepenetrationMode">repenetration mode</a>.</p><h3>Repenetration offset after uplift</h3><p>The parameter $\lambda_\textrm{rep}$ that controls the penetration at which the repenetration resistance limit, $P_\textrm{max}(z)$ in equation (\ref{PzMax}) in <a href="#SoilModelRepenetrationMode">repenetration mode</a>, merges with the bounding curve for initial penetration resistance $P_\mathrm{IP}(z)$. A smaller value results in less penetration past $z_\textrm{P=0}$ before the repenetration resistance after uplift merges with the bounding curve of initial penetration resistance. A higher value leads to greater penetration before the bounding curve is reached.</p><script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js"></script></body>
+</html>

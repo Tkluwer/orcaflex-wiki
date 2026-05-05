@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel data: Externally calculated primary motion</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel data: Externally calculated primary motion</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Externally calculated primary motion enables you to impose a motion on the vessel that is calculated programmatically in your own <a href="Externalfunctions.htm">external function</a>. Typically the calculation will be based on values of variables which change as the simulation proceeds – if not, it may be preferable to use a <a href="Vesseldata,Calculationdata.htm#VesselDataDynamicAnalysis">time history</a> to impose an entirely pre-calculated motion.</p>
+        <p>To use externally-calculated primary motion:</p>
+        <ul>
+            <li value="1">On the <b>calculation</b> page of the vessel data form, set the <a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> to be <b>externally calculated</b>.</li>
+            <li value="2">In the <b>external functions</b> section of the <a href="Variabledata.htm">variable data</a> form, <a href="Variabledata.htm#EditingVariableData">set up a variable data source</a> that has the <a href="Externalfunctions.htm">details of your external function</a>.</li>
+            <li value="3">On the <b>primary motion</b> page of the vessel data form, set the <b>externally calculated primary motion</b> to the external function variable data source that you have set up, and set the <b>origin</b> to the coordinates (in <a href="Vesseltheory,Framesofreference.htm#V">vessel axes</a>) of the point on the vessel whose motion your external function specifies.</li>
+        </ul>
+        <p>Unlike most standard external functions, the externally calculated primary motion external function returns multiple values per call: position, orientation, velocity, angular velocity, acceleration and angular acceleration. These values are returned in a <code>TExternallyCalculatedImposedMotionStructValue</code> struct, documented in full in the <a href="https://www.orcina.com/webhelp/OrcFxAPI/" target="_blank">OrcFxAPI documentation</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the <a href="Vesseldata,Calculationdata.htm#VesselImposedMotionConsistentWithSolver">imposed motion consistent with solver</a> option is checked (<a href="Dynamicanalysis,Timedomainsolution.htm#Implicit">implicit</a> integration scheme only), then only the position and orientation values are needed. The returned velocity, angular velocity, acceleration and angular acceleration values will be ignored, and instead will be determined by the solver.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

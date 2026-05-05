@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Analytic catenary</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Analytic catenary</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Solution grid</h2>
+        <p>For a line which uses the <a href="Lines,Analyticcatenary.htm">analytic catenary representation</a>, these data define the associated <a href="Lines,Analyticcatenary.htm#SolutionGrid">solution grid</a> for the top end of the line:</p>
+        <h3><a name="HorizontalTensionSteps"></a>Horizontal tension steps</h3>
+        <p>These are the horizontal tension values of the solution grid. More precisely, each value specifies the horizontal component of the line tension at the closest point to the bottom end which does not lie on the seabed.</p>
+        <p>These tension values are generated at <b>step count</b> steps between the <b>from</b> and <b>to</b> values, spaced in a geometric progression. If the step count is zero, then only the from value is used.</p>
+        <h3><a name="FairleadVerticalOffsetSteps"></a>Fairlead vertical offset steps</h3>
+        <p>The fairlead vertical offset values of the solution grid. Each value specifies the vertical displacement of the top end of the line above/below its position in reset state.</p>
+        <p>Again, these values are generated at <b>step count</b> steps between the <b>from</b> and <b>to</b> values, but this time equally-spaced in an arithmetic progression. And again, if the step count is zero, then only the from value is used.</p>
+        <h3><a name="Tolerance"></a>Tolerance</h3>
+        <p>The relative tolerance to which the <a href="Linetheory,Analyticcatenary.htm">analytic catenary solution</a> at each grid point will be computed.</p>
+        <h3><a name="ViewCurves"></a>View curves</h3>
+        <p>The view curves button opens a graph window which allows you to <a href="Lines,Analyticcatenary.htm#VisualisingSolutions">select and view</a> the analytic catenary solutions for any of the grid points.</p>
+        <h2><a name="EffectiveSeabedSlope"></a>Seabed slope</h2>
+        <p>The slope of the <a href="Lines,Analyticcatenary.htm#EffectiveSeabed">effective flat seabed</a> assumed for the purposes of solving the analytic catenary problem. Setting this data to ~ instructs OrcaFlex to use the slope of the seabed beneath the anchor in the direction that points from the anchor to the fairlead. This is inferred from the <a href="Linedata,Endconnections.htm#LineDataEndPosition">positions</a> of the line ends when the model is in reset state.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

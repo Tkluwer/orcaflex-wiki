@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Python interface">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Python interface: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Python interface: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h2>Time Histories</h2>
+        <p>To obtain a time history for a variable, call:</p>
+        <div class="codesection">
+            <p>timehistory = myobject.TimeHistory(variableName, period, objectExtra)</p>
+        </div>
+        <p><code>variableName</code> is the name of the variable from the list in the OrcaFlex select results form. Available time history result variable names for an object can be obtained using the following function:</p>
+        <div class="codesection">
+            <p>resultVars = myobject.vars(ResultType.TimeHistory, objectExtra)</p>
+        </div>
+        <p>See <code><a href="Pythonreference,OrcaFlexObject.htm#vars">OrcaFlexObject.vars</a></code> for more information on this function.</p>
+        <p>The <code>period</code> parameter is a Python interface object representing the C API structure <code><a href="TPeriod.htm">TPeriod</a></code>. For the whole simulation, use <code>Period(PeriodNum.WholeSimulation)</code> or for part of a simulation use <code>SpecifiedPeriod(fromtime, totime)</code>, see <a href="Pythonreference,Period.htm">Python interface: Period</a>. If period is omitted then the default period is used. This default will depend on the model state. If the model state is <code>ModelState.InStaticState</code> then the period will be <code>Period(PeriodNum.StaticState)</code>, for <code>ModelState.SimulationStopped</code> the period will be <code>Period(PeriodNum.WholeSimulation)</code>.</p>
+        <p><code>objectExtra</code> is a Python interface object representing the C API structure <code><a href="TObjectExtra2.htm">TObjectExtra2</a></code>. The Python interface provides some helper functions for constructing these objects, see Python interface: <code><a href="Pythonreference,ObjectExtra.htm">ObjectExtra</a></code>.</p>
+        <h2>Time history examples</h2>
+        <p>Line end moment time history for <code>EndA</code> for the whole simulation:</p>
+        <div class="codesection">
+            <p>import OrcFxAPI</p>
+            <p>model = OrcFxAPI.Model("MyFile.sim")</p>
+            <p>line = model["Line1"]</p>
+            <p>EndMoment_TH = line.TimeHistory("End Moment", None, OrcFxAPI.oeEndA)</p>
+        </div>
+        <p>Bend moment at a specified arc length for a specified period:</p>
+        <div class="codesection">
+            <p>BendMoment_TH = line.TimeHistory("Bend Moment", OrcFxAPI.SpecifiedPeriod(-1.5, 3.4), OrcFxAPI.oeArcLength(34.5))</p>
+        </div>
+        <h2>Range graphs</h2>
+        <p>Range graphs are obtained from line objects with the <code><a href="Pythonreference,OrcaFlexLineObject.htm#RangeGraph">RangeGraph</a></code> function. The call is of the form:</p>
+        <div class="codesection">
+            <p>line = model["MyLine"]</p>
+            <p>RangeGraphResults = line.RangeGraph(variableName, period, objectExtra, arclengthRange)</p>
+        </div>
+        <p>The parameters <code>variableName</code>, <code>period</code> and <code>objectExtra</code> are as described for time histories above. <code>arclengthRange</code> is a Python interface object representing the C API <code><a href="TArclengthRange.htm">TArclengthRange</a></code>, this parameter is optional. The Python interface provides three helper functions for creating an <code>ArclengthRange</code> object, see Python interface: <code><a href="Pythonreference,ArclengthRange.htm">ArclengthRange</a></code>. The <code>RangeGraph</code> function returns an object whose attributes are the desired range graph arrays. For instance to get an array of the maximum values:</p>
+        <div class="codesection">
+            <p>max_values = RangeGraphResults.Max</p>
+        </div>
+        <h2>Range graph examples</h2>
+        <p>Range graph of curvature over for the whole simulation:</p>
+        <div class="codesection">
+            <p>RangeGraphResults = line.RangeGraph("Curvature")</p>
+        </div>
+        <p>Bend moment range graph for a specified period:</p>
+        <div class="codesection">
+            <p>RangeGraphResults = line.RangeGraph("Bend Moment", OrcFxAPI.SpecifiedPeriod(5.0, 7.0))</p>
+        </div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

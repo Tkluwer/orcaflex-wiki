@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Post-processing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Post-processing: Data commands</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Post-processing: Data commands</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3>Get data</h3>
+        <p>The <b>Get data</b> command outputs the value of a data item. The model object to which the data item refers is given in the <b>object name</b> column of the instruction sheet, and the data item in the <b>variable</b> column.</p>
+        <p>The data item is specified by its <a href="Batchscript,Obtainingdatanames.htm">data name</a>. If the data item appears in a table in OrcaFlex, then its row number must be given. The row number follows the data name and is given as an index enclosed by either square or round brackets (do not mix them on the same row). The index is always 1-based, i.e. <code>[1]</code> represents the first row of the table. For example if you wanted to output the number of segments in the 3rd section of a line then the variable would be <code>NumberOfSegments[3]</code>. For more details see <a href="Batchscript,Scriptcommands.htm#BatchScriptCommandsAssignment">batch script assignment</a>.</p>
+        <p><a href="Objecttags.htm">Object tags</a> can be obtained by with <code>Tags[Name]</code> where <code>Name</code> is the name of the tag.</p>
+        <h3>Set data</h3>
+        <p>The <b>Set data</b> command is used to modify data values. Because the command has no output, the sheet name, label cell, label and output cell columns are not used. The model object to which the data item refers is given in the <b>object name</b> column of the instruction sheet, and the <b>variable</b> column must be of the form <code>name = value</code> where name is the data name and value is its new value.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>There are only limited scenarios where it is desirable to modify data whilst post-processing. Most OrcaFlex data are used as inputs to the calculation, and so cannot be modified during post-processing. However, some data are used solely for post-processing and these are the data that would be modified during post-processing. Examples of such data include <a href="Linetypes,Stressdata.htm#LineTypeStressLoadingFactors">stress loading factors</a> and <a href="Codechecks.htm">code checks</a> data.</td>
+            </tr>
+        </table>
+        <h3>Select</h3>
+        <p>Some objects require special select commands to output certain data items. For example if you want to output wave train data for the Environment and there is more than one wave train present, then you need to first <b>Select</b> the particular wave train you require. Likewise, certain vessel type data require you to <b>Select</b> a draught and possibly an RAO type and direction. Example instructions to do this are given below:</p>
+        <table class="leftAlign">
+            <col style="width:9em;" />
+            <col style="width:7em;" />
+            <col style="width:5em;" />
+            <col style="width:6em;" />
+            <tr>
+                <th>Command</th>
+                <th>Object name</th>
+                <th>Additional<br />data</th>
+                <th>Simulation<br />period</th>
+                <th>Variable</th>
+            </tr>
+            <tr>
+                <td>Select WaveTrain</td>
+                <td>Environment</td>
+                <td />
+                <td />
+                <td>Wave2</td>
+            </tr>
+            <tr>
+                <td>Get Data</td>
+                <td>Environment</td>
+                <td />
+                <td />
+                <td>WaveTrainType</td>
+            </tr>
+            <tr>
+                <td>Select WaveTrain</td>
+                <td>Environment</td>
+                <td />
+                <td />
+                <td>Wave3</td>
+            </tr>
+            <tr>
+                <td>Get Data</td>
+                <td>Environment</td>
+                <td />
+                <td />
+                <td>WaveTrainType</td>
+            </tr>
+            <tr>
+                <td>Select Draught</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>Draught3</td>
+            </tr>
+            <tr>
+                <td>Get Data</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>CurrentCoeffSurgeArea</td>
+            </tr>
+            <tr>
+                <td>Select RAOs</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>Displacement</td>
+            </tr>
+            <tr>
+                <td>Select Direction</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>30</td>
+            </tr>
+            <tr>
+                <td>Get Data</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>RAOSwayAmplitude[3]</td>
+            </tr>
+            <tr>
+                <td>Select Direction</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>60</td>
+            </tr>
+            <tr>
+                <td>Get Data</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>RAOSwayAmplitude[2]</td>
+            </tr>
+            <tr>
+                <td>Select RAOs</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>QTF</td>
+            </tr>
+            <tr>
+                <td>Select Direction</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>45</td>
+            </tr>
+            <tr>
+                <td>Get Data</td>
+                <td>VType1</td>
+                <td />
+                <td />
+                <td>RAOSurgeAmplitude[6]</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The Select commands must be issued before the Get data commands.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The Select commands are only needed for certain data items. For example, the sea density data item does not depend on wave train so it would not need a Select WaveTrain command.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

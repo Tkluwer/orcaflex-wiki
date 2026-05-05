@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Constraints">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Constraints: Common data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Constraints: Common data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="ConstraintName"></a><a href="Themodel.htm">Name</a>
+        </h3>
+        <p>Used to refer to the <a href="Constraints.htm">constraint</a>.</p>
+        <h3><a name="InFrameConnection"></a>In-frame connection</h3>
+        <p>A constraint's in-frame can be <b>free</b>, <b>fixed</b>, <b>anchored</b> or <a href="Objectconnections.htm">connected to another object</a>.</p>
+        <h3><a name="InFrameInitialPosition"></a>In-frame initial position</h3>
+        <p>Defines the position of the constraint in-frame in terms of the <a href="Objectconnections.htm#ConnectionCoordinates">connection coordinates</a> $x$, $y$ and $z$.</p>
+        <h3><a name="InFrameInitialAttitude"></a>In-frame initial orientation</h3>
+        <p>The azimuth, declination and gamma angles, $\phi, \theta, \gamma$, that define the orientation, $\Ixyz$, of the constraint in-frame relative to the <a href="Objectconnections.htm#ConnectionAxes">connection axes</a>, $\Cxyz$. These angles specify the orientation of the in-frame as follows:</p>
+        <ul>
+            <li value="1">Start with $\Ixyz$ aligned with $\Cxyz$.</li>
+            <li value="2">Then rotate $\Ixyz$ by an angle $\phi$ about $I\urm{z}$ ($= C\urm{z}$ at this point).</li>
+            <li value="3">Now rotate by an angle $\theta$ about the resulting $I\urm{y}$ direction.</li>
+            <li value="4">Finally rotate by an angle $\gamma$ about the resulting (and final) $I\urm{z}$ direction.</li>
+        </ul>
+        <p>In all these rotations, a positive angle means rotation clockwise about the positive direction along the axis of rotation, and a negative angle means anti-clockwise.</p>
+        <p>Three-dimensional rotations are notoriously difficult to describe and visualise. When setting the azimuth, declination and gamma, it is best to check that the resulting $\Ixyz$ directions are correct by <a href="Viewmenu.htm#MenuViewAxes">drawing the local axes</a> on the 3D view.</p>
+        <h3><a name="ConstraintType"></a>Constraint type</h3>
+        <p>Either <a href="Constraints.htm#CalculatedDOFs">calculated DOFs</a> or <a href="Constraints.htm#ImposedMotion">imposed motion</a>.</p>
+        <h3><a name="SolutionMethod"></a>Solution method</h3>
+        <p>Either <a href="Constraints,Solutionmethod.htm#DirectSolutionMethod">direct</a> or <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect</a>.</p>
+        <h3><a name="DoubleSidedConnection"></a>Double-sided connection</h3>
+        <p>If the solution method is <a href="Constraints,Solutionmethod.htm#IndirectSolutionMethod">indirect</a>, then the constraint's out-frame can be independently <a href="Objectconnections.htm">connected</a> to another object. Such a constraint is said to have a <a href="Constraints,Solutionmethod.htm#DoubleSidedConnections">double-sided connection</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If the constraint has a double-sided connection, then its connection data (detailed below) determines where the out-frame will be when the model is in reset state. This is independent of the position of the in-frame. OrcaFlex does not attempt to enforce the usual relationship between the in-frame and the out-frame (e.g. any <b>fixed</b> internal <a href="Constraints,CalculatedDOFs.htm#ConstraintDOFs">degrees of freedom</a> for a Cartesian constraint) until the analysis begins. It is possible to specify out-frame connection data that is incompatible with the defined relationship between the in-frame and the out-frame; such models are insoluble and will fail to converge. It is important to be aware of such potential pitfalls when <a href="Constraints,Solutionmethod.htm#ModellingConsiderations">building models</a> with constraints that have double-sided connections.</td>
+            </tr>
+        </table>
+        <h3><a name="OutFrameConnection"></a>Out-frame connection</h3>
+        <p>If a constraint has a <a href="Constraints,Solutionmethod.htm#DoubleSidedConnections">double-sided connection</a>, then its out-frame can independently be <b>free</b>, <b>fixed</b>, <b>anchored</b> or <a href="Objectconnections.htm">connected to another object</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The out-frame connection applies in addition to the usual relationship between the in-frame and the out-frame. For instance, a <b>free</b> out-frame ostensibly has six free degrees of freedom; however, OrcaFlex may eliminate some or all of these (once the analysis is underway) in order to enforce the stated conditions between the in-frame and the out-frame (such as a particular internal degree of freedom, e.g. $x$, being <b>fixed</b> on the <a href="Constraints,CalculatedDOFs.htm#ConstraintDOFs">degrees of freedom</a> page).</td>
+            </tr>
+        </table>
+        <h3><a name="OutFrameInitialPosition"></a>Out-frame initial position</h3>
+        <p>Defines the position of the constraint out-frame in terms of the <a href="Objectconnections.htm#ConnectionCoordinates">connection coordinates</a> $x$, $y$ and $z$. These data are only available if the constraint has a <a href="Constraints,Solutionmethod.htm#DoubleSidedConnections">double-sided connection</a>.</p>
+        <h3><a name="OutFrameInitialAttitude"></a>Out-frame initial orientation</h3>
+        <p>The azimuth, declination and gamma angles, $\phi, \theta, \gamma$, that define the orientation, $\Ixyz$, of the constraint out-frame relative to the <a href="Objectconnections.htm#ConnectionAxes">connection axes</a>, $\Cxyz$. These angles have the same meaning as their <a href="#InFrameInitialAttitude">in-frame equivalents</a> and are only available if the constraint has a <a href="Constraints,Solutionmethod.htm#DoubleSidedConnections">double-sided connection</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

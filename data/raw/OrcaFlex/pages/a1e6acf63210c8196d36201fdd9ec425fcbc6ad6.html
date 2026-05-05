@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Frequency domain models|VIVA">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>VIVA modes files</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>VIVA modes files</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The VIVA input files that are exported from OrcaFlex specify that transverse mode frequencies, shapes and curvatures are supplied in files <code>freq.in</code>, <code>modes_us.in</code> and <code>curv_us.in</code>. These files are created by an OrcaFlex <a href="Modalanalysis,Dataandresults.htm#ModalAnalysisVIV">modal analysis</a>. The procedure for selecting transverse modes is identical to <a href="SHEAR7modesfile.htm#ModeSelectionTable">that used for SHEAR7</a>.</p>
+        <p>Because VIVA requires an equally-spaced discretisation of the line, the mode shapes and curvatures files may be interpolated from the original OrcaFlex modes which reflect the OrcaFlex model discretisation. This discretisation of the data supplied to VIVA is determined by the <a href="VIVAdata.htm#VIVANumberOfPoints">number of points</a> specified on the VIVA data form. For the calculation to be accurate both the OrcaFlex model discretisation and the equally spaced discretisation used by VIVA must be sufficiently fine to capture the modes that are important to the VIVA analysis.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

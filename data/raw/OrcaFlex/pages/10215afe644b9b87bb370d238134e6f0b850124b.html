@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Links">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Links: Data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Links: Data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="LinkName"></a>Name</h3>
+        <p>Used to refer to the link.</p>
+        <h3><a name="LinkType"></a>Type</h3>
+        <p>May be one of:</p>
+        <ul>
+            <li value="1"><b>Tether:</b> a simple elastic tie having linear stiffness and no damping.</li>
+            <li value="2"><b>Spring/damper:</b> a combined spring and independent damper, each of which can be either linear or piecewise-linear.</li>
+        </ul>
+        <h3><a name="LinkConnections"></a>Connect to object</h3>
+        <p>Each end of the link can be <b>fixed</b>, <b>anchored</b> or <a href="Objectconnections.htm">connected to another object</a>.</p>
+        <h3>Position</h3>
+        <p>$x$, $y$ and $z$ <a href="Objectconnections.htm#ConnectionCoordinates">connection coordinates</a> that determine the initial position of each end of the link.</p>
+        <h3><a name="LinkRelease"></a>Release at start of stage</h3>
+        <p>The link can be <a href="Generaldata,Analysis.htm#AnalysisStageRelease">released</a> at the start of a given stage of the simulation, by setting this number to the stage number required. Once released a link no longer applies any forces to the objects it connects. If no release is required, then set this item to '~'.</p>
+        <h2>Tethers</h2>
+        <p>Tethers are simple ties. They do not support compression, or damping, and under tension display a simple linear length-force stiffness relation. Consequently, their data requirements in addition to the above are minimal:</p>
+        <h3><a name="LinkLength"></a>Unstretched length</h3>
+        <p>The unstretched length $l_0$ of the tether.</p>
+        <h3><a name="TetherStiffness"></a>Stiffness</h3>
+        <p>The stiffness $k$ of the tether.</p>
+        <p>The unstretched length and stiffness govern the tension $T$ in the tether as
+        \begin{equation} \label{TensionTether}
+            T =
+            \begin{cases}
+                \dfrac{k(l-l_0)}{l_0} &amp;\text{for } l \gt l_0 \\
+                0                    &amp;\text{for } l \leq l_0
+            \end{cases}
+        \end{equation}
+        where $l$ is the stretched length between the two ends. If $l$ is less than the unstretched length $l_0$, the tether falls slack.</p>
+        <h2>Spring/dampers</h2>
+        <p><a name="LinkIsLinear"></a>A spring/damper allows both compression and damping. The spring and damper are considered independent components, and the force relationship for each may, in each case, be a simple linear one or an arbitrary piecewise-linear form representing a more complex relation. Their data are therefore more extensive than those of a tether, as follows.</p>
+        <h3><a name="SpringDamperStiffness"></a>Stiffness</h3>
+        <p>For a <b>linear</b> spring in a spring/damper the tension $T$ is given by
+        \begin{equation}
+            T = k(l-l_0)
+        \end{equation}
+        where $k$ is the linear stiffness and $l_0$ the unstretched length. This spring does <i>not</i> go slack if $l$ is less than the unstretched length $l_0$ but instead goes into compression, indicated by a negative value of $T$.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>This is <b>not</b> the same formula as (\ref{TensionTether}) for tethers: note that the units of $k$ differ between the two.</td>
+            </tr>
+        </table>
+        <p>For a <b>nonlinear</b> spring, the force characteristic is specified as a table of tension against length, negative tension indicating compression. For lengths between those specified in the table OrcaFlex will obtain the tension by linear interpolation. For values outside the range of the table, linear extrapolation will be used to estimate the tension.</p>
+        <h3><a name="SpringDamperDamping"></a>Damping</h3>
+        <p>A <b>linear</b> damper exerts an additional tension of
+        \begin{equation}
+            c\, \ODt{l}
+        \end{equation}
+        where</p>
+        <p class="Indented">$c$ is the specified damping value</p>
+        <p class="Indented">$\ODt{l}$ is the rate of change of stretched length $l$.</p>
+        <p>A <b>nonlinear</b> damper is represented by a table of tension against velocity. For a passive damper, the tension will normally have the same sign as the velocity for each row of the table (otherwise negative damping will be applied). For velocities between those given in the table, OrcaFlex will obtain the tension by linear interpolation. For values outside the range of the table, linear extrapolation will be used.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

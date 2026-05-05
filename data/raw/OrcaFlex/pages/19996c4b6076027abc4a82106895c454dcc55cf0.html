@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="VIV analysis|Frequency domain models|VIVA">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>VIVA</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>VIVA</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>VIVA is a frequency domain VIV prediction program developed by Prof. M Triantafyllou at MIT and distributed by <a href="Referencesandlinks.htm#JDMarine">JD Marine</a> (formerly DTCEL).</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>VIVA is licensed separately to OrcaFlex. Please contact <a href="Referencesandlinks.htm#JDMarine">JD Marine</a> for details.</td>
+            </tr>
+        </table>
+        <p>Orcina was a participating member of a joint industry project, started in 2000 and run by DTCEL and Prof. Triantafyllou of MIT. As part of the project, an interface has been written between OrcaFlex and VIVA. This allows a riser model to be built in OrcaFlex, taking advantage of the usual user interface, and analysed by VIVA (which carries out a frequency domain calculation of VIV response based on an energy balance). Results are reported in spreadsheet form for each single excited mode of vibration. A combined multi-mode response is also reported. Results include amplitudes of vibration, mean effective drag coefficients and fatigue life. The drag coefficients can be used by OrcaFlex to carry out a coupled steady-state VIV analysis.</p>
+        <h2>OrcaFlex VIVA interface</h2>
+        <p>The OrcaFlex interface to VIVA has been developed and tested with version 8.4 of VIVA. Please contact <a href="Referencesandlinks.htm#JDMarine">JD Marine</a> to obtain a version of VIVA compatible with this version of OrcaFlex.</p>
+        <p>To use VIVA for VIV analysis of a line, choose VIVA for the line's <a href="VIVanalysis.htm#StaticsVIVType">statics VIV</a>. You must also define further data specific to VIVA on the line data form, as described below, and on the <a href="VIVAdata.htm">VIVA data form</a>.</p>
+        <p>when you perform the OrcaFlex static analysis, VIVA will be run and the drag coefficients calculated by VIVA (for the specified <a href="VIVAdata.htm#VIVATargetMode">target mode</a>) will be used instead of the user-specified drag coefficients from the <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">line type form</a>. The values of these VIVA drag coefficients, and other results calculated by VIVA, are <a href="VIVAresults.htm">reported by OrcaFlex</a>.</p>
+        <h3><a name="CalculationProcedure"></a>Calculation procedure</h3>
+        <p>Since the VIVA analysis depends on the position of the line and, vice versa, the position of the line depends on the VIVA analysis, OrcaFlex must perform a coupled, iterative statics calculation as follows:</p>
+        <ol>
+            <li value="1">set the line's drag coefficients to those specified on the OrcaFlex <a href="Linetypes,Dragliftdata.htm#LineTypeDrag">line type form</a></li>
+            <li value="2">calculate the static position of the line using those drag coefficients</li>
+            <li value="3">run VIVA to analyse VIV for that position and update the line drag coefficients to those calculated by VIVA for the specified <a href="VIVAdata.htm#VIVATargetMode">target mode</a></li>
+            <li value="4">recalculate the static position of the line for those new drag coefficients</li>
+            <li value="5">repeat steps 3 and 4 until the static position has converged</li>
+        </ol>
+        <p>Convergence is achieved when none of the nodes changes position (compared with the previous iteration) by more than $\textit{tol} \times l$, where $\textit{tol}$ is the value of <b>convergence tolerance</b> and $l$ the length of line represented by that node. Usually only 2 or 3 coupling iterations are required for convergence.</p>
+        <h3><a name="VIVACouplingMethod"></a>VIVA coupling method</h3>
+        <p>The choice of <b>coupling method</b> determines how the <a href="VIVAmodesfiles.htm">VIVA modes files</a> are handled.</p>
+        <ul>
+            <li value="1"><b>full</b> coupling generates new modes files at each coupling iteration (i.e. every time VIVA is called)</li>
+            <li value="2"><b>partial, automatic modes file</b> coupling creates modes files only on the first coupling iteration; this is used in all subsequent coupling iterations</li>
+            <li value="3"><b>partial, user modes file</b> coupling does not generate modes files, but uses existing ones, specified on the data form, for all coupling iterations</li>
+        </ul>
+        <p>Full coupling may well be more accurate than partial but, since generating modes files can be time consuming, especially for more complex models, it can be significantly slower.</p>
+        <p>The partially-coupled approaches are more akin to running VIVA separately. However, the ultimate static solution found by these coupled methods will still differ, because they include the effect of drag enhancement. When running VIVA separately, the only way to account for drag enhancement is to explicitly modify drag coefficients in the OrcaFlex model, which is extremely impractical.</p>
+        <h3><a name="VIVAModeSelection"></a>First and last modes</h3>
+        <p>For full and automatic-partial coupling methods, these values determine which modes are to be included in the modes files and are interpreted in exactly the same way as the <a href="SHEAR7.htm#SHEAR7ModeSelection">analogous SHEAR7 data items</a>. They are not relevant to the partial, user modes file method.</p>
+        <h3><a name="VIVAIncludeCoupledObjects"></a>Include coupled objects</h3>
+        <p>The automatically created modes files are generated by performing a modal analysis. This option determines which <a href="Modalanalysis,Dataandresults.htm#ModalAnalysisIncludedDegreesOfFreedom">degrees of freedom are included</a> in that modal analysis. When left unchecked, only the free degrees of freedom of the line are included; when checked, any coupled degrees of freedom are also included.</p>
+        <h3><a name="VIVAModesFilesDirectory"></a>VIVA modes files directory</h3>
+        <p>The location of the modes files to be passed to VIVA (only relevant to the partial, user modes file coupling method).</p>
+        <p>The location can be specified as either a <a href="Relativepaths.htm">relative</a> or a full path. The modes files must be generated separately which is normally done from the <a href="Modalanalysis,Dataandresults.htm#ModalAnalysisVIV">modal analysis</a> form.</p>
+        <h3>Results output</h3>
+        <p>When OrcaFlex calls VIVA it captures some, but not all, of the resulting output and incorporates it in the OrcaFlex <a href="Results,Summary.htm">summary results</a> for the line. These output files can also be exported from the <a href="VIVAdata.htm">VIVA data form</a> or via one of the OrcaFlex <a href="Automation,Introduction.htm#OrcFxAPI">automation interfaces</a> using Python, MATLAB, etc.</p>
+        <p>The output files are automatically exported if you run the static analysis in <a href="Automation,Batchprocessing.htm">batch mode</a> or from <a href="DistributedOrcaFlex.htm">Distributed OrcaFlex</a>. The files are named using a combination of the OrcaFlex data file name and the line name.</p>
+        <p>The enhanced drag coefficients can be obtained from a static state range graph of <a href="Lineresults,Fluidloads.htm#LineResultsDragLiftCoefficients">x drag coefficient</a> (or indeed y drag coefficient, which is identical).</p>
+        <h3>Technical details</h3>
+        <p>The VIVA interface operates by calling the VIVA executable directly as follows:</p>
+        <ol>
+            <li value="1">a temporary folder is created to contain the VIVA input and output files</li>
+            <li value="2">VIVA input files <code>dyn-n.dat</code>, <code>conditions.in</code>, <code>risfat.in</code>, <code>freq.in</code>, <code>modes_us.in</code> and <code>curv_us.in</code> are generated in the temporary folder</li>
+            <li value="3">the last three input files (created according to the <a href="#VIVACouplingMethod">coupling method</a>) define the mode frequencies, shapes and curvatures</li>
+            <li value="4">the specified <a href="VIVAdata.htm#VIVAExecutableLocation">VIVA executable file</a> is copied to the temporary folder</li>
+            <li value="5">the hydrodynamic database files are copied to the temporary directory: <code>No_Files.in</code>, <code>Free.in</code>, <code>Forced.in</code> and all the files specified in <code>No_Files.in</code></li>
+            <li value="6">the VIVA executable is run and the VIVA output files are read by OrcaFlex</li>
+            <li value="7">the output files are parsed by OrcaFlex to find the drag enhancements factors $C\urm{f}$</li>
+        </ol>
+        <p>It is possible to specify a non-standard set of hydrodynamic database files, although doing so is a little convoluted. To do so, make a copy of the VIVA executable in a new folder, and place your non-standard hydrodynamic database files in the same folder. Because OrcaFlex copies hydrodynamic database files from the folder containing the executable file, these hydrodynamic database files will be used.</p>
+        <p>Note that, if the locations read from the output files do not correspond to the node locations of the line in OrcaFlex, OrcaFlex applies linear interpolation to obtain the corresponding $C\urm{f}$ values. This can occur if the discretisation of the line is non-uniform, or if the <a href="VIVAdata.htm#VIVANumberOfPoints">VIVA number of points</a> differs from the number of nodes in the OrcaFlex model.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

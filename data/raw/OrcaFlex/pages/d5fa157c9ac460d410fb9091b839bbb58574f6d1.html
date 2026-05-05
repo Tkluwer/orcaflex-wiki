@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Line theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line theory: Line pressure effects</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line theory: Line pressure effects</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\Te}{T_\mathrm{e}}$
+            $\newcommand{\Tw}{T_\mathrm{w}}$
+            $\newcommand{\po}{p_\mathrm{o}}$
+            $\newcommand{\peei}{p_\mathrm{i}}$
+            $\newcommand{\ao}{a_\mathrm{o}}$
+            $\newcommand{\ai}{a_\mathrm{i}}$
+        </div>
+        <p>OrcaFlex <a href="Lineresults,Forces.htm">reports</a> two different types of tension – the effective tension, $\Te$, and the wall tension, $\Tw$. These two are related by the formula
+        \begin{equation} \label{Tw}
+            \Tw = \Te + (\peei\ai - \po\ao)
+        \end{equation}
+        where</p>
+        <p class="Indented">$\peei=$ internal pressure, calculated from the <a href="Linedata,Contents.htm#LineContentsPressure">contents pressure</a>, allowing for the static pressure head due to the instantaneous height difference between the point and the specified <a href="Linedata,Contents.htm#LineContentsPressureRefZ">reference Z level</a>.</p>
+        <p class="Indented">$\po=$ external (i.e. surrounding fluid) pressure. This is assumed to be zero at and above the mean water level; below that level it is calculated allowing for the static pressure head due to the instantaneous height difference between the point and the mean water level.</p>
+        <p class="Indented">$\ai=$ internal cross section area of the stress annulus, given by $\ai = \frac{\pi}{4} I\!D_\textrm{stress}^2$ where $I\!D_\textrm{stress}$ is the internal <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameter</a> of the line type.</p>
+        <p class="Indented">$\ao=$ external cross section area of the stress annulus, given by $\ao = \frac{\pi}{4} O\!D_\textrm{stress}^2$ where $O\!D_\textrm{stress}$ is the external <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameter</a> of the line type.</p>
+        <table class="note"><a name="StressDiametersNote"></a>
+            <tr>
+                <td class="caption">Note:</td>
+                <td>OrcaFlex uses the <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameters</a>, not the <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">line type diameters</a>, to calculate $\ai$ and $\ao$. This is equivalent to assuming that the annulus between the stress OD and line type OD carries an axial load which matches the ambient external pressure, and the annulus between the stress ID and the line type ID carries an axial load which matches the ambient internal pressure.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Before using the <a href="Lineresults,Forces.htm#LineResultsWallTension">wall tension</a> and <a href="Lineresults,Stressstrain.htm">stress results</a> you should confirm that this model is suitable for the case you are modelling. We believe it is suitable for many cases of attached buoyancy and for non-structural linings, but it may not be suitable for bonded buoyancy or structural linings. If it is not suitable you should do your own separate calculation of wall tension and stresses.</td>
+            </tr>
+        </table>
+        <h2>Explanation of wall tension formula</h2>
+        <p>To understand this formula, and the difference between effective tension and wall tension, consider the axial forces acting at the mid-point of a segment. The nodes on either side represent a length of pipe plus its contents. More importantly, the forces on them are calculated as if the length of pipe represented has end caps which hold in the contents and which are exposed to the internal and external pressure. The diagram below illustrates these tension and pressure forces; the equation above is simply the force balance equation for this diagram.</p>
+        <p class="Figure">
+            <img src="../image/drawings/linePressureEffects.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Tension and pressure forces</td>
+            </tr>
+        </table>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Both effective tension and wall tension are relevant to the question of pipe buckling. For buckling of the pipe as an Euler strut, effective tension is the governing parameter – when it is negative the strut is in effective compression. On the other hand, local buckling of the pipe wall is determined by wall tension. (Note that OrcaFlex does not model local buckling, which depends critically on details of the pipe construction and is therefore beyond the scope of the program.)</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

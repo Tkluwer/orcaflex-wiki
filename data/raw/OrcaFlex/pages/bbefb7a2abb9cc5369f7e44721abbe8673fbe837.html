@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Environment">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Environment: Data for Ochi-Hubble spectrum</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Environment: Data for Ochi-Hubble spectrum</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\HsL}{H\urm{s1}}$
+            $\newcommand{\fmL}{f\urm{m1}}$
+            $\newcommand{\HsH}{H\urm{s2}}$
+            $\newcommand{\fmH}{f\urm{m2}}$
+        </div>
+        <p>The <a href="Waves,Wavespectra.htm#OchiHubble">Ochi-Hubble</a> formulation allows double peaked spectra to be set up, enabling you to represent sea states that include both a remotely generated swell and local wind-generated waves.</p>
+        <h3>H<sub>s</sub> and T<sub>z</sub></h3>
+        <p>$\Hs$ is the significant wave height, $\Tz$ the zero crossing period. The behaviour of these data items is governed by the option for setting the spectral parameters: with the automatic option you define $\Hs$ only, and appropriate spectral parameters and the resulting $\Tz$ value are calculated by OrcaFlex; while the specified option allows you define all the spectral parameters explicitly, and have OrcaFlex calculate the resulting $\Hs\text{ and }\Tz$.</p>
+        <h3><a name="WaveOchiHubbleParameters"></a>H<sub>s1</sub>, f<sub>m1</sub>, λ<sub>1</sub>, H<sub>s2</sub>, f<sub>m2</sub> and λ<sub>2</sub></h3>
+        <p>The Ochi-Hubble spectrum is the sum of two component spectra, each of which is specified by a set of three parameters: $\HsL,\fmL,\lambda_1$ for the lower frequency component and $\HsH,\fmH,\lambda_2$ for the higher frequency component.</p>
+        <p>Parameters $\HsL\text{ and }\HsH$ are the significant wave heights of the component spectra; the overall significant wave height is then $\Hs = (\HsL^2+\HsH^2)^{1/2}$. Parameters $\fmL\text{ and }\fmH$ are the modal frequencies of the two spectra. Finally, $\lambda_1\text{ and }\lambda_2$ are shape parameters that, in each case, control the extent to which the spectral energy is concentrated around the modal frequency – larger values give more sharply-peaked spectra.</p>
+        <p><a name="WaveOchiHubbleParameterMode"></a>These spectral parameters can be given in two ways.</p>
+        <ul>
+            <li value="1"><b>Automatic</b>. You define $\Hs$, and OrcaFlex determines the most probable spectral parameters for that value of $\Hs$ and the resulting $\Tz$ value, based on the <a href="Referencesandlinks.htm#OchiHubble1976">Ochi-Hubble paper</a>, table 2b.</li>
+            <li value="2"><b>Specified</b>. You define all the spectral parameters explicitly, and OrcaFlex calculates the resulting $\Hs\text{ and }\Tz$.</li>
+        </ul>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The modal frequency of the first component, f<sub>m1</sub>, must be less than that of the second, f<sub>m2</sub>. It is also recommended that f<sub>m2</sub> is greater than 0.096.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The significant wave height of the first component, H<sub>s1</sub>, should normally be greater than that of the second, H<sub>s2</sub>, since most of the wave energy tends to be associated with the lower frequency component.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The Ochi-Hubble spectrum makes no allowance for the directionality of the swell and wind components of the sea state but, in reality, the separate components frequently come from different directions. It is therefore more appropriate to model a bi-directional two-peaked sea state using two separate OrcaFlex <a href="Environment,Wavedata.htm">wave trains</a>, one for the swell component and one for the local wind generated component.</td>
+            </tr>
+        </table>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

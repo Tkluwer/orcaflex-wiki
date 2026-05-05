@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Rope/wire">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Rope/wire: Outer, inner and contact diameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Rope/wire: Outer, inner and contact diameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> sets up <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">outer and inner diameters</a> for a rope/wire as follows.</p>
+        <p>The inner diameter is set to zero for all rope construction types.</p>
+        <p>The contact diameters are set to ~ for all rope construction types.</p>
+        <p>The line type outer diameter, $O\!D$, is given in terms of the specified <a href="Ropewire,Data.htm">nominal diameter</a> $d$ as
+        \begin{equation}
+            O\!D = \begin{cases}
+                0.85 d \text{ m} &amp; \text{for nylon ropes}\\
+                0.86 d \text{ m} &amp; \text{for polyester ropes}\\
+                0.80 d \text{ m} &amp; \text{for polypropylene ropes}\\
+                0.82 d \text{ m} &amp; \text{for wire ropes with fibre core}\\
+                0.80 d \text{ m} &amp; \text{for wire ropes with wire core}
+            \end{cases}
+        \end{equation}
+        This outer diameter is an <i>effective</i> diameter that gives the line type a displaced volume per unit length corresponding to the estimated displaced volume per unit length of the actual rope/wire. The line type thus has the appropriate buoyancy. Note that this effective diameter is less than the given nominal rope diameter, because there are gaps between the fibres and so not all of the specified nominal diameter contributes to buoyancy.</p>
+        <p>The above formulae for the line type OD were obtained by equating the line type displaced volume per unit length, $\pi O\!D^2/4$, to the displaced volume per metre, $m/\rho$, where $m$ is the rope/wire <a href="Ropewire,Massperunitlength.htm">mass per unit length</a> and $\rho$ the average density of the material.</p>
+        <p>The following average material densities $\rho$ (in te/m<sup>3</sup>) were assumed: nylon 1.14; polyester 1.38; polypropylene 0.91; wire with fibre core 6.87; wire with wire core 7.85. The average material density for the wire with fibre core was estimated by assuming a ratio of 6:1 between the wire and fibre volume, with the fibre taken to have the same density as (fresh) water.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Static analysis|Line statics">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line statics</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line statics</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The line statics calculation is one stage of the overall <a href="Staticanalysis.htm">statics analysis</a> in OrcaFlex. The aim of line statics is to provide a good starting position for the final iterative stage – whole system statics – of the overall statics calculation, by determining an equilibrium configuration for all the lines in the model while all other objects are held in their initial positions.</p>
+        <p>Line statics is itself a two-step process, for much the same reasons: step 1 of line statics is aimed largely at providing a good starting position for the iterative step 2 calculation.</p>
+        <p>There are two levels of control over the line statics calculation. Global <b>line statics policies</b> govern which lines are included in each step overall, while each individual line has <a href="Linedata,Statics.htm">independent data</a> defining its particular <b>line statics calculation methods</b>.</p>
+        <h2>Line statics policies</h2>
+        <h3>Step 1 policy</h3>
+        <p>Of the <a href="Generaldata,Statics.htm#LineStaticsStep1Policy">available step 1 policies</a>, <b>none</b> is only rarely used. It has the effect of skipping step 1 statics entirely and moving to step 2 with the lines in their reset configuration. This is not usually desirable, but it may, in some situations, be more productive to move straight from the reset configuration to whole system statics. This option, and the corresponding one for step 2 make that possible.</p>
+        <p><b>All lines included</b> is the usual choice here, and will generally give good results. In some cases, however, particularly those involving child lines connected to other parent lines, the <b>parent lines excluded</b> policy gives the best results; for an example, see our <a href="https://www.orcina.com/news/upcoming-in-orcaflex-10-2-line-statics-policy/" target="_blank"> detailed blog post on this subject</a>.</p>
+        <h3>Step 2 policy</h3>
+        <p>The <a href="Generaldata,Statics.htm#LineStaticsStep1Policy">step 2 policies</a> are similar, and again <b>none</b> is only used in very specific circumstances. Systems which include lines connected together, either directly or indirectly, will usually be best solved by the <b>solve coupled systems</b> policy. Under this policy, OrcaFlex detects distinct groups of lines which are coupled together and calculates step 2 statics for each of these groups separately. Such groups are identified by examining both the connectivity between objects and any potential stiffness terms between the degrees of freedom of the model.</p>
+        <p>For such a group, we must define the statics <a href="Linedata,Staticsconvergence.htm">convergence parameters</a> for the step 2 calculation. We take them to be those of the first line in the group, as listed in the <a href="Modelbrowser.htm">model browser</a> (viewed <a href="Modelbrowserviews.htm">by types</a>), that is <i>not</i> a child of any of the other lines in the group. This line will be the first-named in the description of the group as it appears in the <a href="Textwindows.htm#StaticsProgressWindow">statics progress window</a>.</p>
+        <h2><a name="LineStaticsCalculationMethods"></a>Line statics calculation methods</h2>
+        <h3>Step 1 method</h3>
+        <p>Step 1 calculates a configuration of the line (i.e. positions for all the nodes on the line), using the <a href="Linedata,Statics.htm#LineStaticsStep1Method">specified method</a>. This step does not, in general, find a true equilibrium configuration of the line. The primary purpose of step 1 static analysis is to provide a good starting point for step 2.</p>
+        <p>Step 1 statics is carried out for all lines which require it, under the <b>step 1 policy</b>, before moving on to step 2.</p>
+        <h3>Step 2 method</h3>
+        <p>The <a href="Linedata,Statics.htm#LineStaticsStep2Method">step 2</a> method is either <b>none</b> or <b>full statics</b>. <a href="Linestatics,Fullstatics.htm">Full statics</a> calculates the true equilibrium position of the line iteratively, starting from the configuration resulting from step 1. If the overall <b>step 2 policy</b> is to <b>solve coupled systems</b>, then the full statics calculation may also encompass other lines (which is why <i>all</i> eligible lines must have had their step 1 statics completed before <i>any</i> begin step 2).</p>
+        <p>If the step 2 method is <b>none</b>, then the line is simply left in the configuration found by step 1. You should be aware that this might not be an equilibrium position.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>If you are having a problem with the static analysis of a particular line, and there are a lot of lines in the model, then you can make investigation of the problem easier by <a href="Linedata,Statics.htm#LineIncludedInStatics">excluding the other lines from statics</a>.</td>
+            </tr>
+        </table>
+        <h3><a name="LineUnstableStaticConfiguration"></a>Unstable equilibrium</h3>
+        <p>Sometimes, line statics can find an equilibrium configuration that is <a href="Staticanalysis.htm#UnstableEquilibrium">unstable</a>. An unstable equilibrium for a line can usually be detected by the presence of large curvature spikes on a <a href="Results,Rangegraphs.htm">range graph</a>. Statics and dynamics results from such unstable equilibria are invalid, and you should modify your statics analysis to obtain a stable equilibrium configuration.</p>
+        <h2>Summary</h2>
+        <p>Remember that the line statics is only one part of the overall statics calculation, used to obtain an initial configuration to be used by the whole system static analysis. So, even if an inappropriate choice of policy or method leads line statics to come up with a suboptimal configuration, the subsequent whole system statics analysis will usually still converge consistently: it may, however, take longer to do so and, in some cases, be less reliable. The line statics policies and calculation methods are primarily intended to enable the calculation of a good initial configuration to feed into the whole system statics analysis. The aim is to make statics convergence more robust and reliable, not to change the ultimate equilibrium position.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

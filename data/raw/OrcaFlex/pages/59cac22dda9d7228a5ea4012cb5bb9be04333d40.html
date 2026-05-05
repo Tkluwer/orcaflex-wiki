@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|3D views">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Importing wire frame drawing data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Importing wire frame drawing data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>It is possible to import wire frame drawing data from certain panel mesh files. The currently supported file formats are:</p>
+        <ul>
+            <li value="1">Wamit <code>.gdf</code>, <code>.fdf</code> or <code>.csf</code> panel mesh</li>
+            <li value="2">Aqwa <code>.dat</code> panel mesh</li>
+            <li value="3">Hydrostar <code>.hst</code> panel mesh</li>
+            <li value="4">Sesam <code>.fem</code> panel mesh</li>
+            <li value="5">Nemoh <code>.dat</code> panel mesh</li>
+            <li value="6">Gmsh <code>.msh</code> panel mesh</li>
+            <li value="7">Wavefront <code>.obj</code> panel mesh</li>
+        </ul>
+        <p>To import such files, you must specify the data described below and then click the <b>import</b> button. Any existing vertices, edges and panels will be replaced by the imported values.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>OrcaFlex removes any duplicate vertices and edges. This is done to improve drawing performance and minimise memory footprint.</td>
+            </tr>
+        </table>
+        <h3>Mesh file</h3>
+        <p>The file name of the mesh file to be imported.</p>
+        <h3>Wire frame type</h3>
+        <p>Determines whether the imported wire frame is specified by <b>edges</b> or <b>panels</b>. It is generally preferable to specify the wire frame using panels because this will usually give a better representation of the object in the shaded graphics view. It may be useful to import the mesh as edges if the data needs to be read by an older version of OrcaFlex that does not support wire frames specified by panels.</p>
+        <h3>Mesh format</h3>
+        <p>The format of the mesh file.</p>
+        <h3>Mesh length units</h3>
+        <p>The length units used in the mesh file. OrcaFlex uses this to scale the mesh panels to match the units system of the OrcaFlex model.</p>
+        <h3>Mesh symmetry</h3>
+        <p>Can be one of the following values: <b>none</b>, <b>xz plane</b>, <b>yz plane</b> or <b>xz and yz planes</b>.</p>
+        <h3>Mesh body number</h3>
+        <p>Specifies which body is to be imported, for panel mesh files that support multiple bodies or structures.</p>
+        <h3>Import origin</h3>
+        <p>This data allows OrcaFlex to translate between the OrcaFlex body origin and the mesh file body origin. The import origin defines the location of the mesh file body origin, specified relative to the OrcaFlex body origin.</p>
+        <h3>Import dry panels</h3>
+        <p>Specifies whether to import panels that are above the waterline (dry panels), for panel mesh files that support dry panels.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

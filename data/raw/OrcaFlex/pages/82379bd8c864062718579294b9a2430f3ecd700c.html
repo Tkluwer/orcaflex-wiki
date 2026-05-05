@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Direction conventions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Direction conventions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="DirectionConventionsDirectionHeading"></a>Directions and headings</h3>
+        <p>Directions and headings are defined in the horizontal plane in OrcaFlex as the azimuth angle of the direction, in degrees, measured positive from the $x$-axis towards the $y$-axis, as shown in the following figure.</p>
+        <p class="Figure">
+            <img src="../image/drawings/directionsAndHeadings.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>Directions and headings</td>
+            </tr>
+        </table>
+        <p>Directions for <a href="Environment,Wavedata.htm#SeaWaveDirection">waves</a>, <a href="Environment,Currentdata.htm">current</a> and <a href="Environment,Winddata.htm#WindDirection">wind</a> are specified by giving the direction in which the wave (or current or wind) is progressing, relative to <a href="Coordinatesystems.htm">global axes</a>. In other words for these directions the $x$- and $y$-axes in the above figure correspond to global $G_\mathrm{X}$ and $G_\mathrm{Y}$ axes.</p>
+        <p><a href="Vesseldata.htm#VesselPositionAndOrientation">Vessel headings</a> are specified as the direction in which the <a href="Vesseltheory,Framesofreference.htm#V">vessel $V_\mathrm{x}$-axis</a> is pointing, relative to <a href="Coordinatesystems.htm">global axes</a>. So again, for vessel headings the $x$- and $y$-axes in the above figure correspond to the global $G_\mathrm{X}$ and $G_\mathrm{Y}$ axes.</p>
+        <p>Vessel responses to waves depend on the wave direction <i>relative to the vessel</i>, and similarly for current and wind. For example, vessel type <a href="Vesseltypes,RAOs.htm">RAOs</a> and <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm">QTFs</a> are given for a specified <a href="Vesseltypes,RAOs.htm#RAODirection">wave direction relative to vessel axes</a> $(\beta = \text{wave&#160;direction relative to global axes} - \text{vessel&#160;heading})$. In other words, for these vessel-relative directions the $x$-axis in the above figure is in the vessel heading direction. Hence a relative wave direction of $\beta=\text{0°}$ means a wave coming from astern and a relative direction of $\beta=\text{90°}$ means one coming from starboard.</p>
+        <p>The <a href="Environment,Seabeddata.htm#SeabedSlopeDirection">slope direction</a> for the seabed is defined as the direction that points up the steepest slope, relative to <a href="Coordinatesystems.htm">global axes</a>.</p>
+        <p>The <a href="Shapes,Planes.htm">slope direction of a plane shape</a> that is fixed or anchored is specified relative to <a href="Coordinatesystems.htm">global axes</a>.</p>
+        <p>The <a href="Shapes,Planes.htm">slope direction of a plane shape</a> that is connected to another object is specified relative to that <a href="Coordinatesystems.htm">object's axes</a>.</p>
+        <h3><a name="DirectionConventionsAzmDec"></a>Azimuth and declination</h3>
+        <p>Directions are defined in 3D in OrcaFlex by giving two angles, azimuth and declination, that are broadly similar to those used in navigation, gunnery, etc. As in the horizontal case, directions are sometimes defined relative to the global axes and sometimes relative to the local object axes.</p>
+        <p>For directions defined relative to the object local axes $L_\mathrm{xyz}$, the azimuth and declination angles are defined as follows:</p>
+        <ul>
+            <li value="1">Azimuth is the angle from the $x$-axis to the projection of the direction onto the $xy$ plane. The positive $x$-axis direction therefore has azimuth&#160;=&#160;0°, and the positive $y$-axis direction has azimuth&#160;=&#160;90°.</li>
+            <li value="2">Declination is the angle the direction makes with the $z$-axis, so is therefore 0° for the positive $z$-direction, 90° for any direction in the $xy$ plane, and 180° for the negative $z$-direction. When declination is 0° or 180°, azimuth is undefined (OrcaFlex reports azimuth&#160;=&#160;0° in these cases).</li>
+        </ul>
+        <p>Directions relative to the global axes are defined in just the same way, simply replacing the local $xyz$ directions above with the global $XYZ$ directions. A global declination of 0° therefore means vertically upwards, 90° means horizontal and 180° means vertically downwards.</p>
+        <p>When a direction is being defined, the <i>sign</i> of the direction must also be defined. For example, "vertical" does not fully define a direction – it must be either "vertically up" or "vertically down" before the azimuth and declination angles can be determined. The direction sign conventions used in OrcaFlex are</p>
+        <ul>
+            <li value="1">for <a href="Lines.htm">lines</a> and <a href="Links.htm">links</a>, axial directions are always defined <i>from</i> end A <i>towards</i> end B. Thus a vertical line or link with end A at the top has declination 180°.</li>
+            <li value="2">for <a href="Winches.htm">winches</a>, axial directions are defined <i>from</i> the last connection point <i>towards</i> the next-to-last connection point. So, for example, a winch with two connections, the second directly above the first, has declination 180°.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

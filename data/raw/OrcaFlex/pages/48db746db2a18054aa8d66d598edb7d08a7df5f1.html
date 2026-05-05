@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Vessel theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel theory: Current and wind loads</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel theory: Current and wind loads</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>These loads are an important source of damping when <a href="Modellingvesselslowdrift.htm">modelling vessel slow drift</a>. For a discussion of the various damping sources see <a href="Modellingvesselslowdrift.htm#DampingEffectsOnVesselSlowDrift">damping effects on vessel slow drift</a>.</p>
+        <p>The current and wind drag loads on a vessel are, if <a href="Vesseldata,Calculationdata.htm#VesselIncludedEffects">included</a>, calculated using the data on the <a href="Vesseltypes,Currentandwindloads.htm">current and wind load pages</a> of the vessel type data form. The loads conveniently split into those due to translational relative velocity and due to yaw rate.</p>
+        <h2>Drag loads due to translational relative velocity</h2>
+        <p>The drag loads due to translational velocity of the sea and air past the vessel are calculated using the standard OCIMF method outlined below. For further details see <a href="Referencesandlinks.htm#OCIMF1994">Oil Companies International Marine Forum, 1994</a>.</p>
+        <p>The OCIMF method calculates the surge, sway and yaw drag loads on a stationary vessel. OrcaFlex extends this to a moving vessel by replacing the current (or wind) velocity used in the OCIMF method with the relative translational velocity of the current (or wind) past the vessel.</p>
+        <p>More precisely, the relative velocity used is that of the current (or wind), relative to the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">low frequency</a> <![CDATA[ ]]><a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> of the vessel, at the current (or wind) <a href="Vesseltypes,Currentandwindloads.htm#VesselTypeLoadOrigin">load origin</a>. In other words the relative velocity includes the current but not the waves, and it includes the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">low frequency</a> primary motion of the vessel, but not the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">wave frequency</a> motion or the <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a>.</p>
+        <p>In addition, OrcaFlex extends the OCIMF method to provide heave, roll and pitch loads.</p>
+        <p>Note that the OCIMF method does not include any drag due to yaw angular velocity of the vessel, since there is none for a stationary vessel. Nor does the OrcaFlex extension of OCIMF add these yaw rate drag terms, since the OCIMF method has no framework for them. They are therefore calculated separately in OrcaFlex – see <a href="#VesselTheoryYawRateDrag">drag loads due to yaw rate</a> below.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>The OCIMF method is intended for tankers, but could be applied to other vessel types providing suitable data are obtained.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>The wind load is only included if the <a href="Environment,Winddata.htm#WindLoadsIncluded">include wind loads on vessels</a> option is enabled in the environment data.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>Forces arising from current and wind acceleration are outside the scope of this model and are therefore ignored.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The current and wind loads are based on theory for surface vessels and are not suitable for submerged vessels.</td>
+            </tr>
+        </table>
+        <p>The drag loads due to surge and sway relative velocity are given by
+        \begin{equation}
+            \begin{aligned}
+                \fx &amp;= \tfrac12\ C\urm{surge}\ \rho\ \lvert\vec{v}\rvert^2 A\urm{surge} \\
+                \fy &amp;= \tfrac12\ C\urm{sway}\ \rho\ \lvert\vec{v}\rvert^2 A\urm{sway} \\
+                \fz &amp;= \tfrac12\ C\urm{heave}\ \rho\ \lvert\vec{v}\rvert^2 A\urm{heave} \\
+                \mx &amp;= \tfrac12\ C\urm{roll}\ \rho\ \lvert\vec{v}\rvert^2 A\urm{roll} \\
+                \my &amp;= \tfrac12\ C\urm{pitch}\ \rho\ \lvert\vec{v}\rvert^2 A\urm{pitch} \\
+                \mz &amp;= \tfrac12\ C\urm{yaw}\ \rho\ \lvert\vec{v}\rvert^2 A\urm{yaw}
+            \end{aligned}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\fx$, $\fy$ and $\fz$ are the drag force in the x-, y- and z-directions.</p>
+        <p class="Indented">$\mx$, $\my$ and $\mz$ are the drag moment about the x-, y- and z-directions.</p>
+        <p class="Indented">$C\urm{surge}$, $C\urm{sway}$, $C\urm{heave}$, $C\urm{roll}$, $C\urm{pitch}$ and $C\urm{yaw}$ are the surge, sway, heave, roll, pitch and yaw coefficients for the current or wind direction relative to the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">low frequency</a> vessel heading.</p>
+        <p class="Indented">$\rho$ is the <a href="Environment,Seadensitydata.htm">water density</a> (for current) or <a href="Environment,Winddata.htm#AirDensity">air density</a> (wind).</p>
+        <p class="Indented">$\vec{v}$ is the relative velocity of the sea or air past the vessel. For wind loads, $\vec{v}$ is based on the wind velocity specified in the <a href="Environment,Winddata.htm">data</a> (i.e. the wind velocity at 10m above mean water level). For current, $\vec{v}$ is based on the current velocity at the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">low frequency</a> instantaneous position of the <a href="Vesseltypes,Currentandwindloads.htm#VesselTypeLoadOrigin">load origin</a> (if this is above the water surface, then the current velocity at the surface is used). In both cases $\vec{v}$ is taken relative to the vessel: it includes allowance for the translational velocity of the load origin due to any <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">low frequency</a> <![CDATA[ ]]><a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> of the vessel, but does not include any <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">wave frequency</a> or <a href="Vesseldata,Calculationdata.htm#VesselDataSuperimposedMotion">superimposed motion</a>.</p>
+        <p class="Indented">$A\urm{surge}$, $A\urm{sway}$, $A\urm{heave}$, $A\urm{roll}$, $A\urm{pitch}$ and $A\urm{yaw}$ are the surge, sway and heave areas and the roll, pitch and yaw area moments. For current these correspond to the exposed areas below the waterline, and for wind to the exposed areas above the waterline.</p>
+        <p>The force and moment act at the current or wind load origin. The axes in use are those of the <a href="Vesseltheory,Framesofreference.htm#PLFH">primary low frequency heading</a> frame.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The OCIMF <a href="Referencesandlinks.htm#OCIMF1994">standard method</a> uses $A\urm{yaw}{=}L^2D$ for current loads, and $A\urm{yaw}{=}LA\urm{sway}\ $ for wind loads, where $L$ is the length between perpendiculars and $D$ is the draught. For current loads (not wind loads) the OCIMF standard method uses the same value, $LD$, for both the surge and sway areas $A\urm{surge}$ and $A\urm{sway}$.</td>
+            </tr>
+        </table>
+        <h2><a name="VesselTheoryYawRateDrag"></a>Drag loads due to yaw rate</h2>
+        <p>A vessel rotating in yaw will generate a drag moment resisting the yaw rate, but – since it is designed for stationary vessels – the OCIMF method described above does not include this drag load.</p>
+        <p>For wind drag these yaw rate terms are insignificant and so are omitted by OrcaFlex. They may, however, be important for current drag, so we model them with the formulae
+        \begin{equation}
+            \begin{aligned}
+                \fx &amp;= \tfrac12\ \rho\ \lvert\omega\rvert\ \omega\ K\!\urm{surge} \\
+                \fy &amp;= \tfrac12\ \rho\ \lvert\omega\rvert\ \omega\ K\!\urm{sway} \\
+                \mz &amp;= \tfrac12\ \rho\ \lvert\omega\rvert\ \omega\ K\!\urm{yaw}
+            \end{aligned} \label{YawRateDrag} %split or aligned must have \label here for \ref to work
+        \end{equation}
+        where</p>
+        <p class="Indented">$\rho$ is the <a href="Environment,Seadensitydata.htm">water density</a></p>
+        <p class="Indented">$\omega$ is the vessel yaw rate, in radians per second, due to the <a href="Vesseldata,Calculationdata.htm#VesselPrimaryMotionIsTreatedAs">low frequency</a> <![CDATA[ ]]><a href="Vesseldata,Calculationdata.htm#VesselDataPrimaryMotion">primary motion</a> of the vessel</p>
+        <p class="Indented">$K\!\urm{surge}, K\!\urm{sway}, K\!\urm{yaw}$ are the <a href="Vesseltypes,Currentandwindloads.htm#VesselTypeYawDragFactor">yaw rate drag factors</a> on the <a href="Vesseltypes,Currentandwindloads.htm">current load page</a> of the vessel type data form</p>
+        <p>These yaw rate drag loads are applied at the <a href="Vesseltypes,Currentandwindloads.htm#VesselTypeLoadOrigin">current load origin</a> in the axes of the <a href="Vesseltheory,Framesofreference.htm#PLFH">primary low frequency heading</a> frame. We recommend setting the yaw rate drag factors to values that best fit your available data, e.g. from model tests.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td><b>Danger of double-counting</b>. If <a href="Vesseltheory,Manoeuvringload.htm">manoeuvring load</a> is also included, it may include potential theory surge and sway force contributions that are quadratic in yaw rate $\omega$. To avoid counting these contributions twice, if both manoeuvring load and drag loads due to yaw rate are included you must ensure that the yaw rate drag factors only include the contributions due to viscous effects.</td>
+            </tr>
+        </table>
+        <h3>Interaction with sway rate</h3>
+        <p>Further complications arise if the vessel is swaying as well as yawing. There is an interaction between sway velocity and yaw rate and its effect is to significantly increase the yaw moment. <a href="Referencesandlinks.htm#Wichers1979">Wichers (1979)</a> included this in his strip theory model, but his paper notes that the model's results did not match experimental results particularly well. He returned to the problem in his PhD thesis (<a href="Referencesandlinks.htm#Wichers1988">Wichers, 1988</a>) and developed a more accurate empirical approach based on model test data, but the method has some theoretical difficulties since the formulae break down when $\omega$ is zero.</p>
+        <p>OrcaFlex does <i>not</i> include this difficult interaction effect.</p>
+        <p>Since there is no consensus on the best way to model this interaction, we recommend that you use <a href="Vesseltypes,Currentandwindloads.htm#VesselTypeYawDragFactor">yaw rate drag factors</a> that are appropriate to the conditions prevailing in the case being modelled. See the papers by <a href="Referencesandlinks.htm#Wichers1979">Wichers</a> for further information.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Callback">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>BatchScriptProgressHandlerProc</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>BatchScriptProgressHandlerProc</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>BatchScriptProgressHandlerProc</code> function is an application-defined callback function that processes batch script progress notification. <code>BatchScriptProgressHandlerProc</code> is called repeatedly while a batch script is being processed – see <code><a href="C_ProcessBatchScript.htm">C_ProcessBatchScript</a></code> for more details.</p>
+        <div class="codesection">
+            <p><b>void __stdcall</b> BatchScriptProgressHandlerProc(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> ModelHandle,</p>
+                <p>LPCTSTR lpProgress,</p>
+                <p>BOOL *lpCancel</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>ModelHandle (IN)</h3>
+        <p>The handle of the model.</p>
+        <h3>lpProgress (IN)</h3>
+        <p>Points to a null-terminated string giving details of the progress of the batch script. This string can be used to provide user feedback.</p>
+        <h3>lpCancel (IN/OUT)</h3>
+        <p>Points to a <code>BOOL</code> variable which determines whether the operation is cancelled – set this <code>BOOL</code> variable non-zero to abort the operation or leave it unchanged to continue.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_ProcessBatchScript.htm">C_ProcessBatchScript</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,453 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="MATLAB interface|MATLAB reference">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>MATLAB reference: ofxObject</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>MATLAB reference: ofxObject</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The class <code>ofxObject</code> is the MATLAB interface representation of an OrcaFlex model object such as a vessel, line type or buoy.</p>
+        <p>Some objects are represented by subclasses:</p>
+        <ul>
+            <li value="1">Lines are represented by <code><a href="MATLABreference,ofxLineObject.htm">ofxLineObject</a></code>.</li>
+            <li value="2">Line types and bend stiffness variable data items are represented by <code><a href="MATLABreference,ofxWizardObject.htm">ofxWizardObject</a></code>.</li>
+            <li value="3">Vessels are represented by <code><a href="MATLABreference,ofxVesselObject.htm">ofxVesselObject</a></code>.</li>
+        </ul>
+        <h2>Construction</h2>
+        <p>A new <code>ofxObject</code> is normally created from an <code><a href="MATLABreference,ofxModel.htm">ofxModel</a></code> object like this:</p>
+        <div class="codesection">
+            <p>buoy = model('Buoy1') % Existing 6D buoy object</p>
+            <p>linetype = model.CreateObject(ofx.otLineType, 'linetype2') % Create a new line type object named 'linetype2'.</p>
+        </div>
+        <p>See the <code><a href="MATLABreference,ofxModel.htm#CreateObject">ofxModel.CreateObject</a></code> function.</p>
+        <h2>Properties and functions</h2>
+        <h3>modelHandle</h3>
+        <p>Returns the handle of the parent model, see <code><a href="MATLABreference,ofxModel.htm">ofxModel</a></code>.</p>
+        <h3>handle</h3>
+        <p>Returns the handle of this object instance as returned by the C API, see <code><a href="C_CreateObject.htm">C_CreateObject</a></code>.</p>
+        <h3>type</h3>
+        <p>Returns a numeric value which identifies the OrcaFlex model object type, see <code><a href="TObjectInfo.htm">TObjectInfo</a></code>.</p>
+        <h3>typeName</h3>
+        <p>This is a property which returns the name of the object type of this model object instance. Calls <code><a href="C_GetObjectTypeName.htm">C_GetObjectTypeName</a></code>.</p>
+        <h3>groupFirstChild</h3>
+        <p>This property returns the first child of the object in the model's group structure.</p>
+        <h3>groupNextSibling</h3>
+        <p>This property returns the next sibling of the object in the model's group structure. If there is no next sibling object because this is the last object at this level, <code>[]</code> is returned.</p>
+        <h3>groupPrevSibling</h3>
+        <p>This property returns the previous sibling of the object in the model's group structure. If there is no previous sibling object because this is the first object at this level, <code>[]</code> is returned.</p>
+        <h3>groupParent</h3>
+        <p>This property gets and sets the parent of the object in the model's group structure.</p>
+        <h3>GroupMoveAfter</h3>
+        <div class="codesection">object.GroupMoveAfter(target)
+        </div>
+        <p>Moves an object in the model's group structure to be at the same level, and immediately after, the specified <code>target</code> object.</p>
+        <h3>GroupMoveBefore</h3>
+        <div class="codesection">object.GroupMoveBefore(target)
+        </div>
+        <p>Moves an object in the model's group structure to be at the same level, and immediately before, the specified <code>target</code> object.</p>
+        <h3>DataNameValid</h3>
+        <div class="codesection">
+            <p>object.DataNameValid(dataname)</p>
+        </div>
+        <p><code>dataname</code> is the name of a data item in OrcaFlex, the function returns <code>True</code> if this is valid for this model object. The function calls <code><a href="C_GetDataType.htm">C_GetDataType</a></code> to determine validity.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The name of a data item is obtained from the OrcaFlex data form by right clicking on the data item and selecting the 'data names' item.</td>
+            </tr>
+        </table>
+        <h3>DataNameRequiresIndex</h3>
+        <div class="codesection">
+            <p>object.DataNameRequiresIndex(dataname)</p>
+        </div>
+        <p><code>dataname</code> is the name of a data item for this model object. The function returns <code>True</code> if this data item is indexed data.</p>
+        <h3>DataType</h3>
+        <div class="codesection">
+            <p>DataType(dataname)</p>
+        </div>
+        <p><code>dataname</code> is a valid data item name for this model object. Determines what type the data item is. The return value is one of the following: <code>dtDouble</code>, <code>dtInteger</code>, <code>dtIntegerIndex</code>, <code>dtBoolean</code>, <code>dtString</code> or <code>dtVariable</code>. The method is implemented by calling <code><a href="C_GetDataType.htm">C_GetDataType</a></code>.</p>
+        <h3>VariableDataType</h3>
+        <div class="codesection">
+            <p>VariableDataType(dataname, index)</p>
+        </div>
+        <p><code>dataname</code> is a valid data item name for this model object, <code>index</code> is a one-based index value for the data item (non-indexed data items ignore this value). Determines whether a variable data item is currently a constant value or is currently variable. This method can only be called for variable data items. The return value is <code>dtDouble</code> to indicate a constant value or <code>dtString</code> to indicate a variable value. The method is implemented by calling <code><a href="C_GetVariableDataType.htm">C_GetVariableDataType</a></code>.</p>
+        <h3>GetData
+        </h3>
+        <div class="codesection">
+            <p>object.GetData(dataname[, index])</p>
+        </div>
+        <p><code>dataname</code> is a valid data item name for this model object, <code>index</code> is a one-based index value for the data item (this is omitted for non-indexed data items). The function first calls <code><a href="C_GetDataType.htm">C_GetDataType</a></code> and depending on the data type value returned then calls one of <code><a href="C_GetVariableDataType.htm">C_GetVariableDataType</a></code>, <code><a href="C_GetDataDouble.htm">C_GetDataDouble</a></code>, <code><a href="C_GetDataInteger.htm">C_GetDataInteger</a></code>, or <code><a href="C_GetDataString.htm">C_GetDataString</a></code>.</p>
+        <p>The MATLAB interface allows you to use the data name itself as a property which is a more convenient way to get the data. The examples below get the End A Azimuth and the Length of the second section of a line:</p>
+        <div class="codesection">
+            <p>azimuth = line.EndAAzimuth % non-indexed data</p>
+            <p>sectionLength = line.Length(2) % indexed data, one-based</p>
+        </div>
+        <h3>SetData
+        </h3>
+        <div class="codesection">
+            <p>object.SetData(dataname, value[, index])</p>
+        </div>
+        <p><code>dataname</code> is a valid data item name for this model object, <code>index</code> is a one-based index value for the data item (this is omitted for non-indexed data items) and <code>value</code> is the data to be assigned to the data item. The function first calls <code><a href="C_GetDataType.htm">C_GetDataType</a></code> to determine the expected data type and based on the data type value returned then calls one of <code><a href="C_SetDataDouble.htm">C_SetDataDouble</a></code>, <code><a href="C_SetDataInteger.htm">C_SetDataInteger</a></code>, or <code><a href="C_SetDataString.htm">C_SetDataString</a></code>.</p>
+        <p>The MATLAB interface allows you to use the data name as a property of the model object which is a more convenient way to set the data. The following examples set the End B Connection of a line and the duration of simulation stage 3:</p>
+        <div class="codesection">
+            <p>line.EndBConnection = 'Anchored' % non-indexed data</p>
+            <p>model.general.StageDuration(4) = 23.6 % indexed data, note stage 1 is the Build-up</p>
+        </div>
+        <h3>IsDefault, HasChanged, IsMarkedAsChanged, SetToDefault, SetToOriginalValue, MarkAsChanged</h3>
+        <p>These functions are used to query and modify the state of data specified by <code>dataName</code> and <code>index</code>.</p>
+        <p><code>IsDefault</code> and <code>SetToDefault</code> are available for all model types. The other functions are only available for variation model and restart analysis model types, for objects whose data changes are being tracked. In particular, newly added objects in a child model do not have data changes tracked.</p>
+        <div class="codesection">
+            <p>IsDefault(dataName, index)</p>
+        </div>
+        <p>Returns a boolean indicating whether the current value of the data is equal to the default value.</p>
+        <div class="codesection">
+            <p>HasChanged(dataName, index)</p>
+        </div>
+        <p>Returns a boolean indicating whether the current value has changed from the value in the parent model or has been explicitly marked as changed.</p>
+        <div class="codesection">
+            <p>IsMarkedAsChanged(dataName, index)</p>
+        </div>
+        <p>Returns a boolean indicating whether the current value has been explicitly marked as changed.</p>
+        <div class="codesection">
+            <p>SetToDefault(dataName, index)</p>
+        </div>
+        <p>Set the data to its default value.</p>
+        <div class="codesection">
+            <p>SetToOriginalValue(dataName, index)</p>
+        </div>
+        <p>Set the data to the value in the parent model.</p>
+        <div class="codesection">
+            <p>MarkAsChanged(dataName, index, value)</p>
+        </div>
+        <p>Determines whether or not the data is explicitly marked as changed, as specified by <b>value</b>, which should be a boolean.</p>
+        <h3><a name="InsertDataRow"></a>InsertDataRow</h3>
+        <div class="codesection">
+            <p>object.InsertDataRow(indexedDataname, index)</p>
+        </div>
+        <p>This function inserts a new data row into the table of the indexed data item specified by <code>indexedDataname</code>. The row is inserted before the row <code>index</code>. If <code>index</code> is equal to the row count + 1 for that data item then the new row is added at the end of the table. See the C API documentation for <code><a href="C_InsertDataRow.htm">C_InsertDataRow</a></code>.</p>
+        <p>The MATLAB interface enables an alternative form of this function call by treating the indexed data item <code>indexedDataname</code> as an object and calling the <code>InsertRow</code> function on this object, for example inserting a new line section before section 4:</p>
+        <div class="codesection">
+            <p>line.Length.InsertRow(4)</p>
+        </div>
+        <p>In the following example the <code>rowCount</code> property of an indexed data item is used to add a row to the end of a curved plate profile table:</p>
+        <div class="codesection">
+            <p>numOfRows = curvedPlate.ProfileDiameter.rowCount</p>
+            <p>curvedPlate.ProfileDiameter.InsertRow(numOfRows + 1)</p>
+        </div>
+        <h3><a name="DeleteDataRow"></a>DeleteDataRow</h3>
+        <div class="codesection">
+            <p>object.DeleteDataRow(indexedDataname, index)</p>
+        </div>
+        <p>This function deletes the row, <code>index</code>, from the table of an indexed data item, <code>indexedDataname</code>. See the C API documentation <code><a href="C_DeleteDataRow.htm">C_DeleteDataRow</a></code>. The MATLAB interface enables an alternative form of this function call by treating the indexed data item <code>indexedDataname</code> as an object and calling the <code>DeleteRow</code> function on this object, for example deleting the third section from a line:</p>
+        <div class="codesection">
+            <p>line.Length.DeleteRow(3)</p>
+        </div>
+        <h3><a name="tags"></a>HasTags</h3>
+        <div class="codesection">
+            <p>object.HasTags</p>
+        </div>
+        <p>Returns the boolean indicating whether or not this object supports object tags.</p>
+        <h3>GetTag</h3>
+        <div class="codesection">
+            <p>object.GetTag(name[, default])</p>
+        </div>
+        <p>Returns the object tag with the specified name.</p>
+        <p>If there is no tag with the specified name then the <code>default</code> parameter is returned. If no <code>default</code> parameter is specified then an error is thrown in case there is no tag with the specified name.</p>
+        <h3>GetTags</h3>
+        <div class="codesection">
+            <p>object.GetTags</p>
+        </div>
+        <p>Returns a structure array with fields <code>Name</code> and <code>Value</code> that contain the object's tags.</p>
+        <h3>SetTag</h3>
+        <div class="codesection">
+            <p>object.SetTag(name, value)</p>
+        </div>
+        <p>Add or modify an object tag.</p>
+        <h3>DeleteTag</h3>
+        <div class="codesection">
+            <p>object.DeleteTag(name)</p>
+        </div>
+        <p>Delete the object tag with the specified name.</p>
+        <h3>HasTag</h3>
+        <div class="codesection">
+            <p>object.HasTag(name)</p>
+        </div>
+        <p>Returns a logical value indicating whether or not the object has a tag with the specified name.</p>
+        <h3>TagCount</h3>
+        <div class="codesection">
+            <p>object.TagCount</p>
+        </div>
+        <p>Returns the number of tags defined by the object.</p>
+        <h3>ClearTags</h3>
+        <div class="codesection">
+            <p>object.ClearTags</p>
+        </div>
+        <p>Delete all tags from the object.</p>
+        <h3>AssignWireFrameFromPanelMesh</h3>
+        <div class="codesection">
+            <p>object.AssignWireFrameFromPanelMesh(filename, format, symmetry[, importOrigin][, wireFrameType][, scale][, bodyNumber][, importDryPanels])</p>
+        </div>
+        <p>Imports the panel mesh file named <code>filename</code>, and then set the object's wire frame drawing data based on the imported panel mesh.</p>
+        <p>The <b>format</b> parameter specifies the format of the panel mesh file, and can be one of the following:</p>
+        <ul>
+            <li value="1"><code>ofx.mfWamitGdf</code>
+            </li>
+            <li value="2"><code>ofx.mfWamitFdf</code>
+            </li>
+            <li value="3"><code>ofx.mfWamitCsf</code>
+            </li>
+            <li value="4"><code>ofx.mfNemohDat</code>
+            </li>
+            <li value="5"><code>ofx.mfHydrostarHst</code>
+            </li>
+            <li value="6"><code>ofx.mfAqwaDat</code>
+            </li>
+            <li value="7"><code>ofx.mfSesamFem</code>
+            </li>
+            <li value="8"><code>ofx.mfGmshMsh</code>
+            </li>
+            <li value="9"><code>ofx.mfWavefrontObj</code>
+            </li>
+        </ul>
+        <p>The <code>symmetry</code> parameter must be one of <code>ofx.msNone</code>, <code>ofx.msXZ</code>, <code>ofx.msYZ</code> or <code>ofx.msXZYZ</code>. When symmetry is specified, the panel mesh should only contain panels on one side of the symmetry plane (<code>ofx.msXZ</code>, <code>ofx.msYZ</code>) or in one quadrant (<code>ofx.msXZYZ</code>).</p>
+        <p>The <code>importOrigin</code> defines the location of the mesh file body origin, specified relative to the object body origin. If the parameter is omitted then the import origin is assumed to be zero.</p>
+        <p>The <code>wireFrameType</code> determines whether the mesh is specified by edges or panels. It must be one of <code>ofx.wftEdges</code> or <code>ofx.wftPanels</code>. If the parameter is omitted then a value of <code>ofx.wftPanels</code> is used.</p>
+        <p>The <code>scale</code> parameter is used to scale the imported vertices. This is useful when you wish to convert between different length units. Pass 1 to import the mesh without scaling. If the parameter is omitted, then a value of 1 is used.</p>
+        <p>The <code>bodyNumber</code> parameter is used to specify the body to import, in the case where the mesh file contains multiple bodies. If the parameter is omitted, then a value of 1 is used.</p>
+        <p>The <code>importDryPanels</code> parameter determines whether or not all panels will be imported (that is both wet diffracting panels and dry panels), or just the panels that are specified as being wet. If the parameter is omitted, then a value of <code>true</code> is used.</p>
+        <h3>CreateClone</h3>
+        <div class="codesection">
+            <p>clone = source.CreateClone([name][, model])</p>
+        </div>
+        <p>This function creates a new object that is a clone of another source object. The newly created cloned object will have identical data to the source object.</p>
+        <p>The <code>name</code> parameter is an optional text value for a non-default object name, if this parameter is omitted then OrcaFlex will create a unique default name. The optional <code>model</code> parameter allows you to specify the destination model for the cloned object. If no destination model is provided then the new object is created in the same model as the source object. This method is implemented using <code><a href="C_CreateClone.htm">C_CreateClone2</a></code>.</p>
+        <p>If you need to clone multiple objects, or browser groups, use the model function <code><a href="MATLABreference,ofxModel.htm#CreateClones">CreateClones</a></code> which also clones any dependencies such as type objects.</p>
+        <h3><a name="vars"></a>vars, varDetails</h3>
+        <div class="codesection">
+            <p>object.vars([resultType][, objectExtra])</p>
+            <p>object.varDetails([resultType][, objectExtra])</p>
+        </div>
+        <p>These functions both return a cell array of result variable names. <code>resultType</code> is the result type required from the Select Results form in OrcaFlex, it is one of the following values: <code>ofx.rtTimeHistory</code>, <code>ofx.rtRangeGraph</code>, <code>ofx.rtLinkedStatistics</code> or <code>ofx.rtFrequencyDomain</code> (if omitted the default is <code>ofx.rtTimeHistory</code>). <code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is only required in specific cases. <code>vars</code> returns a one-dimensional cell array of variable names. <code>varDetails</code> returns a two-dimensional cell array with the following data rows:</p>
+        <ul>
+            <li value="1">Variable Name, the same data as returned by <code>vars</code>.</li>
+            <li value="2">Variable Units, e.g. m, ft, <code>kN</code>, deg, etc.</li>
+            <li value="3">Full variable name, a string containing the object name, variable name, the object extra and the units, e.g. 'Line1 ZZ Stress (<code>kPa</code>) at End A, Inner, 0.00 deg'.</li>
+        </ul>
+        <p>See <code><a href="C_EnumerateVars2.htm">C_EnumerateVars2</a></code> and <code><a href="TVarInfo.htm">TVarInfo</a></code>.</p>
+        <h3>ObjectExtraFieldRequired</h3>
+        <div class="codesection">
+            <p>object.ObjectExtraFieldRequired(varName, field)</p>
+        </div>
+        <p>Returns a boolean indicating whether the specified results variable requires a particular object extra field.</p>
+        <p><code>varName</code> is the name of the results variable. <code>field</code> specifies the object extra field and can be one of the following:</p>
+        <ul>
+            <li value="1"><code>ofx.oefEnvironmentPos</code>
+            </li>
+            <li value="2"><code>ofx.oefLinePoint</code>
+            </li>
+            <li value="3"><code>ofx.oefRadialPos</code>
+            </li>
+            <li value="4"><code>ofx.oefTheta</code>
+            </li>
+            <li value="5"><code>ofx.oefWingName</code>
+            </li>
+            <li value="6"><code>ofx.oefClearanceLineName</code>
+            </li>
+            <li value="7"><code>ofx.oefWinchConnectionPoint</code>
+            </li>
+            <li value="8"><code>ofx.oefRigidBodyPos</code>
+            </li>
+            <li value="9"><code>ofx.oefExternalResultText</code>
+            </li>
+            <li value="10"><code>ofx.oefDisturbanceVesselName</code>
+            </li>
+            <li value="11"><code>ofx.oefSupportIndex</code>
+            </li>
+            <li value="12"><code>ofx.oefSupportedLineName</code>
+            </li>
+            <li value="13"><code>ofx.oefBladeIndex</code>
+            </li>
+            <li value="14"><code>ofx.oefElementIndex</code>
+            </li>
+            <li value="15"><code>ofx.oefSeaSurfaceScalingFactor</code>
+            </li>
+        </ul>
+        <h3>RequiredObjectExtraFields</h3>
+        <div class="codesection">
+            <p>object.RequiredObjectExtraFields(varName)</p>
+        </div>
+        <p>Returns a list of the object extra fields required for the results variable specified by <code>varName</code>.</p>
+        <h3>LineResultPoints</h3>
+        <div class="codesection">
+            <p>object.LineResultPoints(varName)</p>
+        </div>
+        <p>Returns a value identifying at which points results are reported along a line, a turbine blade or a Morison element.</p>
+        <p><code>varName</code> is the name of the results variable. The return value can be one of the following:</p>
+        <ul>
+            <li value="1"><code>ofx.lrpNone</code>
+            </li>
+            <li value="2"><code>ofx.lrpWholeLine</code>
+            </li>
+            <li value="3"><code>ofx.lrpNodes</code>
+            </li>
+            <li value="4"><code>ofx.lrpMidSegments</code>
+            </li>
+            <li value="5"><code>ofx.lrpMidSegmentsAndEnds</code>
+            </li>
+            <li value="6"><code>ofx.lrpEnds</code>
+            </li>
+        </ul>
+        <h3>UnitsConversionFactor</h3>
+        <div class="codesection">
+            <p>object.UnitsConversionFactor(units)</p>
+        </div>
+        <p>Returns the scaling factor required to convert between the values in the model unit system, and the SI unit system. Multiply by this conversion factor to convert a value from SI units into model units. Divide by this conversion factor to convert a value from model units into SI units.</p>
+        <p><b>units</b> is a string which defines the units of the value to be converted. The string is made up of zero or more fundamental components, separated by <code>'.'</code>. The fundamental components are of the form <code>'&lt;base_unit&gt;^N'</code>, where <code>&lt;base_unit&gt;</code> denotes the physical quantity, e.g. length, mass, etc., and $N$ is the exponent. If the exponent is omitted then its value is taken to be 1.</p>
+        <p>The possible values for the base unit are:</p>
+        <ul>
+            <li value="1"><code>'LL'</code>: length</li>
+            <li value="2"><code>'MM'</code>: mass</li>
+            <li value="3"><code>'TT'</code>: time</li>
+            <li value="4"><code>'FF'</code>: force</li>
+            <li value="5"><code>'$S'</code>: stress or pressure</li>
+            <li value="6"><code>'$E'</code>: energy</li>
+            <li value="7"><code>'$P'</code>: power</li>
+        </ul>
+        <p>The following examples demonstrate how to specify some commonly used units:</p>
+        <ul>
+            <li value="1"><code>'LL^2'</code>: area</li>
+            <li value="2"><code>'FF.LL'</code>: moment</li>
+            <li value="3"><code>'MM.LL^-3'</code>: density</li>
+            <li value="4"><code>'FF.LL^-2'</code>: stress or pressure, equivalent to <code>'$S'</code></li>
+        </ul>
+        <h3><a name="TimeHistory"></a>TimeHistory</h3>
+        <div class="codesection">
+            <p>object.TimeHistory(varNames[, period][, objectExtra])</p>
+        </div>
+        <p>Returns time histories for the specified variable name(s). <code>period</code> is a <a href="MATLABreference,ofx.htm#Period">Period</a> structure, if omitted the default is used (see <a href="MATLABinterface,Results.htm">MATLAB interface: Results</a>). <code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is only required specific results.</p>
+        <p>If <code>varNames</code> contains a string, then a single time history is returned. If <code>varNames</code> contains a cell array of strings, then multiple time histories are returned. The columns of the array correspond to the time axis, and each specified variable is a row in the array.</p>
+        <p>If the model uses either the implicit or explicit time domain dynamics solution methods, this function is implemented with calls to the C API functions <code><a href="C_GetVarID.htm">C_GetVarID</a></code>, <code><a href="C_GetNumOfSamples.htm">C_GetNumOfSamples</a></code> and <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code>. If a <code><a href="Pythonreference,Model.htm#ProgressHandlers">progressHandler</a></code> has been set, it will be called during this operation.</p>
+        <p>If the model uses the frequency domain dynamics solution method, this function returns a time history synthesised from the frequency domain process, over the specified period, with a sample interval specified by the model data <code>FrequencyDomainSampleInterval</code>. The static value is added to the time history before it is returned. The function is implemented with calls to the C API functions <code><a href="C_GetFrequencyDomainResultsProcess.htm">C_GetFrequencyDomainResultsProcess</a></code>, <code><a href="C_GetFrequencyDomainTimeHistorySampleCount.htm">C_GetFrequencyDomainTimeHistorySampleCount</a></code> and <code><a href="C_GetFrequencyDomainTimeHistoryFromProcess.htm">C_GetFrequencyDomainTimeHistoryFromProcess</a></code>.</p>
+        <h3>StaticResult</h3>
+        <div class="codesection">
+            <p>object.StaticResult(varNames[, objectExtra])</p>
+        </div>
+        <p>This function is equivalent to the following:</p>
+        <div class="codesection">
+            <p>object.TimeHistory(varNames, ofx.Period(ofx.pnStaticState), objectExtra)</p>
+        </div>
+        <h3>TimeHistoryCollated</h3>
+        <div class="codesection">
+            <p>object.TimeHistoryCollated(varNames[, period][, objectExtra][, restartModels])</p>
+        </div>
+        <p>Returns time histories for the specified variable name(s), that fall within the specified period, collated for the specified restart models.</p>
+        <p>If <code>varNames</code> contains a string, then a single time history is returned. If <code>varNames</code> contains a cell array of strings, then multiple time histories are returned. The columns of the array correspond to the time axis, and each specified variable is a row in the array.</p>
+        <p>If <code>period</code> is omitted then all sample times are returned. For a <a href="MATLABreference,ofx.htm#Period">specified period</a>, a value of <code><a href="MATLABreference,ofx.htm#SpecialValues">ofx.OrcinaDefaultReal</a></code> for <code>from</code> or <code>to</code> means the first sample of the first model or the last sample of the last model, respectively.</p>
+        <p><code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is only required specific results.</p>
+        <p>The <code>restartModels</code> argument is an array of integer indices specifying which models are to be included. You can use <code><a href="MATLABreference,ofxModel.htm#restartFileNames">restartFileNames</a></code> to obtain the file names of the models in the restart chain, and also the length of the restart chain. If <code>restartModels</code> is omitted, then all models in the restart chain are included.</p>
+        <h3><a name="SpectralDensity"></a>SpectralDensity</h3>
+        <div class="codesection">
+            <p>object.SpectralDensity(varName[, period][, objectExtra][, fundamentalFrequency])</p>
+        </div>
+        <p>Returns the spectral density in a structure with fields <code>X</code> and <code>Y</code>, containing numeric arrays. <code>varName</code> is the result name for which the spectral density is required. <code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> object that is required for some <code>varNames</code>.</p>
+        <p>For time domain dynamics this is calculated by FFT from time history, as described in <code><a href="C_CreateTimeHistorySummary2.htm">C_CreateTimeHistorySummary2</a></code>. <code>fundamentalFrequency</code> specifies the minimum, or fundamental, frequency of the spectral density calculation. If this value is omitted, the value specified in the model (on the General data form) is used.</p>
+        <p>For frequency domain dynamics the spectral density is available as a direct output from the frequency domain solution, by calling the C API function <code><a href="C_GetFrequencyDomainSpectralDensityGraph.htm">C_GetFrequencyDomainSpectralDensityGraph</a></code>. The <code>period</code> and <code>fundamentalFrequency</code> parameters are not required for frequency domain spectral density derivation and so can be omitted.</p>
+        <h3><a name="TimeHistorySummary"></a>EmpiricalDistribution, RainflowHalfCycles, UnorderedRainflowHalfCycles, RainflowAssociatedMean</h3>
+        <p>These functions return time history summary results as described in <code><a href="C_CreateTimeHistorySummary2.htm">C_CreateTimeHistorySummary2</a></code>.</p>
+        <div class="codesection">
+            <p>object.EmpiricalDistribution(varName[, period][, objectExtra])</p>
+            <p>object.RainflowHalfCycles(varName[, period][, objectExtra])</p>
+            <p>object.UnorderedRainflowHalfCycles(varName[, period][, objectExtra])</p>
+            <p>object.RainflowAssociatedMean(varName[, period][, objectExtra])</p>
+        </div>
+        <p><code>varName</code> is the result name for which the time history summary is required. <code>period</code> is a <a href="MATLABreference,ofx.htm#Period">Period</a> structure, if omitted the default is used (see <a href="MATLABinterface,Results.htm">MATLAB interface: Results</a>). <code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is only required for some specific object types and results variables.</p>
+        <p><code>EmpiricalDistribution</code> returns two arrays containing the result value and the associated distribution.</p>
+        <p>The value returned by <code>RainflowHalfCycles</code> and <code>UnorderedRainflowHalfCycles</code> is an array containing the rainflow half-cycle ranges. The array returned by <code>RainflowHalfCycles</code> is ordered.</p>
+        <p>The value returned by <code>RainflowAssociatedMean</code> is a structure array containing fields named <code>HalfCycleRange</code>, <code>AssociatedMean</code> and <code>Rratio</code> containing the half-cycle ranges, their associated mean values and the corresponding R ratio values.</p>
+        <h3><a name="CycleHistogramBins"></a>CycleHistogramBins</h3>
+        <p>Returns an array containing the binned rainflow cycles for the specified time history result variable.</p>
+        <div class="codesection">
+            <p>object.CycleHistogramBins(varName[, period][, objectExtra][, binSize])</p>
+        </div>
+        <p><code>varName</code> is the result name for which the time history summary is required. <code>period</code> is a <a href="MATLABreference,ofx.htm#Period">Period</a> structure, if omitted the default is used (see <a href="MATLABinterface,Results.htm">MATLAB interface: Results</a>). <code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is only required for some specific object types and results variables. <code>binSize</code> determines the width of each bin. The first bin covers the range 0 to <code>binSize</code>, the second bin covers the range <code>binSize</code> to <code>2*binSize</code>, etc. If <code>binSize</code> is omitted then OrcaFlex chooses a default bin size based on the range of the data and the total number of cycles.</p>
+        <p>The return value is a structure array containing the cycle bins. The structure array fields are named <code>Value</code> and <code>Count</code>, corresponding to the fields of the C API type <code><a href="TCycleBin.htm">TCycleBin</a></code>.</p>
+        <h3><a name="SpectralResponseRAO"></a>SpectralResponseRAO</h3>
+        <div class="codesection">
+            <p>object.SpectralResponseRAO(varName[, objectExtra])</p>
+        </div>
+        <p><code>varName</code> is the result name for which the spectral response is required. <code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> object that is required for some <code>varNames</code>. This functions calls the C API function <code><a href="C_GetSpectralResponseGraph.htm">C_GetSpectralResponseGraph</a></code> and returns a structure with fields <code>X</code> and <code>Y</code>, containing numeric arrays.</p>
+        <h3><a name="AnalyseExtrema"></a>AnalyseExtrema</h3>
+        <div class="codesection">
+            <p>object.AnalyseExtrema(varName[, period][, objectExtra])</p>
+        </div>
+        <p>This function calls the C API function <code><a href="C_AnalyseExtrema.htm">C_AnalyseExtrema</a></code>. It returns a structure with the following fields: <code>Max</code>, <code>Min</code>, <code>IndexOfMax</code>, <code>IndexOfMin</code>.
+        <code>varName</code> is the result name for which extrema are required. <code>period</code> is a <a href="MATLABreference,ofx.htm#Period">Period</a> structure, if omitted the default is used (see <a href="MATLABinterface,Results.htm">MATLAB interface: Results</a>. <code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is required for some specific <code>varNames</code>.</p>
+        <h3><a name="LinkedStatistics"></a>LinkedStatistics</h3>
+        <div class="codesection">
+            <p>object.LinkedStatistics(varNames[, period][, objectExtra])</p>
+        </div>
+        <p><code>varNames</code> is a list of result names of interest, <code>period</code> is a <a href="MATLABreference,ofx.htm#Period">Period</a> structure, if omitted the default is used (see <a href="MATLABinterface,Results.htm">MATLAB interface: Results</a>). <code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is required for some <code>varNames</code>.
+         This function returns an <code><a href="MATLABreference,ofxLinkedStatistics.htm">ofxLinkedStatistics</a></code> object.</p>
+        <h3><a name="ExtremeStatistics"></a>ExtremeStatistics</h3>
+        <div class="codesection">
+            <p>object.ExtremeStatistics(varName[, period][, objectExtra])</p>
+        </div>
+        <p><code>varName</code> is the result name of interest, <code>period</code> is a <a href="MATLABreference,ofx.htm#Period">Period</a> structure, if omitted the default is used (see <a href="MATLABinterface,Results.htm">MATLAB interface: Results</a>). <code>objectExtra</code> is an <code><a href="MATLABreference,ofx.htm#ObjectExtra">ObjectExtra</a></code> structure that is required for some <code>varNames</code>. This function returns an <code><a href="MATLABreference,ofxExtremeStatistics.htm">ofxExtremeStatistics</a></code> object.</p>
+        <h3>TimeSeriesStatistics</h3>
+        <div class="codesection">
+            <p>object.TimeSeriesStatistics(varName[, period][, objectExtra])</p>
+        </div>
+        <p>This function calls the C API function <code><a href="C_CalculateTimeSeriesStatistics.htm">C_CalculateTimeSeriesStatistics</a></code> and returns a structure that represents the C API structure <code><a href="TTimeSeriesStatistics.htm">TTimeSeriesStatistics</a></code> and has the same fields.</p>
+        <h3><a name="FrequencyDomainResults"></a>FrequencyDomainResults</h3>
+        <div class="codesection">
+            <p>FrequencyDomainResults(varName[, objectExtra])</p>
+        </div>
+        <p>Extracts frequency domain results. The model must use the frequency domain dynamics solution method and be in the simulation complete state. The function returns a structure with the same fields as the C API structure <code><a href="TFrequencyDomainResults.htm">TFrequencyDomainResults</a></code>. This function is implemented with a call to the C API function <code><a href="C_GetFrequencyDomainResults.htm">C_GetFrequencyDomainResults</a></code>.</p>
+        <h3><a name="FrequencyDomainMPM"></a>FrequencyDomainMPM</h3>
+        <div class="codesection">
+            <p>FrequencyDomainMPM(varName, stormDurationHours[, objectExtra])</p>
+        </div>
+        <p>Calculates the most probable maximum for a frequency domain result. <code>stormDurationHours</code> specifies the storm duration in hours. The other parameters are the same as passed to <code>FrequencyDomainResults</code>.</p>
+        <p>The value returned is the Rayleigh extremes MPM given by σ[2ln(T/T<sub>z</sub>)]<sup>½</sup> where σ is the standard deviation, T is the storm duration and T<sub>z</sub> is the mean up-crossing period.</p>
+        <h3><a name="FrequencyDomainResultsProcess"></a>FrequencyDomainResultsProcess</h3>
+        <div class="codesection">
+            <p>FrequencyDomainResultsProcess(varName, objectExtra=None)</p>
+        </div>
+        <p>Extracts frequency domain results expressed as a process. The model must use the frequency domain dynamics solution method and be in the simulation complete state. The function returns a numpy array of complex values. This function is implemented with a call to the C API function <code><a href="C_GetFrequencyDomainResultsProcess.htm">C_GetFrequencyDomainResultsProcess</a></code>.</p>
+        <p>In typical usage the process will be linearly combined with other processes and then passed to the <code><a href="MATLABreference,ofxModel.htm#FrequencyDomainResultsFromProcess">FrequencyDomainResultsFromProcess</a></code>, <code><a href="MATLABreference,ofxModel.htm#FrequencyDomainSpectralDensityFromProcess">FrequencyDomainSpectralDensityFromProcess</a></code> or <code><a href="MATLABreference,ofxModel.htm#FrequencyDomainSpectralResponseRAOFromProcess">FrequencyDomainSpectralResponseRAOFromProcess</a></code> methods of <code><a href="MATLABreference,ofxModel.htm">ofxModel</a></code>.</p>
+        <h3>SaveSummaryResults</h3>
+        <div class="codesection">
+            <p>object.SaveSummaryResults(filename[, abbreviated])</p>
+        </div>
+        <p>Saves summary results tables for an OrcaFlex object to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <p>If <b>abbreviated</b> is <code>true</code> then the abbreviated summary results will be output. Note that abbreviated results tables are only available for certain objects, e.g. lines and turbines.</p>
+        <h3>SaveAddedMassDampingData</h3>
+        <div class="codesection">
+            <p>object.SaveAddedMassDampingData(filename)</p>
+        </div>
+        <p>Saves added mass and damping data for a vessel type or a multibody group to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <h3>SaveConnectionsReport</h3>
+        <div class="codesection">
+            <p>object.SaveConnectionsReport(filename)</p>
+        </div>
+        <p>Saves the connections report spreadsheet to <code>filename</code>. The file can be an Excel spreadsheet (<code>.xlsx</code> or <code>.xls</code>), a tab delimited file (<code>.txt</code>) or a comma separated file (<code>.csv</code>). The decision is taken based on the file extension that you specify. This method is implemented by calling <code><a href="C_SaveSpreadsheet.htm">C_SaveSpreadsheet</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

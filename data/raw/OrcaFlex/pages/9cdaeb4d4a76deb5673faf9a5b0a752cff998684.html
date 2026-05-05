@@ -1,0 +1,166 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Automation|Batch script">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Batch script: Examples of setting data</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Batch script: Examples of setting data</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Support for batch script is maintained solely for historical reasons. The preferred way to specify variations on a base data file is to use <a href="Textdatafiles.htm">text data files</a>, specifically <a href="Variationmodels.htm">variation models</a>. The <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex spreadsheet</a> offers a <a href="Textdatafiles,Automatinggeneration.htm">facility to generate these text data files</a>.</td>
+            </tr>
+        </table>
+        <p>The <a href="Batchscript,Scriptcommands.htm#BatchScriptSelectCommand">Select</a> command is probably the most difficult script command to use. To help understand how it works we present some examples of its use.</p>
+        <h2>Simple examples</h2>
+        <p>For many objects the script commands for setting data take the form:</p>
+        <ol>
+            <li value="1">Select the object using the command <b>Select &lt;ObjectName&gt;</b>.</li>
+            <li value="2">Set the data using one or more commands of the form <b>DataName = Value</b>.</li>
+        </ol>
+        <p>The object name is most easily found in the <a href="Modelbrowser.htm">model browser</a>. The <a href="Batchscript,Obtainingdatanames.htm">data name</a> is found by opening the relevant data form, selecting the required data item and pressing <span class="KeyPress">F7</span>.</p>
+        <p>Some examples of this procedure follow:</p>
+        <div class="codesection">Select Link1<br />&#160;&#160;UnstretchedLength = 50<br /><br />Select "3D buoy1"<br />&#160;&#160;Mass = 4<br />&#160;&#160;Volume = 8<br />&#160;&#160;Height = 7.5<br /><br />Select Line1<br />&#160;&#160;IncludeTorsion = Yes</div>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The name "3D buoy1" needs to be enclosed in quotes because it contains a space. If the name contains a double quote and spaces then it should be enclosed with single quotes.</td>
+            </tr>
+        </table>
+        <h2>Data in tables and indices</h2>
+        <p>Some data in OrcaFlex appear in tables. For example consider the <a href="Linedata,Structure.htm">structure</a> page of the line data form which specifies how a line is made up of a number of sections. Each section is specified by its line type, length etc. The following example sets the number of sections of the line to be 2 and then sets data for both sections in turn.</p>
+        <div class="codesection">Select Line1<br />&#160;&#160;NumberOfSections = 2<br /><br />&#160;&#160;LineType[1] = Riser<br />&#160;&#160;Length[1] = 75<br />&#160;&#160;TargetSegmentLength[1] = 4<br /><br />&#160;&#160;LineType[2] = Rope<br />&#160;&#160;Length[2] = 200<br />&#160;&#160;TargetSegmentLength[2] = 20</div>
+        <p>Note that we use blank lines to lay out the script. This is not essential but makes reading the script easier.</p>
+        <p>Data which appear in tables are always set using this indexed notation. Having stated this rule, we immediately break it in the following section!</p>
+        <h2>Line type, clump type and flex joint type data</h2>
+        <p>These data are set by first selecting the type by name and then assigning the data:</p>
+        <div class="codesection">Select "Line type1"<br />&#160;&#160;OuterDiameter = 0.28<br />&#160;&#160;InnerDiameter = 0.21</div>
+        <p>On the <a href="Linetypes,Data.htm">line types data form</a> there is an <a href="Linetypes,Data.htm#LineTypesViewMode">option</a> to view the data for all line types at once or to view by individual line type. When viewing for all line types at once, the data appear in tables with one row per line type. However, these data must be set by first selecting the type by name and then assigning the data. You <b>cannot</b> set line type data using index notation.</p>
+        <p>Similar rules apply to <a href="Attachments,Clumps.htm">clump type</a> data and to <a href="Attachments,Flexjoints.htm">flex joint type</a> data.</p>
+        <h2>Drag chain type and wing type data</h2>
+        <p>These data are also set by first selecting the type by name and then assigning the data. For example:</p>
+        <div class="codesection">Select "Drag chain type1"<br />&#160;&#160;Length = 12<br /><br />Select "Wing type1"<br />&#160;&#160;NumberOfAngles = 12<br />&#160;&#160;Angle[2] = -80<br />&#160;&#160;Lift[2] = 0.2<br />&#160;&#160;Drag[2] = 0.15<br />&#160;&#160;Moment[2] = 0.5</div>
+        <h2>Data found on the general data form</h2>
+        <p>Data found on the general data form can be set as follows:</p>
+        <div class="codesection">Select General<br />&#160;&#160;ImplicitConstantTimeStep = 0.1</div>
+        <h2>Data found on the environment data form</h2>
+        <p>Data found on the environment data form can be set as follows:</p>
+        <div class="codesection">Select Environment<br />&#160;&#160;SeaBedStiffness = 3000<br />&#160;&#160;SeaBedDamping = 80</div>
+        <p>For data specific to a particular wave train you must first select the environment and then select the particular wave train. This makes use of the alternative syntax for Select which is <b>Select &lt;ObjectType&gt; &lt;ObjectName&gt;</b>. For a wave train you replace <b>&lt;ObjectType&gt;</b> with <b>Wave</b> and replace <b>&lt;ObjectName&gt;</b> with the name of the wave train as defined on the environment data form. For example:</p>
+        <div class="codesection">Select Environment<br />&#160;&#160;Select Wave "Swell from SW"<br />&#160;&#160;&#160;&#160;WaveDirection = 135<br />&#160;&#160;&#160;&#160;WaveType = "Dean stream"<br />&#160;&#160;&#160;&#160;WaveHeight = 2.5<br />&#160;&#160;&#160;&#160;WavePeriod = 18<br />&#160;&#160;Select Wave "Local wind sea"<br />&#160;&#160;&#160;&#160;WaveDirection = 40<br />&#160;&#160;&#160;&#160;WaveType = JONSWAP<br />&#160;&#160;&#160;&#160;WaveHs = 5.7<br />&#160;&#160;&#160;&#160;WaveTz = 9</div>
+        <p>You may also use the syntax <b>Select &lt;ObjectType&gt;Index &lt;ObjectIndex&gt;</b>, where <b>&lt;ObjectIndex&gt;</b> is the index of the required wave train in the list held by the environment and displayed on the environment data form. For instance, if the wave train named "Swell from SW" is the first in the list and "Local wind sea" is the second, then the following script would have exactly the same effect as the previous example:</p>
+        <div class="codesection">Select Environment<br />&#160;&#160;Select WaveIndex 1<br />&#160;&#160;&#160;&#160;WaveDirection = 135<br />&#160;&#160;&#160;&#160;WaveType = "Dean stream"<br />&#160;&#160;&#160;&#160;WaveHeight = 2.5<br />&#160;&#160;&#160;&#160;WavePeriod = 18<br />&#160;&#160;Select WaveIndex 2<br />&#160;&#160;&#160;&#160;WaveDirection = 40<br />&#160;&#160;&#160;&#160;WaveType = JONSWAP<br />&#160;&#160;&#160;&#160;WaveHs = 5.7<br />&#160;&#160;&#160;&#160;WaveTz = 9</div>
+        <p>Note that this index, as other indices in batch script, is 1-based: the first entry in the list has index 1.</p>
+        <h2>Show/hide objects</h2>
+        <p>Objects can be <a href="Modelbrowser.htm#ModelBrowserShowHide">shown and hidden</a> using a boolean data item named <code>Hidden</code>.</p>
+        <div class="codesection">Select Line1<br />&#160;&#160;Hidden = Yes<br />Select Line2<br />&#160;&#160;Hidden = No</div>
+        <p>For the environment, to show and hide the sea, seabed, sky and wind, use boolean data items named <code>SeaHidden</code>, <code>SeabedHidden</code>, <code>SkyHidden</code> and <code>WindHidden</code>, respectively.</p>
+        <div class="codesection">Select Environment<br />&#160;&#160;SeaHidden = Yes<br />&#160;&#160;SeabedHidden = Yes<br />&#160;&#160;SkyHidden = Yes<br />&#160;&#160;WindHidden = Yes</div>
+        <h2>Lock/unlock objects</h2>
+        <p>Objects can be <a href="Modelbrowser.htm#LockUnlock">locked and unlocked</a> using a boolean data item named <code>Locked</code>.</p>
+        <div class="codesection">Select Line1<br />&#160;&#160;Locked = Yes<br />Select Line2<br />&#160;&#160;Locked = No</div>
+        <h2>Expand/collapse browser groups</h2>
+        <p><a href="Modelbrowserviews.htm#ModelBrowserGroupsView">Browser groups</a> can be expanded and collapsed using a boolean data item named <code>Expanded</code>.</p>
+        <div class="codesection">Select Group1<br />&#160;&#160;Expanded = Yes<br />Select Group2<br />&#160;&#160;Expanded = No</div>
+        <h2>Data for post calculation actions</h2>
+        <p>To modify existing <a href="Generaldata,Postcalculationactions.htm">post calculation actions</a> they must first be selected. The example below shows how to modify the script file name for the post calculation action named <i>Action3</i>:</p>
+        <div class="codesection">Select General<br />&#160;&#160;Select PostCalculationAction Action3<br />&#160;&#160;&#160;&#160;PostCalculationActionScriptFileName = PostCalculationAction.py</div>
+        <h2>Data for user defined results</h2>
+        <p>To modify existing <a href="Generaldata,Userdefinedresults.htm">user defined results</a> they must first be selected. The example below shows how to modify the script file name for the user defined result named <i>Result3</i>:</p>
+        <div class="codesection">Select General<br />&#160;&#160;Select UserDefinedResult Result3<br />&#160;&#160;&#160;&#160;UserDefinedResultScriptFileName = UserDefinedResult.py</div>
+        <h2>Data for current data sets</h2>
+        <p>Multiple <a href="Environment,Currentdata.htm#MultipleCurrentDataSets">current data sets</a> can be defined. Again this requires the alternative syntax for select using either name or index, as shown below:</p>
+        <div class="codesection">Select Environment<br />&#160;&#160;MultipleCurrentDataCanBeDefined = Yes<br />&#160;&#160;&#160;&#160;NumberOfCurrentDataSets = 2<br />&#160;&#160;&#160;&#160;CurrentName[1] = "120deg"<br />&#160;&#160;&#160;&#160;CurrentName[2] = "150deg"<br />&#160;&#160;&#160;&#160;Select Current "120deg"<br />&#160;&#160;&#160;&#160;&#160;&#160;RefCurrentDirection = 120<br />&#160;&#160;&#160;&#160;Select CurrentIndex 2<br />&#160;&#160;&#160;&#160;&#160;&#160;RefCurrentDirection = 150<br />&#160;&#160;ActiveCurrent = "150deg"</div>
+        <h2>Vessel type data</h2>
+        <p>Some vessel type data are set in a straightforward manner as follows:</p>
+        <div class="codesection">Select "Vessel type1"<br />&#160;&#160;Length = 120<br />&#160;&#160;PenWidth = 3<br />&#160;&#160;Symmetry = "xz plane"</div>
+        <p>However, the majority of vessel type data require that you also specify to which draught the data apply:</p>
+        <div class="codesection">Select "Vessel type1"<br />&#160;&#160;Select Draught "Transit draught"<br />&#160;&#160;&#160;&#160;CurrentCoeffSurgeArea = 1200<br />&#160;&#160;&#160;&#160;CurrentCoeffSwayArea = 1100<br />&#160;&#160;&#160;&#160;CurrentCoeffYawAreaMoment = 120E3</div>
+        <p>To set data for displacement RAOs, wave load RAOs, wave drift QTFs and sum frequency QTFs you must also specify to which type of RAO the data apply. For example:</p>
+        <div class="codesection">Select "Vessel type1"<br />&#160;&#160;Select Draught "Survival draught"<br /><br />&#160;&#160;&#160;&#160;Select RAOs Displacement<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginX = 10<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginY = 0<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginZ = 2<br /><br />&#160;&#160;&#160;&#160;Select RAOs WaveLoad<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginX = 0<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginY = 0<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginZ = 0<br /><br />&#160;&#160;&#160;&#160;Select RAOs WaveDrift<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginX = -3<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginY = 0<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginZ = 4<br /><br />&#160;&#160;&#160;&#160;Select RAOs SumFrequencyQTF<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginX = -3<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginY = 0<br />&#160;&#160;&#160;&#160;&#160;&#160;RAOOriginZ = 4</div>
+        <p>Note that the data names RAOOriginX etc are the same in each case, but different data are set depending on which type of RAOs has been selected.</p>
+        <p>In addition, when setting RAO table data (for displacement RAOs, wave load RAOs and wave drift QTFs) you must specify to which direction the data apply. You may specify either the index of the direction in the list of all directions for that type, or the value of the direction. For example:</p>
+        <div class="codesection">Select "Vessel type1"<br />&#160;&#160;Select Draught "Survival draught"<br />&#160;&#160;&#160;&#160;Select RAOs Displacement<br />&#160;&#160;&#160;&#160;&#160;&#160;Select RAODirectionIndex 2<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;RAOYawAmplitude[2] = 0.13<br />&#160;&#160;&#160;&#160;&#160;&#160;Select RAODirectionValue 135<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;RAOYawAmplitude[2] = 0.18</div>
+        <p>However, it is worth pointing out that situations where you would wish to specify RAO table data in a batch script are rare. It is much more likely that you would import these data into OrcaFlex from some external source and then save it as part of the base case data file.</p>
+        <h2>Multibody group data</h2>
+        <p>Some multibody group data are set in a straightforward manner as follows:</p>
+        <div class="codesection">Select "Multibody group1"<br />&#160;&#160;NumberOfBodies = 2<br />&#160;&#160;BodyName[1] = Body1<br />&#160;&#160;VesselType[1] = "Vessel type1"<br />&#160;&#160;BodyName[2] = Body2<br />&#160;&#160;VesselType[2] = "Vessel type2"</div>
+        <p>To set the stiffness data you must first select the body:</p>
+        <div class="codesection">Select "Multibody group1"<br />&#160;&#160;SelectedStiffnessBody = Body2<br />&#160;&#160;DisplacedVolume = 85e3</div>
+        <p>To set the added mass and damping data you must select the period or frequency (by either index or value) and the row/column body:</p>
+        <div class="codesection">Select "Multibody group1"<br />&#160;&#160;NumberOfAMDPeriodsOrFrequencies = 2<br />&#160;&#160;AMDPeriodOrFrequency[1] = 11.0<br />&#160;&#160;AMDPeriodOrFrequency[2] = 13.0<br />&#160;&#160;SelectedAMDPeriodOrFrequencyValue = 11.0<br />&#160;&#160;SelectedAMDRowBody = Body1<br />&#160;&#160;SelectedAMDColumnBody = Body2<br />&#160;&#160;AddedMassX[1] = 42.0<br />&#160;&#160;DampingX[1] = 35.0</div>
+        <p>The fact that it is possible to set these data through batch script does not necessarily make it a good idea to do so! These data are exceedingly unwieldy to manipulate in batch script. Should you find yourself doing so, it might be prudent to look for a more elegant solution to your problem.</p>
+        <h2>P-y model data</h2>
+        <p>Setting <a href="P-ymodels,Data.htm">P-y model</a> data is complicated because each depth must be selected before the model data can be accessed. Selection may be by value (SelectedDepthBelowSeabedFrom) or index (SelectedDepthBelowSeabedIndex).</p>
+        <div class="codesection">Select "P-y model1"<br />&#160;&#160;NumberOfDepths = 3<br />&#160;&#160;DepthBelowSeabedFrom[1] = 0.0<br />&#160;&#160;DepthBelowSeabedFrom[2] = 10.0<br />&#160;&#160;DepthBelowSeabedFrom[3] = 20.0<br />&#160;&#160;SelectedDepthBelowSeabedIndex = 1<br />&#160;&#160;&#160;&#160;ModelType = "API RP 2A soft clay"<br />&#160;&#160;&#160;&#160;EffectiveUnitSoilDensity = 1.6<br />&#160;&#160;&#160;&#160;UndrainedShearStrength = 6.0<br />&#160;&#160;&#160;&#160;J = 0.5<br />&#160;&#160;&#160;&#160;Epsilonc = 4.0<br />&#160;&#160;SelectedDepthBelowSeabedFrom = 10.0<br />&#160;&#160;&#160;&#160;ModelType = "API RP 2A sand"<br />&#160;&#160;&#160;&#160;EffectiveUnitSoilDensity = 1.3<br />&#160;&#160;&#160;&#160;C1 = 1.1<br />&#160;&#160;&#160;&#160;C2 = 2.0<br />&#160;&#160;&#160;&#160;C3 = 15.0<br />&#160;&#160;&#160;&#160;k = 42.0<br />&#160;&#160;SelectedDepthBelowSeabedFrom = 20.0<br />&#160;&#160;&#160;&#160;ModelType = "P-y table"<br />&#160;&#160;&#160;&#160;NumberOfEntries = 2<br />&#160;&#160;&#160;&#160;Deflection[1] = 0.0<br />&#160;&#160;&#160;&#160;Resistance[1] = 0.0<br />&#160;&#160;&#160;&#160;Deflection[2] = 0.2<br />&#160;&#160;&#160;&#160;Resistance[2] = 11.0</div>
+        <h2><a name="SHEAR7"></a>SHEAR7 data</h2>
+        <p>SHEAR7 data ownership is divided between the SHEAR7 object and line objects. The SHEAR7 version, output file options and S-N curve data are owned by the SHEAR7 object:</p>
+        <div class="codesection">Select "SHEAR7 data"<br />&#160;&#160;SHEAR7Version = 4.6<br />&#160;&#160;SHEAR7OutputDmg = Yes</div>
+        <p>To access the S-N curve table requires that the curve is selected first, either by name or by index:</p>
+        <div class="codesection">Select "SHEAR7 data"<br />&#160;&#160;Select SHEAR7SNCurve Curve2<br />&#160;&#160;&#160;&#160;SHEAR7SNCurveNumberOfPoints = 3<br />&#160;&#160;&#160;&#160;SHEAR7SNCurveS[3] = 10E5<br />&#160;&#160;&#160;&#160;SHEAR7SNCurveN[3] = 10E4<br />&#160;&#160;&#160;&#160;SHEAR7SNCurveEnduranceLimit = 750.7<br />&#160;&#160;Select SHEAR7SNCurveIndex 1<br />&#160;&#160;&#160;&#160;SHEAR7SNCurveEnduranceLimit = 531.0</div>
+        <p>SHEAR7 whole line data and stress concentration factors are accessed through a line object:</p>
+        <div class="codesection">Select Line1<br />&#160;&#160;SHEAR7CurrentProfileDiscretisation = "Regular spacing"<br />&#160;&#160;SHEAR7CurrentProfileTargetSpacing = 10<br />&#160;&#160;SHEAR7LocalSCFArcLength[1] = 32.0<br />&#160;&#160;SHEAR7LocalSCF[1] = 1.15</div>
+        <p>The SHEAR7 hydrodynamic and structural section data apply to a line section, so the index of the section is required:</p>
+        <div class="codesection">Select Line1<br />&#160;&#160;SHEAR7StrouhalType[1] = "Rough cylinder"<br />&#160;&#160;SHEAR7LiftFactor[1] = 0.9<br />&#160;&#160;SHEAR7SectionSNCurve[2] = Curve1</div>
+        <h2>Line contact data</h2>
+        <p>To edit penetrator data, the penetrator locations data set must first be selected either by name or by index:</p>
+        <div class="codesection">Select "Line contact data"<br />&#160;&#160;Select PenetratorLocationsDataSetIndex 1<br />&#160;&#160;&#160;&#160;Penetratorx[2] = 13.6<br />&#160;&#160;&#160;&#160;Penetratory[2] = -2.5<br />&#160;&#160;&#160;&#160;PenetratorContactArea[2] = 0.85<br />&#160;&#160;Select PenetratorLocationsDataSet Locations2<br />&#160;&#160;&#160;&#160;Penetratorx[2] = 10.9<br />&#160;&#160;&#160;&#160;Penetratory[2] = 3.0<br />&#160;&#160;&#160;&#160;PenetratorContactArea[2] = 0.25</div>
+        <h2><a name="CodeChecks"></a>Code checks data</h2>
+        <p>Code checks data ownership is divided between the code checks object and line type objects. Model-wide data items are owned by the code checks object:</p>
+        <div class="codesection">Select "Code checks"<br />&#160;&#160;APIRP2RDDesignCaseFactor = 1</div>
+        <p>The per line type code check data are just like any other line type data:</p>
+        <div class="codesection">Select "Line type1"<br />&#160;&#160;APIRP2RDTcorr = 0.001<br />&#160;&#160;APIRP2RDSMYS = 380e3</div>
+        <h2>Variable data sources</h2>
+        <p>Data for <a href="Variabledata.htm">variable data</a> sources can be set from the batch script, although once again we feel it is unlikely that you would need to do this often. The procedure for setting variable data sources is illustrated below:</p>
+        <div class="codesection">Select Stiffness1<br />&#160;&#160;NumberOfRows = 3<br /><br />&#160;&#160;IndependentValue[1] = 0<br />&#160;&#160;DependentValue[1] = 0<br /><br />&#160;&#160;IndependentValue[2] = 0.2<br />&#160;&#160;DependentValue[2] = 1000<br /><br />&#160;&#160;IndependentValue[3] = 0.4<br />&#160;&#160;DependentValue[3] = 5000</div>
+        <p>Note that <b>IndependentValue</b> and <b>DependentValue</b> are the data names for the X and Y columns of the variable data source. If, for example, you are setting data for a bending stiffness data source, then IndependentValue denotes curvature and DependentValue denotes bend moment.</p>
+        <h2>Line type wizard</h2>
+        <p>The <a href="Linetypewizard.htm">line type wizard</a> can be used from batch script. First of all you must select the line type and set its wizard data. Once this is complete the wizard is invoked using the <a href="Batchscript,Scriptcommands.htm#BatchScriptInvokeWizardCommand">InvokeWizard</a> command:</p>
+        <div class="codesection">Select "Line type1"<br />&#160;&#160;WizardCalculation&#160;=&#160;"Homogeneous&#160;Pipe"<br />&#160;&#160;PipeMaterial = Steel<br />&#160;&#160;PipeOuterDiameter = 0.082<br />&#160;&#160;PipeWallThickness = 0.005<br />InvokeWizard<br /><br />Select "Line type2"<br />&#160;&#160;WizardCalculation&#160;=&#160;"Line with floats"<br />&#160;&#160;FloatBaseLineType&#160;=&#160;"Line&#160;type3"<br />&#160;&#160;FloatDiameter = 0.80<br />&#160;&#160;FloatLength = 1.2<br />&#160;&#160;FloatPitch = 5.5<br />InvokeWizard</div>
+        <h2>Plasticity wizard</h2>
+        <p>The <a href="Linetypes,Plasticitywizard.htm">plasticity wizard</a> can be used from batch script. First of all you must select the bend stiffness variable data source and set its wizard data. Once this is complete the wizard is invoked using the <a href="Batchscript,Scriptcommands.htm#BatchScriptInvokeWizardCommand">InvokeWizard</a> command:</p>
+        <div class="codesection">Select Stiffness1<br />&#160;&#160;StressOD = 0.30<br />&#160;&#160;StressID = 0.27<br />&#160;&#160;Type = "Ramberg-Osgood curve"<br />&#160;&#160;E = 230.0e6<br />&#160;&#160;RefStress = 385.0e3<br />InvokeWizard</div>
+        <h2>Line setup wizard</h2>
+        <p>The <a href="Linesetupwizard.htm">line setup wizard</a> can be used from batch script using the <a href="Batchscript,Scriptcommands.htm#BatchScriptInvokeLineSetupWizardCommand">InvokeLineSetupWizard</a> command. The input data should be set before invoking. These data are owned by a variety of different objects. The model-wide data (e.g. calculation mode and convergence parameters) are owned by the general object. The line-specific data are owned by each individual line. The following script illustrates this:</p>
+        <div class="codesection">Select General<br />&#160;&#160;LineSetupCalculationMode = "Calculate line lengths"<br />&#160;&#160;LineSetupMaxDamping = 20<br />Select Line1<br />&#160;&#160;LineSetupTargetVariable = "Tension"<br />&#160;&#160;LineSetupLineEnd = "End A"<br />&#160;&#160;LineSetupArclength = 0.0<br />&#160;&#160;LineSetupTargetValue = 830.0<br />Select Line2<br />&#160;&#160;LineSetupIncluded = No<br />InvokeLineSetupWizard</div>
+        <h2>Polar coordinates data on the all objects form</h2>
+        <p>The <a href="Allobjectsdataform.htm">all objects</a> data form allows connection data to be specified as <a href="Allobjectsdataform.htm#AllObjectsPolarCoordinates">polar coordinates</a>. The data appear in a table containing all connections in the model. However, the data still belong to each individual object and the appearance of a table of data is purely presentational. This means that to set the data you must first select the individual object and then set the data, as illustrated below:</p>
+        <div class="codesection">Select Buoy1<br />&#160;&#160;PolarR = 10.0<br />&#160;&#160;PolarTheta = 30.0<br /><br />Select Line1<br />&#160;&#160;PolarR[1] = 20.0<br />&#160;&#160;PolarTheta[1] = 45.0<br />&#160;&#160;PolarR[2] = 340.0<br />&#160;&#160;PolarTheta[2] = 45.0<br />Select Line2<br />&#160;&#160;PolarR[1] = 20.0<br />&#160;&#160;PolarTheta[1] = 90.0<br />&#160;&#160;PolarR[2] = 340.0<br />&#160;&#160;PolarTheta[2] = 90.0<br /><br />Select Winch1<br />&#160;&#160;PolarR[3] = 0.0<br />&#160;&#160;PolarTheta[3] = 90.0<br />&#160;&#160;PolarR[4] = 10.0<br />&#160;&#160;PolarTheta[4] = 90.0</div>
+        <p>For objects with multiple connections, an index must be specified to identify the connection. For lines and links an index of 1 means end A and an index of 2 means end B. For winches the index identifies the winch connection point. For turbines, index 1 means the turbine connection, index 2 means the end A tower connection, and index 3 means the end B tower connection.</p>
+        <h2><a name="ObjectTags"></a>Object tags</h2>
+        <p>For any object that supports <a href="Objecttags.htm">object tags</a>, the tags can be edited like this:</p>
+        <div class="codesection">Select Line1<br />&#160;&#160;Tags[name] = value</div>
+        <p>If a tag with that name is already defined by the object, its value will be modified; otherwise, a new tag will be added.</p>
+        <h2><a name="Colour"></a>Colour data</h2>
+        <p>Drawing colour data items can be set through batch script in a variety of ways. The simplest is to use the pre-defined colours:</p>
+        <div class="codesection">Select "Line type1"<br />&#160;&#160;PenColour = Red<br />Select "Line type2"<br />&#160;&#160;PenColour = Green</div>
+        <p>The full list of pre-defined colours is: Black, Maroon, Green, Olive, Navy, Purple, Teal, Gray, Silver, Red, Lime, Yellow, Blue, Fuchsia, Aqua, MoneyGreen, SkyBlue, Cream, MedGray and White.</p>
+        <p>If you want more control over the colour then you can specify an RGB value as an integer. The following example has the same effect as the previous one:</p>
+        <div class="codesection">Select "Line type1"<br />&#160;&#160;PenColour = 255<br />Select "Line type2"<br />&#160;&#160;PenColour = 65280</div>
+        <p>Using decimal values for RGB value is impractical. Instead a neat trick is to specify the colour as a hexadecimal value by prefixing it with a \$ sign:</p>
+        <div class="codesection">Select "Line type1"<br />&#160;&#160;PenColour = \$0000FF<br />Select "Line type2"<br />&#160;&#160;PenColour = \$00FF00<br />Select "Line type3"<br />&#160;&#160;PenColour = \$FF0000</div>
+        <p>This sets the colours to red, green and blue respectively. Each pair of hex digits controls the amount of red, green and blue, in the order \$BBGGRR. So red is \$0000FF, green is \$00FF00, blue is \$FF0000, white is \$FFFFFF and black is \$000000. A value of \$C0C0C0 gives a light grey and \$808080 produces a darker grey.</p>
+        <h2>Fatigue analysis data</h2>
+        <p>Fatigue analysis data are quite simple in the script. The only complication is that you must select S-N and T-N curves before assigning their data. As usual, you may select them either by their name or their index.</p>
+        <div class="codesection">NewFatigue<br />&#160;&#160;DamageCalculation = "Homogeneous pipe stress"<br />&#160;&#160;AnalysisType = Rainflow<br />&#160;&#160;ArclengthIntervalsCount = 1<br />&#160;&#160;FromArclength[1] = 0.0<br />&#160;&#160;ToArclength[1] = 30.0<br />&#160;&#160;SCF[1] = 1.5<br />&#160;&#160;SNcurveCount = 2<br />&#160;&#160;Select SNcurveIndex 1<br />&#160;&#160;&#160;&#160;SNcurveEnduranceLimit = 15.0<br />&#160;&#160;SNcurveName[2] = ProjectSteel<br />&#160;&#160;Select SNcurve ProjectSteel<br />&#160;&#160;&#160;&#160;SNcurveEnduranceLimit = 0.0</div>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

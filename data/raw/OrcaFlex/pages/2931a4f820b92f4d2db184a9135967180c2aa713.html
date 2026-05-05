@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line results: Moments</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line results: Moments</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="LineResultsBendMoment"></a>Bend moment, x bend moment, y bend moment, bend moment component, in plane bend moment, out of plane bend moment</h3>
+        <p>Available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a>. The magnitude of bend moment, its components in the <a href="Linetheory,Linelocalorientation.htm">local x and y-directions</a>, its component in the user-specified local direction <a href="Lineresults.htm#CrossSectionRTheta">theta</a> and its components in the in-plane and out-of-plane directions.</p>
+        <p>The out-of-plane direction is normal to both the line's axis (at the specified arc length) and the vertical direction. The in-plane direction is normal to both the line's axis and the out-of-plane direction.</p>
+        <p>If the line's axis is vertical then these directions are ill-defined and therefore no values can be reported.</p>
+        <h3><a name="LineResultsCurvature"></a>Curvature, x curvature, y curvature, curvature component, in plane curvature, out of plane curvature</h3>
+        <p>Available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a>. The magnitude of curvature, its components in the <a href="Linetheory,Linelocalorientation.htm">local x and y-directions</a>, its component in the user-specified local direction <a href="Lineresults.htm#CrossSectionRTheta">theta</a> and its components in the in-plane and out-of-plane directions.</p>
+        <p>When <a href="Linedata,Pre-bend.htm">pre-bend</a> is modelled, curvature results are reported relative to the pre-bent curvature.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>When using nonlinear bend stiffness, the reported mid-segment curvature depends on whether the bend stiffness is specified to be hysteretic or not. For details see the <a href="Linetypes,Structuredata.htm#NoteNonLinearBendStiffnessCurvatureResults">note regarding curvature results</a> under the nonlinear bend stiffness topic.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Curvature results are accurate only if the segment length is sufficiently short. The accuracy may be judged by performing a sensitivity study on segment length in the area of interest.</td>
+            </tr>
+        </table>
+        <h3><a name="LineResultsNormalisedCurvature"></a>Normalised curvature</h3>
+        <p>Available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a>. Defined as curvature divided by <a href="Linetypes,Limitsdata.htm#LineTypeMinBendRadius">allowable curvature</a>.</p>
+        <p>If <a href="Linetypes,Limitsdata.htm#LineTypeMinBendRadius">minimum bend radius</a> (MBR) varies with tension, then that variation is taken into account when calculating normalised curvature.</p>
+        <h3><a name="LineResultsBendRadius"></a>Bend radius, x bend radius, y bend radius, bend radius component, in plane bend radius, out of plane bend radius</h3>
+        <p>Available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a>. The magnitude of bend radius, its components in the <a href="Linetheory,Linelocalorientation.htm">local x and y-directions</a>, its component in the user-specified local direction <a href="Lineresults.htm#CrossSectionRTheta">theta</a> and its components in the in-plane and out-of-plane directions, as defined above.</p>
+        <p>When <a href="Linedata,Pre-bend.htm">pre-bend</a> is modelled these results are reported relative to the pre-bent curvature.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td>Bend radius is defined as 1 / curvature. If the curvature is zero, a value of infinity is reported.</td>
+            </tr>
+            <tr>
+                <td />
+                <td>When using nonlinear bend stiffness, the reported mid-segment curvature (and hence bend radius) depends on whether the bend stiffness is specified to be hysteretic or not. For details see the <a href="Linetypes,Structuredata.htm#NoteNonLinearBendStiffnessCurvatureResults">note regarding curvature results</a> under the nonlinear bend stiffness topic.</td>
+            </tr>
+        </table>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>Bend radius results are accurate only if the segment length is sufficiently short. The accuracy may be judged by performing a sensitivity study on segment length in the area of interest.</td>
+            </tr>
+        </table>
+        <h3><a name="LineResultsTorque"></a>Torque</h3>
+        <p>Available at mid-segment points and <a href="Lineresults,Endloads.htm">line ends</a> only, and only for lines with <a href="Linedata.htm#IncludeTorsion">torsion included</a>. The component of structural moment along the line axis.</p>
+        <h3><a name="LineResultsStrainInducedTorque"></a>Strain induced torque</h3>
+        <p>Available at mid-segment points only, and only for lines with <a href="Linedata.htm#IncludeTorsion">torsion included</a>. This is the <a href="Linetheory,Calculationstage4torsionmoments.htm#LinesCalculatingTorsionMoments">tension / torque coupling</a> contribution to torque, $k_\mathrm{tt}\ \epsilon$.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

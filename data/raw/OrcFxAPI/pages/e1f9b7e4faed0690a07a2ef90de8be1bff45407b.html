@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="External functions|Native external functions">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>Native external functions</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Native external functions</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Native external functions can be implemented in any programming language that can produce Windows DLLs, with primary language support for C++ and Delphi.</p>
+        <p>Writing external functions can be a complex task with a steep learning curve. We provide a number of <a href="Nativeexternalfunctionexamples,Introduction.htm">examples</a> of external functions which are intended to make the learning process more accessible. We recommend that you read this documentation in conjunction with the example source code.</p>
+        <h3>External function declaration</h3>
+        <p>An external function is implemented in a DLL that exports a function or functions that match the declaration described below.</p>
+        <p>The function must be declared with the <b>stdcall</b> calling convention. In C++ the function would be declared as:</p>
+        <div class="codesection">
+            <p><b>void __stdcall</b> ExtFn(<a href="TExtFnInfo.htm">TExtFnInfo</a> &amp;info);</p>
+        </div>
+        <p>In Delphi the function would be declared as:</p>
+        <div class="codesection">
+            <p><b>procedure</b> ExtFn(<b>var</b> info: <a href="TExtFnInfo.htm">TExtFnInfo</a>); <b>stdcall</b>;</p>
+        </div>
+        <p>You can export any number of different external functions from the same DLL. We recommend that you use descriptive names for your external functions so that they can be more easily identified on the OrcaFlex variable data form.</p>
+        <h3>External function call sequence</h3>
+        <p>This function will be called in the following way during an OrcaFlex calculation.</p>
+        <ol>
+            <li value="1">The first call to the external function has the <a href="TExtFnInfo.htm#TExtFnInfo.Action">info.Action</a> equal to <code>eaRegisterResults</code>. the external function must respond to this if it calculates any external results, see <a href="Nativeexternalfunctions,Results.htm">Native external functions: Results</a> and <code><a href="C_RegisterExternalFunctionResult.htm">C_RegisterExternalFunctionResult</a></code>. The external function will also be called with this action when a simulation file is opened.</li>
+            <li value="2">When the static calculation starts the function is called with <a href="TExtFnInfo.htm#TExtFnInfo.Action">info.Action</a> equal to <code>eaInitialise</code> and <code><a href="TExtFnInfo.htm#TExtFnInfo.SimulationTime">info.SimulationTime</a></code> equal to -Build-up duration. The <a href="TExtFnInfo.htm#TExtFnInfo.Value">info.Value</a> member is set to the <b>initial value</b> data item as specified in OrcaFlex on the variable data form. The external function can optionally choose to override this value by modifying <a href="TExtFnInfo.htm#TExtFnInfo.Value">info.Value</a>.</li>
+            <li value="3">The static calculation proceeds using the value returned from step 1.</li>
+            <li value="4">During the simulation, at each external function update interval (set in OrcaFlex on the variable data form), the external function is called to get an updated value. This call has <a href="TExtFnInfo.htm#TExtFnInfo.Action">info.Action</a> equal to <code>eaCalculate</code>. Some external functions provide information about the OrcaFlex object's instantaneous state (e.g. position, orientation, velocity etc.) through info.<code>lpInstantaneousCalculationData</code>. For more details please refer to the <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a> topic. As an alternative, the external function can call <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code> to get instantaneous values of simulation results variables. If your external function does this then it should set the <code>lpPeriod-&gt;PeriodNum</code> parameter to <code><a href="TPeriod.htm#pnInstantaneousValue">pnInstantaneousValue</a></code>.</li>
+            <li value="5">Following the <code>eaCalculate</code> call, at each log interval will be a call with <a href="TExtFnInfo.htm#TExtFnInfo.Action">info.Action</a> equal to <code>eaLogResultCreate</code> and then <code>eaLogResultDestroy</code> which allow external functions which produce external results to store data in the simulation log file. See <a href="Nativeexternalfunctions,Results.htm">Native external functions: Results</a>.</li>
+            <li value="6">When the model is reset the external function is called again with <a href="TExtFnInfo.htm#TExtFnInfo.Action">info.Action</a> equal to <code>eaFinalise</code>. The purpose of this call is to give the external function an opportunity to finalise and deallocate any data structures it used during the sequence of calculations.</li>
+            <li value="7">Tracking external functions are used within a line type stiffness variable data source and will be called with <a href="TExtFnInfo.htm#TExtFnInfo.Action">info.Action</a> set to <code>eaInitialise</code> and <code>eaFinalise</code> in the same way as calculating ones, but during the simulation are called with the <code>eaTrackCalculation</code> action at each logging interval instead of <code>eaCalculate</code>. The info.<code>lpInstantaneousCalculationData</code> structure will have been populated.</li>
+        </ol>
+        <table class="note">
+            <tr>
+                <td class="caption">Notes:</td>
+                <td><a name="UpdateDuringStatics"></a><a href="Externallycalculatedaxialstiffness.htm">Axial stiffness</a> and <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a> external functions for lines differ in that they are updated during statics. In addition external functions for vessels, 6D buoys, wings and line applied loads can optionally elect to be updated during statics by modifying <code><a href="TExtFnInfo.htm#TExtFnInfo.UpdateDuringStatics">info.UpdateDuringStatics</a></code>.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>When OrcaFlex is using Implicit Integration, the external function may be repeatedly called for the same timestep as OrcaFlex iterates towards a solution. OrcaFlex indicates when the <code>eaCalculate</code> call is for a new timestep by setting the <code>NewTimeStep</code> field to true.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Calling <code><a href="C_GetTimeHistory2.htm">C_GetTimeHistory2</a></code> from an external function is slower than using the <code>lpInstantaneousCalculationData</code> field. Because of this we recommend the latter approach whenever possible. Indeed for <a href="Externallycalculatedbendstiffness.htm">bend stiffness</a> external functions you must use the <code>lpInstantaneousCalculationData</code> field.</td>
+            </tr>
+        </table>
+        <p>Please note that the external function must not throw any exceptions since OrcaFlex will not be able to handle them – the function must catch all exceptions and handle them before returning. The function can report feedback of any errors that occur by calling <code><a href="C_RecordExternalFunctionError.htm">C_RecordExternalFunctionError</a></code>.</p>
+        <p>If your function's algorithm has state information (e.g. the integrator for a PID controller) then you can store this information in the <a href="TExtFnInfo.htm#TExtFnInfo.lpData">Data</a> member of the <code><a href="TExtFnInfo.htm">TExtFnInfo</a></code> structure. To ensure that this state information is restored if you load a partially complete simulation please refer to the <a href="Nativeexternalfunctions,Statestorage.htm">State Storage</a> topic.</p>
+        <h3><a name="External_Function_Linking"></a>Linking to OrcFxAPI</h3>
+        <p>The procedure for linking an external function to OrcFxAPI differs from a standalone application that uses OrcFxAPI. It is essential that the external function links to the specific OrcaFlex/OrcFxAPI instance that hosts the external function.</p>
+        <p>For a C++ external function you must not link <code>OrcFxAPI.lib</code> to your external function DLL. Instead include <code>OrcFxAPIExplicitLink.c</code> in your DLL project. In addition you must ensure that your DLL exports the function named <code>InitializeOrcFxAPI</code> which is defined in <code>OrcFxAPIExplicitLink.c</code>. Do this by adding <code>InitializeOrcFxAPI</code> to your project's <code>.def</code> file.</p>
+        <p>For a Delphi external function you must add the <code>ExplicitLinkOrcFxAPI</code> conditional define to your project options. When you do this the <code>InitializeOrcFxAPI</code> function defined in <code>OrcFxAPI.pas</code> will automatically be exported from your DLL.</p>
+        <h3>32/64 bit</h3>
+        <p>Because the external function DLL is loaded directly into the OrcaFlex process, you need to provide a 32 bit DLL for use by 32 bit versions of OrcaFlex, and a 64 bit DLL for use by 64 bit versions of OrcaFlex. If you use exclusively 32 bit OrcaFlex then you can build just a 32 bit version of the external function DLL. Likewise, if you use exclusively 64 bit OrcaFlex then you need only build a 64 bit version of your DLL.</p>
+        <p>There are situations where it may be desirable to to use the same external function from both 32 and 64 bit versions of OrcaFlex. For example, if your IT environment has both 32 and 64 bit systems that run OrcaFlex, then in order to share an external function amongst all OrcaFlex users, you need to compile both 32 and 64 bit versions of the external function DLL. These should be located in the same directory and the 64 bit version given the suffix of 64. For example, if the 32 bit external function DLL is named <code>ExtFn.dll</code> then the 64 bit DLL must be named <code>ExtFn64.dll</code>.</p>
+        <p>If you follow this naming convention, then OrcaFlex will load whichever external function DLL matches the architecture of the OrcaFlex process. In this situation, it does not matter which version of the DLL you refer to from your OrcaFlex data. The 32 bit OrcaFlex will always load <code>ExtFn.dll</code>, even if the data file names <code>ExtFn64.dll</code>. And vice versa, the 64 bit OrcaFlex will always load <code>ExtFn64.dll</code>, even if the data file names <code>ExtFn.dll</code>.</p>
+        <h3>Examples</h3>
+        <p>Writing external functions can be a complex task with a steep learning curve. We provide a number of <a href="Nativeexternalfunctionexamples,Introduction.htm">examples</a> of external functions which are intended to make the learning process more accessible.</p>
+        <h2>See also</h2>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <a href="Nativeexternalfunctionexamples,Introduction.htm">Native external function examples: Introduction</a>, <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a>, <a href="Nativeexternalfunctions,Capabilities.htm">Capabilities</a>, <a href="Nativeexternalfunctions,Statestorage.htm">State Storage</a>, <a href="Nativeexternalfunctions,Threadsafety.htm">Thread Safety</a>, <a href="Externallycalculatedaxialstiffness.htm">Axial Stiffness</a>, <a href="Externallycalculatedbendstiffness.htm">Bend Stiffness</a>, <a href="Externallycalculatedtorsionalstiffness.htm">Torsional Stiffness</a>, and <a href="Nativeexternalfunctions,Results.htm">Results</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

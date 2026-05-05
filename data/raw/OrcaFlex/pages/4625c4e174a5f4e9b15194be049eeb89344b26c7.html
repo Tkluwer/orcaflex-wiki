@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Menus">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Calculation menu</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="MenuCalculation"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Calculation menu</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="MenuCalculationStatics"></a>
+            <img src="../image/175/Statics.png" width="22px" /> Statics</h3>
+        <p>Start the <a href="Staticanalysis.htm">statics calculation</a>. Progress and any error messages that occur are reported in the <a href="Textwindows.htm#StaticsProgressWindow">statics progress window</a>. The statics calculation can be interrupted by clicking the <a href="#MenuCalculationReset">reset</a> button.</p>
+        <h3><a name="MenuCalculationRunSimulation"></a>
+            <img src="../image/175/Run.png" width="22px" /> Run dynamic simulation</h3>
+        <p>Start a <a href="Dynamicanalysis.htm">dynamic simulation</a>. If necessary, OrcaFlex will automatically do a statics calculation first. During the simulation, the <a href="Statusbar.htm">status bar</a> shows the current simulation time and an estimate of the time that the simulation will take, and all 3D view windows and graphs are updated at regular intervals.</p>
+        <h3><a name="MenuCalculationPauseSimulation"></a>
+            <img src="../image/175/Pause.png" width="22px" /> Pause dynamic simulation</h3>
+        <p>Pause the simulation. To save the results of a part-run simulation you need to pause it first. The simulation can be restarted by clicking the <a href="#MenuCalculationRunSimulation">run</a> button.</p>
+        <h3><a name="MenuExtendSimulation"></a>Extend dynamic simulation</h3>
+        <p>This facility is only available when the current simulation is either <a href="Modelstates.htm">paused or completed</a>. It adds another <a href="Dynamicanalysis.htm#SimulationStages">stage</a> to the current simulation, without having to reset. You are asked to specify the length of the new stage. You can then continue the simulation, without having to restart it from the beginning. This is particularly useful if you find that a simulation has not been run for long enough.</p>
+        <p>Note that data for the new stage, e.g. for <a href="Winches,Control.htm">winch control</a> and <a href="Vesseldata,Prescribedmotion.htm">vessel prescribed motion</a>, are initially set to be the same as for the previous stage. However, the data for the new stage can be edited because the new stage has not yet started.</p>
+        <h3><a name="MenuCalculationReset"></a>
+            <img src="../image/175/Reset.png" width="22px" /> Reset</h3>
+        <p>Reset the model, discarding any existing results. The model can then be edited or a new model loaded.</p>
+        <h3><a name="MenuCalculationExecutePostCalculationActions"></a>Execute post calculation actions</h3>
+        <p>Executes any <a href="Generaldata,Postcalculationactions.htm">post calculation actions</a> that are defined, for the purpose of debugging those actions.</p>
+        <h3><a name="MenuCalculationViewWarnings"></a>
+            <img src="../image/175/Warnings.png" width="22px" /> View warnings</h3>
+        <p>Display a window allowing you to review all warnings displayed by OrcaFlex during a calculation (statics or dynamics).</p>
+        <p>This feature is particularly useful for simulations run in <a href="Automation,Batchprocessing.htm">batch mode</a> or by <a href="DistributedOrcaFlex.htm">Distributed OrcaFlex</a>, where user intervention is not desirable and warnings are not displayed.</p>
+        <h3><a name="MenuCalculationLineSetupWizard"></a>Line setup wizard</h3>
+        <p>Open the <a href="Linesetupwizard.htm">line setup wizard</a>. The wizard is only available when the current simulation is in <a href="Modelstates.htm#ModelStatesReset">reset state</a>.</p>
+        <h3><a name="MenuCalculationWaveScatterConversion"></a>Wave scatter conversion</h3>
+        <p>Open the <a href="Wavescatterconversion,Introduction.htm">wave scatter conversion</a> form. This is a tool to convert a scatter table of sea states to a scatter table of regular (i.e. individual) waves.</p>
+        <h3><a name="MenuCalculationBatchProcessing"></a>Batch processing</h3>
+        <p>Open the <a href="Automation,Batchprocessing.htm">batch processing</a> form, used for performing multiple unattended analyses.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: Fatigue points</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: Fatigue points</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\us}{_\textrm{stress}}$
+            $\newcommand{\IDs}{I\!D\us}$
+            $\newcommand{\ODs}{O\!D\us}$
+        </div>
+        <p>Damage is calculated at a number of <b>fatigue points</b> along the line. These are defined by their arc length $z$ and, depending on the <a href="Fatigueanalysis,Data.htm#FatigueDamageCalculation">damage calculation</a>, their radial and circumferential position $(r,\theta)$ in the cross section at that arc length, where $r$ is the radial distance from the centre-line and $\theta$ is measured from the line's local x-axis towards its y-axis.</p>
+        <p>Arc length is determined by the analysis data <a href="Fatigueanalysis,Analysisdata.htm#FatigueArclengthIntervals">arc length intervals</a>. Cross-sectional position is specified as follows.</p>
+        <h3>Damage calculated by homogeneous pipe stresses</h3>
+        <p>OrcaFlex calculates the damage at either the <a href="Fatigueanalysis,Analysisdata.htm#FatigueRadialPos">inner, outer, mid-wall, or a user-specified</a> point of the pipe. These correspond to a radius $r$ based on <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameters</a> as follows:</p>
+        <ul>
+            <li value="1"><b>Inner</b>: $r = \frac12 I\!D_\textrm{stress}$</li>
+            <li value="2"><b>Outer</b>: $r = \frac12 O\!D_\textrm{stress}$</li>
+            <li value="3"><b>Mid</b>: $r = \frac12 (I\!D_\textrm{stress} + O\!D_\textrm{stress})$</li>
+            <li value="4"><b>Specified</b>: $r = \textrm{user-specified value}$</li>
+        </ul>
+        <p>For $\theta$, we calculate damage at equally spaced intervals determined by the specified <a href="Fatigueanalysis,Analysisdata.htm#FatigueNumOfThetas">number of thetas</a>. For example, if you specify $16$ theta values, then they will be equally spaced at $360\degree/16 = 22.5\degree$ intervals $0\degree$, $22.5\degree$, $45°$ etc.</p>
+        <p>See the <a href="Linetheory,Pipestresscalculation.htm">pipe stress calculation</a> topic for a diagram and definitions of these terms.</p>
+        <h3>Damage calculated by stress factors</h3>
+        <p>For <a href="Fatigueanalysis,Data.htm#FatigueDamageCalculation">stress factor fatigue</a>, the radial position $r$ is implicit in the <a href="Fatigueanalysis,Componentsdata.htm#FatigueComponentStressFactors">stress factors</a>, so is not explicitly required by the calculation. Damage is calculated at circumferential locations $\theta$ determined by the specified <a href="Fatigueanalysis,Analysisdata.htm#FatigueNumOfThetas">number of thetas</a>, as described above for homogeneous pipes.</p>
+        <h3>Mooring fatigue damage</h3>
+        <p>In <a href="Fatigueanalysis,Data.htm#FatigueDamageCalculation">mooring fatigue</a>, radial and circumferential variation are not considered at all: there is simply a single fatigue point at each arc length considered.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

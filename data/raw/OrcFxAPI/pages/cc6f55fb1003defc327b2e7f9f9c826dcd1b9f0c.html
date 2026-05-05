@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Drawing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_ViewFilterAddItem</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_ViewFilterAddItem</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_ViewFilterAddItem</code> adds a filter item to a view filter object.</p>
+        <div class="codesection">
+            <p><b>void</b> C_ViewFilterAddItem(</p>
+            <div class="indent">
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> FilterHandle,</p>
+                <p>LPCTSTR lpPropertyName,</p>
+                <p>LPCTSTR lpAction,</p>
+                <p>LPCTSTR lpNamePattern,</p>
+                <p>LPCTSTR lpTypePattern,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>FilterHandle (IN)</h3>
+        <p>The handle of the view filter object.</p>
+        <h3>lpPropertyName, lpAction, lpNamePattern, lpTypePattern (IN)</h3>
+        <p>The four text values that define a view filter item.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>Unicode and ANSI</h2>
+        <p>The <a href="Unicode.htm">Unicode</a> function name is <code>C_ViewFilterAddItemW</code> and the ANSI function name is <code>C_ViewFilterAddItemA</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateViewFilter.htm">C_CreateViewFilter</a></code>, <code><a href="C_DestroyViewFilter.htm">C_DestroyViewFilter</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

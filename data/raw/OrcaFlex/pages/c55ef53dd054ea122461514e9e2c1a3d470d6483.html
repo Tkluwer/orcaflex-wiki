@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Dynamic analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Dynamic analysis: Ramping</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Dynamic analysis: Ramping</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Simulation time can be reduced by the use of a build-up period at the beginning of the simulation. During the build-up period the wave dynamics, vessel motions and, optionally, <a href="Environment,Currentdata.htm#SeaCurrentRamp">current</a> and <a href="Modellinglinefeeding.htm">line feeding payout rate</a> are increased smoothly from zero to their full value. This gives a gentle start to the simulation which reduces transient responses and avoids the need for long simulation runs. The duration of the build-up period should normally be set to at least one wave period. OrcaFlex models default to having a build-up period in their first simulation <a href="Generaldata,Analysis.htm#AnalysisStages">stage</a>, but this can be customised, or turned off altogether, by setting the <a href="Generaldata,Analysis.htm#AnalysisRampStartTime">data</a> that defines the ramp. For the default build-up, negative time indicates the build-up period; so time before time zero is build-up time, time after time zero is normal simulation with the full specified excitation.</p>
+        <p>When using a <a href="Timedomainmodels.htm">time domain VIV model</a>, ramping is also used to smooth the handover from the standard <a href="Morison'sequation.htm">Morison drag force</a> applied in statics to the force given by the VIV model.</p>
+        <p>In certain modes of operation, documented individually for each, the ramp can be utilised in the models for <a href="Environment,Winddata.htm">wind speed</a>, <a href="Turbinedata,Generator.htm">turbine shaft rotation</a> and <a href="Constraints,Imposedmotion.htm">constraint imposed motion</a>.</p>
+        <p>The ramping factor, $R$, is calculated as
+        \begin{equation}
+            R = r^3 (6r^2 -15r + 10)
+        \end{equation}
+        where $r$ is the proportion of the ramp completed at time $t$, given by
+        \begin{equation}
+            r =
+            \begin{cases}
+                0                  &amp;{\text{ for } t \leq t_s} \\
+                \dfrac{t - t_s}{t_e - t_s} &amp;{\text{ for } t_s \lt t \lt t_e} \\
+                1                  &amp;{\text{ for } t \geq t_e}
+            \end{cases}
+        \end{equation}
+        with $t_s$ the <a href="Generaldata,Analysis.htm#AnalysisRampStartTime">ramp start time</a> and $t_e$ the <a href="Generaldata,Analysis.htm#AnalysisRampFinishTime">ramp finish time</a>.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The form of $R$ has been chosen specifically to arrange that it increases monotonically from 0 to 1, as $r$ varies between 0 and 1, and that its first and second derivatives are both zero when $r{=}0$ and $r{=}1$. The zero derivatives are important to ensure smooth transitions between statics and dynamics, and between the build-up period and the rest of the simulation.</td>
+            </tr>
+        </table>
+        <p class="Figure">
+            <img src="../image/drawings/DynamicAnalysisRampingGraph.svg"/>
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>The OrcaFlex ramping function</td>
+            </tr>
+        </table>
+        <p><a name="RampingDown"></a>The above definition of $r$ applies in the usual case where $t_s \leq t_e$. It is also possible to have $t_s \gt t_e$, which corresponds to <i>ramping down</i> instead of up. In this case, $r$ is given by</p>
+        <p>\begin{equation}
+            r =
+            \begin{cases}
+                1                  &amp;{\text{ for } t \leq t_e} \\
+                \dfrac{t - t_s}{t_e - t_s} &amp;{\text{ for } t_e \lt t \lt t_s} \\
+                0                  &amp;{\text{ for } t \geq t_s}
+            \end{cases}
+        \end{equation}
+        </p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

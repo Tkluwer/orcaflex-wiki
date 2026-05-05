@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|General data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>General data: Results</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>General data: Results</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="SpectralDensityFundamentalFrequency"></a>Spectral density fundamental frequency</h3>
+        <p>Only available for <a href="Dynamicanalysis.htm#TimeDomainDynamicAnalysis">time domain</a> analyses. Defines the fundamental (minimum) frequency for <a href="Results,TimehistoryandXYgraphs.htm#GraphSpectralDensity">spectral density</a> graphs derived from time histories. The default value is usually quite reasonable, but smaller values may sometimes be required to achieve good resolution of the spectral form.</p>
+        <h3><a name="SampleIntervalForTimeHistorySynthesis"></a>Sample interval for time history synthesis</h3>
+        <p>Only available for <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> analyses. Defines the sample interval for <a href="Dynamicanalysis,Timehistorysynthesis.htm">time histories synthesised from frequency domain processes</a>.</p>
+        <h3><a name="WaveDriftLoadComponentSeed"></a>Wave drift load component seed</h3>
+        <p>Only available for <a href="Dynamicanalysis.htm#FrequencyDomainDynamicAnalysis">frequency domain</a> analyses at <a href="Generaldata,Frequencydomain.htm#FrequencyDomainSolutionFrequencies">low frequency</a> solution frequencies. Defines the seed used in a  random number generator to assign phases when <a href="Dynamicanalysis,Timehistorysynthesis.htm">synthesising replays and time histories</a> from frequency domain processes associated with the <a href="Vesseltheory,Frequencydomain.htm#FrequencyDomainWaveDriftLoad">wave drift load process</a>.</p>
+        <h3><a name="SimulationCalculationTimeResults"></a>Wall clock time, CPU time</h3>
+        <p>These two output values, found on the <a href="Generaldata,Propertiesreport.htm">properties report</a>, can also be obtained through the OrcaFlex automation interface. Both report the time taken to perform the dynamic simulation.</p>
+        <ul>
+            <li value="1"><b>Wall clock time</b> measures the real time, in seconds, that elapsed between the start and finish of the simulation.</li>
+            <li value="2"><b>CPU time</b> measures the total CPU time, in seconds, summed over all processors in the system.</li>
+        </ul>
+        <p>The results can be extracted using the <a href="Post-processing,OrcaFlexspreadsheet.htm">OrcaFlex post-processing spreadsheet</a>. Use the <b>Get Data</b> command with object name <b>General</b> and data name <b>WallClockTime</b> or <b>CPUTime</b>.</p>
+        <p>From the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythoninterface,Introduction.htm" target="_blank">Python</a> or <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?MATLABinterface,Introduction.htm" target="_blank">MATLAB</a> interfaces use the following code:</p>
+        <div class="codesection">WallClockTime = model.general.WallClockTime<br />CPUTime = model.general.CPUTime</div>
+        <p>From C or C++ you should call <code>C_GetDataDouble</code> passing the handle of the general data object and data name <code>"WallClockTime"</code> or <code>"CPUTime"</code>.</p>
+        <h3>Log file location(s)</h3>
+        <p>This value, also found on the <a href="Generaldata,Propertiesreport.htm">properties report</a>, can be obtained with the automation techniques described above using the name <b>LogFileLocation</b>. This value is the location of any <a href="Generaldata,Logging.htm">log files</a> used by an OrcaFlex simulation.</p>
+        <h2>Results</h2>
+        <p>For general information on selecting and producing results, see the <a href="Results,Producingresults.htm">producing results</a> topic.</p>
+        <h3>Time</h3>
+        <p>The <a href="Dynamicanalysis.htm">simulation time</a>.</p>
+        <h3>Ramp</h3>
+        <p>The <a href="Dynamicanalysis,Ramping.htm">ramping factor</a>.</p>
+        <h3>Implicit solver iteration count</h3>
+        <p>The number of iterations used by the <a href="Generaldata,Dynamics.htm#ImplicitIntegration">implicit integration scheme</a> to solve the dynamic equilibrium equations.</p>
+        <h3>Implicit solver time step</h3>
+        <p>The time step used by the <a href="Generaldata,Dynamics.htm#ImplicitIntegration">implicit integration scheme</a>. This is most useful when you are using a <a href="Generaldata,Implicitintegration.htm#ImplicitIntegrationUseVariableTimeStep">variable time step</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

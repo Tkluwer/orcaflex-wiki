@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Functions|Drawing">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>C_CreateBitmapCanvas</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>C_CreateBitmapCanvas</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>C_CreateBitmapCanvas</code> is used to create a bitmap image formed from multiple snapshots from one or more models. This functionality is used by making a sequence of function calls in this pattern:</p>
+        <ol>
+            <li value="1"><code>C_CreateBitmapCanvas</code> specifying the bitmap width and height.</li>
+            <li value="2">Multiple calls to <code><a href="C_DrawModel3DViewToBitmapCanvas.htm">C_DrawModel3DViewToBitmapCanvas</a></code>, once for each snapshot.</li>
+            <li value="3"><code><a href="C_SaveBitmapCanvas.htm">C_SaveBitmapCanvas</a></code> or <code><a href="C_SaveBitmapCanvasMem.htm">C_SaveBitmapCanvasMem</a></code> to save the final bitmap.</li>
+            <li value="4"><code><a href="C_DestroyBitmapCanvas.htm">C_DestroyBitmapCanvas</a></code> to free memory allocated by <code>C_CreateBitmapCanvas</code>.</li>
+        </ol>
+        <p>As indicated above, you can make a single call to <code>C_CreateBitmapCanvas</code> followed by calls to <code>C_DrawModel3DViewToBitmapCanvas</code>, <code><a href="C_SaveBitmapCanvas.htm">C_SaveBitmapCanvas</a></code> or <code><a href="C_SaveBitmapCanvasMem.htm">C_SaveBitmapCanvasMem</a></code> using the canvas handle obtained from <code>C_CreateBitmapCanvas</code>.</p>
+        <p>Once you have finished with the canvas, you must call <code><a href="C_DestroyBitmapCanvas.htm">C_DestroyBitmapCanvas</a></code> to free memory allocated by <code>C_CreateBitmapCanvas</code>.</p>
+        <div class="codesection">
+            <p><b>void</b> C_CreateBitmapCanvas(</p>
+            <div class="indent">
+                <p><b>int</b> Width,</p>
+                <p><b>int</b> Height,</p>
+                <p><a href="TOrcFxAPIHandle.htm">TOrcFxAPIHandle</a> *lpCanvasHandle,</p>
+                <p><b>int</b> *lpStatus</p>
+            </div>
+            <p>);</p>
+        </div>
+        <h2>Parameters</h2>
+        <h3>Width, Height (IN)</h3>
+        <p>Defines the size of the bitmap in pixels.</p>
+        <h3>lpCanvasHandle (OUT)</h3>
+        <p>Points to a variable in which the canvas handle will be returned.</p>
+        <h3>lpStatus (OUT)</h3>
+        <p>Points to a variable in which the status result for the function call will be returned.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_CreateBitmapCanvasClone.htm">C_CreateBitmapCanvasClone</a></code>, <code><a href="C_DestroyBitmapCanvas.htm">C_DestroyBitmapCanvas</a></code>, <code><a href="C_DrawModel3DViewToBitmapCanvas.htm">C_DrawModel3DViewToBitmapCanvas</a></code>, <code><a href="C_SaveBitmapCanvasMem.htm">C_SaveBitmapCanvasMem</a></code>, <code><a href="C_SaveBitmapCanvas.htm">C_SaveBitmapCanvas</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

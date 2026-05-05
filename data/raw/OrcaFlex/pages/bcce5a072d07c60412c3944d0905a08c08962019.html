@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Lines|Line data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line data: Statics convergence</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line data: Statics convergence</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The static position is obtained by an iterative process, in which OrcaFlex tries to converge on the solution in a series of steps. This process is controlled by the <b>statics convergence</b> data, found on the lines data form.</p>
+        <h3><a name="FullStaticsConvergenceControlMethod"></a>Convergence control method</h3>
+        <p>Either <b>line search</b> or <b>mag. of std. error / change</b>. We recommend using the default value, line search, but if this fails then the alternative mag. of std. error / change may succeed.</p>
+        <h3><a name="FullStaticsDoIntermediateNonTorsionSolve"></a>Do intermediate non-torsion full statics solve</h3>
+        <p>This option is only available when <a href="Linedata.htm#IncludeTorsion">torsion is included</a>.</p>
+        <ul>
+            <li value="1">When the option is <b>checked</b>, the full statics analysis is performed in two stages: line statics is first solved with torsion not modelled, and then solved again with torsion modelled. The result of the first stage is used as the starting point for the second.</li>
+            <li value="2">When the option is <b>not checked</b>, full statics is solved in a single stage with torsion modelled.</li>
+        </ul>
+        <p>The static analysis is usually quicker and more robust if the intermediate non-torsion solve is performed. However, some lines, typically those involving significant amounts of twist or <a href="Linedata,Pre-bend.htm">pre-bend</a>, may converge more robustly if the intermediate non-torsion solve is not performed.</p>
+        <h3><a name="FullStaticsMaxIterations"></a>Max iterations</h3>
+        <p>The calculation is abandoned if convergence has not been achieved after this number of steps. For some difficult cases, simply increasing this limit may be enough to obtain a solution.</p>
+        <h3><a name="FullStaticsTolerance"></a>Tolerance</h3>
+        <p>This controls the <a href="Linedata,Propertiesreport.htm#LineDataFullStaticsAccuracies">accuracy</a> of the solution. OrcaFlex accepts the line position as a static equilibrium position if the largest out-of-balance force component on any node is less than tolerance $\times$ <a href="Linedata,Propertiesreport.htm#LineTotalWeight">total weight</a>.</p>
+        <p>When torsion is included the static equilibrium position must also satisfy the condition that the largest component of out-of-balance moment on any node is less than tolerance $\times$ <a href="Linedata,Propertiesreport.htm#LineTotalWeight">total weight</a> $\times\ O\!D\urm{max}$ where $O\!D\urm{max}$ is the maximum <a href="Linetypes,Geometry,massexpansiondata.htm#LineTypeDiameters">diameter</a>, <a href="Linetypes,Contactdata.htm#LineTypeOuterContactDiameter"> outer contact diameter</a>, <a href="Linetypes,Stressdata.htm#LineTypesStressDiameters">stress diameter</a> or <a href="Linetypes,Dragliftdata.htm#LineTypeDragLiftDiameters">normal drag diameter</a> over the entire line.</p>
+        <p>Reducing the tolerance value will give a more accurate static equilibrium position, but it will take more iterations to get there. OrcaFlex may not be able to achieve the tolerance specified if it is too small, since computers have only limited numerical precision.</p>
+        <h3><a name="FullStaticsDampingParameters"></a>Min damping, max damping</h3>
+        <p>For some cases it is necessary to control the convergence process by damping down (i.e. reducing) the step taken at each stage. OrcaFlex includes an automatic damping system that chooses a suitable damping factor for each iteration, but you can define the minimum damping and maximum damping factors to be used.</p>
+        <p>Normally the default values will suffice but for difficult cases the default values can be altered. For cases that appear to make the convergence unstable, try increasing the <b>min damping</b> factor to a value greater than 1, say in the range 1 to 10. You can also try increasing the <b>max damping</b> factor, say to a value in the range 10 to 100.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>Convergence will be slower with larger damping values, so you should use the smallest values that still result in statics converging.</td>
+            </tr>
+        </table>
+        <h3><a name="FullStaticsMagOfStdErrorChangeParameters"></a>Mag. of std. error, mag. of std. Change</h3>
+        <p>These parameters are only available when the mag of std. error / change convergence control method is selected.</p>
+        <p>For some cases it may be necessary to reduce one or both of these values from their defaults. Doing so is likely to slow down the convergence, but it may be necessary in order to achieve convergence.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

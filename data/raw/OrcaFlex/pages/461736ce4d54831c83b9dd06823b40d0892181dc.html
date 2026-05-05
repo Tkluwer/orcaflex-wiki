@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Vessel types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Vessel types: How to check RAOs</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Vessel types: How to check RAOs</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>For each draught and wave direction, you should check that the curves on the <a href="Vesseltypes,CheckingRAOs.htm">complex value RAO graphs</a> are reasonably smooth and approach the circle, which is the expected long-wave limit for a free-floating vessel. Note that:</p>
+        <ul>
+            <li value="1">The curve might not approach the expected long-wave limit if the RAO data do not include values for any long waves. Wave periods over 20 seconds for ships, or 30 seconds for semisubmersibles, are considered to be sufficiently long for this purpose.</li>
+            <li value="2">The curve might also not approach the circle if the vessel is not free-floating. For example the heave displacement RAO amplitude of a tension leg platform will not approach the usual long-wave limit of 1.</li>
+            <li value="3">The circle on the yaw graph only applies to slender vessels (i.e. long in the $x$-direction and narrow in the $y$-direction).</li>
+            <li value="4">Smooth graphs can only be expected if the data includes RAOs for reasonably closely spaced periods.</li>
+        </ul>
+        <p>As examples, consider the following three graphs:</p>
+        <p class="Figure">
+            <img src="../image/drawings/checkRAOsExampleGraph1.svg"/>
+            <img src="../image/drawings/checkRAOsExampleGraph2.svg"/>
+            <img src="../image/drawings/checkRAOsExampleGraph3.svg"/>
+        </p>
+        <p>The first shows a typical, well-behaved set of displacement RAO data – the curve is smooth and the long-wave limit agrees with the expected value marked by the circle.</p>
+        <p>For a freely floating vessel, the second graph is clearly in error, since the curve does not lead to the expected long-wave limit. The RAO data for long waves (represented by the end of the curve) has the correct amplitude, but its phase differs by 180° from the expected long-wave value (represented by the circle). There are two likely causes – it may be that the phase lead/lag convention has been set wrongly (this would give a phase angle sign error), or that the convention for the direction of positive motion has been set wrongly (this would give a phase error of 180°).</p>
+        <p>The curve on the third graph approaches the expected long-wave limit, but then suddenly goes to zero. This suggests that the RAO data for infinite period has not been set correctly.</p>
+        <h3>Common problems</h3>
+        <p>It is not unusual to be given RAO data for a vessel but not be given all the conventions that apply to the data. Below are some common problems and their symptoms. But beware that several common problems have very similar symptoms, so it is not always possible to identify the problem. It is therefore important to get <a href="Vesseltypes,RAOdatachecklist.htm">as much information as possible</a> from the original RAO data supplier.</p>
+        <ul>
+            <li value="1">The quoted wave direction might be measured clockwise (viewed from above) from the $x$-direction, rather than anticlockwise (the OrcaFlex convention). The effect would be a 180° shift in the sway, roll and yaw phases.</li>
+            <li value="2">The quoted wave direction may be the direction the wave is <i>coming from</i>, rather than the direction it is <i>progressing towards</i> (the OrcaFlex convention). The effect would be to negate all the phase values.</li>
+            <li value="3">The phases may be leads instead of lags. OrcaFlex will accept either as specified by the <a href="Vesseltypes,Conventions.htm#VesselTypePhaseConvention">RAO phase conventions</a>. The effect of an error here would be to negate all the phase values.</li>
+        </ul>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|3D views">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>View parameters</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>View parameters</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The view shown in a <a href="3Dviews.htm">3D view window</a> is determined by the following parameters, which can be adjusted using the <a href="Viewcontrol.htm">view control buttons</a> or the <a href="Viewmenu.htm#MenuViewEditViewParameters">edit view parameters</a> item on the view menu.</p>
+        <h3><a name="ViewHost"></a>Relative to</h3>
+        <p>The view parameters can be given relative to <b>global</b> or relative to any <a href="Vessels.htm">vessel</a>, <a href="6Dbuoys.htm">6D buoy</a> or <a href="Shapes.htm">shape</a> object in the model. Relative to global gives the view from a fixed camera position. Relative to an object gives the view from a camera that moves with that object. This moving camera can be useful when modelling systems such as towed cases, where you want a view that tracks along with the overall movement of the model.</p>
+        <h3><a name="ViewSize"></a>Size</h3>
+        <p>The diameter of the view area. This is the length of the smaller of the 2 sides of the view window. This parameter must be greater than zero.</p>
+        <table class="example">
+            <tr>
+                <td class="caption">Example:</td>
+                <td>If the window on screen is wider than it is high, and view size = 100 then an object 100 units high would just fill the height of the window.</td>
+            </tr>
+        </table>
+        <h3><a name="ViewCentre"></a>Centre</h3>
+        <p>The coordinates, either global or object-relative, of the centre of the window.</p>
+        <h3><a name="ViewAngles"></a>Azimuth, elevation and gamma</h3>
+        <p>These determine the direction (from the view centre) from which the model is viewed and the rotation about this direction. The azimuth angle is measured from the $x$ direction towards the $y$ direction of the <b>relative-to</b> object. The elevation angle is then measured positive upwards from there. The view shown is that seen when looking from this direction, i.e. by a viewer who is in that direction from the view centre. The gamma angle rotates about this view direction.</p>
+        <table class="example">
+            <tr>
+                <td class="caption">Example:</td>
+                <td>View elevation = +90° means looking in plan view from above, and view elevation = 0°, view azimuth = 270° (or -90°) means a standard elevation view, looking along the Y axis.</td>
+            </tr>
+        </table>
+        <h3><a name="ViewWindowSize"></a>Window size</h3>
+        <p>You can adjust the size of a 3D view window either by dragging the window border, or by setting its window size on the view parameters form. The latter is sometimes useful when <a href="Printing,copyingandexportingviews.htm">exporting a view</a> or <a href="Replays.htm#ReplaysExportVideo">exporting a replay video</a>, since it makes it easier to export multiple files and produce videos with identical dimensions.</p>
+        <h3><a name="ViewGraphicsMode"></a>Graphics mode</h3>
+        <p>Can be either of</p>
+        <ul>
+            <li value="1"><b>Wire frame</b>: the model is represented using an isometric wire frame projection.</li>
+            <li value="2"><b>Shaded</b>: the model is represented as a collection of solid objects with lighting, shading, perspective and hidden line removal.</li>
+        </ul>
+        <h3><a name="ViewShadedFillMode"></a>Fill mode</h3>
+        <p>Available only for the shaded graphics mode. Can be either of the following:</p>
+        <ul>
+            <li value="1"><b>Solid</b>: the mesh triangles used to represent the model are opaque, giving the effect of solid objects. (You can specify some translucency for <a href="Environment,Drawing.htm#SeabedTranslucency">seabed drawing</a> and <a href="Shapes,Drawing.htm#ShapeShadedDrawing">plane shapes</a>.)</li>
+            <li value="2"><b>Mesh</b>: the mesh triangles are transparent, with only their edges visible.</li>
+        </ul>
+        <p>The default setting is <b>solid</b>. The <b>mesh</b> option may sometimes be useful for complex models, since it gives you the ability to look inside and through objects that otherwise are solid.</p>
+        <h3><a name="ViewShadedProjectionMode"></a>Projection mode</h3>
+        <p>Available only for shaded graphics mode. Can be either of the following:</p>
+        <ul>
+            <li value="1"><b>Perspective</b>: the model is represented with perspective projection, giving a sense of depth.</li>
+            <li value="2"><b>Parallel</b>: the model is represented with orthographic projection, maintaining the relative proportions of objects.</li>
+        </ul>
+        <p>The default setting is <b>perspective</b>. The <b>parallel</b> option helps to preserve the viewpoint when switching between wire frame and shaded modes, as the wire frame mode is effectively parallel.</p>
+        <h3><a name="ViewParametersDisturbanceVessel"></a>Disturbance vessel</h3>
+        <p>Specifies that the sea surface will be drawn as if disturbed by the presence of this vessel. If <b>(none)</b> is selected, or there are no vessels in the model, the sea surface will be drawn without disturbance.</p>
+        <h3><a name="ViewParametersDisturbancePosition"></a>Disturbance position</h3>
+        <p>The position on the sea surface at which the disturbance due to a vessel will be computed. This is only required if the sea state RAOs are being <a href="Vesseltypes,SeastatedisturbanceRAOs.htm#SeaStateInterpolation">interpolated</a> on <i>direction and period only</i>. The reason that the position is needed is that interpolation on direction and period only requires an initial position from which to construct its direction and period interpolation grid, the same grid then being used to compute the disturbance at all other points on the sea surface.</p>
+        <h3><a name="DefaultView"></a>Default view</h3>
+        <p>Each model has its own <a href="Generaldata,Drawing.htm#GeneralDefaultViewParameters">default view parameters</a> that are saved with the model data. Whenever a new 3D view is created, it starts with this default view. You can set an existing 3D view to the default view by using the <b>reset to default view</b> command (on the <a href="Viewmenu.htm#MenuView">view menu</a> or popup menu).</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+    <p>To set the default view parameters, first set up a 3D view to the default view that you want and then use the <b>set as default view</b> command (on the <a href="Viewmenu.htm#MenuView">view menu</a> or popup menu). You may find the <a href="Generaldata,Drawing.htm#GeneralDefaultViewParameters">calculated based on the model extent</a> drawing option useful here, to set a default view sized such that the entire model is displayed.</p>
+</html>

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TGraphCurve</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TGraphCurve</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TGraphCurve</code> structure is used to store the contents of a graph curve.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><b>double</b> *lpX;</p>
+                <p><b>double</b> *lpY;</p>
+            </div>
+            <p>} TGraphCurve;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. Set this member to <code>sizeof(TGraphCurve)</code> before calling a function with a <code>TGraphCurve</code> parameter.</p>
+        <h3><a name="TGraphCurve.lpX"></a>lpX</h3>
+        <p>Points to a block of memory where the X values for the curve are returned.</p>
+        <p>It is the caller's responsibility to allocate (and deallocate) this memory.</p>
+        <ul>
+            <li value="1">For frequency domain spectral density graphs, call <code>C_GetFrequencyDomainSpectralDensityGraph</code> passing <code>NULL</code> as the <code><a href="C_GetFrequencyDomainSpectralDensityGraph.htm#C_GetFrequencyDomainSpectralDensityGraph.lpGraph">lpGraph</a></code> parameter and use the value returned in <code><a href="C_GetFrequencyDomainSpectralDensityGraph.htm#C_GetFrequencyDomainSpectralDensityGraph.lpNumOfGraphPoints">lpNumOfGraphPoints</a></code> to determine how much memory to allocate. The same pattern is used with <code><a href="C_GetFrequencyDomainSpectralDensityGraphFromProcess.htm">C_GetFrequencyDomainSpectralDensityGraphFromProcess</a></code>.</li>
+            <li value="2">For spectral response graphs, call <code>C_GetSpectralResponseGraph</code> passing <code>NULL</code> as the <code><a href="C_GetSpectralResponseGraph.htm#C_GetSpectralResponseGraph.lpGraph">lpGraph</a></code> parameter and use the value returned in <code><a href="C_GetSpectralResponseGraph.htm#C_GetSpectralResponseGraph.lpNumOfGraphPoints">lpNumOfGraphPoints</a></code> to determine how much memory to allocate. The same pattern is used with <code><a href="C_GetFrequencyDomainSpectralResponseGraphFromProcess.htm">C_GetFrequencyDomainSpectralResponseGraphFromProcess</a></code>.</li>
+        </ul>
+        <h3><a name="TGraphCurve.lpY"></a>lpY</h3>
+        <p>Points to a block of memory where the Y values for the curve are returned. This memory should be allocated and deallocated in the same way as the memory for <code>lpX</code>.</p>
+        <h2>See also</h2>
+        <p><code><a href="C_GetFrequencyDomainSpectralDensityGraph.htm">C_GetFrequencyDomainSpectralDensityGraph</a></code>, <code><a href="C_GetSpectralResponseGraph.htm">C_GetSpectralResponseGraph</a></code>, <code><a href="C_GetFrequencyDomainSpectralDensityGraphFromProcess.htm">C_GetFrequencyDomainSpectralDensityGraphFromProcess</a></code>, <code><a href="C_GetFrequencyDomainSpectralResponseGraphFromProcess.htm">C_GetFrequencyDomainSpectralResponseGraphFromProcess</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

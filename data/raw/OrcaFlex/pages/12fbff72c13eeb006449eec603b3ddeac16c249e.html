@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|6D buoys">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>6D buoys: Applied loads</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>6D buoys: Applied loads</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>You can apply to the buoy external <b>global loads</b>, which are given by their components of applied force and applied moment, with respect to global axes. These components can be constant, vary with <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> (via a <a href="Variabledata.htm#TabularVariableData">tabular variable data source</a> or a <a href="Pythonappliedloads.htm">Python applied load</a>) or be given by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a>. If the buoy rotates then the loads (which are with respect to <i>global</i> axes) do not rotate with it.</p>
+        <p>You can also apply external <b>local loads</b> that <i>do</i> rotate with the buoy. These are specified by the components of applied force and applied moment with respect to <i>buoy</i> axes. Again, these components may be constant, vary with <a href="Dynamicanalysis.htm#TimeOrigins">simulation time</a> or be given by an <a href="Externalfunctions.htm#ExternalFunctionVariableData">external function</a>. If the buoy rotates then these loads <i>do</i> rotate with it, making them suitable for modelling thrusters, for example.</p>
+        <p>In both cases the point of application of the load is specified by giving its $(x,y,z)$ coordinates relative to the <i>buoy</i> origin and with respect to <i>buoy</i> axes.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

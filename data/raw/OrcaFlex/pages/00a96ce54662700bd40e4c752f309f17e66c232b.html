@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="User interface|Menus">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>File menu</title>
+        <script src="../SkinSupport/MadCapBody.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapUtilities.js">/*<![CDATA[*/ /*]]>*/</script>
+        <script src="../SkinSupport/MadCapHighlighter.js">/*<![CDATA[*/ /*]]>*/</script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td><a name="MenuFile"></a>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>File menu</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <h3><a name="MenuFileNew"></a>
+            <img src="../image/175/New.png" width="22px" /> New</h3>
+        <p>Deletes all objects from the model and resets data to default values.</p>
+        <h3><a name="MenuFileNewVariationModel"></a>New variation model</h3>
+        <p>Deletes all objects from the model and creates a new <a href="Variationmodels.htm">variation model</a>, <a href="Variationmodels.htm#VariationModelsChangeTracking">tracking changes</a> against a <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a> selected by the user.</p>
+        <h3><a name="MenuFileNewRestartAnalysis"></a>New restart analysis</h3>
+        <p>Deletes all objects from the model and creates a new <a href="Restartanalyses.htm">restart analysis</a>, restarting from a <a href="Variationmodels.htm#VariationModelsParentModels">parent model</a> selected by the user.</p>
+        <h3><a name="MenuFileOpen"></a>
+            <img src="../image/175/Open.png" width="22px" /> Open</h3>
+        <p>Open an OrcaFlex file – either a <a href="Datafiles.htm">data file</a> (<code>.dat</code> or <code>.yml</code>), <a href="Simulationfiles.htm">simulation file</a> (<code>.sim</code>) or <a href="Importinghydrodynamicdata,OrcaWave.htm">OrcaWave results file</a> (<code>.owr</code>).</p>
+        <p><a name="DragAndDrop"></a>You can also open an OrcaFlex file from Windows Explorer by dragging and dropping onto the OrcaFlex window, or by <a href="InstallingOrcaFlex.htm#OrcinaShellExtension">double-clicking on the file</a>.</p>
+        <p>If you open a data file then OrcaFlex reads in the data, whereas if you select a simulation file then OrcaFlex reads in both the data and the simulation results. To read just the data from a simulation file, you can use the <a href="#MenuFileOpenData">open data</a> menu item.</p>
+        <h3><a name="MenuFileSave"></a>
+            <img src="../image/175/Save.png" width="22px" /> Save</h3>
+        <p>Save an OrcaFlex file – either a <a href="Datafiles.htm">data file</a> (<code>.dat</code> or <code>.yml</code>) or a <a href="Simulationfiles.htm">simulation file</a> (<code>.sim</code>) – to the currently selected file name. If a file of that name already exists then it is overwritten.</p>
+        <p>If calculation results (either statics or dynamics) are available then a simulation file will be saved. Otherwise a data file will be saved.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>You cannot save a dynamic simulation while it is running – you must <a href="Calculationmenu.htm#MenuCalculationPauseSimulation">pause</a> the simulation first.</td>
+            </tr>
+        </table>
+        <h3><a name="MenuFileSaveAs"></a>
+            <img src="../image/175/SaveAs.png" width="22px" /> Save as</h3>
+        <p>This is the same as <a href="#MenuFileSave">save</a> but allows you to specify the file name to save to.</p>
+        <p>When saving data you can choose either the <a href="Datafiles.htm">binary file format</a> (<code>.dat</code>) or the <a href="Datafiles.htm">text file format</a> (<code>.yml</code>) from the <i>save as type</i> drop down list.</p>
+        <h3><a name="MenuFileOpenData"></a>Open data</h3>
+        <p>Read the data from an existing <a href="Datafiles.htm">data file</a>, <a href="Simulationfiles.htm">simulation file</a> or <a href="Importinghydrodynamicdata,OrcaWave.htm">OrcaWave results file</a>, replacing the existing model. If a simulation file is specified then OrcaFlex reads just the data from it, ignoring the simulation results in the file.</p>
+        <h3><a name="MenuFileSaveData"></a>Save data</h3>
+        <p>Save the data to the currently selected file name, using extension <code>.dat</code> or <code>.yml</code>. If a file of that name already exists then it is overwritten.</p>
+        <h3><a name="MenuFileSaveDataAs"></a>Save data as</h3>
+        <p>This is the same as <a href="#MenuFileSaveData">save data</a> but allows you to specify the file name to save to.</p>
+        <p>You can choose either the <a href="Datafiles.htm">binary file format</a> (<code>.dat</code>) or the <a href="Datafiles.htm">text file format</a> (<code>.yml</code>) from the <i>save as type</i> drop down list.</p>
+        <h3><a name="MenuFileCompareData"></a>Compare data</h3>
+        <p><a href="Comparingdata.htm">Compares</a> the data of two OrcaFlex models.</p>
+        <h3><a name="MenuFileOpenContainingFolder"></a>Open containing folder</h3>
+        <p>Opens a file explorer window and selects the current file.</p>
+        <h3><a name="MenuFileCopyToClipboard"></a>Copy to clipboard</h3>
+        <p>Opens a sub-menu the allows you to copy the following text to the clipboard:</p>
+        <ul>
+            <li value="1"><b>File name</b>: the name of the current file, excluding any drive and directory components</li>
+            <li value="2"><b>Full path</b>: the full path of the current file</li>
+            <li value="3"><b>Directory</b>: the directory which contains the current file</li>
+        </ul>
+        <h3><a name="MenuFileProperties"></a>Properties</h3>
+        <p>Displays the system file properties dialog for the current file. This is mainly intended to make it easier to find the full path for files with long names.</p>
+        <h3><a name="MenuSubmitToDOF"></a>Submit to Distributed OrcaFlex</h3>
+        <p>Submit the current file for processing by <a href="https://www.orcina.com/support/distributedorcaflex/" target="_blank">Distributed OrcaFlex</a>. For this option to be available, either the Distributed OrcaFlex viewer or client must also be installed on the machine.</p>
+        <h3><a name="MenuFileSelectedPrinter"></a>Selected printer</h3>
+        <p>Allows you to change the selected printer.</p>
+        <h3><a name="MenuPrinterSetup"></a>Printer setup</h3>
+        <p>Opens the Windows <b>printer setup</b> dialog.</p>
+        <h3><a name="MenuFilePrint"></a>
+            <img src="../image/175/Printer.png" width="22px" /> Print</h3>
+        <p>Display the print form dialog, allowing you to print <a href="3Dviews.htm">3D views</a>, <a href="Graphs.htm">graphs</a>, <a href="Spreadsheets.htm">spreadsheets</a> or <a href="Textwindows.htm">text Windows</a>.</p>
+        <h3><a name="MenuFileMRU"></a>Most recent files</h3>
+        <p>List of the most recently used files. Selecting an item on the list causes the file to be opened.</p>
+        <h3><a name="MenuFileExit"></a>Exit</h3>
+        <p>Close OrcaFlex.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

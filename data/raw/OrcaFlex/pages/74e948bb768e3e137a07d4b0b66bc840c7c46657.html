@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory|Static analysis|Line statics">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Line statics: User specified starting shape</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Line statics: User specified starting shape</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>We no longer recommend user specified starting shape because there are now more efficient and effective ways of solving problems that would previously have been solved with this method. For many of the use cases where user specified starting shape would once have been applicable, <a href="Restartanalyses.htm">restart analyses</a> should now be preferred.</td>
+            </tr>
+        </table>
+        <p>The user specified starting shape statics method involves no calculation. Instead, you specify the node positions and, if <a href="Linedata.htm#IncludeTorsion">torsion is included</a>, their orientations, directly.</p>
+        <p>This method allows you to start calculations using line configurations that have already been calculated. The starting shape data can be set from the configuration of a completed calculation by using the <a href="Modelmenu.htm#StaticsDataUseSpecifiedStartingShapeforLines">Model | Use specified starting shape for lines</a> menu item.</p>
+        <p>In order to use the user specified starting shape statics configuration directly in a subsequent dynamic analysis, you also need to suppress the other parts of the static analysis by disabling <a href="Generaldata,Statics.htm#LineStaticsStep2Policy">step 2 line statics</a> and <a href="Generaldata,Statics.htm#WholeSystemStaticsEnabled">whole system statics</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

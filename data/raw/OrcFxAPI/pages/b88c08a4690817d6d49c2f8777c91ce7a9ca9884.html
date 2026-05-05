@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TExternallyCalculatedImposedMotionStructValue</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TExternallyCalculatedImposedMotionStructValue</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><code>TExternallyCalculatedImposedMotionStructValue</code> is the data structure used to represent the calculated value for a vessel primary motion external function, or a constraint imposed motion external function. The value is passed in the <code><a href="TExtFnInfo.htm#TExtFnInfo.lpStructValue">lpStructValue</a></code> field of <code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>.</p>
+        <p>The fields in this structure define, in 6 degrees of freedom, the position, velocity and acceleration of a child-frame relative to a parent-frame.</p>
+        <ul>
+            <li value="1">For vessel primary motion, we define the parent-frame to be the global axes, and the child-frame to be the vessel primary axes.</li>
+            <li value="2">For constraint imposed motion, we define the parent-frame to be the constraint in-frame, and the child-frame to be the constraint out-frame.</li>
+        </ul>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Position;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> Orientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Velocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> AngularVelocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Acceleration;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> AngularAcceleration;</p>
+            </div>
+            <p>} TExternallyCalculatedImposedMotionStructValue;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure. This member is set by OrcaFlex before it calls the external function.</p>
+        <p>This member must not be altered.</p>
+        <h3>Position</h3>
+        <p>The position of the child-frame, relative to and with respect to the parent-frame.</p>
+        <h3>Orientation</h3>
+        <p>A 3 by 3 matrix containing the orientation of the child-frame, relative to the parent-frame. The rows of this matrix are unit vectors in the child-frame axes directions, expressed as vector components with respect to the axes of the parent-frame.</p>
+        <h3>Velocity</h3>
+        <p>The velocity of the child-frame, relative to and with respect to the parent-frame.</p>
+        <h3>AngularVelocity</h3>
+        <p>The angular velocity of the child-frame, relative to the parent-frame, but reported with respect to the axes of the child-frame.</p>
+        <h3>Acceleration</h3>
+        <p>The acceleration of the child-frame, relative to and with respect to the parent-frame.</p>
+        <h3>AngularAcceleration</h3>
+        <p>The angular acceleration of the child-frame, relative to the parent-frame, but reported with respect to the axes of the child-frame.</p>
+        <h2>See also</h2>
+        <p><a href="Externalfunctions.htm">External Functions</a>, <code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

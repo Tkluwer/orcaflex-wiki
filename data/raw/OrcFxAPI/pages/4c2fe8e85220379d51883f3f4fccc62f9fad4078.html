@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="C++ interface|Data structures and types">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../OrcFxAPI.css" /><title>TBuoyInstantaneousCalculationData</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>TBuoyInstantaneousCalculationData</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>The <code>TBuoyInstantaneousCalculationData</code> contains information about the <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">instantaneous state</a> of a 6D buoy. This information is available for applied load <a href="Externalfunctions.htm">external functions</a> for 6D Buoys.</p>
+        <div class="codesection">
+            <p><b>typedef struct</b> {</p>
+            <div class="indent">
+                <p><b>int</b> Size;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Position;</p>
+                <p><a href="TVector,TMatrix.htm">TMatrix</a> Orientation;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> Velocity;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> AngularVelocity;</p>
+                <p><b>double</b> ProportionWet;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> WettedCentroidPosition;</p>
+                <p><a href="TVector,TMatrix.htm">TVector</a> FluidVelocity;</p>
+                <p><b>double</b> FluidDensity;</p>
+            </div>
+            <p>} TBuoyInstantaneousCalculationData;</p>
+        </div>
+        <h2>Members</h2>
+        <h3>Size</h3>
+        <p>Specifies the size, in bytes, of this data structure.</p>
+        <h3>Position</h3>
+        <p>The <b>global axes</b> X,Y,Z coordinates of the position of the buoy origin relative to the global origin.</p>
+        <h3>Orientation</h3>
+        <p>A matrix containing the orientation of the buoy, relative to <b>global axes</b>. The matrix is in row-major order, so the first 3 elements are the first row, the next 3 the second row and the last 3 the third row. These rows contain the global axes components of the unit vectors in the buoy local x-, y- and z-axes directions: the first 3 elements of the matrix (first row) are the global axes components of the buoy local x-direction, the next 3 elements (second row) are the global axes components of the buoy local y-direction, and the last 3 (third row) are the global axes components of the buoy local z-direction.</p>
+        <h3>Velocity</h3>
+        <p>The X,Y,Z components in the <b>global axes</b> directions, of the velocity of the buoy origin relative to global.</p>
+        <h3>AngularVelocity</h3>
+        <p>The x,y,z components in the <b>buoy axes</b> directions, of the angular velocity of the buoy relative to global.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This vector is given in <b>buoy axes</b> components, <b>not global axes</b> components.</td>
+            </tr>
+        </table>
+        <h3>ProportionWet</h3>
+        <p>The proportion of the buoy that is submerged in the sea. The value is in the range 0 to 1, a value of 0 meaning no submersion and 1 meaning completely submerged.</p>
+        <p>Available for Lumped Buoys only.</p>
+        <h3>WettedCentroidPosition</h3>
+        <p>The buoy local axes coordinates of the position of the centroid of the wetted portion of the buoy, relative to the buoy origin. If the buoy is full submerged (<code>ProportionWet</code>=1) then this is the centre of volume as specified in the buoy data form. If <code>ProportionWet</code> is zero then <code>WettedCentroidPosition</code> is zero.</p>
+        <p>Available for Lumped Buoys only.</p>
+        <h3>FluidVelocity</h3>
+        <p>The global axes X,Y,Z components of the velocity of the fluid (current and wave combined) relative to global, at the buoy's wetted centroid. If <code>ProportionWet</code> is zero then <code>FluidVelocity</code> is zero.</p>
+        <p>Available for Lumped Buoys only.</p>
+        <h3>FluidDensity</h3>
+        <p>The density of the fluid at the buoy's wetted centroid. If <code>ProportionWet</code> is zero then <code>FluidDensity</code> is zero.</p>
+        <p>Available for Lumped Buoys only.</p>
+        <p>This density value is given in units consistent with the model's length and force units. For example suppose that you wished to use the fluid density $\rho$ in a drag formula: $\frac{1}{2} \rho A V^2$. If your model uses US units of length=ft, mass=kp and force=kp then the formula $\frac{1}{2} \rho A V^2$ does not give a force in kps. Instead you must use the so called mass density $\rho / g = \rho / 32.174$ so that the drag formula becomes $\frac{1}{2} (\rho / g) A V^2$.</p>
+        <p>OrcaFlex internally uses the convention that density values are mass densities so that formulae like $\frac{1}{2} \rho A V^2$ can be written in their natural form. Accordingly the value passed to the external function in <code>TBuoyInstantaneousCalculationData</code> is a mass density and can be used directly in formulae like $\frac{1}{2} \rho A V^2$.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>The above issue does not arise in OrcaFlex standard SI units of of length=m, mass=te and force=kN because these are a consistent set of units.</td>
+            </tr>
+        </table>
+        <p>See also</p>
+        <p><code><a href="TExtFnInfo.htm">TExtFnInfo</a></code>, <a href="Nativeexternalfunctions,Instantaneouscalculationdata.htm">Instantaneous Calculation Data</a>.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

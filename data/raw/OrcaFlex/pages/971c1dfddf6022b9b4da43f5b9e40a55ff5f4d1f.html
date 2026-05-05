@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Transferring parent model state for restart analyses</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Transferring parent model state for restart analyses</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>If no data changes have been made between a <a href="Restartanalyses.htm">restart analysis</a> and its parent model, then all the state from the parent model is transferred into the child before the restart analysis is performed. This means that the restart picks up from exactly where the parent analysis left off, just like extending an existing simulation. Examples of such state include <a href="Frictiontheory.htm#FrictionTargetPosition">friction target positions</a>, <a href="Linetheory,Calculationstage2bendmoments.htm#HystereticBending">hysteretic bending history</a>, vessel added mass and damping <a href="Vesseltheory,Impulseresponseandconvolution.htm">convolution integrals</a> etc.</p>
+        <p>If data changes have been made, then OrcaFlex will still attempt to transfer any relevant state from the parent model. However, in practice, certain data changes may either render the parent state redundant or else be completely incompatible. In such cases, OrcaFlex will either:</p>
+        <ul>
+            <li value="1">Import as much state as possible and continue.</li>
+            <li value="2">Neglect the relevant history and restart that particular aspect of the model from scratch.</li>
+            <li value="3"><a href="Restartanalyses.htm#RestartsInvalidRestart">Block</a> the analysis from proceeding any further.</li>
+        </ul>
+        <p>Which policy is adopted depends upon the particular aspect of the model in question and the nature of the data that has changed.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>When we talk about data changes in this topic we obviously mean data whose values have been modified. But additionally we refer to data whose values have not been modified, but that have been marked as changed using the <a href="Variationmodels.htm#VariationModelsChangeTracking">always mark selected items as changed</a> item on the popup menu.</td>
+            </tr>
+        </table>
+        <h2>Friction</h2>
+        <p>For line seabed friction in a static restart, the treatment depends upon the line statics <a href="Linedata,Statics.htm#LineStaticsSeabedFrictionPolicy">seabed friction policy</a>. For line seabed friction in a dynamic restart, friction target positions are loaded from the parent simulation.</p>
+        <p>For other friction models (<a href="Shapetheory.htm#ElasticSolids">shape friction</a>, <a href="Linecontact,Modelling.htm">line contact friction</a>, <a href="Supports,Modelling.htm">supports friction</a>), if the appropriate <a href="Frictioncoefficientsdata.htm">friction coefficient</a> is non-zero, then OrcaFlex will attempt to load the friction target positions from the parent simulation. Failing this, it will initialise the restart analysis such that the friction target positions are equal to the contact positions at the start of the restart.</p>
+        <p>So long as key data are not changed in the restart, OrcaFlex will be able to load the friction target positions from the parent simulation. In a number of circumstances, however, data changes can make it impossible to load the target friction positions. For example:</p>
+        <ul>
+            <li value="1">If one or both of the contacting objects was not present in the parent simulation, then friction target positions are not transferred.</li>
+            <li value="2">The number of 6D buoy penetrators has changed. The 6D buoy penetrators are defined by the wire frame vertices, so changes to this data can result in friction target positions not being transferred.</li>
+            <li value="3">For line contact relationships, at each penetrating node, friction target positions are transferred if and only if the number of penetrators in the restart analysis match the number in the parent simulation.</li>
+            <li value="4">For line support friction, target positions are transferred if and only if the number of supports and the number of cylinders on each support match those numbers in the parent simulation.</li>
+        </ul>
+        <h2>Line seabed sections</h2>
+        <p>The only <a href="Linedata,Seabed.htm#SeabedSections">seabed section</a> data that have inheritable restart state are the lateral and axial <a href="Linetheory,Seabedtangentialresistance.htm">tangential resistance profiles</a>. Their restart policy is explained in the associated <a href="Linetheory,Seabedtangentialresistance.htm#Restarts">theory topic</a>.</p>
+        <h2>Line covered sections</h2>
+        <p>The restart policy for line <a href="Linedata,Seabed.htm#CoveredSections">covered sections</a> is explained in the associated <a href="Linetheory,Buriedlines.htm#Restarts">theory topic</a>.</p>
+        <h2>Winches</h2>
+        <p>Winches operate in two broad <a href="Winches,Control.htm#ControlMode">control modes</a>: length-controlled and tension-controlled. In a restart, the winch state transferred is dictated by the control mode specified in the restart:</p>
+        <ul>
+            <li value="1">If the winch mode is length-controlled in the restart, then the winch length is transferred from the parent to the restart.</li>
+            <li value="2">If the winch mode is tension-controlled in the restart, then the winch tension is transferred from the parent to the restart.</li>
+        </ul>
+        <p>In a static restart, if the winch control value data is modified, then state is not transferred and the specified value is used in the restart analysis.</p>
+        <h2>Hysteresis for line and constraint stiffnesses</h2>
+        <p>Hysteresis model state will be transferred from the parent simulation to the restart whenever the stiffness data is unchanged. If the stiffness data is changed in the restart, then the state is not transferred, and the hysteresis model is restarted as it would be in an initial analysis.</p>
+        <p>When the <a href="Linetypes,Structuredata.htm#HystereticBendingStaticsModel">depressurised static model</a> for line bending is selected, the depressurised model is always applied during static analysis (both for initial static analyses, and restarted static analyses). If you do not want this behaviour over a restart (e.g. you only want it in the initial static analysis) then you can change to the pressurised static model in the restart and hysteresis model state will be transferred.</p>
+        <h2>Frequency dependent added mass and damping</h2>
+        <p>The <a href="Vesseltheory,Impulseresponseandconvolution.htm">convolution integral</a> used for frequency dependent added mass and damping loads is calculated using the history of vessel velocity. This history of velocity is transferred to the restart provided that <a href="Generaldata,Analysis.htm#AnalysisStaticsEnabled">statics is disabled</a> for the restart, and that no data that impacts the convolution integral evaluation has been changed. These data are:</p>
+        <ul>
+            <li value="1">Simulation time step.</li>
+            <li value="2">The <a href="Vesseldata.htm#VesselDataVesselType">vessel type</a> or <a href="Vesseldata.htm#VesselDataDraught">draught</a> specified in the vessel data.</li>
+            <li value="3">The <a href="Vesseltypes,Multibodydata.htm#SettingUpMultibodyGroup">vessel type and draught specified when defining interacting bodies</a> for a multibody group.</li>
+            <li value="4">The added mass and damping data <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeAddedMassAndDampingIRFParameters">time step, cutoff time or cutoff tolerance</a>.</li>
+        </ul>
+        <p>If any of this data is changed in the restart then the convolution integral is re-initialised with an empty velocity history.</p>
+        <h2>Static position wave calculation method and sea state RAOs</h2>
+        <p>For objects using the <a href="Environment,Wavecalculation.htm#StaticInterpolated">static position (interpolated) wave calculation method</a>, the object's position at the end of the static analysis is used to determine the wave kinematics observed by the object. For a dynamic restart (i.e. a restart with <a href="Generaldata,Analysis.htm#AnalysisStaticsEnabled">statics disabled</a>) the static position is transferred from the parent simulation and used in the restart for calculating the wave kinematics observed by the object.</p>
+        <p>In some circumstances, due to data changes, the static position cannot be transferred from the parent simulation, and the position at the start of the dynamic restart is used in its place.</p>
+        <p>In a simular vein, when using sea state RAOs that are interpolated on direction and period only (known informally as 2D interpolation), the interpolation is based on the static position of the object. Again, this static position will be transferred if no data changes have been made that would invalidate it.</p>
+        <p>Data changes that invalidate transferring static position include changes to:</p>
+        <ul>
+            <li value="1">Object position or orientation</li>
+            <li value="2">Disturbance vessel</li>
+            <li value="3">Lumped buoy centroid position</li>
+            <li value="4">Stack buoy cylinder geometry</li>
+            <li value="5">Wing position</li>
+        </ul>
+        <h2>Frequency domain VIV</h2>
+        <p>When the line statics VIV method is set to either SHEAR7 or VIVA, the line's drag coefficients are calculated by the VIV program. These drag coefficients are calculated during the static analysis, and then used during subsequent dynamics. The drag coefficients will be re-calculated in a restart analysis, if and only if <a href="Generaldata,Analysis.htm#AnalysisStaticsEnabled">statics is enabled</a> in the restart analysis.</p>
+        <h2>External functions</h2>
+        <p>Many externals functions are defined from the instantaneous state of the simulation. For externals functions of this nature, there is therefore no state to transfer for restart analyses. However, some external functions do depend on historical state. These are the external functions that respond to the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Nativeexternalfunctions,Statestorage.htm" target="_blank"><code>eaStoreStateCreate</code> action</a> (for native external functions) or implement the <a href="https://www.orcina.com/webhelp/OrcFxAPI/Redirector.htm?Pythonexternalfunctions.htm#StoreState" target="_blank">StoreState method</a> (for Python external functions).</p>
+        <p>For a dynamic restart (i.e. a restart with <a href="Generaldata,Analysis.htm#AnalysisStaticsEnabled">statics disabled</a>) the external function state will usually be transferred from the parent simulation, and passed to the external function in the restart analysis. The state will not be transferred if any of the <a href="Externalfunctions.htm">external function data</a> (source, script, file name, function name or initial value) has changed.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

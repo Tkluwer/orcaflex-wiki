@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Fatigue analysis">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Fatigue analysis: S-N and T-N curves</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Fatigue analysis: S-N and T-N curves</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$\newcommand{\logcom}{\log_{10}}$
+        </div>
+        <h3><a name="FatigueSNCurves"></a>S-N curves</h3>
+        <p>An S-N curve defines the number of cycles to failure, $N(S)$, when a material is repeatedly cycled through a given stress range $S$. OrcaFlex uses the S-N curve to calculate the <a href="Fatigueanalysis,Howdamageiscalculated.htm">damage</a> in a fatigue analysis. If needed you can define a number of different S-N curves and use them at different arc lengths along a line.</p>
+        <p>With each S-N curve you must also specify an associated stress <b>endurance limit</b>, $F_\mathrm{L}$, which is the stress range below which no damage occurs.</p>
+        <p>The S-N curve itself can be specified either by <b>parameters</b> or by a <b>table</b>.</p>
+        <p>To specify the curve by <b>parameters</b>, you define parameters $\logcom(a)$ and $m$; the curve is given by either of the following equivalent formulae
+        \begin{equation}
+            \begin{aligned}
+                N &amp;= aS^{-m} \\
+                \logcom N &amp;= \logcom a - m \logcom S
+            \end{aligned}
+        \end{equation}
+        The curve is either linear or bilinear, depending on the value of <b>region boundary</b>. If this is infinity the curve is linear; otherwise it is bilinear.</p>
+        <p>A bilinear curve, is specified by parameters $\logcom a_1$, $m_1$ for the low-cycle region $(N \leq \textrm{region boundary})$ and $\logcom a_2$, $m_2$ for the high cycle region $(N \gt \textrm{region boundary})$. Because the curve must be continuous, the value of $\logcom a_2$ is determined by $\logcom a_1$, $m_1$, $m_2$ and the region boundary. Hence $\logcom a_2$ is reported, but cannot be modified. The bilinear S-N curve is thus given by
+        \begin{equation}
+            \logcom(N) =
+                \begin{cases}
+                    \logcom a_1 - m_1 \logcom S &amp; \text{if $N \leq$ region boundary} \\
+                    \logcom a_2 - m_2 \logcom S &amp; \text{if $N \gt$ region boundary}
+                \end{cases}
+        \end{equation}
+        To specify the curve by a <b>table</b>, you give a table of pairs of values of $S$ and $N$. For other values of $S$ we use log-linear interpolation or extrapolation to find the corresponding value of $N$.</p>
+        <p><b>Mean stress</b> effects can be accounted for, if required, by selecting one of the  <a href="Fatigueanalysis,Howdamageiscalculated.htm#FatigueMeanStressEffects">available models</a>.</p>
+        <h3>S-N curve units</h3>
+        <p>The S-N curve entered must be consistent with the fatigue analysis units. S-N curve data are typically quoted with stress in MPa, but what if your fatigue analysis uses some other stress units? You can handle this as follows. Change the <a href="Fatigueanalysis,Data.htm#FatigueUnits">fatigue analysis units</a> and set the units system to be <b>user</b>, the length units to be <b>m</b> and the force units to be <b>MN</b>. This corresponds to stresses in MPa, so you can now enter the S-N data in terms of MPa. Finally, restore the units to those that you want for the fatigue analysis. The S-N data (either parameters or tabular) will automatically be converted to the new units.</p>
+        <h3><a name="FatigueTNCurves"></a>T-N curves</h3>
+        <p>For mooring fatigue, <a href="Fatigueanalysis,Howdamageiscalculated.htm#FatigueMooringDamageCalculation">damage is calculated</a> from T-N curves. These define the number of cycles to failure, $N(T)$, when a material is repeatedly cycled through a given <a href="Lineresults,Forces.htm#LineResultsEffectiveTension">effective tension</a> range $T$.</p>
+        <p>The T-N curve can be specified either by <b>parameters</b> or by a <b>table</b>.</p>
+        <p>To specify the curve by <b>parameters</b>, you give three parameters, $m$, $k$ and the reference breaking strength (RBS); the curve is given by
+        \begin{equation}
+            N = k\left(\frac{T}{\textrm{RBS}}\right)^{-m}
+        \end{equation}
+        To specify the curve by a <b>table</b>, you give a table of pairs of values of $T$ and $N$. For other values of $T$ we use log-linear interpolation or extrapolation to find the corresponding value of $N$.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

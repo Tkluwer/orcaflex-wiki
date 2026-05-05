@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xml:space="preserve" overflow="hidden" width="1939.000" height="187.030" viewbox="0 0 1939.000 187.030">
+  <!--Original dimensions (w,h) 1939.000 643.000
+Desired dimensions 564.000 187.030-->
+  <ns0:g transform="scale(0.291) matrix(1 0 0 1 0 -165)">
+    <ns0:path d="M0 0 1597 363" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" transform="matrix(1 0 0 -1 165.5 598.5)" />
+    <ns0:path d="M0.417287-2.25335 49.9557 6.9204 49.1211 11.4271-0.417287 2.25335ZM26.9149-13.3433 54.0104 10.0019 20.352 22.0964C19.1609 22.5244 17.8484 21.9058 17.4204 20.7147 16.9924 19.5236 17.611 18.2111 18.8021 17.7831L48.7634 7.01708 48.0425 10.9099 23.9232-9.87105C22.9644-10.6972 22.8568-12.1442 23.6829-13.103 24.5091-14.0619 25.9561-14.1695 26.9149-13.3433Z" transform="matrix(1 0 0 -1 1052.5 396.5)" />
+    <ns0:rect x="781" y="223" width="423" height="130" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 786.042 277)">Direction of </ns0:text>
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 786.042 338)">Maximum Slope</ns0:text>
+    <ns0:path d="M1377.64 324.492C1408.67 337.182 1431.5 405.411 1431.5 485.5L1367.5 485.5Z" fill="#FFFFFF" fill-rule="evenodd" />
+    <ns0:path d="M1377.64 324.492C1408.67 337.182 1431.5 405.411 1431.5 485.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd" />
+    <ns0:path d="M682.5 484.5 1757.5 484.5" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="4.58333 4.58333" fill="none" fill-rule="evenodd" />
+    <ns0:rect x="1453" y="354" width="337" height="96.9999" fill="#FFFFFF" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 1457.5 408)">Slope</ns0:text>
+    <ns0:path d="M491 521C491 514.373 497.492 509 505.5 509 513.508 509 520 514.373 520 521 520 527.628 513.508 533 505.5 533 497.492 533 491 527.628 491 521Z" fill-rule="evenodd" />
+    <ns0:text font-family="Arial,Arial_MSFontService,sans-serif" font-weight="400" font-size="50" transform="matrix(1 0 0 1 426.823 720)">Point on Plane</ns0:text>
+    <ns0:path d="M518.256 657.964 501.175 575.408 505.664 574.479 522.744 657.036ZM491.11 604.394 502.498 570.49 526.404 597.091C527.25 598.033 527.173 599.482 526.232 600.328 525.29 601.174 523.841 601.096 522.995 600.155L501.715 576.475 505.592 575.673 495.454 605.853C495.051 607.053 493.752 607.699 492.552 607.296 491.353 606.893 490.707 605.593 491.11 604.394Z" />
+    <ns0:path d="M0 0 199 48.0001" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="4.58333 4.58333" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 217.5 586.5)" />
+    <ns0:path d="M0 0 124 29.9999" stroke="#000000" stroke-width="4.58333" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="4.58333 4.58333" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 1887.5 206.5)" />
+    <ns0:rect x="2.4999" y="167.5" width="1933" height="639" stroke="#000000" stroke-width="3.4375" stroke-miterlimit="8" fill="none" />
+  </ns0:g>
+</ns0:svg>

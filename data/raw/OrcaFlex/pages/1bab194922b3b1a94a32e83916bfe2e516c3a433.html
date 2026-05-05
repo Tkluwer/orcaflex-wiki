@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results|Vessels|Importing hydrodynamic data">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Importing hydrodynamic data: OrcaWave</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Importing hydrodynamic data: OrcaWave</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a href="https://www.orcina.com/webhelp/OrcaWave/" target="_blank">OrcaWave</a> outputs its results to a binary file with an <code>.owr</code> extension, from which OrcaFlex can import the hydrodynamic data. Unlike other hydrodynamic data files (e.g. <a href="Importinghydrodynamicdata,AQWA.htm">AQWA</a> and <a href="Importinghydrodynamicdata,WAMIT.htm">WAMIT</a> files), <code>.owr</code> files can be opened directly in OrcaFlex (e.g. by using the <a href="Filemenu.htm">file menu</a>). This is in addition to being imported into existing vessel type objects in the <a href="Importinghydrodynamicdata.htm">same way</a> that other hydrodynamic data formats are imported.</p>
+        <h2>Opening OrcaWave files in OrcaFlex</h2>
+        <p>It is possible to open an <code>.owr</code> file directly in OrcaFlex via the <a href="Filemenu.htm">file menu</a>. This process is fully automatic and is the easiest way to import OrcaWave results.</p>
+        <p>When OrcaFlex opens an <code>.owr</code> file, it detects which bodies are in the OrcaWave model and creates appropriate vessels and vessel types to represent these bodies. Opening an <code>.owr</code> file in OrcaFlex also sets the following data from the corresponding information in the OrcaWave model:</p>
+        <ul>
+            <li value="1">The <a href="Generaldata.htm#GeneralDataUnits">units system</a>.</li>
+            <li value="2">The <a href="Environment,Seabeddata.htm#SeaDepth">water depth</a>, assuming that this takes a finite value. If the OrcaWave analysis used a water depth of <i>Infinity</i> – not permitted in OrcaFlex – then this data will not be imported and a warning will be raised.</li>
+            <li value="3">The vessel type <a href="Vesseltypes,Conventions.htm">conventions</a>.</li>
+            <li value="4">The <a href="Vesseltypes,Structure.htm#VesselTypeCofM">centre of mass</a> for each vessel type and draught.</li>
+            <li value="5">The vessel <a href="Vesseldata.htm#VesselName">names</a>.</li>
+            <li value="6">The vessel initial <a href="Vesseldata.htm#VesselPositionAndOrientation">positions and orientations</a>. The vessels are placed in the coordinate system defined in the OrcaWave file (with the global origins of the OrcaWave and OrcaFlex coordinate systems assumed to be coincident).</li>
+            <li value="7">If the OrcaWave model contains Morison elements, corresponding <a href="Morisonelements.htm">Morison elements</a> are attached to the appropriate vessels in OrcaFlex.</li>
+            <li value="8">If the OrcaWave model contains spring/dampers, corresponding <a href="Links.htm">links</a> are attached to the appropriate vessels in OrcaFlex.</li>
+        </ul>
+        <p>The <a href="Importinghydrodynamicdata.htm">standard import process</a> is then carried out automatically to populate the hydrodynamic data for the newly created vessel types. All available data will be imported during this process and any decisions (e.g. which load RAOs to import if both Haskind and diffraction load RAOs are present – see below) will be resolved according to the preferences in the OrcaWave model.</p>
+        <h2>Importing an OrcaWave file into an existing model</h2>
+        <p>Data from an <code>.owr</code> file can be imported into a model's preexisting vessel types. This <a href="Importinghydrodynamicdata.htm">process</a> is very similar to how hydrodynamic data is imported from other sources (e.g. AQWA, WAMIT); however, there are some aspects that are particular to OrcaWave. For example, the import of the mesh <a href="Vesseltypes,Drawing.htm">drawing</a>, <a href="Vesseltypes,Conventions.htm#VesselTypeSymmetryConventions">symmetry</a> and <a href="Vesseltypes,Structure.htm#VesselTypeLength">vessel type length</a> (classed as part of the <i>structure</i> data on the import form) are exclusive to OrcaWave files.</p>
+        <h3>Choice of calculation methods</h3>
+        <p>For some types of data (load RAOs, Newman QTFs, full QTFs), OrcaWave may offer results from various different calculation methods. The <b>requested data</b> page of the import vessel data form allows you to choose between the methods that are available in the <code>.owr</code> file you have selected, as illustrated in the following figure:</p>
+        <p class="Figure">
+            <img src="../image/175/ImportOrcaWaveRequested.png" width="822px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>OrcaWave calculation methods</td>
+            </tr>
+        </table>
+        <p>In this example, a choice may be made between the different calculation methods employed by OrcaWave for the Newman QTFs and the full QTFs. Methods that are not included in the results, such Haskind load RAOs, are disabled and cannot be selected.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>When opening an <code>.owr</code> file directly in OrcaFlex, the calculation methods are chosen automatically according to the preferences set in the OrcaWave model (assuming that more than one type of data is available). These are the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm" target="_blank">preferred load RAO calculation method</a>, the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm" target="_blank">preferred quadratic load calculation method</a> and the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Data,Calculationandoutput.htm" target="_blank">preferred QTF calculation method</a>.</td>
+            </tr>
+        </table>
+        <h3>Vessel axes and reference origins</h3>
+        <p>You must ensure that the vessel type centre of mass coordinates are set appropriately in OrcaFlex <i>before</i> importing OrcaWave data into an existing vessel type. Almost all OrcaWave data (with momentum-conservation Newman QTFs being an <a href="#MomentumConservationQuadraticLoads">exception</a>) have their reference origin at the OrcaWave <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Theory,Coordinatesystems.htm" target="_blank">body origin</a>. OrcaFlex deduces the position of this origin, relative to OrcaFlex's vessel origin, from the difference between the centre of mass coordinates in the <code>.owr</code> file (which are relative to the OrcaWave body origin) and the centre of mass coordinates of the OrcaFlex vessel type (which are relative to the OrcaFlex vessel type origin). This is why the OrcaFlex vessel centre of mass must be set <i>before</i> import.</p>
+        <p>In an OrcaWave analysis where the hull model represents a vessel at non-zero heel and trim, those angles can be read directly from the <code>.owr</code> file and set as the <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeReferenceOriginDatumPosition">datum heel and trim</a> for the OrcaFlex vessel type.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>This differs from WAMIT import, which requires the user to manually enter the datum heel and trim before import. This is because the corresponding data cannot be read from the WAMIT <code>.out</code> file.</td>
+            </tr>
+        </table>
+        <p>OrcaWave uses a <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Theory,Coordinatesystems.htm" target="_blank">horizontal reference frame</a>, with its origin at the mean water level, for reporting its output; however, some quantities that are imported into OrcaFlex need to be expressed using the OrcaFlex vessel axes. These are reference origins, phase origins, the rotational inertia matrix and the centre of buoyancy. The datum rotations are used to transform OrcaWave output so that it is correctly expressed using the OrcaFlex vessel axes.</p>
+        <p>OrcaFlex sets the vessel type's <a href="Vesseltypes,RAOs.htm#VesselTypeRAOOrigin">RAO origins</a>, <a href="Vesseltypes,WavedriftandsumfrequencyQTFs.htm#QTFOrigin">QTF origin</a>, and <a href="Vesseltypes,Stiffness,addedmassanddamping.htm#VesselTypeStiffnessInertiaDampingRefOrigin">added mass and damping origin</a> to be the coordinates of the OrcaWave body origin relative to the OrcaFlex vessel origin, with respect to OrcaFlex vessel axes. In the simple case where the OrcaFlex vessel origin coincides with the OrcaWave vessel origin, the coordinates of the centres of mass in OrcaWave and OrcaFlex will also coincide and the reference origins will all be zero.</p>
+        <p>In OrcaWave, the phase origin is at the global origin, so the OrcaFlex <a href="Vesseltypes,RAOs.htm#RAOPhaseOrigin">RAO phase origins</a> are represented by the coordinates of the OrcaWave global origin relative to the OrcaFlex vessel origin.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warning:</td>
+                <td>The inertia matrix is defined differently between OrcaWave and OrcaFlex: in OrcaWave, it is defined about the <a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Theory,Coordinatesystems.htm" target="_blank">body origin</a> and with respect to the <b>horizontal</b> <![CDATA[ ]]><a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Theory,Coordinatesystems.htm" target="_blank">body axes</a>; in OrcaFlex, it is defined about the centre of mass and with respect to the vessel/<a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Theory,Coordinatesystems.htm" target="_blank">mesh</a> axes. The components of the inertia matrix can therefore differ between the two programs because the necessary reorientation and shift of origin will have been performed by the import process.</td>
+            </tr>
+        </table>
+        <h3>Momentum-conservation quadratic loads<a name="MomentumConservationQuadraticLoads"></a></h3>
+        <p>There are some significant differences between momentum conservation and the other quadratic load methods:</p>
+        <ul>
+            <li value="1">These results are referred to OrcaWave's global origin. OrcaFlex takes account of this during the import and sets the QTF origin accordingly.</li>
+            <li value="2">These loads represent the total load on a multibody group as a whole. If the group has only a single body (i.e. the analysis is for a single vessel), OrcaFlex can import these data. But for a multibody OrcaWave analysis, OrcaFlex is unable to import these collective results.</li>
+            <li value="3">Full QTFs require one of the other quadratic load calculation methods. Therefore, if you select to import full QTFs, the momentum conservation method cannot be selected.</li>
+            <li value="4">Momentum conservation can only provide horizontal (i.e. surge, sway and yaw) components of Newman QTFs. This method gives no information about vertical components (i.e. heave, roll and pitch), for which zero values will be imported.</li>
+        </ul>
+        <h3>Panel pressure</h3>
+        <p><a href="https://www.orcina.com/webhelp/OrcaWave/Redirector.htm?Results,Panelresults.htm" target="_blank">Panel pressure</a> results cannot be imported from an OrcaWave <code>.owr</code> file because there is no corresponding data item to populate in an OrcaFlex vessel type object. Nevertheless, <a href="Vesselresults.htm#TimeDomainPanelPressure">time domain panel pressure</a> results can be obtained for an OrcaFlex vessel if an <code>.owr</code> file is available. These results can be obtained following a time domain analysis in a post-processing calculation. See <a href="Vesselresults.htm#TimeDomainPanelPressure">vessel results</a> for details of the process.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

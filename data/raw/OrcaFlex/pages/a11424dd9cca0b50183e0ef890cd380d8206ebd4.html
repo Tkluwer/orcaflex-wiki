@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Modelling, data and results">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Variation models</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Variation models</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p><a name="VariationModelsParentModels"></a>A variation model is specified entirely in terms of the <b>differences</b> between itself and another OrcaFlex model – the <b>parent</b> model. This differs from the usual concept of an OrcaFlex model, in which all the data specifying an analysis is held within a single model.</p>
+        <p>The differences defining a variation model are most concisely expressed in YAML <a href="Textdatafiles.htm">text data file</a> format. The main benefit of this is that it permits collections of minor variations to be set up from a single parent model. This is an efficient aid to automation tasks because only those data items which differ from the parent model are present in the text data. This means that you can make modifications to the parent model, and then those changes are automatically inherited by the variation models.</p>
+        <p>Variation models form a distinct class of <a href="Generaldata.htm#GeneralDataModelType">model type</a> compared to <b>standard</b> OrcaFlex models and come with additional functionality, <a href="#VariationModelsChangeTracking">change tracking</a>, to identify those data items that differ versus the parent model. The difference between a variation model and a standard model is in how the model data is stored and presented; fundamentally, the model could be expressed in either format and the results of the analysis would be the same. Both of these model types differ fundamentally from the third class of OrcaFlex models, <a href="Restartanalyses.htm">restart analyses</a>, which can be understood as an advancement on a variation model which also inherits simulation state from the parent analysis. A restart analysis is not generally equivalent to a standard or variation model. A given OrcaFlex model can be identified as a variation model (as opposed to a standard model or restart analysis) from the <a href="Generaldata.htm#GeneralDataModelType">model type</a> displayed on the general data form. If it is a variation model (or restart analysis), then the <a href="Generaldata.htm#GeneralDataParentFilename">parent model</a> is shown here also.</p>
+        <p>In terms of terminology, we find it easiest to refer to the base file, against which changes are tracked, as the <i>parent</i> model; whereas, the variation (or restart) model is known as the <i>child</i> model. Chains of variation models (and restarts) can be set up, allowing for variations upon variations, etc. In such a chain, a given model can be both a parent and a child. We refer to the first model in the chain – the one from which all others ultimately derive – as the ultimate parent.</p>
+        <p>As already indicated, variation models are most naturally expressed as text data. The following YAML example illustrates the concept:</p>
+        <div class="codesection"><span class="YAML-comment"># variation.yml</span>
+            <br /><span class="YAML-identifier">BaseFile</span>: parent.dat<br /><span class="YAML-identifier">Environment</span>:<br />&#160;&#160;<span class="YAML-identifier">WaveTrains</span>:<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">Wave1</span>:<br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="YAML-identifier">WaveHeight</span>: 2.2</div>
+        <p>When this text data file is loaded in OrcaFlex, the program does the following:</p>
+        <ol>
+            <li value="1">Opens the OrcaFlex binary data file named parent.dat, located in the same directory as the text data file.</li>
+            <li value="2">Sets the wave height for the OrcaFlex wave train called "Wave1" to 2.2.</li>
+        </ol>
+        <p>The <span class="YAML-identifier">BaseFile</span> identifier differs from <a href="Textdatafiles.htm#IncludeFile"><span class="YAML-identifier">IncludeFile</span></a> in that it is able to load either binary or text data files (<span class="YAML-identifier">IncludeFile</span> only works with text data files). In addition <span class="YAML-identifier">BaseFile</span> clears all existing data in the model before loading the contents of the specified file. On the other hand, <span class="YAML-identifier">IncludeFile</span> acts incrementally, starting from whatever state the model is in when the <span class="YAML-identifier">IncludeFile</span> identifier is encountered.</p>
+        <p>Variation models can be created from the <a href="Filemenu.htm#MenuFileNewVariationModel">file menu</a> in OrcaFlex, and also via the  <a href="https://www.orcina.com/webhelp/OrcFxAPI/" target="_blank">OrcFxAPI</a> programming interface; they can also be created manually in a text editor. However, once a variation model has been created, the choice of <a href="Generaldata.htm#GeneralDataParentFilename">parent model</a> becomes fixed and cannot be directly changed in the user interface. It can, however, be changed by editing the text data file representation or using the <a href="Modelmenu.htm#MenuModelEditDataAsText">edit data as text</a> capability that is built into the user interface. Editing a variation text data file by hand in a text editor is a good way to create a base file for automation, or to discover data names and data structure for an object. Variation models can be also be <a href="Modelmenu.htm#MenuModelConvertToStandardModelType">converted into standard OrcaFlex models</a>, if required, although this means that all the data from the parent is copied into the child model and any subsequent changes to the parent model will have no effect on the child.</p>
+        <table class="warning">
+            <tr>
+                <td class="caption">Warnings:</td>
+                <td><a name="VariationModelsSavingAsBinaryWarning"></a>Variation files can also be saved using binary data file format. This is not recommended because it leads to a copy of the parent model data being stored in the file, which means that any changes made in the parent model will not be inherited when the child model is opened. The binary data format is only intended to be used to save variation data when dealing with text file incompatibilities between different OrcaFlex versions. The text file format is recommended in all other situations. A further subtlety of binary data files is that the tracked changes are written to the file based on the <a href="Batchscript,Obtainingdatanames.htm">data name</a> of the value that has changed. For technical reasons, these may occasionally need to be modified in future versions of the software. This means that a binary file containing change tracking data is not guaranteed to load successfully in all future versions of OrcaFlex.</td>
+            </tr>
+            <tr>
+                <td>
+                </td>
+                <td>Older versions of OrcaFlex can also read in text data files with the <span class="YAML-identifier">BaseFile</span> keyword but these would be interpreted very differently. Previously, such a variation file would have been loaded as a standard OrcaFlex model, meaning that this was strictly a one way process: saving the file again would overwrite the original variation model with a standard text data file, exporting each object and including any default values. Consequently, the save process was not the inverse of the load process and any manual modifications to the input file would have been overwritten when the file was saved by OrcaFlex. With new style variation models, the process is bijective and OrcaFlex is capable of writing variation text files as well as reading them.</td>
+            </tr>
+        </table>
+        <h2><a name="VariationModelsTextDataFormat"></a>Text data format</h2>
+        <p>Standard text data files typically specify the entire model, whereas a variation file only specifies differences. The common automation task of making systematic variations to a base case requires the ability to specify an existing object for which data modifications are to be made. This is done using the object's name:</p>
+        <div class="codesection"><span class="YAML-identifier">BaseFile</span>: parent.dat<br /><span class="YAML-identifier">Vessels</span>:<br />&#160;&#160;<span class="YAML-identifier">Deleted</span>: FPSO<br /><span class="YAML-identifier">Lines</span>:<br />&#160;&#160;<span class="YAML-identifier">New</span>: MooringChain<br />&#160;&#160;<span class="YAML-identifier">Riser</span>:<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">Length[1]</span>: 180</div>
+        <p>When this text data file is loaded in OrcaFlex the program does the following:</p>
+        <ol>
+            <li value="1">Opens the OrcaFlex binary data file named parent.dat, located in the same directory as the text data file.</li>
+            <li value="2">Deletes the vessel called "FPSO".</li>
+            <li value="3">Creates a new line object called "MooringChain" (there would usually be additional data listed to fully specify a new object but this has been omitted for clarity).</li>
+            <li value="4">Sets the length of the first section of "Riser" to 180.</li>
+        </ol>
+        <p>It is a common requirement to delete certain objects that were in the parent model or to modify data for certain items in a list or table without specifying the entire table. The indexing syntax (<span class="YAML-identifier">Length[1]</span> in the example) performs this task. Note that, as for <a href="Batchscript,Introduction.htm">batch script files</a>, the indices are always 1-based.</p>
+        <table class="note">
+            <tr>
+                <td class="caption">Note:</td>
+                <td>
+                    <p>In older versions of OrcaFlex (before the variation model type was introduced) the above YAML example would have been written slightly differently:</p>
+                    <div class="codesection"><span class="YAML-identifier">BaseFile</span>: parent.dat<br /><span class="YAML-identifier">Delete</span>: FPSO<br /><span class="YAML-identifier">Line</span>:<br />&#160;&#160;<span class="YAML-identifier">Name</span>: MooringChain<br /><span class="YAML-identifier">Riser</span>:<br />&#160;&#160;<span class="YAML-identifier">Length[1]</span>: 180</div>
+                    <p>The new format is more powerful and can support a wider paradigm; however, the old format is still supported for convenience.</p>
+                </td>
+            </tr>
+        </table>
+        <p>As well as the <span class="YAML-identifier">New</span> and <span class="YAML-identifier">Deleted</span> keywords, another useful keyword is <span class="YAML-identifier">Order</span>. This is used to specify the order of a group of named objects within a list, as in the following example:</p>
+        <div class="codesection"><span class="YAML-identifier">BaseFile</span>: parent.dat<br /><span class="YAML-identifier">VesselTypes</span>:<br />&#160;&#160;<span class="YAML-identifier">FPSO vessel type</span><br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">Draughts</span>:<br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="YAML-identifier">Order</span>:<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;- <span class="YAML-identifier">Draught2</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;- <span class="YAML-identifier">Draught1</span></div>
+        <p>Opening this file would ensure that "Draught2" appeared before "Draught1" when viewing the <a href="Vesseltypes.htm">vessel types</a> data form. The automation topic <a href="Textdatafiles,Examplesofsettingdata.htm">text data files: examples of setting data</a> has various other examples of setting model data items.</p>
+        <h2><a name="VariationModelsChangeTracking"></a>Change tracking</h2>
+        <p>The data in a new variation model is effectively the same as in the parent model. Opening a data form and changing a data item, e.g. <span class="YAML-identifier">WaterSurfaceZ</span> on the environment data form, will result in that data item being highlighted. By default, this takes the form of a red line (this colour is a user <a href="Preferences.htm#PreferencesTrackChanges">preference</a>) around the boundary of the relevant data control. We say such data items are <i>marked as changed</i>.</p>
+        <p class="Figure">
+            <img src="../image/175/VariationModelsChangeTracking - single data item.png" width="595px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>A single data item marked as changed</td>
+            </tr>
+        </table>
+        <p>When the variation file is saved, only those data items that are marked as changed (with a few exceptions described below) are written to the text data file:</p>
+        <div class="codesection"><span class="YAML-identifier">BaseFile</span>: parent.dat<br /><span class="YAML-identifier">Environment</span>:<br />&#160;&#160;<span class="YAML-identifier">WaterSurfaceZ</span>: 10</div>
+        <p>New model objects, added relative to the parent model, have their whole data form marked as changed, rather than each individual data item being highlighted.</p>
+        <p class="Figure">
+            <img src="../image/175/VariationModelsChangeTracking - new object.png" width="573px" />
+        </p>
+        <table class="figureTitle">
+            <tr>
+                <td class="caption">Figure:</td>
+                <td>A newly added model object marked as changed</td>
+            </tr>
+        </table>
+        <p>Sometimes, especially when the variation file defines a <a href="Restartanalyses.htm">restart</a>, it is desirable to artifically mark unchanged data items as changed. This can be achieved by highlighting the data item(s), right-clicking and selecting the <a href="Dataforms.htm#DataFormPopupMenu">always mark selected items as changed</a> option from the popup menu. Items that have been manually marked as changed are output to the text variation file with a '<span class="YAML-identifier">*</span>', as can be seen in the following example:</p>
+        <div class="codesection"><span class="YAML-identifier">BaseFile</span>: parent.dat<br /><span class="YAML-identifier">Vessels</span>:<br />&#160;&#160;<span class="YAML-identifier">Vessel1</span>:<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">InitialHeel*</span>: 13<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">InitialTrim*</span>: 17<br />&#160;&#160;&#160;&#160;<span class="YAML-identifier">InitialHeading</span>: 45</div>
+        <p>Here, the initial heel and trim of "Vessel1" have been marked as changed but the initial heading has not. The initial heading must have been different from its value in the parent model for it to have been output to the variation file; it is not possible to tell whether the initial heel and initial trim have actually changed their values because they would have been exported in either case.</p>
+        <p>Also on the popup menu is an option called <i>restore selected data items to original value</i>, which sets the data back to its value in the parent model and removes any change tracking highlighting. This only works for data items that were available in the parent model.</p>
+        <p>For purposes of change tracking, all data items that were not available in the parent model, but become available in the child, are treated as having changed. Similarly, all data items on newly added objects (those that were not in the parent model) are also treated as changed. Data items that are read-only also get marked as changed if their read-only value differs (compared to the equivalent parent model value) because of changes to other data items. Mostly, such read-only data items are not output to the YAML text file anyway, but it can be helpful to see that the value of such items is different from that in the parent model.</p>
+        <p><a name="BaseFileNoTracking"></a>Opening variation files with large parent models can take a long time due to the overhead of change tracking. In our experience this issue is uncommon, but if you do encounter delays when opening variation models it may be productive to disable change tracking for these variation files. This can be done by modifying the text data file in a text editor by replacing <span class="YAML-identifier">BaseFile</span> with <span class="YAML-identifier">BaseFileNoTracking</span>. When such a file is opened, OrcaFlex does not track changes, which means that the file can be loaded more quickly. However, because change tracking has been disabled, if you open such a file, and then save it, the entire model data will be saved, rather than just the tracked changes from the parent. Because of this, if you are going to use <span class="YAML-identifier">BaseFileNoTracking</span> then you should edit the data in a text editor and not in the OrcaFlex GUI.</p>
+        <h2>Connections</h2>
+        <p><a name="VariationModelsJointChangeTracking"></a>Issues can arise when a <a href="Objectconnections.htm">connection</a> is permanently changed. For instance, creating a variation model from base.yml, then setting <span class="YAML-identifier">EndAConnection</span> to <b>fixed</b>, results in <span class="YAML-identifier">EndAConnection</span> being marked as changed but the associated connection coordinates (e.g. <span class="YAML-identifier">EndAX</span>) remaining unchanged. When connected to the same object as in the parent model, the rest of the connection data (positions and orientations) are treated exactly like any other data items: their values are tracked relative and with respect to the axes of the parent object in the connection. This means that moving the parent object (<b>Vessel1</b> in this particular case) leaves the child object's position and orientation connection data <b>unchanged</b>. However, this policy no longer applies when we change the parent object to which the child is connected (e.g. changing <span class="YAML-identifier">EndAConnection</span> from <b>Vessel1</b> to <b>fixed</b>). If this happens, change tracking of the position data takes place against the <i>original global position and orientation</i> of the child object in the parent model, but with respect to the axes of the <i>new</i> parent object. This means that changing <span class="YAML-identifier">EndAConnection</span> from <b>Vessel1</b> to <b>fixed</b> <![CDATA[ ]]><i>does not</i> result in data items like <span class="YAML-identifier">EndAX</span> becoming marked as changed, even though their numerical values do change: it is because the global position of End A of the line has not changed.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>

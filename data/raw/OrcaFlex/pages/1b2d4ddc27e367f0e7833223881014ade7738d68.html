@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:tocPath="Theory">
+    <head>
+        <script type="text/javascript" async="async" src="../MathJax/MathJax.js?config=local/local.js">
+        </script>
+        <link rel="StyleSheet" href="../Orcina.css" /><title>Extreme value statistics theory</title>
+        <script src="../SkinSupport/MadCapBody.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapUtilities.js"> <![CDATA[ ]]></script>
+        <script src="../SkinSupport/MadCapHighlighter.js"> <![CDATA[ ]]></script>
+    </head>
+    <body>
+        <div class="Header">
+            <table>
+                <col class="HeaderImg" />
+                <tr>
+                    <td>
+                        <img src="../image/svg/HeaderLogo.svg"/>
+                    </td>
+                    <td>
+                        <h1>Extreme value statistics theory</h1>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="display:none">$%%\DeclareMathOperator{\MPM}{MPM}$
+            $\newcommand{\MPM}{M\!P\!M}$
+        </div>
+        <p>The theory for the calculation of the <a href="Results,Extremevaluestatisticsresults.htm">extreme value statistics results</a> provided by OrcaFlex depends on which extreme value statistics distribution is chosen:</p>
+        <ul>
+            <li value="1">The Rayleigh distribution method uses a <i>direct</i> calculation, based on the spectral moments of all the data.</li>
+            <li value="2">The Weibull and generalised Pareto (GPD) distributions are fitted to selected extremes of the data, those extremes being selected using the <a href="#ExtremeStatisticsPeaksOverThreshold">peaks-over-threshold</a> method with <a href="#ExtremeStatisticsDeclustering">declustering</a> to reduce dependence between the selected extremes. The Weibull or GPD distribution is fitted using the <a href="#ExtremeStatisticsMaximumLikelihood">maximum likelihood</a> method.</li>
+        </ul>
+        <h2>Rayleigh distribution</h2>
+        <p>The derivation and use of spectral moments to fit the Rayleigh distribution is described in detail by <a href="Referencesandlinks.htm#Ochi1998">Ochi</a> (he calls it the "exact method"). For the Rayleigh distribution to be appropriate for the peak responses, the response variable must be a stationary Gaussian process.</p>
+        <p>Ochi shows that, under the Gaussian assumption, the <i>most probable maximum</i> value, $\MPM$, occurring in storm duration $T$ is given by
+        \begin{equation}
+            \MPM = \mu + \sigma (2 \ln{n})^{1/2}
+        \end{equation}
+        where $n = T/T_z$ is the number of peaks and $\mu$, $\sigma$ and $T_z$ are the mean, standard deviation and mean up-crossing period, respectively, of the time history being analysed. OrcaFlex reports this most probable extreme value for the specified storm duration.</p>
+        <p>Ochi goes on to show that, for low values of risk parameter $\alpha$, the extreme value which will be exceeded with probability $\alpha$ is
+        \begin{equation} \label{Exceedence}
+            \mu + \sigma \left\{ 2 \ln{\left(\frac{n}{\alpha}\right)} \right\}^{1/2}
+        \end{equation}
+        Formula (\ref{Exceedence}) is however only approximate, and is valid only for low values of $\alpha$. So OrcaFlex instead calculates the extreme value which will be exceeded with probability $\alpha$ using the alternative formula
+        \begin{equation} \label{BetterExceedence}
+            \mu + \sigma \left[ 2 \ln{\left\{ \frac{-n}{\ln{(1-\alpha)}} \right\}} \right]^{1/2}
+        \end{equation}
+        Ochi derives this more accurate formula (\ref{BetterExceedence}) using Cramér's approximation method in his paper <a href="Referencesandlinks.htm#Ochi1973">on prediction of extreme values</a>, and it gives good results over the whole range of values of risk factor $\alpha$.</p>
+        <p>Note that all the above formulae are for maxima, i.e. analysing the upper tail extremes. Corresponding formulae for minima (lower tail) are trivially obtained by replacing $\mu+\sigma(\ldots)$ with $\mu-\sigma(\ldots)$ in these formulae.</p>
+        <h2>Weibull and generalised Pareto distributions</h2>
+        <p>The Weibull and generalised Pareto (GPD) distributions are both fitted using the <a href="#ExtremeStatisticsMaximumLikelihood">maximum likelihood</a> method. Both distributions are fitted to extremes of the data that are selected using the <a href="#ExtremeStatisticsPeaksOverThreshold">peaks-over-threshold</a> method with (optional) <a href="#ExtremeStatisticsDeclustering">declustering</a>. They differ only in the actual statistical distribution that is fitted and then used to predict the extreme values.</p>
+        <h3><a name="ExtremeStatisticsMaximumLikelihood"></a>Maximum likelihood</h3>
+        <p>Maximum likelihood estimation is a standard general-purpose statistical technique for fitting a given parametric distribution to an arbitrary set of data. It fits the parameters of the distribution to the data by calculating the parameters that make the observed data most likely under the chosen distribution. The technique is widely described in statistical texts; in particular the <a href="Referencesandlinks.htm#Coles">book by Coles</a> is particularly relevant, since he describes (section 4.3.2, parameter estimation) its application to the GPD. Coles also documents the motivation for, and implementation of, the <i>peaks-over-threshold</i> method (chapter 4, threshold models) and <i>declustering</i> (5.3, modelling stationary series).</p>
+        <h3><a name="ExtremeStatisticsPeaksOverThreshold"></a>Threshold models</h3>
+        <p>When the object of primary interest is extrapolation into the tails of the data, it is safest to use a model that is fitted only to the tails of the data. This is because models that are fitted to the entire dataset tend to be driven by features in the body of the data, which may not be relevant to the tail behaviour. Mathematical theory (e.g. <a href="Referencesandlinks.htm#Coles">Coles</a>, Theorem 4.1) tells us that as the size of the dataset and the threshold for fitting increase, the peaks over the threshold converge in distribution to a generalised Pareto distribution.</p>
+        <h3><a name="ExtremeStatisticsDeclustering"></a>Declustering</h3>
+        <p>An important assumption underpinning the maximum likelihood method is that the data are independent. However, this is often not the case. Consider daily temperature for example, where one cold day is likely to be followed by another: successive daily values are not independent, but values a week or a month apart might well be considered independent. For OrcaFlex time history results this is even more important, since unless the log interval is extremely long, then successive time history values will certainly not be independent.</p>
+        <p>We can get much closer to independence by sub-sampling the data, ensuring that the points we choose are sufficiently far apart as to be approximately independent. The usual way to do this is <i>declustering:</i> OrcaFlex uses either <i>runs declustering</i> as illustrated by <a href="Referencesandlinks.htm#Coles">Coles</a> (5.3.3, Wooster temperature series), or defines a cluster to be the set of values between successive up-crossings of the mean value.</p>
+        <p>The complete model-fitting process is then summarised as:</p>
+        <ol>
+            <li value="1">Use declustering to identify <i>clusters</i> of exceedences</li>
+            <li value="2">Determine the maximum excess within each cluster</li>
+            <li value="3">Assuming independence between these maxima, use maximum likelihood to fit the chosen distribution to them.</li>
+        </ol>
+        <h3><a name="WeibullDistribution"></a>Weibull distribution</h3>
+        <p>OrcaFlex fits the two-parameter Weibull distribution with distribution function
+        \begin{equation}
+            F_{\mathrm{W}_2}(y) = 1 - \exp\left\{-\left(\frac{y}{\sigma}\right)^\xi\right\}
+        \end{equation}
+        to the declustered excesses over threshold, $y$, where</p>
+        <p class="Indented">$\sigma=$ Weibull distribution scale parameter</p>
+        <p class="Indented">$\xi=$ Weibull distribution shape parameter.</p>
+        <p>This is equivalent to applying the three-parameter Weibull distribution
+        \begin{equation}
+            F_{\mathrm{W}_3}(y) = 1 - \exp\left[-\left\{\frac{(x-\mu)}{\sigma}\right\}^\xi\right]
+        \end{equation}
+        to the original values $x$ unadjusted for the threshold (i.e. $x=\mu+y$), where the location parameter $\mu$ is the user-specified <a href="Results,Extremevaluestatisticsresults.htm#ExtremeStatisticsThreshold">threshold value</a> and is not fitted by the maximum likelihood calculation.</p>
+        <h3>Generalised Pareto distribution</h3>
+        <p>The generalised Pareto distribution function, for the excesses $y$ above threshold, is
+        \begin{equation}
+            F_\textrm{GPD}(y) =
+                \begin{cases}
+                    1 - \left(1+\xi\frac{y}{\sigma}\right)_+^{-1/\xi} &amp; \text{for $\xi\neq0$, where } \left(1+\xi\frac{y}{\sigma}\right)_+ = \max\{1+\xi\frac{y}{\sigma}, 0\} \\
+                    1 - \exp\left(\frac{-y}{\sigma}\right) &amp; \text{for $\xi=0$}
+                \end{cases}
+        \end{equation}
+        where</p>
+        <p class="Indented">$\sigma=$ GPD scale parameter</p>
+        <p class="Indented">$\xi=$ GPD shape parameter.</p>
+        <script type="text/javascript" src="../SkinSupport/MadCapBodyEnd.js">
+        </script>
+    </body>
+</html>
