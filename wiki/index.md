@@ -1299,5 +1299,19 @@
 - [[orcfxapi/source-summaries/MATLABinterface,Anexample.md|MATLAB: An example]] — Worked example
 
 ## Synthesis — Cross-Product Knowledge
+- [[synthesis/index.md|Engineering Toolchain Index]] — Hub page for the in-house toolchain built on top of OrcaFlex
 - [[synthesis/orcaflex-vs-api.md|OrcaFlex vs OrcFxAPI]] — When to use GUI vs API, capability comparison, workflow guidance
 - [[synthesis/data-model-mapping.md|Data Model Mapping]] — How API objects and data items map to OrcaFlex GUI model
+
+### Pipeline & Workflow
+- [[synthesis/workflow-overview.md|Workflow Overview]] — 3-stage simulation pipeline: batch creation -> contour postprocessing -> IC analysis
+- [[synthesis/logging-architecture.md|Logging Architecture]] — Three-tier logging: batch audit log, SQLite ledger, runtime Python logging
+
+### Core Tools
+- [[synthesis/ooe-package.md|ooe Package]] — Python package architecture, subpackages, key functions, end-to-end recipes
+- [[synthesis/batch-scheduler.md|Batch Scheduler]] — `run_orcaflex_parallel.py`: priority-aware, dynamically scalable batch execution
+- [[synthesis/batch-gui.md|Batch GUI (Tunaflex)]] — PySide6 GUI for batch simulation management with Amber Fluent theme
+
+### Physics & Computation
+- [[synthesis/constraint-systems.md|Constraint Systems]] — Constraint model taxonomy: Basic -> Mode 9 -> 9B -> Model E full 6-DOF
+- [[synthesis/udr-system.md|UDR System]] — 30 User Defined Results: calculation patterns, embedding workflow, unit codes
